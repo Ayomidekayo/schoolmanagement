@@ -440,57 +440,76 @@ export default function RegisterPage() {
         }
       `}</style>
 
-      <header className="relative z-10 border-b border-[#e7e7e2] bg-white/90 backdrop-blur">
-        <div className="mx-auto flex min-h-[74px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
+      <header className="relative z-20 border-b border-[#e7e7e2] bg-white/95 backdrop-blur">
+        <div className="mx-auto flex min-h-[72px] max-w-[1288px] items-center justify-between gap-3 px-4 sm:px-6">
           <BrandMark />
-          <p className="text-xs text-[#748291] sm:text-sm">
-            Already registered?{" "}
-            <Link to="/login" className="font-bold text-[var(--public-navy)] transition hover:text-[var(--public-navy-deep)] hover:underline">
+          <p className="flex shrink-0 items-center gap-2 text-[11px] text-[#748291] sm:gap-3 sm:text-sm">
+            <span className="hidden sm:inline">Already registered?</span>
+            <Link
+              to="/login"
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-[#d5ad63]/60 bg-[#f5f0e7] px-4 py-2 font-bold text-[var(--public-navy)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#d5ad63] hover:bg-[#eee4d1] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--public-navy)]"
+            >
               Sign in
             </Link>
           </p>
         </div>
       </header>
 
-      <section className="mx-auto flex min-h-[calc(100vh-74px)] max-w-[1440px] items-center px-3 py-5 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
-        <div className="mx-auto grid w-full max-w-[1240px] overflow-hidden rounded-[28px] border border-[#e2e5e6] bg-white shadow-[0_28px_90px_rgba(21,40,56,0.10)] lg:min-h-[690px] lg:grid-cols-[0.92fr_1.08fr]">
-          {/* Brand panel: communicates the product value without displaying an onboarding checklist. */}
-          <aside className="relative hidden overflow-hidden bg-[var(--public-navy)] px-9 py-10 text-white lg:flex lg:flex-col xl:px-12 xl:py-12">
+      <section className="mx-auto flex min-h-[calc(100vh-72px)] max-w-[1288px] items-center px-4 py-4 sm:px-6 sm:py-7">
+        <div className="mx-auto grid w-full max-w-[1240px] overflow-hidden rounded-[24px] border border-[#e2e5e6] bg-white shadow-[0_28px_90px_rgba(21,40,56,0.10)] sm:rounded-[28px] lg:min-h-[690px] lg:grid-cols-[0.92fr_1.08fr]">
+          {/* Brand panel remains visible on mobile as a compact branded introduction. */}
+          <aside className="relative flex min-h-[300px] flex-col overflow-hidden bg-[var(--public-navy)] px-5 py-6 text-white sm:min-h-[330px] sm:px-8 sm:py-8 lg:min-h-[690px] lg:px-9 lg:py-10 xl:px-12 xl:py-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-28 h-[390px] w-[390px] rounded-full border border-white/[0.08]" />
             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-[250px] w-[250px] rounded-full border border-white/[0.08]" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-28 h-[420px] w-[420px] rounded-full bg-white/[0.035]" />
 
-            <div className="relative z-10 flex items-center justify-between">
-              <BrandMark inverse />
-              <span className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">School management</span>
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <div className="hidden lg:block">
+                <BrandMark inverse />
+              </div>
+              <span className="rounded-full border border-white/20 bg-white/[0.09] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/80 sm:text-[10px] lg:ml-auto">
+                School management
+              </span>
             </div>
 
-            <div className="relative z-10 my-auto pb-5 pt-12">
+            <div className="relative z-10 my-auto pb-2 pt-7 sm:pt-8 lg:pb-5 lg:pt-12">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#e9d2a7]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--public-gold)]" />
                 A clearer way to manage your school
               </div>
-              <h1 className="mt-6 max-w-[450px] text-[38px] font-semibold leading-[1.12] tracking-[-0.045em] text-white xl:text-[46px]">
+              <h1 className="mt-4 max-w-[450px] text-[28px] font-semibold leading-[1.12] tracking-[-0.045em] text-white sm:mt-5 sm:text-[34px] lg:mt-6 lg:text-[38px] xl:text-[46px]">
                 Give your school the structure to move forward.
               </h1>
-              <p className="mt-5 max-w-[420px] text-[14px] leading-7 text-white/70 xl:text-[15px]">
+              <p className="mt-3 max-w-[460px] text-[12px] leading-6 text-white/75 sm:mt-4 sm:text-[13px] sm:leading-7 lg:mt-5 lg:text-[14px] xl:text-[15px]">
                 Bring essential school information and academic work into one organised workspace, built to support the people who keep your institution moving.
               </p>
-              <ProductPreview />
+
+              {/* Compact dashboard indicators keep the branded product panel useful on phones and tablets. */}
+              <div className="mt-5 grid grid-cols-3 gap-2 lg:hidden">
+                {[
+                  ["Learners", "1,252"],
+                  ["Attendance", "94.9%"],
+                  ["Classes", "33"],
+                ].map(([label, value]) => (
+                  <div key={label} className="min-w-0 rounded-xl border border-white/15 bg-white/[0.09] px-2.5 py-3 sm:px-3">
+                    <p className="truncate text-[9px] font-medium uppercase tracking-[0.08em] text-white/60 sm:text-[10px]">{label}</p>
+                    <p className="mt-1.5 text-base font-semibold tracking-tight text-white sm:text-lg">{value}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden lg:block">
+                <ProductPreview />
+              </div>
             </div>
 
-            <div className="relative z-10 flex items-center justify-between gap-4 border-t border-white/15 pt-5 text-[11px] text-white/55">
+            <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-white/15 pt-4 text-[10px] text-white/60 sm:mt-7 sm:pt-5 sm:text-[11px] lg:mt-auto">
               <span>Thoughtfully designed for schools.</span>
               <span className="font-semibold tracking-wide text-[#e9d2a7]">SCHOOLOS</span>
             </div>
           </aside>
 
           {/* Registration panel */}
-          <section className="flex min-w-0 flex-col bg-white px-5 py-6 sm:px-9 sm:py-9 lg:px-10 lg:py-10 xl:px-14">
-            <div className="mb-8 flex items-center justify-between gap-3 lg:hidden">
-              <BrandMark />
-              <span className="rounded-full bg-[#f6f1e7] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--public-navy)]">Registration</span>
-            </div>
+          <section className="flex min-w-0 flex-col bg-white px-5 py-7 sm:px-9 sm:py-9 lg:px-10 lg:py-10 xl:px-14">
 
             <div className="mx-auto w-full max-w-[570px]">
               <div className="mb-8">

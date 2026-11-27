@@ -62,14 +62,36 @@ const app = express();
 // ─────────────────────────────────────────────
 // Global Middleware
 // ─────────────────────────────────────────────
+
 app.use(helmet());
+
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "https://schoolmanagements-phi.vercel.app",
+
+  // Additional frontend URLs can be configured in the environment.
+  ...(process.env.CLIENT_URL
+    ?.split(",")
+    .map((url) => url.trim().replace(/\/$/, ""))
+    .filter(Boolean) ?? []),
+]);
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g. Postman).
+      if (!origin || allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked request from: ${origin}`));
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
