@@ -67,7 +67,7 @@ app.use(helmet());
 
 const allowedOrigins = new Set([
   "http://localhost:5173",
-  "https://schoolmanagements-phi.vercel.app",
+  "https://schoolsmanagement-theta.vercel.app",
 
   // Additional frontend URLs can be configured in the environment.
   ...(process.env.CLIENT_URL
