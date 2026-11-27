@@ -1,4 +1,4 @@
-
+import type {} from "../types/express.js";
 
 
 import type { NextFunction, Request, Response } from "express";

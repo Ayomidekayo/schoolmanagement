@@ -1,10 +1,16 @@
+import type {} from "../types/express.js";
+
 import type { NextFunction, Request, Response } from "express";
+import type { PlatformRole } from "../generated/prisma/client.js";
+
 import { prisma } from "../database/prisma.js";
 
-export function requirePlatformRole(
-  requiredRole: "PLATFORM_ADMIN" | "PLATFORM_SUPPORT",
-) {
-  return async (req: Request, res: Response, next: NextFunction) => {
+export function requirePlatformRole(requiredRole: PlatformRole) {
+  return async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ) => {
     try {
       if (!req.platformAuth) {
         return res.status(401).json({
@@ -24,11 +30,13 @@ export function requirePlatformRole(
 
       const roles = userRoles.map((item) => item.role);
 
-      // PLATFORM_ADMIN has access to everything PLATFORM_SUPPORT can access.
+      // PLATFORM_ADMIN also has access to PLATFORM_SUPPORT resources.
       const hasPermission =
         roles.includes(requiredRole) ||
-        (requiredRole === "PLATFORM_SUPPORT" &&
-          roles.includes("PLATFORM_ADMIN"));
+        (
+          requiredRole === "PLATFORM_SUPPORT" &&
+          roles.includes("PLATFORM_ADMIN")
+        );
 
       if (!hasPermission) {
         return res.status(403).json({
@@ -37,9 +45,9 @@ export function requirePlatformRole(
         });
       }
 
-      next();
+      return next();
     } catch (error) {
-      next(error);
+      return next(error);
     }
   };
 }

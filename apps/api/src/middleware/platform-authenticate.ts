@@ -1,11 +1,15 @@
+import type {} from "../types/express.js";
+
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
+
+import type { PlatformRole } from "../generated/prisma/client.js";
 import { authConfig } from "../config/auth.js";
 import { prisma } from "../database/prisma.js";
 
 type PlatformJwtPayload = {
   sub: string;
-  platformRoles?: string[];
+  platformRoles?: PlatformRole[];
   tokenType?: string;
 };
 
@@ -39,8 +43,12 @@ export async function authenticatePlatform(
     }
 
     const roles = await prisma.platformUserRole.findMany({
-      where: { userId: decoded.sub },
-      select: { role: true },
+      where: {
+        userId: decoded.sub,
+      },
+      select: {
+        role: true,
+      },
     });
 
     if (roles.length === 0) {
@@ -55,11 +63,8 @@ export async function authenticatePlatform(
       roles: roles.map((item) => item.role),
     };
 
-    next();
-  } catch {
-    return res.status(401).json({
-      success: false,
-      message: "Invalid or expired platform token",
-    });
+    return next();
+  } catch (error) {
+    return next(error);
   }
 }

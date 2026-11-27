@@ -17,3 +17,5 @@ declare module "express-serve-static-core" {
     validatedQuery?: unknown;
   }
 }
+
+export {};
