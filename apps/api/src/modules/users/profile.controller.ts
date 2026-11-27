@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
-import { createProfilePhotoUploadSignature, deleteProfilePhoto, verifyProfilePhotoAsset } from "../../media/media.service";
-import { prisma } from "../../database/prisma";
+import { createProfilePhotoUploadSignature, deleteProfilePhoto, verifyProfilePhotoAsset } from "../../media/media.service.js";
+import { prisma } from "../../database/prisma.js";
+
 
 
 

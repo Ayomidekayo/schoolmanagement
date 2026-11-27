@@ -26,7 +26,6 @@ export const updateSchoolConfigurationSchema = z.object({
       "NIGERIAN",
       "BRITISH",
       "AMERICAN",
-      "CUSTOM",
     ])
     .optional(),
 

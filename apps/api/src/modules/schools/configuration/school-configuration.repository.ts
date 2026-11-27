@@ -1,29 +1,22 @@
+
 import { prisma } from "../../../database/prisma.js";
 
 import type {
   UpdateSchoolConfigurationInput,
 } from "./school-configuration.schema.js";
 
-export async function findBySchoolId(
-  schoolId: string,
-) {
+export async function findBySchoolId(schoolId: string) {
   return prisma.schoolConfiguration.findUnique({
-    where: {
-      schoolId,
-    },
+    where: { schoolId },
     include: {
       academicTemplate: true,
     },
   });
 }
 
-export async function create(
-  schoolId: string,
-) {
+export async function create(schoolId: string) {
   return prisma.schoolConfiguration.create({
-    data: {
-      schoolId,
-    },
+    data: { schoolId },
     include: {
       academicTemplate: true,
     },
@@ -34,11 +27,20 @@ export async function update(
   schoolId: string,
   input: UpdateSchoolConfigurationInput,
 ) {
+  const { academicTemplateId, ...configurationFields } = input;
+
   return prisma.schoolConfiguration.update({
-    where: {
-      schoolId,
+    where: { schoolId },
+    data: {
+      ...configurationFields,
+
+      ...(academicTemplateId !== undefined && {
+        academicTemplate:
+          academicTemplateId === null
+            ? { disconnect: true }
+            : { connect: { id: academicTemplateId } },
+      }),
     },
-    data: input,
     include: {
       academicTemplate: true,
     },

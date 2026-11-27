@@ -1,13 +1,12 @@
 import { Router } from "express";
-import {
-  resendVerificationController,
-  verifyEmailController,
-} from "./email-verification.controller.js";
+
 import { authenticate } from "../../middleware/auth.middleware.js";
+import { verifyEmailController } from "./auth.controller.js";
+import { resendEmailVerificationController } from "./email-verification.controller.js";
 
 const router = Router();
 
 router.get("/verify", verifyEmailController);
-router.post("/resend", authenticate, resendVerificationController);
+router.post("/resend", authenticate, resendEmailVerificationController);
 
 export default router;

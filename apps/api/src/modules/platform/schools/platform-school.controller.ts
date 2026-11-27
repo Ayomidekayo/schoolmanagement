@@ -1,3 +1,4 @@
+
 import type { Request, Response } from "express";
 import { listPlatformSchoolsSchema } from "./platform-school.schema.js";
 import {
@@ -31,7 +32,17 @@ export async function getPlatformSchoolController(
   req: Request,
   res: Response,
 ) {
-  const school = await getPlatformSchoolById(req.params.id);
+  const rawId = req.params.id;
+  const schoolId = Array.isArray(rawId) ? rawId[0] : rawId;
+
+  if (!schoolId) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid school ID",
+    });
+  }
+
+  const school = await getPlatformSchoolById(schoolId);
 
   if (!school) {
     return res.status(404).json({

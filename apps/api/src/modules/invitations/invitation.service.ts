@@ -34,6 +34,7 @@ type NotificationChannel = 'EMAIL' | 'WHATSAPP'
 type DeliveryState = 'NOT_REQUESTED' | 'QUEUED' | 'SENT' | 'FAILED'
 
 interface InvitationDeliverySummary {
+  [key: string]: string | undefined
   status: DeliveryState
   provider?: 'EMAIL' | 'META_WHATSAPP'
   providerMessageId?: string
@@ -63,16 +64,27 @@ function getExpiresInLabel(expiresAt: Date): string {
   return `${days} ${days === 1 ? 'day' : 'days'}`
 }
 
-function getRequestedChannels(input: CreateInvitationInput): NotificationChannel[] {
-  const channels = input.notificationChannels?.length
-    ? input.notificationChannels
-    : ['EMAIL']
 
-  const unique = [...new Set(channels)]
+
+function getRequestedChannels(
+  input: CreateInvitationInput,
+): NotificationChannel[] {
+  const channels: NotificationChannel[] =
+    input.notificationChannels?.length
+      ? input.notificationChannels
+      : ['EMAIL'];
+
+  const unique: NotificationChannel[] = [
+    ...new Set<NotificationChannel>(channels),
+  ];
+
   if (unique.length === 0) {
-    throw new Error('Select at least one invitation notification channel')
+    throw new Error(
+      'Select at least one invitation notification channel',
+    );
   }
-  return unique
+
+  return unique;
 }
 
 function safeDeliveryError(error: unknown): string {
@@ -256,20 +268,19 @@ export async function createSchoolInvitation(
   const sendWhatsApp = async () => {
     if (!wantsWhatsApp || !phone) return
     try {
-      const result = await sendWhatsAppInvitation({
-        phone,
-        firstName,
-        schoolName: invitation.school.name,
-        roleName: role.name,
-        expiresIn: getExpiresInLabel(expiresAt),
-        token,
-      })
-      delivery.whatsapp = {
-        status: 'SENT',
-        provider: result.provider,
-        providerMessageId: result.messageId,
-        attemptedAt: new Date().toISOString(),
-      }
+   const result = await sendWhatsAppInvitation({
+  phone,
+  firstName,
+  schoolName: invitation.school.name,
+  roleName: role.name,
+  token,
+})
+     delivery.whatsapp = {
+  status: 'SENT',
+  provider: 'META_WHATSAPP',
+  providerMessageId: result.messageId,
+  attemptedAt: new Date().toISOString(),
+}
     } catch (error) {
       delivery.whatsapp = {
         status: 'FAILED',

@@ -1,9 +1,6 @@
-import { prisma } from "../../../database/prisma";
-import {
-  CreateProgramInput,
-  ProgramListQuery,
-  UpdateProgramInput,
-} from "./program.schema";
+import { prisma } from "../../../database/prisma.js";
+import { CreateProgramInput, ProgramListQuery, UpdateProgramInput } from "./program.schema.js";
+
 
 const programCountSelect = {
   enrollments: true,

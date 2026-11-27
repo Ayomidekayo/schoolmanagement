@@ -1,5 +1,5 @@
 export interface RegisterSchoolResult {
-  requiresEmailVerification: true;
+requiresEmailVerification: boolean;
   user: {
     id: string;
     firstName: string;

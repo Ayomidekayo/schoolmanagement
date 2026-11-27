@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
-import { prisma } from "../../../database/prisma";
-import { createStudentProfilePhotoUploadSignature, deleteStudentProfilePhoto, verifyStudentProfilePhotoAsset } from "../../media/media.service";
+import { prisma } from "../../../database/prisma.js";
+import { createStudentProfilePhotoUploadSignature, deleteStudentProfilePhoto, verifyStudentProfilePhotoAsset } from "../../media/media.service.js";
+
+
 
 
 

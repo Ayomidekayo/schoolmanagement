@@ -1,4 +1,4 @@
-import { EmailService, SendEmailInput } from "../notifications";
+import { EmailService, SendEmailInput } from "../notifications/email.types.js";
 
 
 interface ResendApiResponse {

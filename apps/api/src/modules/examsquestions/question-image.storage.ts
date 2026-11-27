@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { cloudinary } from "../media/media.service";
+import { cloudinary } from "../media/media.service.js";
+
 
 // IMPORTANT: Change this one import path to the location of your EXISTING
 // shared Cloudinary service. Do not create a second Cloudinary configuration.

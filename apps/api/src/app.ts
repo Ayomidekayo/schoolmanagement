@@ -2,79 +2,61 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 
-// ─────────────────────────────────────────────
 // Authentication
-// ─────────────────────────────────────────────
-import authRoutes from "./modules/auth/auth.routes";
-import platformAuthRoutes from "./modules/platform/platform-auth/platform-auth.routes";
+import authRoutes from "./modules/auth/auth.routes.js";
+import platformAuthRoutes from "./modules/platform/platform-auth/platform-auth.routes.js";
 
-// ─────────────────────────────────────────────
 // Platform
-// ─────────────────────────────────────────────
-import platformRoutes from "./modules/platform/platform.routes";
+import platformRoutes from "./modules/platform/platform.routes.js";
 
-// ─────────────────────────────────────────────
 // Schools
-// ─────────────────────────────────────────────
-import schoolRoutes from "./modules/schools/school.routes";
-import schoolOnboardingRoutes from "./modules/schools/onboarding/onboarding.routes";
-import schoolConfigurationRoutes from "./modules/schools/configuration/school-configuration.routes";
+import schoolRoutes from "./modules/schools/school.routes.js";
+import schoolOnboardingRoutes from "./modules/schools/onboarding/onboarding.routes.js";
+import schoolConfigurationRoutes from "./modules/schools/configuration/school-configuration.routes.js";
 
-// ─────────────────────────────────────────────
 // Academics
-// ─────────────────────────────────────────────
-import academicSessionRoutes from "./modules/academics/academic-session/academic-session.routes";
-import academicTermRoutes from "./modules/academics/academic-term/academic-term.routes";
-import academicClassRoutes from "./modules/academics/academic-class/academic-class.routes";
-import academicSectionRoutes from "./modules/academics/academic-section/academic-section.routes";
-import academiclevelRoutes  from "./modules/academics/academic-level/academic-level.routes"
-import academicTemplateRoutes from "./modules/academic-templates/academic-template.routes";
+import academicSessionRoutes from "./modules/academics/academic-session/academic-session.routes.js";
+import academicTermRoutes from "./modules/academics/academic-term/academic-term.routes.js";
+import academicClassRoutes from "./modules/academics/academic-class/academic-class.routes.js";
+import academicSectionRoutes from "./modules/academics/academic-section/academic-section.routes.js";
+import   academiclevelRoutes from "./modules/academics/academic-level/academic-level.routes.js";
+import academicTemplateRoutes from "./modules/academic-templates/academic-template.routes.js";
+import programsRoutes from "./modules/academics/program/program.routes.js";
 
-// ─────────────────────────────────────────────
-// Students & People
-// ─────────────────────────────────────────────
-import studentRoutes from "./modules/students/student.routes";
-import studentPhotoRoutes from "./modules/students/student-photo/student-photo.routes";
-import enrollmentRoutes from "./modules/students/enrollment/enrollment.routes";
-import parentRoutes from "./modules/parents/parent.routes";
-import staffRoutes from "./modules/staffs/staff.routes";
-import invitationRoutes from "./modules/invitations/invitation.routes";
+// Students and People
+import studentRoutes from "./modules/students/student.routes.js";
+import studentPhotoRoutes from "./modules/students/student-photo/student-photo.routes.js";
+import enrollmentRoutes from "./modules/students/enrollment/enrollment.routes.js";
+import parentRoutes from "./modules/parents/parent.routes.js";
+import staffRoutes from "./modules/staffs/staff.routes.js";
+import invitationRoutes from "./modules/invitations/invitation.routes.js";
 
-// ─────────────────────────────────────────────
-// Subjects & Timetable
-// ─────────────────────────────────────────────
-import subjectRoutes from "./modules/academics/academic-subject/academic-subject.routes";
-import classSubjectRoutes from "./modules/class-subjects/class-subject.routes";
+// Subjects and Timetable
+import subjectRoutes from "./modules/academics/academic-subject/academic-subject.routes.js";
+import classSubjectRoutes from "./modules/class-subjects/class-subject.routes.js";
+import academicClassSubjectRoutes from "./modules/academics/academic-class-subject/academic-class-subject.routes.js";
+import timetableConfigurationRoutes from "./modules/timetable-configuration/timetable-configuration.routes.js";
+import timetableBuilderRoutes from "./modules/timetable-builder/timetable-builder.routes.js";
+import timetableRoomRoutes from "./modules/timetable-rooms/timetable-rooms.routes.js";
+
+// Examinations and Results
+import examinationRoutes from "./modules/exams/exams.routes.js";
+import assessmentRoutes from "./modules/assessments/assessment.routes.js";
+import gradingRoutes from "./modules/grading/grading.routes.js";
+import resultRoutes from "./modules/result/result.routes.js";
+import studentExamsRouter from "./modules/studentexams/student-exams.routes.js";
+
+// Attendance and AI
+import attendanceRoutes from "./modules/attendance/attendance.routes.js";
 
 
-// ─────────────────────────────────────────────
-// Examinations & Results
-// ─────────────────────────────────────────────
-import examinationRoutes from "./modules/exams/exams.routes";
-import assessmentRoutes from "./modules/assessments/assessment.routes";
-import gradingRoutes from "./modules/grading/grading.routes";
-import resultRoutes from "./modules/result/result.routes";
+// Dashboard and Users
+import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
+import profileRoutes from "./modules/users/profile.routes.js";
+import roleRoutes from "./modules/role/role.routes.js";
+import teachingAssignmentRoutes from "./modules/teachers/teaching-assignment/teaching-assignment.router.js";
+import teacherRoutes from "./modules/teachers/teacher.routes.js";
 
-// ─────────────────────────────────────────────
-// Attendance & AI
-// ─────────────────────────────────────────────
-import attendanceRoutes from "./modules/attendance/attendance.routes";
-import aiRoutes from "./modules/ai/ai.routes";
-
-// ─────────────────────────────────────────────
-// Dashboard & Users
-// ─────────────────────────────────────────────
-import dashboardRoutes from "./modules/dashboard/dashboard.routes";
-import profileRoutes from "./modules/users/profile.routes";
-import roleRoutes from "./modules/role/role.routes";
-import teachingAssignmentRoutes from "./modules/teachers/teaching-assignment/teaching-assignment.router";
-import teacherRoutes from "./modules/teachers/teacher.routes";
-import academicClassSubjectRoutes from "./modules/academics/academic-class-subject/academic-class-subject.routes";
-import  timetableConfigurationRoutes  from "./modules/timetable-configuration/timetable-configuration.routes"
-import  timetableBuilderRoutes   from  "./modules/timetable-builder/timetable-builder.routes"
-import timetableRoomRoutes from "./modules/timetable-rooms/timetable-rooms.routes";
-import studentExamsRouter from "./modules/studentexams/student-exams.routes";
-import  programsRoutes   from  "./modules/academics/program/program.routes"
 const app = express();
 
 // ─────────────────────────────────────────────
@@ -275,10 +257,7 @@ app.use(
 // ─────────────────────────────────────────────
 // AI
 // ─────────────────────────────────────────────
-app.use(
-  "/api/v1/ai",
-  aiRoutes,
-);
+
 
 // ─────────────────────────────────────────────
 // School Dashboard

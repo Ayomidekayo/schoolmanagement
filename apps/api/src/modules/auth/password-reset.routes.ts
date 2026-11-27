@@ -1,5 +1,6 @@
 import { Router } from 'express'
-import { forgotPasswordController, resetPasswordController } from './password-reset.controller'
+import { forgotPasswordController, resetPasswordController } from './password-reset.controller.js'
+
 
 const router = Router()
 

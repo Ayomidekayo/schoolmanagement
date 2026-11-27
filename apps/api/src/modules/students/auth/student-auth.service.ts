@@ -1,4 +1,5 @@
-import { prisma } from "../../../database/prisma";
+import { prisma } from "../../../database/prisma.js";
+
 
 
 export async function resolveAuthenticatedStudent(

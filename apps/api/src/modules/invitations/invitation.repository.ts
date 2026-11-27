@@ -378,3 +378,20 @@ export async function findParentForInvitation(
   })
 }
 
+export async function cancelInvitation(
+  schoolId: string,
+  invitationId: string,
+) {
+  return prisma.invitation.updateMany({
+    where: {
+      id: invitationId,
+      schoolId,
+      status: 'PENDING',
+      isDeleted: false,
+    },
+    data: {
+      status: 'CANCELLED',
+    },
+  })
+}
+

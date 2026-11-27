@@ -1,7 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { prisma } from "../../../database/prisma";
-import { authConfig } from "../../../config/auth";
+import { prisma } from "../../../database/prisma.js";
+import { authConfig } from "../../../config/auth.js";
+
 
 
 export async function loginPlatformUser(input: {
