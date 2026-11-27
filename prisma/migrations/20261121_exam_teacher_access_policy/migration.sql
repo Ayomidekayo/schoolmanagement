@@ -1,0 +1,15 @@
+BEGIN;
+
+CREATE TYPE "ExamTeacherAccessPolicy" AS ENUM (
+  'ALL_ACTIVE_TEACHERS',
+  'CLASS_AND_SUBJECT_TEACHERS',
+  'SUBJECT_TEACHERS_ONLY'
+);
+
+ALTER TABLE "SchoolSetting"
+ADD COLUMN "examTeacherAccessPolicy"
+"ExamTeacherAccessPolicy"
+NOT NULL
+DEFAULT 'ALL_ACTIVE_TEACHERS';
+
+COMMIT;

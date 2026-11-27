@@ -1,0 +1,30 @@
+import { Router } from 'express'
+
+import { validateBody } from '../../../middleware/validate.js'
+
+import { updateSchoolConfigurationSchema } from './school-configuration.schema.js'
+import {
+  getSchoolConfigurationController,
+  updateSchoolConfigurationController,
+} from './sschool-configuration.controller.js'
+import { requirePermission } from '../../../types/rbac.middleware.js'
+import { authenticate } from '../../../middleware/auth.middleware.js'
+
+const router = Router()
+
+router.use(authenticate)
+
+router.get(
+  '/',
+  requirePermission('SCHOOL.SETTINGS.VIEW'),
+  getSchoolConfigurationController,
+)
+
+router.patch(
+  '/',
+  requirePermission('SCHOOL.SETTINGS.MANAGE'),
+  validateBody(updateSchoolConfigurationSchema),
+  updateSchoolConfigurationController,
+)
+
+export default router

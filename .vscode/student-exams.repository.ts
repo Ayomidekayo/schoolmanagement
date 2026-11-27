@@ -1,0 +1,740 @@
+import { randomUUID } from "node:crypto";
+import { prisma } from "../../database/prisma.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import type { StudentAnswerInput } from "./student-exams.types.js";
+import { buildAttemptQuestionOrder, calculateAttemptExpiry } from "../exam-attempts/question-order.js";
+
+type Tx = Prisma.TransactionClient;
+
+type AttemptDeadlineSource = {
+  startedAt: Date;
+  expiresAt: Date | null;
+  exam: { durationMinutes: number | null; endDate: Date | null };
+};
+
+export class StudentExamError extends Error {
+  constructor(message: string, public readonly statusCode: number = 400) {
+    super(message);
+    this.name = "StudentExamError";
+  }
+}
+
+function decimalNumber(value: unknown): number {
+  return Number(value ?? 0);
+}
+
+function roundMarks(value: number): number {
+  return Number(value.toFixed(2));
+}
+
+function attemptDeadline(source: AttemptDeadlineSource): Date | null {
+  // New attempts have an immutable, persisted deadline. The fallback supports
+  // attempts created before expiresAt was introduced.
+  if (source.expiresAt) return source.expiresAt;
+  const candidates: Date[] = [];
+  if (source.exam.durationMinutes && source.exam.durationMinutes > 0) {
+    candidates.push(new Date(source.startedAt.getTime() + source.exam.durationMinutes * 60_000));
+  }
+  if (source.exam.endDate) candidates.push(source.exam.endDate);
+  return candidates.length
+    ? new Date(Math.min(...candidates.map((date) => date.getTime())))
+    : null;
+}
+
+async function findStudent(schoolId: string, userId: string) {
+  const student = await prisma.student.findFirst({
+    where: { schoolId, userId, isDeleted: false, status: "ACTIVE" },
+    select: { id: true, admissionNumber: true, firstName: true, lastName: true },
+  });
+  if (!student) throw new StudentExamError("Your active student profile could not be found.", 403);
+  return student;
+}
+
+/**
+ * Serializes new attempt creation against publication/withdrawal and question
+ * mutations. Publication and question-editing code must take this same Exam
+ * row lock before changing the published paper.
+ */
+async function lockExamRow(tx: Tx, schoolId: string, examId: string): Promise<void> {
+  const rows = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+    SELECT "id"
+    FROM "Exam"
+    WHERE "id" = ${examId}
+      AND "schoolId" = ${schoolId}
+      AND "isDeleted" = false
+    FOR UPDATE
+  `);
+  if (rows.length === 0) throw new StudentExamError("The examination could not be found.", 404);
+}
+
+export async function listAvailableStudentExams(schoolId: string, userId: string) {
+  const student = await findStudent(schoolId, userId);
+  const now = new Date();
+
+  const enrollments = await prisma.enrollment.findMany({
+    where: { studentId: student.id, isDeleted: false, status: "ACTIVE" },
+    select: { academicSessionId: true, termId: true, classId: true, sectionId: true },
+  });
+  if (!enrollments.length) return { student, items: [] };
+
+  const classIds = [...new Set(enrollments.map((item) => item.classId))];
+  const examSubjects = await prisma.examSubject.findMany({
+    where: {
+      isDeleted: false,
+      exam: {
+        is: {
+          schoolId,
+          isDeleted: false,
+          status: { in: ["OPEN", "SCHEDULED", "CLOSED", "CANCELLED"] },
+          classId: { in: classIds },
+        },
+      },
+      classSubject: { is: { isDeleted: false, isActive: true } },
+    },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      totalMarks: true,
+      passMark: true,
+      classSubject: {
+        select: {
+          classId: true,
+          subject: { select: { id: true, name: true, code: true } },
+        },
+      },
+      exam: {
+        select: {
+          id: true,
+          name: true,
+          type: true,
+          status: true,
+          publicationStatus: true,
+          academicSessionId: true,
+          termId: true,
+          classId: true,
+          sectionId: true,
+          startDate: true,
+          endDate: true,
+          durationMinutes: true,
+          academicClass: { select: { name: true } },
+          section: { select: { name: true } },
+          academicSession: { select: { name: true } },
+          term: { select: { name: true } },
+        },
+      },
+      _count: { select: { questions: { where: { isDeleted: false } } } },
+      attempts: {
+        where: { studentId: student.id, isDeleted: false },
+        select: { id: true, status: true, startedAt: true, submittedAt: true, expiresAt: true },
+        take: 1,
+      },
+    },
+  });
+
+  const items = examSubjects.flatMap((item) => {
+    const exam = item.exam;
+    const matchingEnrollment = enrollments.find((enrollment) =>
+      enrollment.academicSessionId === exam.academicSessionId &&
+      enrollment.classId === exam.classId &&
+      (!exam.sectionId || enrollment.sectionId === exam.sectionId) &&
+      (!exam.termId || enrollment.termId === exam.termId),
+    );
+
+    const attempt = item.attempts[0] ?? null;
+    const canContinue = attempt?.status === "IN_PROGRESS";
+    if (!matchingEnrollment && !canContinue) return [];
+
+    // A withdrawn/unpublished examination is hidden from new candidates, but
+    // a candidate with an existing active attempt must still be able to resume.
+    if (exam.publicationStatus !== "PUBLISHED" && !canContinue) return [];
+
+    const examEnded = exam.status === "CLOSED" || exam.status === "CANCELLED";
+    if (examEnded && !canContinue) return [];
+    const inWindow = (!exam.startDate || now >= exam.startDate) && (!exam.endDate || now < exam.endDate);
+    const canStart = Boolean(canContinue) || (
+      exam.publicationStatus === "PUBLISHED" &&
+      exam.status === "OPEN" &&
+      inWindow &&
+      item._count.questions > 0 &&
+      !attempt
+    );
+
+    return [{
+      id: item.id,
+      examId: exam.id,
+      examName: exam.name,
+      examType: exam.type,
+      examStatus: exam.status,
+      subject: item.classSubject.subject,
+      className: exam.academicClass?.name ?? "Class",
+      sectionName: exam.section?.name ?? null,
+      academicSessionName: exam.academicSession.name,
+      termName: exam.term?.name ?? null,
+      totalMarks: decimalNumber(item.totalMarks),
+      questionCount: item._count.questions,
+      startDate: exam.startDate?.toISOString() ?? null,
+      endDate: exam.endDate?.toISOString() ?? null,
+      durationMinutes: exam.durationMinutes,
+      attempt: attempt ? {
+        id: attempt.id,
+        status: attempt.status,
+        startedAt: attempt.startedAt.toISOString(),
+        submittedAt: attempt.submittedAt?.toISOString() ?? null,
+      } : null,
+      canStart,
+      availabilityMessage: canContinue
+        ? (exam.publicationStatus === "WITHDRAWN"
+            ? "This examination has been withdrawn. You may continue your existing attempt."
+            : null)
+        : !item._count.questions
+          ? "The question paper is not ready yet."
+          : exam.status === "SCHEDULED" && exam.startDate && now < exam.startDate
+            ? "This examination has not opened yet."
+            : exam.endDate && now >= exam.endDate
+              ? "The examination window has closed."
+              : attempt && attempt.status !== "IN_PROGRESS"
+                ? "You have already submitted this paper."
+                : exam.publicationStatus !== "PUBLISHED"
+                  ? "This examination is not currently available."
+                  : exam.status !== "OPEN"
+                    ? "This examination is not open yet."
+                    : null,
+    }];
+  });
+
+  return { student, items };
+}
+
+async function getStartContext(
+  tx: Tx,
+  schoolId: string,
+  userId: string,
+  examId: string,
+  examSubjectId: string,
+) {
+  const student = await tx.student.findFirst({
+    where: { schoolId, userId, isDeleted: false, status: "ACTIVE" },
+    select: { id: true },
+  });
+  if (!student) throw new StudentExamError("Your active student profile could not be found.", 403);
+
+  const subject = await tx.examSubject.findFirst({
+    where: {
+      id: examSubjectId,
+      examId,
+      isDeleted: false,
+      exam: { is: { id: examId, schoolId, isDeleted: false } },
+      classSubject: { is: { isDeleted: false, isActive: true } },
+    },
+    select: {
+      id: true,
+      totalMarks: true,
+      shuffleQuestions: true,
+      classSubject: { select: { classId: true, subject: { select: { name: true } } } },
+      exam: {
+        select: {
+          id: true,
+          name: true,
+          status: true,
+          publicationStatus: true,
+          academicSessionId: true,
+          termId: true,
+          classId: true,
+          sectionId: true,
+          startDate: true,
+          endDate: true,
+          durationMinutes: true,
+        },
+      },
+      _count: { select: { questions: { where: { isDeleted: false } } } },
+    },
+  });
+  if (!subject) throw new StudentExamError("The examination paper could not be found.", 404);
+  if (!subject.exam.classId || subject.classSubject.classId !== subject.exam.classId) {
+    throw new StudentExamError("This paper is not assigned to a valid class.", 409);
+  }
+  if (subject.exam.publicationStatus !== "PUBLISHED") {
+    throw new StudentExamError("This examination is not published for students.", 409);
+  }
+  if (subject.exam.status !== "OPEN") {
+    throw new StudentExamError("This examination is not open for students.", 409);
+  }
+
+  const now = new Date();
+  if (subject.exam.startDate && now < subject.exam.startDate) {
+    throw new StudentExamError("This examination has not started yet.", 409);
+  }
+  if (subject.exam.endDate && now >= subject.exam.endDate) {
+    throw new StudentExamError("The examination submission window has closed.", 409);
+  }
+  if (subject._count.questions < 1) {
+    throw new StudentExamError("The question paper is not ready yet.", 409);
+  }
+
+  const enrollment = await tx.enrollment.findFirst({
+    where: {
+      studentId: student.id,
+      academicSessionId: subject.exam.academicSessionId,
+      classId: subject.exam.classId,
+      ...(subject.exam.sectionId ? { sectionId: subject.exam.sectionId } : {}),
+      ...(subject.exam.termId ? { termId: subject.exam.termId } : {}),
+      status: "ACTIVE",
+      isDeleted: false,
+    },
+    select: { id: true },
+  });
+  if (!enrollment) {
+    throw new StudentExamError("You are not enrolled in the class and academic period assigned to this examination.", 403);
+  }
+  return { student, subject };
+}
+
+export async function findExistingStudentAttempt(schoolId: string, userId: string, examSubjectId: string) {
+  const student = await findStudent(schoolId, userId);
+  return prisma.examAttempt.findFirst({
+    where: {
+      examSubjectId,
+      studentId: student.id,
+      isDeleted: false,
+      examSubject: { is: { exam: { is: { schoolId, isDeleted: false } } } },
+    },
+    select: { id: true, status: true },
+  });
+}
+
+export async function startStudentAttempt(
+  schoolId: string,
+  userId: string,
+  examId: string,
+  examSubjectId: string,
+) {
+  return prisma.$transaction(async (tx) => {
+    // Lock the examination row first. Withdrawal/publication code must use the
+    // same lock, closing the race between publication changes and new starts.
+    await lockExamRow(tx, schoolId, examId);
+
+    const student = await tx.student.findFirst({
+      where: { schoolId, userId, isDeleted: false, status: "ACTIVE" },
+      select: { id: true },
+    });
+    if (!student) throw new StudentExamError("Your active student profile could not be found.", 403);
+
+    const existing = await tx.examAttempt.findFirst({
+      where: {
+        examSubjectId,
+        studentId: student.id,
+        isDeleted: false,
+        examSubject: { is: { exam: { is: { id: examId, schoolId, isDeleted: false } } } },
+      },
+      select: { id: true, status: true },
+    });
+    if (existing) {
+      if (existing.status === "IN_PROGRESS") return { id: existing.id, resumed: true };
+      throw new StudentExamError("You have already submitted this examination and cannot start another attempt.", 409);
+    }
+
+    const { subject } = await getStartContext(tx, schoolId, userId, examId, examSubjectId);
+    const questions = await tx.examQuestion.findMany({
+      where: { examSubjectId: subject.id, isDeleted: false },
+      orderBy: { order: "asc" },
+      select: { id: true },
+    });
+    if (!questions.length) throw new StudentExamError("The question paper is not ready yet.", 409);
+
+    const startedAt = new Date();
+    const questionOrderIds = buildAttemptQuestionOrder(
+      questions.map((question) => question.id),
+      subject.shuffleQuestions,
+    );
+    const expiresAt = calculateAttemptExpiry(
+      startedAt,
+      subject.exam.durationMinutes,
+      subject.exam.endDate,
+    );
+
+    const created = await tx.examAttempt.create({
+      data: {
+        examId: subject.exam.id,
+        examSubjectId: subject.id,
+        studentId: student.id,
+        status: "IN_PROGRESS",
+        startedAt,
+        expiresAt,
+        questionOrderIds,
+      },
+      select: { id: true },
+    });
+    return { id: created.id, resumed: false };
+  }, { isolationLevel: "ReadCommitted" });
+}
+
+async function loadRawAttempt(schoolId: string, studentId: string, attemptId: string) {
+  return prisma.examAttempt.findFirst({
+    where: {
+      id: attemptId,
+      studentId,
+      isDeleted: false,
+      examSubject: { is: { isDeleted: false, exam: { is: { schoolId, isDeleted: false } } } },
+    },
+    select: {
+      id: true,
+      examId: true,
+      examSubjectId: true,
+      studentId: true,
+      status: true,
+      startedAt: true,
+      expiresAt: true,
+      questionOrderIds: true,
+      submittedAt: true,
+      score: true,
+      percentage: true,
+      examSubject: {
+        select: {
+          totalMarks: true,
+          classSubject: { select: { subject: { select: { name: true } } } },
+          exam: {
+            select: {
+              id: true,
+              name: true,
+              status: true,
+              publicationStatus: true,
+              durationMinutes: true,
+              endDate: true,
+            },
+          },
+          questions: {
+            where: { isDeleted: false },
+            orderBy: { order: "asc" },
+            select: {
+              id: true,
+              order: true,
+              questionType: true,
+              questionText: true,
+              marks: true,
+              correctOption: true,
+              imageKey: true,
+              imageFormat: true,
+              imageAltText: true,
+              options: {
+                where: { isDeleted: false },
+                orderBy: { option: "asc" },
+                select: { id: true, option: true, text: true },
+              },
+            },
+          },
+        },
+      },
+      answers: {
+        where: { isDeleted: false },
+        select: {
+          questionId: true,
+          selectedOption: true,
+          answerText: true,
+          marksAwarded: true,
+          isCorrect: true,
+          version: true,
+          updatedAt: true,
+        },
+      },
+    },
+  });
+}
+
+export async function getStudentAttempt(schoolId: string, userId: string, attemptId: string) {
+  const student = await findStudent(schoolId, userId);
+  const attempt = await loadRawAttempt(schoolId, student.id, attemptId);
+  if (!attempt) throw new StudentExamError("Examination attempt not found.", 404);
+  return attempt;
+}
+
+async function getAttemptForTransaction(tx: Tx, schoolId: string, studentId: string, attemptId: string) {
+  const attempt = await tx.examAttempt.findFirst({
+    where: {
+      id: attemptId,
+      studentId,
+      isDeleted: false,
+      examSubject: { is: { isDeleted: false, exam: { is: { schoolId, isDeleted: false } } } },
+    },
+    select: {
+      id: true,
+      examId: true,
+      examSubjectId: true,
+      studentId: true,
+      status: true,
+      startedAt: true,
+      expiresAt: true,
+      submittedAt: true,
+      examSubject: {
+        select: {
+          totalMarks: true,
+          exam: { select: { durationMinutes: true, endDate: true } },
+        },
+      },
+    },
+  });
+  if (!attempt) throw new StudentExamError("Examination attempt not found.", 404);
+  return attempt;
+}
+
+/** Lock an attempt row to serialize saves against submission for that student. */
+async function lockAttemptForTransaction(tx: Tx, schoolId: string, studentId: string, attemptId: string) {
+  const initial = await getAttemptForTransaction(tx, schoolId, studentId, attemptId);
+  await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+    SELECT "id" FROM "ExamAttempt"
+    WHERE "id" = ${initial.id} AND "studentId" = ${studentId} AND "isDeleted" = false
+    FOR UPDATE
+  `);
+  // Re-read after obtaining the lock so a concurrent submit is observed.
+  return getAttemptForTransaction(tx, schoolId, studentId, attemptId);
+}
+
+async function finalizeAttemptInTransaction(
+  tx: Tx,
+  attempt: Awaited<ReturnType<typeof getAttemptForTransaction>>,
+  autoSubmitted: boolean,
+) {
+  if (attempt.status !== "IN_PROGRESS") return;
+
+  const questions = await tx.examQuestion.findMany({
+    where: { examSubjectId: attempt.examSubjectId, isDeleted: false },
+    select: { id: true },
+  });
+  if (!questions.length) throw new StudentExamError("The examination paper no longer contains active questions.", 409);
+
+  // Create missing unanswered rows in one batch rather than one upsert per
+  // question. This keeps submission query count nearly constant per attempt.
+  const existing = await tx.examAnswer.findMany({
+    where: { attemptId: attempt.id, isDeleted: false },
+    select: { questionId: true },
+  });
+  const existingIds = new Set(existing.map((answer) => answer.questionId));
+  const missingAnswers = questions
+    .filter((question) => !existingIds.has(question.id))
+    .map((question) => ({
+      id: randomUUID(),
+      attemptId: attempt.id,
+      questionId: question.id,
+      selectedOption: null,
+      answerText: null,
+      marksAwarded: null,
+      isCorrect: null,
+      version: 1,
+      isDeleted: false,
+    }));
+  if (missingAnswers.length) {
+    await tx.examAnswer.createMany({ data: missingAnswers, skipDuplicates: true });
+  }
+
+  // Grade objective answers and initialise unanswered written answers in one
+  // SQL update. Non-empty written responses remain pending for manual review.
+  await tx.$executeRaw(Prisma.sql`
+    UPDATE "ExamAnswer" AS answer
+    SET
+      "marksAwarded" = CASE
+        WHEN question."questionType" IN ('MULTIPLE_CHOICE', 'TRUE_FALSE') THEN
+          CASE
+            WHEN answer."selectedOption" IS NOT NULL
+              AND question."correctOption" IS NOT NULL
+              AND answer."selectedOption" = question."correctOption"
+            THEN question."marks"
+            ELSE 0
+          END
+        WHEN NULLIF(BTRIM(COALESCE(answer."answerText", '')), '') IS NOT NULL THEN NULL
+        ELSE 0
+      END,
+      "isCorrect" = CASE
+        WHEN question."questionType" IN ('MULTIPLE_CHOICE', 'TRUE_FALSE') THEN
+          (answer."selectedOption" IS NOT NULL
+            AND question."correctOption" IS NOT NULL
+            AND answer."selectedOption" = question."correctOption")
+        ELSE NULL
+      END,
+      "updatedAt" = CURRENT_TIMESTAMP
+    FROM "ExamQuestion" AS question
+    WHERE answer."attemptId" = ${attempt.id}
+      AND answer."questionId" = question."id"
+      AND answer."isDeleted" = false
+      AND question."isDeleted" = false
+  `);
+
+  const scoreRows = await tx.$queryRaw<Array<{ autoScore: string | number; pendingCount: number }>>(Prisma.sql`
+    SELECT
+      COALESCE(SUM("marksAwarded"), 0)::text AS "autoScore",
+      COUNT(*) FILTER (
+        WHERE "marksAwarded" IS NULL
+          AND NULLIF(BTRIM(COALESCE("answerText", '')), '') IS NOT NULL
+      )::int AS "pendingCount"
+    FROM "ExamAnswer"
+    WHERE "attemptId" = ${attempt.id} AND "isDeleted" = false
+  `);
+
+  const autoScore = roundMarks(decimalNumber(scoreRows[0]?.autoScore));
+  const hasPendingManualReview = Number(scoreRows[0]?.pendingCount ?? 0) > 0;
+  const totalMarks = decimalNumber(attempt.examSubject.totalMarks);
+  const fullyGraded = !hasPendingManualReview;
+  const status = fullyGraded
+    ? (autoSubmitted ? "AUTO_SUBMITTED" : "GRADED")
+    : (autoSubmitted ? "AUTO_SUBMITTED" : "SUBMITTED");
+  const percentage = fullyGraded && totalMarks > 0
+    ? roundMarks((autoScore / totalMarks) * 100)
+    : null;
+
+  await tx.examAttempt.update({
+    where: { id: attempt.id },
+    data: { status, submittedAt: new Date(), score: autoScore, percentage },
+  });
+
+  if (fullyGraded) {
+    await tx.resultItem.upsert({
+      where: {
+        studentId_examSubjectId: {
+          studentId: attempt.studentId,
+          examSubjectId: attempt.examSubjectId,
+        },
+      },
+      create: {
+        studentId: attempt.studentId,
+        examSubjectId: attempt.examSubjectId,
+        attemptId: attempt.id,
+        score: autoScore,
+        totalMarks,
+        percentage: percentage ?? 0,
+        grade: null,
+        remark: null,
+        isDeleted: false,
+      },
+      update: {
+        attemptId: attempt.id,
+        score: autoScore,
+        totalMarks,
+        percentage: percentage ?? 0,
+        isDeleted: false,
+      },
+    });
+  }
+}
+
+export async function saveStudentAnswer(
+  schoolId: string,
+  userId: string,
+  attemptId: string,
+  questionId: string,
+  input: StudentAnswerInput,
+) {
+  const student = await findStudent(schoolId, userId);
+
+  return prisma.$transaction(async (tx) => {
+    const attempt = await lockAttemptForTransaction(tx, schoolId, student.id, attemptId);
+    if (attempt.status !== "IN_PROGRESS") {
+      throw new StudentExamError("This examination has already been submitted.", 409);
+    }
+
+    const deadlineAt = attemptDeadline({
+      startedAt: attempt.startedAt,
+      expiresAt: attempt.expiresAt,
+      exam: attempt.examSubject.exam,
+    });
+    if (deadlineAt && new Date() >= deadlineAt) {
+      await finalizeAttemptInTransaction(tx, attempt, true);
+      return { expired: true as const };
+    }
+
+    const question = await tx.examQuestion.findFirst({
+      where: { id: questionId, examSubjectId: attempt.examSubjectId, isDeleted: false },
+      select: { id: true, questionType: true },
+    });
+    if (!question) {
+      throw new StudentExamError("This question does not belong to your examination paper.", 404);
+    }
+
+    const selectedOption = input.selectedOption ?? null;
+    const answerText = input.answerText ?? null;
+    const isObjective = question.questionType === "MULTIPLE_CHOICE" || question.questionType === "TRUE_FALSE";
+
+    if (isObjective && answerText?.trim()) {
+      throw new StudentExamError("Select an answer option for this question.", 400);
+    }
+    if (!isObjective && selectedOption) {
+      throw new StudentExamError("Written-response questions must be answered in the text field.", 400);
+    }
+
+    if (selectedOption) {
+      const option = await tx.examQuestionOption.findFirst({
+        where: { questionId, option: selectedOption, isDeleted: false },
+        select: { id: true },
+      });
+      if (!option) throw new StudentExamError("That answer option is not available for this question.", 400);
+    }
+
+    // Atomic compare-and-swap. expectedVersion=0 creates the first answer as
+    // version 1; later saves must present the last version returned by API.
+    const savedRows = await tx.$queryRaw<Array<{
+      questionId: string;
+      selectedOption: "A" | "B" | "C" | "D" | "E" | null;
+      answerText: string | null;
+      updatedAt: Date;
+      version: number;
+    }>>(Prisma.sql`
+      INSERT INTO "ExamAnswer" (
+        "id", "attemptId", "questionId", "selectedOption", "answerText",
+        "marksAwarded", "isCorrect", "version", "isDeleted", "createdAt", "updatedAt"
+      ) VALUES (
+        ${randomUUID()}, ${attempt.id}, ${questionId}, ${selectedOption}::"QuestionOption",
+        ${answerText}, NULL, NULL, 1, false, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+      )
+      ON CONFLICT ("attemptId", "questionId") DO UPDATE SET
+        "selectedOption" = EXCLUDED."selectedOption",
+        "answerText" = EXCLUDED."answerText",
+        "marksAwarded" = NULL,
+        "isCorrect" = NULL,
+        "version" = "ExamAnswer"."version" + 1,
+        "isDeleted" = false,
+        "updatedAt" = CURRENT_TIMESTAMP
+      WHERE "ExamAnswer"."version" = ${input.expectedVersion}
+      RETURNING "questionId", "selectedOption", "answerText", "updatedAt", "version"
+    `);
+
+    const saved = savedRows[0];
+    if (!saved) {
+      throw new StudentExamError(
+        "Your answer was updated by another request. Refresh the saved answer before trying again.",
+        409,
+      );
+    }
+
+    return {
+      expired: false as const,
+      answer: {
+        questionId: saved.questionId,
+        selectedOption: saved.selectedOption,
+        answerText: saved.answerText,
+        updatedAt: saved.updatedAt.toISOString(),
+        version: saved.version,
+      },
+    };
+  }, { isolationLevel: "ReadCommitted" });
+}
+
+export async function submitStudentAttempt(
+  schoolId: string,
+  userId: string,
+  attemptId: string,
+  autoSubmitted = false,
+) {
+  const student = await findStudent(schoolId, userId);
+
+  await prisma.$transaction(async (tx) => {
+    const attempt = await lockAttemptForTransaction(tx, schoolId, student.id, attemptId);
+    if (attempt.status !== "IN_PROGRESS") return;
+
+    const deadlineAt = attemptDeadline({
+      startedAt: attempt.startedAt,
+      expiresAt: attempt.expiresAt,
+      exam: attempt.examSubject.exam,
+    });
+    const timedOut = deadlineAt !== null && new Date() >= deadlineAt;
+    await finalizeAttemptInTransaction(tx, attempt, autoSubmitted || timedOut);
+  }, { isolationLevel: "ReadCommitted" });
+
+  return getStudentAttempt(schoolId, userId, attemptId);
+}

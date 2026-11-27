@@ -1,0 +1,8 @@
+In your existing AttendanceSessionPage.tsx, keep the current close mutation and validation logic. Change only the teacher-facing wording:
+
+1. Button label: "Close register" -> "Submit attendance"
+2. Confirmation text: "Close this attendance register? You will need an approved correction request to change recorded attendance." -> "Submit today's attendance? Once submitted, changes will require an approved correction request."
+3. Closed state label: "Register closed" -> "Attendance submitted"
+4. Disabled tooltip can remain: all students must be marked before submission.
+
+No backend change is required for this wording update. The existing close endpoint already refuses to close a register while UNMARKED records remain.

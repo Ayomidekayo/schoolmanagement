@@ -1,0 +1,10 @@
+// Add this to your API route registration:
+//
+// import invitationRoutes from "./modules/invitations/invitation.routes.js";
+// app.use("/api/v1/invitations", invitationRoutes);
+//
+// Also extract issueSchoolAccessToken() into auth.service.ts from
+// auth.service.ts.patch.txt.
+//
+// No Prisma migration is required for this step because the current schema
+// already contains Invitation and the related fields used here.

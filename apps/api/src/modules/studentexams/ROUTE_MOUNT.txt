@@ -1,0 +1,29 @@
+API ROUTE MOUNT
+===============
+
+1. Copy this folder to:
+   apps/api/src/modules/studentexams/
+
+2. In your existing API v1 router, import the student examination router:
+
+   import studentExamsRouter from "../modules/studentexams/student-exams.routes.js";
+
+   Adjust only the relative path to match the location of your v1 router.
+
+3. Mount it AFTER the middleware that authenticates the request and populates
+   req.auth, and alongside your other v1 feature routers:
+
+   router.use("/student-exams", studentExamsRouter);
+
+Do not mount another /api/v1 router. The API endpoints created are:
+
+GET   /api/v1/student-exams
+POST  /api/v1/student-exams/:examId/subjects/:examSubjectId/start
+GET   /api/v1/student-exams/attempts/:attemptId
+PATCH /api/v1/student-exams/attempts/:attemptId/answers/:questionId
+POST  /api/v1/student-exams/attempts/:attemptId/submit
+
+The router expects req.auth to contain userId, schoolId and roles. The
+controllers require the STUDENT role. The repository independently resolves
+the active Student record using schoolId + userId and verifies the student's
+active Enrollment before allowing an attempt.

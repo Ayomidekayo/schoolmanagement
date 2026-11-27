@@ -1,0 +1,16 @@
+// In auth.types.ts, make requiresEmailVerification a boolean
+// (not the literal type true), because it depends on the environment flag.
+export type RegisterSchoolResult = {
+  requiresEmailVerification: boolean;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
+  school: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+};
