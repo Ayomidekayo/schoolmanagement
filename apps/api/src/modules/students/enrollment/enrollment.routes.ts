@@ -1,70 +1,4 @@
-// import { Router } from 'express'
 
-// import {
-//   createEnrollmentController,
-//   getEnrollmentsController,
-//   getEnrollmentByIdController,
-//   updateEnrollmentController,
-//   deactivateEnrollmentController,
-//   changeEnrollmentController,
-// } from './enrollment.controller.js'
-
-// import {
-//   createEnrollmentSchema,
-//   updateEnrollmentSchema,
-//   enrollmentListQuerySchema,
-//   changeEnrollmentSchema,
-// } from './enrollment.schema.js'
-
-// import { authenticate } from '../../../middleware/auth.middleware.js'
-// import { requirePermission } from '../../../types/rbac.middleware.js'
-// import { validateBody, validateQuery } from '../../../middleware/validate.js'
-
-// const router = Router()
-
-// router.use(authenticate)
-
-// router.get(
-//   '/',
-//   requirePermission('SCHOOL.STUDENTS.VIEW'),
-//   validateQuery(enrollmentListQuerySchema),
-//   getEnrollmentsController,
-// )
-
-// router.post(
-//   '/',
-//   requirePermission('SCHOOL.STUDENTS.UPDATE'),
-//   validateBody(createEnrollmentSchema),
-//   createEnrollmentController,
-// )
-
-// router.get(
-//   '/:id',
-//   requirePermission('SCHOOL.STUDENTS.VIEW'),
-//   getEnrollmentByIdController,
-// )
-
-// router.patch(
-//   '/:id',
-//   requirePermission('SCHOOL.STUDENTS.UPDATE'),
-//   validateBody(updateEnrollmentSchema),
-//   updateEnrollmentController,
-// )
-
-// router.patch(
-//   '/:id/deactivate',
-//   requirePermission('SCHOOL.STUDENTS.UPDATE'),
-//   deactivateEnrollmentController,
-// )
-
-// router.patch(
-//   '/:id/change-placement',
-//   requirePermission('SCHOOL.STUDENTS.UPDATE'),
-//   validateBody(changeEnrollmentSchema),
-//   changeEnrollmentController,
-// )
-
-// export default router
 
 import { Router } from "express";
 
@@ -85,13 +19,14 @@ import {
 } from "./enrollment.schema.js";
 
 import { authenticate } from "../../../middleware/auth.middleware.js";
-import { requirePermission } from "../../../types/rbac.middleware.js";
+
 
 import {
   validateBody,
   validateQuery,
 } from "../../../middleware/validate.js";
 import { getProgramsForClassController } from "../../academics/program/program.controller.js";
+import { requirePermission } from "../../../middleware/requirePermission.js";
 
 const router = Router();
 

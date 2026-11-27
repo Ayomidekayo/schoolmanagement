@@ -10,7 +10,7 @@ import {
 } from './grading.controller.js'
 import { authenticate } from '../../middleware/auth.middleware.js'
 import { validateBody } from '../../middleware/validate.js'
-import { requireRole } from '../../types/rbac.middleware.js'
+import { requireRole } from '../../middleware/rbac.middleware.js'
 
 const router = Router()
 

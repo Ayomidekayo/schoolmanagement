@@ -1,13 +1,14 @@
 import { Router } from 'express'
 
 import { authenticate } from '../../../middleware/auth.middleware.js'
-import { requirePermission } from '../../../types/rbac.middleware.js'
+
 
 import {
   getStudentProfilePhotoUploadSignatureController,
   updateStudentProfilePhotoController,
   removeStudentProfilePhotoController,
 } from './student-photo.controller.js'
+import { requirePermission } from '../../../middleware/requirePermission.js'
 
 const router = Router()
 

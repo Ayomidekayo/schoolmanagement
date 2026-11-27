@@ -748,7 +748,11 @@ export default function SchoolOSLandingPage() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <a href="/login" className="px-3 py-2 text-xs font-bold text-[var(--schoolos-text)] transition hover:text-[var(--schoolos-brand-primary)]">Sign in</a>
-            <a href="/register" className="inline-flex items-center gap-2 rounded-lg bg-[var(--schoolos-brand-primary)] px-4 py-3 text-xs font-bold text-[var(--schoolos-brand-on-primary)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--schoolos-brand-primary-deep)]">
+            <a
+              href="/register"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-xs font-extrabold shadow-sm transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--schoolos-brand-gold)] focus-visible:ring-offset-2"
+              style={{ backgroundColor: '#C89D52', color: '#0B2E35' }}
+            >
               Get started <Icon name="arrow" className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -774,7 +778,18 @@ export default function SchoolOSLandingPage() {
                 ['Sign in', '/login'],
                 ['Get started', '/register'],
               ].map(([label, href]) => (
-                <a key={label} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[var(--schoolos-text)] transition hover:bg-[var(--schoolos-surface-muted)]">{label}</a>
+                <a
+                  key={label}
+                  href={href}
+                  onClick={closeMenu}
+                  className={label === 'Get started'
+                    ? 'flex items-center justify-center gap-2 rounded-lg px-4 py-3.5 text-sm font-extrabold shadow-sm transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--schoolos-brand-gold)] focus-visible:ring-offset-2'
+                    : 'rounded-lg px-3 py-3 text-sm font-semibold text-[var(--schoolos-text)] transition hover:bg-[var(--schoolos-surface-muted)]'}
+                  style={label === 'Get started' ? { backgroundColor: '#C89D52', color: '#0B2E35' } : undefined}
+                >
+                  {label}
+                  {label === 'Get started' && <Icon name="arrow" className="h-4 w-4" />}
+                </a>
               ))}
             </div>
           </nav>

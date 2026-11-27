@@ -14,10 +14,9 @@ import {
   publishTermResultController,
 } from './result.controller.js'
 import { authenticate } from '../../middleware/auth.middleware.js'
-import { requireRole } from '../../types/rbac.middleware.js'
+import { requireRole } from '../../middleware/rbac.middleware.js'
 import { validateBody } from '../../middleware/validate.js'
 import {
-  calculateTermPositionsSchema,
   generateSubjectResultSchema,
   generateTermResultSchema,
   publishTermResultSchema,

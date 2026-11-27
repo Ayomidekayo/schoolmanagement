@@ -2,7 +2,7 @@ import { Router } from 'express'
 
 import { authenticate } from '../../middleware/auth.middleware.js'
 
-import { requirePermission } from '../../types/rbac.middleware.js'
+
 
 import {
   getMySchoolController,
@@ -10,6 +10,7 @@ import {
   updateMySchoolController,
   updateSchoolLogoController,
 } from './school.controller.js'
+import { requirePermission } from '../../middleware/requirePermission.js'
 
 const router = Router()
 

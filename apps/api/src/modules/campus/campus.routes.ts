@@ -1,7 +1,7 @@
 import { Router } from 'express'
 
 import { authenticate } from '../../middleware/auth.middleware.js'
-import { requireRole } from '../../types/rbac.middleware.js'
+import { requireRole } from '../../middleware/rbac.middleware.js'
 
 import {
   createCampusController,

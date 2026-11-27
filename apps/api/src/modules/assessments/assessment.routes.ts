@@ -16,7 +16,7 @@ import {
 } from './assessment.schema.js'
 
 import { authenticate } from '../../middleware/auth.middleware.js'
-import { requireRole } from '../../types/rbac.middleware.js'
+import { requireRole } from '../../middleware/rbac.middleware.js'
 import { validateBody } from '../../middleware/validate.js'
 
 const router = Router()
