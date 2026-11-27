@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 
 import type {
-  TeacherListQuery,
   TeacherStatus,
 } from "../types/teacher.types";
 

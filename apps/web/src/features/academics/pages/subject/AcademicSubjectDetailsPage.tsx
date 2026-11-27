@@ -51,6 +51,9 @@ export default function AcademicSubjectDetailsPage() {
     );
   }
 
+  // Capture the ID after the guard so callbacks use a guaranteed string.
+  const subjectId = subject.id;
+
   const classAssignments = classSubjectsQuery.data?.items ?? [];
   const classCount =
     classSubjectsQuery.data?.pagination.total ??
@@ -68,9 +71,10 @@ export default function AcademicSubjectDetailsPage() {
 
   function openClassAssignment() {
     navigate(
-      `/academic/class-subjects/new?subjectId=${encodeURIComponent(subject.id)}`,
+      `/academic/class-subjects/new?subjectId=${encodeURIComponent(subjectId)}`,
     );
   }
+  
 
   return (
     <motion.main
@@ -188,7 +192,7 @@ export default function AcademicSubjectDetailsPage() {
             <motion.button
               type="button"
               onClick={() =>
-                navigate(`/subjects/${subject.id}/edit`)
+                navigate(`/subjects/${subjectId}/edit`)
               }
               whileTap={{ scale: 0.98 }}
               className="
@@ -507,15 +511,7 @@ export default function AcademicSubjectDetailsPage() {
                 {classAssignments.map((assignment) => {
                   const currentTeachers =
                     assignment.currentTeacherAssignments ?? [];
-                  const teacherNames = currentTeachers.map((entry) =>
-                    [
-                      entry.staff.firstName,
-                      entry.staff.middleName,
-                      entry.staff.lastName,
-                    ]
-                      .filter(Boolean)
-                      .join(" "),
-                  );
+              
 
                   return (
                     <article

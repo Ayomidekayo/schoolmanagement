@@ -4,7 +4,6 @@ import {
   BookOpen,
   BookOpenCheck,
   CheckCircle2,
-  Clock3,
   GraduationCap,
   Pencil,
   RefreshCw,

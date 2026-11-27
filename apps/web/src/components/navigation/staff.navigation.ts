@@ -2,7 +2,6 @@ import {
   LayoutDashboard,
   CalendarDays,
   Megaphone,
-  Settings,
   Users,
   FileText,
   WalletCards,

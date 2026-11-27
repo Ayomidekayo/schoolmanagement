@@ -50,23 +50,44 @@ interface VerifyInvitationResponse {
   data: InvitationDetails;
 }
 
+// Reuse the exact session contract expected by AuthContext. This keeps
+// invitation acceptance aligned with login and avoids inventing session data.
+type InvitationAuthSession = Parameters<
+  ReturnType<typeof useAuth>["acceptInvitation"]
+>[0];
+
+interface InvitationVerificationRequiredResult {
+  verificationRequired: true;
+  verificationEmailSent: boolean;
+  user: {
+    id: string;
+    email: string;
+    firstName: string;
+  };
+  school: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+}
+
+type AcceptInvitationResult =
+  | InvitationVerificationRequiredResult
+  | (InvitationAuthSession & { verificationRequired?: false });
+
 interface AcceptInvitationResponse {
   success: boolean;
   message: string;
-  data: {
-    verificationRequired: true;
-    verificationEmailSent: boolean;
-    user: {
-      id: string;
-      email: string;
-      firstName: string;
-    };
-    school: {
-      id: string;
-      name: string;
-      slug: string;
-    };
-  };
+  data: AcceptInvitationResult;
+}
+
+function isInvitationVerificationRequired(
+  data: AcceptInvitationResult,
+): data is InvitationVerificationRequiredResult {
+  return (
+    "verificationRequired" in data &&
+    data.verificationRequired === true
+  );
 }
 
 function formatRole(role: string) {
@@ -248,35 +269,36 @@ export default function AcceptInvitationPage() {
       setAccepting(true);
       setError("");
 
-     const response = await api<AcceptInvitationResponse>(
-  "/invitations/accept",
-  {
-    method: "POST",
-    auth: false,
-    body: {
-      token,
-      password,
-    },
-  },
-);
+      const response = await api<AcceptInvitationResponse>(
+        "/invitations/accept",
+        {
+          method: "POST",
+          auth: false,
+          body: {
+            token,
+            password,
+          },
+        },
+      );
 
-if (!response.data.verificationRequired) {
-  throw new Error(
-    "Your invitation was accepted, but email verification is still required.",
-  );
-}
+      // Some invitation configurations require email verification first.
+      // Preserve that flow and pass the details to the existing check-email page.
+      if (isInvitationVerificationRequired(response.data)) {
+        navigate("/check-email", {
+          replace: true,
+          state: {
+            email: response.data.user.email,
+            firstName: response.data.user.firstName,
+            schoolName: response.data.school.name,
+            verificationEmailSent:
+              response.data.verificationEmailSent,
+          },
+        });
+        return;
+      }
 
-navigate("/check-email", {
-  replace: true,
-  state: {
-    email: response.data.user.email,
-    firstName: response.data.user.firstName,
-    schoolName: response.data.school.name,
-    verificationEmailSent:
-      response.data.verificationEmailSent,
-  },
-});
-
+      // The normal invitation API returns a complete authenticated session.
+      // Keep the existing AuthContext session setup and dashboard navigation.
       acceptInvitation(response.data);
 
       navigate("/dashboard", {

@@ -1,7 +1,6 @@
 import {
   BookOpenCheck,
   Plus,
-  SearchX,
 } from "lucide-react";
 
 interface AcademicClassSubjectEmptyStateProps {

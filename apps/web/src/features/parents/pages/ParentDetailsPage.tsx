@@ -16,7 +16,7 @@ import {
   AlertTriangle,
   GraduationCap,
 } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import {
   useActivateParent,
@@ -26,7 +26,7 @@ import {
 
 export default function ParentDetailsPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+
 
   const [showDeactivateModal, setShowDeactivateModal] =
     useState(false);

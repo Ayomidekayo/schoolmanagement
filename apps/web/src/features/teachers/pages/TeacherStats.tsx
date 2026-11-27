@@ -1,5 +1,4 @@
 import {
-  GraduationCap,
   UserCheck,
   UserMinus,
   Users,

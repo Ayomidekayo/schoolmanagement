@@ -1,5 +1,6 @@
-import { useAuth } from "../auth/AuthContext";
+
 import AvatarUpload from "../../components/ui/AvatarUpload";
+import { useAuth } from "../auth/useAuth";
 
 import {
   useRemoveProfilePhoto,

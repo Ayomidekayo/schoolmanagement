@@ -4,7 +4,7 @@ import { createRoutesFromElements, Navigate, Route } from "react-router-dom";
 import AppLayout from "../layouts/AppLayout";
 import PortalRoute from "./PortalRoute";
 import RoleRoute from "./RoleRoute";
-import PermissionRoute from "./PermissionRoute";
+
 
 import StudentExamsPage from "../features/examinations/pages/StudentExamsPage";
 import StudentExamAttemptPage from "../features/examinations/pages/StudentExamAttemptPage";
@@ -195,65 +195,3 @@ export const studentPortalRoutes = createRoutesFromElements(
 
 
 
-
-
-
-
-
-
-
-
-
-// /*
-//  * Add these imports in the main AppRoutes file (not inside schoolPortalRoutes):
-//  */
-// import StudentExamsPage from "../features/examinations/pages/StudentExamsPage";
-// import StudentExamAttemptPage from "../features/examinations/pages/StudentExamAttemptPage";
-// import { Navigate, Route } from "react-router-dom";
-
-// /*
-//  * This exported fragment is a route-elements snippet for the existing
-//  * STUDENT portal's nested route tree. Insert its children into that tree.
-//  */
-// export const studentPortalExaminationRouteElements = (
-//   <>
-//   <Route
-//     path="/student/examinations"
-//     element={
-//       <RoleRoute allowedRoles={["STUDENT"]}>
-//         <PermissionRoute permission="SCHOOL.EXAMINATIONS.VIEW">
-//           <StudentExamsPage />
-//         </PermissionRoute>
-//       </RoleRoute>
-//     }
-//   />
-
-//   <Route
-//     path="/student/examinations/attempts/:attemptId"
-//     element={
-//       <RoleRoute allowedRoles={["STUDENT"]}>
-//         <PermissionRoute permission="SCHOOL.EXAMINATIONS.VIEW">
-//           <StudentExamAttemptPage />
-//         </PermissionRoute>
-//       </RoleRoute>
-//     }
-//   />
-
-//   {/* Legacy paths used by the supplied student exam pages. */}
-//   <Route
-//     path="/student/exams"
-//     element={<Navigate to="/student/examinations" replace />}
-//   />
-
-//   <Route
-//     path="/student/exams/attempts/:attemptId"
-//     element={
-//       <RoleRoute allowedRoles={["STUDENT"]}>
-//         <PermissionRoute permission="SCHOOL.EXAMINATIONS.VIEW">
-//           <StudentExamAttemptPage />
-//         </PermissionRoute>
-//       </RoleRoute>
-//     }
-//   />
-//   </>
-// );
