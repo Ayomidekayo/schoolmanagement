@@ -24,7 +24,7 @@ type RegisterResponse = {
 type RegisterFieldName = keyof RegisterForm;
 type RegisterStep = 1 | 2 | 3;
 
-type TextFieldProps = {
+type FieldProps = {
   id: RegisterFieldName;
   label: string;
   value: string;
@@ -52,20 +52,18 @@ const STEP_FIELDS: Record<RegisterStep, RegisterFieldName[]> = {
   3: ["password", "confirmPassword"],
 };
 
-const PAGE_THEME = {
-  // Public SchoolOS pages use the product brand palette. Do not inherit
-  // tenant/dashboard theme variables here: those can be blue or another
-  // school's custom colour and would override the public brand identity.
-  "--register-primary": "#173653", // SchoolOS navy
-  "--register-primary-hover": "#102b45",
-  "--register-primary-foreground": "#ffffff",
-  "--register-accent": "#d5ad63", // warm SchoolOS gold
-  "--register-soft": "#f5f0e7",
-  "--register-surface": "#ffffff",
-  "--register-background": "#f5f7f9",
-  "--register-border": "#e1e7ed",
-  "--register-text": "#172b3d",
-  "--register-muted": "#667789",
+// These tokens belong to the public SchoolOS experience. They are intentionally
+// separate from --color-primary because that value is controlled by school themes.
+const PUBLIC_BRAND: CSSProperties = {
+  "--public-navy": "#173653",
+  "--public-navy-deep": "#102b45",
+  "--public-gold": "#d5ad63",
+  "--public-ivory": "#f5f0e7",
+  "--public-page": "#f4f3ef",
+  "--public-text": "#182b3d",
+  "--public-muted": "#718092",
+  "--public-line": "#e5e8eb",
+  "--public-white": "#ffffff",
 } as unknown as CSSProperties;
 
 function getPasswordStrength(password: string) {
@@ -81,6 +79,26 @@ function getPasswordStrength(password: string) {
   return { label: "Strong password", score };
 }
 
+function BrandMark({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <Link
+      to="/"
+      aria-label="SchoolOS home"
+      className={`inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${inverse ? "focus-visible:outline-white" : "focus-visible:outline-[var(--public-navy)]"}`}
+    >
+      <span
+        className={`relative flex h-10 w-10 items-center justify-center rounded-[14px] text-lg font-extrabold shadow-sm ${inverse ? "border border-white/20 bg-white/10 text-white" : "bg-[var(--public-navy)] text-white"}`}
+      >
+        S
+        <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[var(--public-page)] bg-[var(--public-gold)]" />
+      </span>
+      <span className={`text-xl font-bold tracking-tight ${inverse ? "text-white" : "text-[var(--public-text)]"}`}>
+        SchoolOS<span className="text-[var(--public-gold)]">.</span>
+      </span>
+    </Link>
+  );
+}
+
 function TextField({
   id,
   label,
@@ -91,17 +109,14 @@ function TextField({
   error,
   helperText,
   onChange,
-}: TextFieldProps) {
+}: FieldProps) {
   const describedBy = [error ? `${id}-error` : "", helperText ? `${id}-hint` : ""]
     .filter(Boolean)
     .join(" ") || undefined;
 
   return (
     <div className="min-w-0">
-      <label
-        htmlFor={id}
-        className="block text-sm font-semibold text-[var(--register-text)]"
-      >
+      <label htmlFor={id} className="block text-[13px] font-semibold text-[var(--public-text)]">
         {label}
       </label>
       <input
@@ -114,14 +129,14 @@ function TextField({
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
-        className={`mt-2 block min-h-[50px] w-full rounded-xl border bg-white px-4 py-3 text-sm text-[var(--register-text)] outline-none transition duration-200 placeholder:text-slate-400 focus:border-[var(--register-primary)] focus:ring-4 focus:ring-[var(--register-primary)]/10 ${
+        className={`mt-2.5 block min-h-[50px] w-full rounded-xl border bg-white px-4 py-3 text-sm text-[var(--public-text)] outline-none transition duration-200 placeholder:text-[#9aa5af] focus:border-[var(--public-navy)] focus:ring-4 focus:ring-[#173653]/[0.08] ${
           error
             ? "border-red-300 bg-red-50/30 focus:border-red-500 focus:ring-red-500/10"
-            : "border-[var(--register-border)]"
+            : "border-[var(--public-line)] hover:border-[#cbd2d8]"
         }`}
       />
       {helperText && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs leading-5 text-[var(--register-muted)]">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs leading-5 text-[var(--public-muted)]">
           {helperText}
         </p>
       )}
@@ -155,10 +170,10 @@ function PasswordField({
 }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="block text-sm font-semibold text-[var(--register-text)]">
+      <label htmlFor={id} className="block text-[13px] font-semibold text-[var(--public-text)]">
         {label}
       </label>
-      <div className="relative mt-2">
+      <div className="relative mt-2.5">
         <input
           id={id}
           name={id}
@@ -169,17 +184,17 @@ function PasswordField({
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`block min-h-[50px] w-full rounded-xl border bg-white px-4 py-3 pr-16 text-sm text-[var(--register-text)] outline-none transition duration-200 placeholder:text-slate-400 focus:border-[var(--register-primary)] focus:ring-4 focus:ring-[var(--register-primary)]/10 ${
+          className={`block min-h-[50px] w-full rounded-xl border bg-white px-4 py-3 pr-16 text-sm text-[var(--public-text)] outline-none transition duration-200 placeholder:text-[#9aa5af] focus:border-[var(--public-navy)] focus:ring-4 focus:ring-[#173653]/[0.08] ${
             error
               ? "border-red-300 bg-red-50/30 focus:border-red-500 focus:ring-red-500/10"
-              : "border-[var(--register-border)]"
+              : "border-[var(--public-line)] hover:border-[#cbd2d8]"
           }`}
         />
         <button
           type="button"
           onClick={onToggle}
           aria-label={`${show ? "Hide" : "Show"} ${label.toLowerCase()}`}
-          className="absolute inset-y-0 right-3 my-auto h-9 rounded-lg px-2 text-xs font-semibold text-[var(--register-primary)] transition hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="absolute inset-y-0 right-3 my-auto h-9 rounded-lg px-2 text-xs font-semibold text-[var(--public-navy)] transition hover:bg-[var(--public-page)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--public-navy)]"
         >
           {show ? "Hide" : "Show"}
         </button>
@@ -193,21 +208,60 @@ function PasswordField({
   );
 }
 
-function BrandMark() {
+function ProductPreview() {
   return (
-    <Link
-      to="/"
-      aria-label="SchoolOS home"
-      className="inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--register-primary)]"
-    >
-      <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--register-primary)] text-lg font-extrabold text-white shadow-sm">
-        S
-        <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[var(--register-background)] bg-[var(--register-accent)]" />
-      </span>
-      <span className="text-xl font-bold tracking-tight text-[var(--register-text)]">
-        SchoolOS<span className="text-[var(--register-accent)]">.</span>
-      </span>
-    </Link>
+    <div className="relative mx-auto mt-11 w-full max-w-[440px]">
+      <div className="absolute -right-7 -top-8 h-28 w-28 rounded-full border border-white/10" />
+      <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full border border-white/10" />
+      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.08] p-4 shadow-[0_24px_70px_rgba(5,20,35,0.22)] backdrop-blur-sm sm:p-5">
+        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">School workspace</p>
+            <p className="mt-1 text-sm font-semibold text-white">Academic overview</p>
+          </div>
+          <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white/75">Preview</span>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.08] p-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-white/60">Academic levels</span>
+              <span className="h-2 w-2 rounded-full bg-[var(--public-gold)]" />
+            </div>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-white">04</p>
+            <p className="mt-1 text-[10px] text-white/50">Organised structure</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.08] p-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-white/60">School session</span>
+              <span className="h-2 w-2 rounded-full bg-[#9bb7a7]" />
+            </div>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-white">2026/27</p>
+            <p className="mt-1 text-[10px] text-white/50">Academic calendar</p>
+          </div>
+        </div>
+        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.06] p-3.5">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-white/85">Your school, at a glance</span>
+            <span className="text-[10px] text-white/45">Illustrative view</span>
+          </div>
+          <div className="space-y-2.5">
+            {["Academic structure", "People and records", "School operations"].map((item, index) => (
+              <div key={item} className="flex items-center gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[10px] font-semibold text-[var(--public-gold)]">0{index + 1}</span>
+                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <span className="block h-full rounded-full bg-[var(--public-gold)]/80" style={{ width: `${82 - index * 13}%` }} />
+                </span>
+                <span className="w-[92px] text-right text-[10px] text-white/65">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="absolute -bottom-5 right-5 hidden items-center gap-2 rounded-xl border border-[#e8dfce] bg-[#fffaf1] px-3 py-2 shadow-lg sm:flex">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#e8d7b6] text-[11px] font-bold text-[var(--public-navy)]">✓</span>
+        <span className="text-[11px] font-semibold text-[var(--public-navy)]">One connected school workspace</span>
+      </div>
+    </div>
   );
 }
 
@@ -253,38 +307,22 @@ export default function RegisterPage() {
       nextErrors.schoolName = "School name is required.";
     }
     if (fields.includes("schoolEmail")) {
-      if (!form.schoolEmail.trim()) {
-        nextErrors.schoolEmail = "School email is required.";
-      } else if (!emailPattern.test(form.schoolEmail.trim())) {
-        nextErrors.schoolEmail = "Enter a valid school email.";
-      }
+      if (!form.schoolEmail.trim()) nextErrors.schoolEmail = "School email is required.";
+      else if (!emailPattern.test(form.schoolEmail.trim())) nextErrors.schoolEmail = "Enter a valid school email.";
     }
-    if (fields.includes("firstName") && !form.firstName.trim()) {
-      nextErrors.firstName = "First name is required.";
-    }
-    if (fields.includes("lastName") && !form.lastName.trim()) {
-      nextErrors.lastName = "Last name is required.";
-    }
+    if (fields.includes("firstName") && !form.firstName.trim()) nextErrors.firstName = "First name is required.";
+    if (fields.includes("lastName") && !form.lastName.trim()) nextErrors.lastName = "Last name is required.";
     if (fields.includes("email")) {
-      if (!form.email.trim()) {
-        nextErrors.email = "Your email is required.";
-      } else if (!emailPattern.test(form.email.trim())) {
-        nextErrors.email = "Enter a valid email address.";
-      }
+      if (!form.email.trim()) nextErrors.email = "Your email is required.";
+      else if (!emailPattern.test(form.email.trim())) nextErrors.email = "Enter a valid email address.";
     }
     if (fields.includes("password")) {
-      if (!form.password) {
-        nextErrors.password = "Password is required.";
-      } else if (form.password.length < 8) {
-        nextErrors.password = "Password must be at least 8 characters.";
-      }
+      if (!form.password) nextErrors.password = "Password is required.";
+      else if (form.password.length < 8) nextErrors.password = "Password must be at least 8 characters.";
     }
     if (fields.includes("confirmPassword")) {
-      if (!form.confirmPassword) {
-        nextErrors.confirmPassword = "Please confirm your password.";
-      } else if (form.password !== form.confirmPassword) {
-        nextErrors.confirmPassword = "Passwords do not match.";
-      }
+      if (!form.confirmPassword) nextErrors.confirmPassword = "Please confirm your password.";
+      else if (form.password !== form.confirmPassword) nextErrors.confirmPassword = "Passwords do not match.";
     }
 
     setErrors(nextErrors);
@@ -305,7 +343,6 @@ export default function RegisterPage() {
     if (step < 3) {
       const firstInvalidField = validateFields(STEP_FIELDS[step]);
       if (firstInvalidField) return;
-
       setStep((current) => (current === 1 ? 2 : 3));
       return;
     }
@@ -334,19 +371,13 @@ export default function RegisterPage() {
 
       if (!response.success) {
         if (response.code === "EMAIL_NOT_VERIFIED") {
-          navigate(
-            `/check-email?email=${encodeURIComponent(form.email.trim().toLowerCase())}&status=pending`,
-          );
+          navigate(`/check-email?email=${encodeURIComponent(form.email.trim().toLowerCase())}&status=pending`);
           return;
         }
-
         if (response.code === "EMAIL_ALREADY_REGISTERED") {
-          setGeneralError(
-            "An account already exists with this email. Please sign in instead.",
-          );
+          setGeneralError("An account already exists with this email. Please sign in instead.");
           return;
         }
-
         if (response.errors) {
           const mappedErrors: Record<string, string> = {};
           Object.entries(response.errors).forEach(([field, messages]) => {
@@ -356,7 +387,6 @@ export default function RegisterPage() {
           const firstField = Object.keys(mappedErrors)[0];
           if (firstField) setStep(stepForField(firstField));
         }
-
         setGeneralError(response.message || "We could not create your account.");
         return;
       }
@@ -364,11 +394,7 @@ export default function RegisterPage() {
       navigate(`/check-email?email=${encodeURIComponent(form.email.trim().toLowerCase())}`);
     } catch (error) {
       console.error("[REGISTRATION]", error);
-      setGeneralError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong while creating your account.",
-      );
+      setGeneralError(error instanceof Error ? error.message : "Something went wrong while creating your account.");
     } finally {
       setIsSubmitting(false);
     }
@@ -377,317 +403,313 @@ export default function RegisterPage() {
   const stepCopy = ({
     1: {
       eyebrow: "SCHOOL DETAILS",
-      title: "Tell us about your school",
+      title: "Start with your school",
       description: "Enter the official details of the institution you are registering.",
-      cardTitle: "School information",
-      cardDescription: "Use the name and contact address your school is recognised by.",
       action: "Continue",
     },
     2: {
       eyebrow: "ADMINISTRATOR DETAILS",
-      title: "Who will manage the school workspace?",
-      description: "Create the primary administrator profile for your institution.",
-      cardTitle: "Administrator information",
-      cardDescription: "We will use these details to identify the person responsible for the workspace.",
+      title: "Set up your administrator profile",
+      description: "Tell us who will be responsible for managing this school workspace.",
       action: "Continue",
     },
     3: {
       eyebrow: "ACCOUNT SECURITY",
-      title: "Secure your account",
-      description: "Choose a strong password to protect your SchoolOS account.",
-      cardTitle: "Create your password",
-      cardDescription: "Use at least eight characters and avoid reusing a password from another service.",
-      action: "Create school account",
+      title: "Create a secure password",
+      description: "Choose a password to protect your SchoolOS administrator account.",
+      action: "Create account",
     },
-  } satisfies Record<RegisterStep, {
-    eyebrow: string;
-    title: string;
-    description: string;
-    cardTitle: string;
-    cardDescription: string;
-    action: string;
-  }>)[step];
+  } satisfies Record<RegisterStep, { eyebrow: string; title: string; description: string; action: string }>)[step];
+
+  const steps: { number: RegisterStep; label: string }[] = [
+    { number: 1, label: "School" },
+    { number: 2, label: "Administrator" },
+    { number: 3, label: "Security" },
+  ];
 
   return (
-    <main
-      className="min-h-screen bg-[var(--register-background)] text-[var(--register-text)] antialiased"
-      style={PAGE_THEME}
-    >
+    <main className="min-h-screen overflow-hidden bg-[var(--public-page)] text-[var(--public-text)] antialiased" style={PUBLIC_BRAND}>
       <style>{`
-        @keyframes register-step-enter {
-          from { opacity: 0; transform: translateY(8px); }
+        @keyframes schoolos-register-enter {
+          from { opacity: 0; transform: translateY(10px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        .register-step-enter { animation: register-step-enter 240ms ease-out both; }
+        .schoolos-register-enter { animation: schoolos-register-enter 260ms ease-out both; }
         @media (prefers-reduced-motion: reduce) {
-          .register-step-enter { animation: none; }
+          .schoolos-register-enter { animation: none; }
         }
       `}</style>
 
-      <header className="border-b border-[var(--register-border)] bg-[var(--register-surface)]">
-        <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
+      <header className="relative z-10 border-b border-[#e7e7e2] bg-white/90 backdrop-blur">
+        <div className="mx-auto flex min-h-[74px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
           <BrandMark />
-          <p className="text-xs text-[var(--register-muted)] sm:text-sm">
-            Already have an account?{" "}
-            <Link
-              to="/login"
-              className="font-bold text-[var(--register-primary)] transition hover:underline"
-            >
+          <p className="text-xs text-[#748291] sm:text-sm">
+            Already registered?{" "}
+            <Link to="/login" className="font-bold text-[var(--public-navy)] transition hover:text-[var(--public-navy-deep)] hover:underline">
               Sign in
             </Link>
           </p>
         </div>
       </header>
 
-      <section className="mx-auto flex w-full max-w-7xl justify-center px-4 py-9 sm:px-7 sm:py-12 lg:px-10 lg:py-16">
-        <div className="w-full max-w-[650px]">
-          <div className="mb-7 text-center sm:mb-9">
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--register-primary)] sm:text-[11px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--register-accent)]" />
-              School registration
-            </span>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[var(--register-text)] sm:text-4xl">
-              Create your SchoolOS account
-            </h1>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[var(--register-muted)] sm:text-base">
-              Register your institution and its primary administrator. You will set up your school environment after verifying your email.
-            </p>
-          </div>
+      <section className="mx-auto flex min-h-[calc(100vh-74px)] max-w-[1440px] items-center px-3 py-5 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
+        <div className="mx-auto grid w-full max-w-[1240px] overflow-hidden rounded-[28px] border border-[#e2e5e6] bg-white shadow-[0_28px_90px_rgba(21,40,56,0.10)] lg:min-h-[690px] lg:grid-cols-[0.92fr_1.08fr]">
+          {/* Brand panel: communicates the product value without displaying an onboarding checklist. */}
+          <aside className="relative hidden overflow-hidden bg-[var(--public-navy)] px-9 py-10 text-white lg:flex lg:flex-col xl:px-12 xl:py-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-28 h-[390px] w-[390px] rounded-full border border-white/[0.08]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-[250px] w-[250px] rounded-full border border-white/[0.08]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-28 h-[420px] w-[420px] rounded-full bg-white/[0.035]" />
 
-          <div className="overflow-hidden rounded-2xl border border-[var(--register-border)] bg-[var(--register-surface)] shadow-[0_18px_55px_rgba(20,40,60,0.07)] sm:rounded-3xl">
-            <div aria-hidden="true" className="h-1 w-full bg-gradient-to-r from-[var(--register-primary)] via-[var(--register-primary)] to-[var(--register-accent)]" />
-            <div className="border-b border-[var(--register-border)] px-5 py-5 sm:px-8 sm:py-6">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.13em] text-[var(--register-primary)]">
-                    {stepCopy.eyebrow}
-                  </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[var(--register-text)]">
-                    {stepCopy.cardTitle}
-                  </p>
-                </div>
-                <span className="shrink-0 text-xs font-semibold tabular-nums text-[var(--register-muted)]">
-                  Step {step} of 3
-                </span>
+            <div className="relative z-10 flex items-center justify-between">
+              <BrandMark inverse />
+              <span className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">School management</span>
+            </div>
+
+            <div className="relative z-10 my-auto pb-5 pt-12">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#e9d2a7]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--public-gold)]" />
+                A clearer way to manage your school
               </div>
-              <div
-                className="mt-5 grid grid-cols-3 gap-2"
-                role="progressbar"
-                aria-label="Registration progress"
-                aria-valuemin={1}
-                aria-valuemax={3}
-                aria-valuenow={step}
-              >
-                {[1, 2, 3].map((item) => (
-                  <span
-                    key={item}
-                    className="h-1.5 overflow-hidden rounded-full bg-[var(--register-background)]"
-                  >
-                    <span
-                      className="block h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: item <= step ? "100%" : "0%",
-                        backgroundColor: item <= step
-                          ? "var(--register-primary)"
-                          : "transparent",
-                      }}
-                    />
-                  </span>
-                ))}
+              <h1 className="mt-6 max-w-[450px] text-[38px] font-semibold leading-[1.12] tracking-[-0.045em] text-white xl:text-[46px]">
+                Give your school the structure to move forward.
+              </h1>
+              <p className="mt-5 max-w-[420px] text-[14px] leading-7 text-white/70 xl:text-[15px]">
+                Bring essential school information and academic work into one organised workspace, built to support the people who keep your institution moving.
+              </p>
+              <ProductPreview />
+            </div>
+
+            <div className="relative z-10 flex items-center justify-between gap-4 border-t border-white/15 pt-5 text-[11px] text-white/55">
+              <span>Thoughtfully designed for schools.</span>
+              <span className="font-semibold tracking-wide text-[#e9d2a7]">SCHOOLOS</span>
+            </div>
+          </aside>
+
+          {/* Registration panel */}
+          <section className="flex min-w-0 flex-col bg-white px-5 py-6 sm:px-9 sm:py-9 lg:px-10 lg:py-10 xl:px-14">
+            <div className="mb-8 flex items-center justify-between gap-3 lg:hidden">
+              <BrandMark />
+              <span className="rounded-full bg-[#f6f1e7] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--public-navy)]">Registration</span>
+            </div>
+
+            <div className="mx-auto w-full max-w-[570px]">
+              <div className="mb-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--public-navy)] sm:text-[11px]">
+                  Create your workspace
+                </p>
+                <h2 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.04em] text-[var(--public-text)] sm:text-[36px]">
+                  Create your SchoolOS account
+                </h2>
+                <p className="mt-3 max-w-[500px] text-sm leading-6 text-[#788594]">
+                  Start with your school and administrator details. You can configure your academic environment after verifying your email.
+                </p>
+              </div>
+
+              <div className="mb-8" aria-label={`Registration step ${step} of 3`}>
+                <div className="mb-3 flex items-center justify-between text-[11px] font-semibold text-[#85909b]">
+                  <span className="uppercase tracking-[0.13em]">Registration</span>
+                  <span className="tabular-nums text-[var(--public-navy)]">0{step} <span className="text-[#aab2ba]">/ 03</span></span>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {steps.map((item) => {
+                    const active = item.number === step;
+                    const complete = item.number < step;
+                    return (
+                      <div key={item.number} className="min-w-0">
+                        <div className={`mb-2 h-[3px] rounded-full transition-colors duration-300 ${complete || active ? "bg-[var(--public-navy)]" : "bg-[#e9ecee]"}`} />
+                        <div className="flex items-center gap-1.5">
+                          <span className={`flex h-[21px] w-[21px] shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${complete ? "bg-[var(--public-gold)] text-[var(--public-navy)]" : active ? "bg-[var(--public-navy)] text-white" : "bg-[#f0f2f3] text-[#87929d]"}`}>
+                            {complete ? "✓" : item.number}
+                          </span>
+                          <span className={`truncate text-[10px] font-semibold sm:text-[11px] ${active ? "text-[var(--public-navy)]" : complete ? "text-[#526476]" : "text-[#9ba4ad]"}`}>
+                            {item.label}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <form onSubmit={handleSubmit} noValidate>
+                <div key={step} className="schoolos-register-enter">
+                  <div className="mb-6 border-b border-[#edf0f1] pb-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-[18px] font-semibold tracking-[-0.025em] text-[var(--public-text)] sm:text-[20px]">{stepCopy.title}</h3>
+                        <p className="mt-1.5 text-[13px] leading-5 text-[#83909c]">{stepCopy.description}</p>
+                      </div>
+                      <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f6f1e7] text-[13px] font-bold text-[var(--public-navy)] sm:flex">
+                        0{step}
+                      </span>
+                    </div>
+                  </div>
+
+                  {generalError && (
+                    <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">
+                      {generalError}
+                      {generalError.toLowerCase().includes("sign in") && (
+                        <span> <Link to="/login" className="font-semibold underline">Go to sign in</Link></span>
+                      )}
+                    </div>
+                  )}
+
+                  {step === 1 && (
+                    <div className="space-y-5">
+                      <TextField
+                        id="schoolName"
+                        label="School name"
+                        value={form.schoolName}
+                        onChange={(value) => updateField("schoolName", value)}
+                        placeholder="e.g. Greenfield International School"
+                        autoComplete="organization"
+                        error={errors.schoolName}
+                      />
+                      <TextField
+                        id="schoolEmail"
+                        label="School email address"
+                        value={form.schoolEmail}
+                        onChange={(value) => updateField("schoolEmail", value)}
+                        placeholder="admin@yourschool.com"
+                        type="email"
+                        autoComplete="email"
+                        helperText="Use an official contact email for your institution."
+                        error={errors.schoolEmail}
+                      />
+                    </div>
+                  )}
+
+                  {step === 2 && (
+                    <div className="space-y-5">
+                      <div className="grid gap-5 sm:grid-cols-2">
+                        <TextField
+                          id="firstName"
+                          label="First name"
+                          value={form.firstName}
+                          onChange={(value) => updateField("firstName", value)}
+                          placeholder="Your first name"
+                          autoComplete="given-name"
+                          error={errors.firstName}
+                        />
+                        <TextField
+                          id="lastName"
+                          label="Last name"
+                          value={form.lastName}
+                          onChange={(value) => updateField("lastName", value)}
+                          placeholder="Your last name"
+                          autoComplete="family-name"
+                          error={errors.lastName}
+                        />
+                      </div>
+                      <TextField
+                        id="email"
+                        label="Administrator email address"
+                        value={form.email}
+                        onChange={(value) => updateField("email", value)}
+                        placeholder="you@example.com"
+                        type="email"
+                        autoComplete="email"
+                        helperText="A verification link will be sent to this address."
+                        error={errors.email}
+                      />
+                    </div>
+                  )}
+
+                  {step === 3 && (
+                    <div className="space-y-5">
+                      <div>
+                        <PasswordField
+                          id="password"
+                          label="Password"
+                          value={form.password}
+                          onChange={(value) => updateField("password", value)}
+                          placeholder="Create a password"
+                          show={showPassword}
+                          onToggle={() => setShowPassword((current) => !current)}
+                          error={errors.password}
+                        />
+                        {passwordStrength && (
+                          <div className="mt-3" aria-live="polite">
+                            <div className="flex h-1.5 gap-1 overflow-hidden rounded-full bg-[#edf0f1]">
+                              {[1, 2, 3, 4, 5].map((bar) => (
+                                <span
+                                  key={bar}
+                                  className="flex-1 rounded-full transition-colors duration-200"
+                                  style={{ backgroundColor: bar <= passwordStrength.score ? "var(--public-navy)" : "transparent" }}
+                                />
+                              ))}
+                            </div>
+                            <p className="mt-1.5 text-xs text-[#83909c]">
+                              Password strength: <span className="font-semibold text-[var(--public-text)]">{passwordStrength.label}</span>
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                      <PasswordField
+                        id="confirmPassword"
+                        label="Confirm password"
+                        value={form.confirmPassword}
+                        onChange={(value) => updateField("confirmPassword", value)}
+                        placeholder="Enter your password again"
+                        show={showConfirmPassword}
+                        onToggle={() => setShowConfirmPassword((current) => !current)}
+                        error={errors.confirmPassword}
+                      />
+                      <p className="rounded-xl bg-[#f7f5f0] px-4 py-3 text-xs leading-5 text-[#788594]">
+                        By creating an account, you confirm that you are authorised to register this school and agree to the SchoolOS terms of service and privacy practices.
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#edf0f1] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    {step > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGeneralError("");
+                          setStep((current) => (current === 3 ? 2 : 1));
+                        }}
+                        disabled={isSubmitting}
+                        className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#dfe4e7] bg-white px-5 text-sm font-semibold text-[#536476] transition hover:border-[#bdc8d1] hover:bg-[#fafbfb] disabled:opacity-50 sm:min-w-28"
+                      >
+                        Back
+                      </button>
+                    ) : (
+                      <span className="hidden text-xs leading-5 text-[#96a0a9] sm:block">Your details stay within your registration.</span>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex min-h-[49px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--public-navy)] px-6 text-sm font-semibold text-white shadow-[0_7px_16px_rgba(23,54,83,0.16)] transition hover:-translate-y-0.5 hover:bg-[var(--public-navy-deep)] hover:shadow-[0_10px_22px_rgba(23,54,83,0.20)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--public-navy)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto sm:min-w-[174px]"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+                          Creating account…
+                        </>
+                      ) : (
+                        <>
+                          {stepCopy.action}
+                          <span className="text-[var(--public-gold)]" aria-hidden="true">{step === 3 ? "✓" : "→"}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] text-[#929da7]">
+                <span>Secure account registration</span>
+                <span className="text-[var(--public-gold)]" aria-hidden="true">•</span>
+                <Link to="/" className="font-semibold text-[var(--public-navy)] transition hover:underline">Back to SchoolOS</Link>
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate>
-              <div key={step} className="register-step-enter px-5 py-6 sm:px-8 sm:py-8">
-                <div className="mb-6">
-                  <h2 className="text-xl font-semibold tracking-[-0.025em] text-[var(--register-text)] sm:text-2xl">
-                    {stepCopy.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-6 text-[var(--register-muted)]">
-                    {stepCopy.description}
-                  </p>
-                </div>
-
-                {generalError && (
-                  <div
-                    role="alert"
-                    className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700"
-                  >
-                    {generalError}
-                    {generalError.toLowerCase().includes("sign in") && (
-                      <span>
-                        {" "}
-                        <Link to="/login" className="font-semibold underline">
-                          Go to sign in
-                        </Link>
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {step === 1 && (
-                  <div className="space-y-5">
-                    <TextField
-                      id="schoolName"
-                      label="School name"
-                      value={form.schoolName}
-                      onChange={(value) => updateField("schoolName", value)}
-                      placeholder="e.g. Greenfield International School"
-                      autoComplete="organization"
-                      error={errors.schoolName}
-                    />
-                    <TextField
-                      id="schoolEmail"
-                      label="School email address"
-                      value={form.schoolEmail}
-                      onChange={(value) => updateField("schoolEmail", value)}
-                      placeholder="admin@yourschool.com"
-                      type="email"
-                      autoComplete="email"
-                      helperText="Use an official contact email for your institution."
-                      error={errors.schoolEmail}
-                    />
-                  </div>
-                )}
-
-                {step === 2 && (
-                  <div className="space-y-5">
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <TextField
-                        id="firstName"
-                        label="First name"
-                        value={form.firstName}
-                        onChange={(value) => updateField("firstName", value)}
-                        placeholder="Your first name"
-                        autoComplete="given-name"
-                        error={errors.firstName}
-                      />
-                      <TextField
-                        id="lastName"
-                        label="Last name"
-                        value={form.lastName}
-                        onChange={(value) => updateField("lastName", value)}
-                        placeholder="Your last name"
-                        autoComplete="family-name"
-                        error={errors.lastName}
-                      />
-                    </div>
-                    <TextField
-                      id="email"
-                      label="Administrator email address"
-                      value={form.email}
-                      onChange={(value) => updateField("email", value)}
-                      placeholder="you@example.com"
-                      type="email"
-                      autoComplete="email"
-                      helperText="We will send an email verification link to this address."
-                      error={errors.email}
-                    />
-                  </div>
-                )}
-
-                {step === 3 && (
-                  <div className="space-y-5">
-                    <div>
-                      <PasswordField
-                        id="password"
-                        label="Password"
-                        value={form.password}
-                        onChange={(value) => updateField("password", value)}
-                        placeholder="Create a password"
-                        show={showPassword}
-                        onToggle={() => setShowPassword((current) => !current)}
-                        error={errors.password}
-                      />
-                      {passwordStrength && (
-                        <div className="mt-3" aria-live="polite">
-                          <div className="flex h-1.5 gap-1 overflow-hidden rounded-full bg-[var(--register-background)]">
-                            {[1, 2, 3, 4, 5].map((bar) => (
-                              <span
-                                key={bar}
-                                className="flex-1 rounded-full transition-colors duration-200"
-                                style={{
-                                  backgroundColor:
-                                    bar <= passwordStrength.score
-                                      ? "var(--register-primary)"
-                                      : "transparent",
-                                }}
-                              />
-                            ))}
-                          </div>
-                          <p className="mt-1.5 text-xs text-[var(--register-muted)]">
-                            Password strength:{" "}
-                            <span className="font-semibold text-[var(--register-text)]">
-                              {passwordStrength.label}
-                            </span>
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                    <PasswordField
-                      id="confirmPassword"
-                      label="Confirm password"
-                      value={form.confirmPassword}
-                      onChange={(value) => updateField("confirmPassword", value)}
-                      placeholder="Enter your password again"
-                      show={showConfirmPassword}
-                      onToggle={() => setShowConfirmPassword((current) => !current)}
-                      error={errors.confirmPassword}
-                    />
-                    <div className="rounded-xl border border-[var(--register-border)] bg-[var(--register-background)] px-4 py-3 text-xs leading-5 text-[var(--register-muted)]">
-                      By creating an account, you confirm that you are authorised to register this school and agree to the SchoolOS terms of service and privacy practices.
-                    </div>
-                  </div>
-                )}
-
-                <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[var(--register-border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  {step > 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setGeneralError("");
-                        setStep((current) => (current === 3 ? 2 : 1));
-                      }}
-                      disabled={isSubmitting}
-                      className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--register-border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--register-text)] transition hover:bg-[var(--register-background)] disabled:opacity-50 sm:min-w-28"
-                    >
-                      Back
-                    </button>
-                  ) : (
-                    <span className="hidden text-xs text-[var(--register-muted)] sm:block">
-                      Your details are used to create your school workspace.
-                    </span>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--register-primary)] px-6 py-3 text-sm font-semibold text-[var(--register-primary-foreground)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--register-primary-hover)] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--register-primary)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto sm:min-w-44"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
-                        Creating account…
-                      </>
-                    ) : (
-                      <>
-                        {stepCopy.action}
-                        <span aria-hidden="true" className="font-bold text-[var(--register-accent)]">{step === 3 ? "✓" : "→"}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          <div className="mt-6 flex flex-col items-center justify-center gap-2 text-center text-xs text-[var(--register-muted)] sm:flex-row sm:gap-3">
-            <span>Secure account registration</span>
-            <span className="hidden text-[var(--register-accent)] sm:inline" aria-hidden="true">•</span>
-            <Link to="/" className="font-semibold text-[var(--register-primary)] transition hover:underline">
-              Back to SchoolOS
-            </Link>
-          </div>
+            <div className="mt-auto hidden pt-8 text-center text-[10px] text-[#a3acb4] lg:block">
+              © {new Date().getFullYear()} SchoolOS. Built to help schools work with greater clarity.
+            </div>
+          </section>
         </div>
       </section>
     </main>
