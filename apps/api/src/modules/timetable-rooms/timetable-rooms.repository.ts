@@ -23,7 +23,7 @@ const availabilitySelect = {
   isActive: true,
   createdAt: true,
   updatedAt: true,
-} as const;
+} satisfies Prisma.TimetableRoomAvailabilitySelect;
 
 const roomListSelect = {
   id: true,
@@ -34,21 +34,39 @@ const roomListSelect = {
   createdAt: true,
   updatedAt: true,
   availabilityBlocks: {
-    where: { isDeleted: false, isActive: true },
-    orderBy: [{ dayOfWeek: "asc" as const }, { startTime: "asc" as const }],
+    where: {
+      isDeleted: false,
+      isActive: true,
+    },
+    orderBy: [
+      { dayOfWeek: "asc" },
+      { startTime: "asc" },
+    ],
     select: availabilitySelect,
   },
-  _count: { select: { entries: true } },
-} as const;
+  _count: {
+    select: {
+      entries: true,
+    },
+  },
+} satisfies Prisma.TimetableRoomSelect;
 
 const roomDetailSelect = {
   ...roomListSelect,
   availabilityBlocks: {
-    where: { isDeleted: false },
-    orderBy: [{ dayOfWeek: "asc" as const }, { startTime: "asc" as const }],
+    where: {
+      isDeleted: false,
+    },
+    orderBy: [
+      { dayOfWeek: "asc" },
+      { startTime: "asc" },
+    ],
     select: availabilitySelect,
   },
-} as const;
+} satisfies Prisma.TimetableRoomSelect;
+
+
+
 
 function getSkip(page: number, limit: number) {
   return (page - 1) * limit;
