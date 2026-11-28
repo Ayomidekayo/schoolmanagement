@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -19,7 +20,7 @@ import academicSessionRoutes from "./modules/academics/academic-session/academic
 import academicTermRoutes from "./modules/academics/academic-term/academic-term.routes.js";
 import academicClassRoutes from "./modules/academics/academic-class/academic-class.routes.js";
 import academicSectionRoutes from "./modules/academics/academic-section/academic-section.routes.js";
-import   academiclevelRoutes from "./modules/academics/academic-level/academic-level.routes.js";
+import academicLevelRoutes from "./modules/academics/academic-level/academic-level.routes.js";
 import academicTemplateRoutes from "./modules/academic-templates/academic-template.routes.js";
 import programsRoutes from "./modules/academics/program/program.routes.js";
 
@@ -46,9 +47,8 @@ import gradingRoutes from "./modules/grading/grading.routes.js";
 import resultRoutes from "./modules/result/result.routes.js";
 import studentExamsRouter from "./modules/studentexams/student-exams.routes.js";
 
-// Attendance and AI
+// Attendance
 import attendanceRoutes from "./modules/attendance/attendance.routes.js";
-
 
 // Dashboard and Users
 import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
@@ -57,69 +57,118 @@ import roleRoutes from "./modules/role/role.routes.js";
 import teachingAssignmentRoutes from "./modules/teachers/teaching-assignment/teaching-assignment.router.js";
 import teacherRoutes from "./modules/teachers/teacher.routes.js";
 
+// ─────────────────────────────────────────────
+// EXPRESS APPLICATION
+// ─────────────────────────────────────────────
+
 const app = express();
 
 // ─────────────────────────────────────────────
-// Global Middleware
+// CORS CONFIGURATION
 // ─────────────────────────────────────────────
-
-app.use(helmet());
 
 const allowedOrigins = new Set([
   "http://localhost:5173",
   "https://schoolsmanagement-theta.vercel.app",
+  "https://schoolmanagements-phi.vercel.app",
 
-  // Additional frontend URLs can be configured in the environment.
-  ...(process.env.CLIENT_URL
-    ?.split(",")
-    .map((url) => url.trim().replace(/\/$/, ""))
-    .filter(Boolean) ?? []),
+  ...(process.env.CLIENT_URL ?? "")
+    .split(",")
+    .map((url) => url.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
 ]);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests without an Origin header (e.g. Postman).
-      if (!origin || allowedOrigins.has(origin)) {
-        return callback(null, true);
-      }
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests without an Origin header.
+    if (!origin) {
+      return callback(null, true);
+    }
 
-      return callback(new Error(`CORS blocked request from: ${origin}`));
-    },
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    const normalizedOrigin = origin.replace(/\/+$/, "");
+    const isAllowed = allowedOrigins.has(normalizedOrigin);
+
+    console.log("[CORS] Incoming origin:", normalizedOrigin);
+    console.log("[CORS] Allowed:", isAllowed);
+
+    // Rejected origins do not cause an Express 500.
+    return callback(null, isAllowed);
+  },
+
+  credentials: true,
+
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+  ],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+  ],
+
+  optionsSuccessStatus: 204,
+};
+
+// Register CORS exactly once, before all other middleware and routes.
+// This also handles browser OPTIONS preflight requests.
+app.use(cors(corsOptions));
+
+// ─────────────────────────────────────────────
+// GLOBAL MIDDLEWARE
+// ─────────────────────────────────────────────
+
+app.use(helmet());
+
+app.use(express.json({ limit: "10mb" }));
+
+app.use(
+  express.urlencoded({
+    extended: true,
+    limit: "10mb",
   }),
 );
 
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
 // ─────────────────────────────────────────────
-// Health Check
+// ROOT AND HEALTH CHECKS
 // ─────────────────────────────────────────────
+
+app.get("/", (_req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: "School Platform API is running",
+    health: "/api/v1/health",
+  });
+});
+
 app.get("/api/v1/health", (_req, res) => {
-  res.status(200).json({
+  return res.status(200).json({
     success: true,
     message: "School Platform API is running",
   });
 });
 
 // ─────────────────────────────────────────────
-// Authentication
+// AUTHENTICATION
 // ─────────────────────────────────────────────
+
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/platform/auth", platformAuthRoutes);
 
 // ─────────────────────────────────────────────
-// Platform Administration
+// PLATFORM ADMINISTRATION
 // ─────────────────────────────────────────────
+
 app.use("/api/v1/platform", platformRoutes);
 
 // ─────────────────────────────────────────────
-// School
+// SCHOOLS
 // ─────────────────────────────────────────────
+
 app.use("/api/v1/schools", schoolRoutes);
 
 app.use(
@@ -133,8 +182,9 @@ app.use(
 );
 
 // ─────────────────────────────────────────────
-// Academics
+// ACADEMICS
 // ─────────────────────────────────────────────
+
 app.use(
   "/api/v1/academic-sessions",
   academicSessionRoutes,
@@ -150,20 +200,13 @@ app.use(
   academicClassRoutes,
 );
 
+app.use("/api/v1/programs", programsRoutes);
 
-//by-class
-app.use(
-  "/api/v1/programs",
-  programsRoutes,
-);
-app.use(
-  "/api/v1/sections",
-  academicSectionRoutes,
-);
+app.use("/api/v1/sections", academicSectionRoutes);
 
 app.use(
   "/api/v1/academic-levels",
-  academiclevelRoutes,
+  academicLevelRoutes,
 );
 
 app.use(
@@ -172,8 +215,9 @@ app.use(
 );
 
 // ─────────────────────────────────────────────
-// Students & People
+// STUDENTS AND PEOPLE
 // ─────────────────────────────────────────────
+
 app.use(
   "/api/v1/students/enrollments",
   enrollmentRoutes,
@@ -189,38 +233,25 @@ app.use(
   studentRoutes,
 );
 
-app.use(
-  "/api/v1/parents",
-  parentRoutes,
-);
+app.use("/api/v1/parents", parentRoutes);
 
-app.use(
-  "/api/v1/staff",
-  staffRoutes,
-);
+app.use("/api/v1/staff", staffRoutes);
 
-app.use(
-  "/api/v1/invitations",
-  invitationRoutes,
-);
-app.use(
-  "/api/v1/roles",
-  roleRoutes,
-);
+app.use("/api/v1/invitations", invitationRoutes);
 
+app.use("/api/v1/roles", roleRoutes);
 
+app.use("/api/v1/teachers", teacherRoutes);
 
-app.use(
-  "/api/v1/teachers",
-  teacherRoutes,
-);
 app.use(
   "/api/v1/teaching-assignments",
   teachingAssignmentRoutes,
 );
+
 // ─────────────────────────────────────────────
-// Subjects & Timetable
+// SUBJECTS AND TIMETABLE
 // ─────────────────────────────────────────────
+
 app.use(
   "/api/v1/class-subjects",
   classSubjectRoutes,
@@ -235,33 +266,39 @@ app.use(
   "/api/v1/academic-class-subjects",
   academicClassSubjectRoutes,
 );
-app.use("/api/v1/timetable", timetableConfigurationRoutes);
+
 app.use(
   "/api/v1/timetable",
- timetableBuilderRoutes,
+  timetableConfigurationRoutes,
 );
+
+app.use(
+  "/api/v1/timetable",
+  timetableBuilderRoutes,
+);
+
 app.use(
   "/api/v1/timetable",
   timetableRoomRoutes,
 );
 
 // ─────────────────────────────────────────────
-// Examinations & Results
+// EXAMINATIONS AND RESULTS
 // ─────────────────────────────────────────────
+
+app.use("/api/v1/exams", examinationRoutes);
+
 app.use(
-  "/api/v1/exams",
-  examinationRoutes,
+  "/api/v1/student-exams",
+  studentExamsRouter,
 );
-  app.use("/api/v1/student-exams", studentExamsRouter);
+
 app.use(
   "/api/v1/assessments",
   assessmentRoutes,
 );
 
-app.use(
-  "/api/v1/results",
-  resultRoutes,
-);
+app.use("/api/v1/results", resultRoutes);
 
 app.use(
   "/api/v1/grading-configurations",
@@ -269,32 +306,34 @@ app.use(
 );
 
 // ─────────────────────────────────────────────
-// Attendance
+// ATTENDANCE
 // ─────────────────────────────────────────────
+
 app.use(
   "/api/v1/attendance",
   attendanceRoutes,
 );
 
 // ─────────────────────────────────────────────
-// AI
+// SCHOOL DASHBOARD
 // ─────────────────────────────────────────────
 
-
-// ─────────────────────────────────────────────
-// School Dashboard
-// ─────────────────────────────────────────────
 app.use(
   "/api/v1/dashboard",
   dashboardRoutes,
 );
 
 // ─────────────────────────────────────────────
-// Users / Profile
+// USERS AND PROFILE
 // ─────────────────────────────────────────────
+
 app.use(
   "/api/v1/users",
   profileRoutes,
 );
+
+// ─────────────────────────────────────────────
+// EXPORT APPLICATION
+// ─────────────────────────────────────────────
 
 export default app;
