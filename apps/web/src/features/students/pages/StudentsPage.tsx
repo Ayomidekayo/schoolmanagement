@@ -7,7 +7,7 @@ import {
   Search,
   Users,
 } from "lucide-react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 
 import { useStudents } from "../hooks/student.hooks";
 import type { Student, StudentListQuery } from "../api/students.api";
@@ -41,7 +41,10 @@ export default function StudentsPage() {
   // This parameter exists only on /classes/sections/:sectionId/students.
   // The global /students directory remains unfiltered.
   const { sectionId } = useParams<{ sectionId?: string }>();
+  const [searchParams] = useSearchParams();
+  const classId = searchParams.get("classId") || undefined;
   const location = useLocation();
+  const canLoadStudents = !sectionId || Boolean(classId);
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<StudentListQuery["status"]>();
@@ -51,11 +54,12 @@ export default function StudentsPage() {
     () => ({
       search: search.trim() || undefined,
       status,
+      classId: sectionId ? classId : undefined,
       sectionId: sectionId || undefined,
       page,
       limit: PAGE_SIZE,
     }),
-    [search, status, sectionId, page],
+    [search, status, sectionId, classId, page],
   );
 
   const {
@@ -65,7 +69,7 @@ export default function StudentsPage() {
     isError,
     error,
     refetch,
-  } = useStudents(query);
+  } = useStudents(query, { enabled: canLoadStudents });
 
   const students = data?.items ?? [];
   const pagination = data?.pagination;
@@ -128,6 +132,16 @@ export default function StudentsPage() {
           Add Student
         </Link>
       </header>
+
+      {sectionId && !classId && (
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-300">
+          <p className="font-semibold">Section context is incomplete</p>
+          <p className="mt-1">
+            This page needs the parent class ID to load the section roster.
+            Return to the section overview and open Students from there.
+          </p>
+        </section>
+      )}
 
       <section className="grid grid-cols-2 gap-3 sm:gap-4">
         <SummaryCard

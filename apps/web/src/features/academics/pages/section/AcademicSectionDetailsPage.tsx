@@ -39,11 +39,21 @@ export function AcademicSectionDetailsPage() {
     isError,
     refetch,
   } = useAcademicSectionById(sectionId);
-  const sectionStudentsQuery = useStudents({
-    sectionId,
-    page: 1,
-    limit: 10,
-  });
+  // A section roster must always be scoped by both its parent class and
+  // its own section ID. Wait until the section record has loaded so we never
+  // send sectionId without the required classId.
+  const sectionClassId = section?.class?.id;
+  const sectionStudentsQuery = useStudents(
+    {
+      classId: sectionClassId,
+      sectionId: section?.id ?? sectionId,
+      page: 1,
+      limit: 10,
+    },
+    {
+      enabled: Boolean(sectionId && sectionClassId && section?.id === sectionId),
+    },
+  );
 
 
   // ============================================================
@@ -396,7 +406,7 @@ export function AcademicSectionDetailsPage() {
             <span className="rounded-full bg-[var(--color-primary-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)]">
               {sectionStudentsQuery.data?.pagination.total ?? students} students
             </span>
-            <button type="button" onClick={() => navigate(`/classes/sections/${section.id}/students`)} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--color-border)] px-3.5 text-sm font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-primary-soft)]">
+            <button type="button" onClick={() => navigate(`/classes/sections/${section.id}/students?classId=${encodeURIComponent(section.class.id)}`)} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--color-border)] px-3.5 text-sm font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-primary-soft)]">
               View all
             </button>
           </div>
@@ -460,7 +470,7 @@ export function AcademicSectionDetailsPage() {
             title="Students"
             description="View and manage students currently enrolled in this section."
             onClick={() =>
-              navigate(`/classes/sections/${section.id}/students`)
+              navigate(`/classes/sections/${section.id}/students?classId=${encodeURIComponent(section.class.id)}`)
             }
           />
 
@@ -499,25 +509,6 @@ export function AcademicSectionDetailsPage() {
             }
           />
 
-<OperationCard
-  icon={BookOpen}
-  title="Examinations"
-  description="Create and manage examinations for this class and section."
-  onClick={() =>
-    navigate(
-      `/academic/examinations?classId=${encodeURIComponent(
-        section.class.id
-      )}&sectionId=${encodeURIComponent(
-        section.id
-      )}`,
-      {
-        state: {
-          returnTo: `/classes/sections/${section.id}`,
-        },
-      }
-    )
-  }
-/>
           <OperationCard
             icon={BookOpen}
             title="Results"

@@ -35,10 +35,22 @@ export const studentKeys = {
     [...studentKeys.details(), studentId] as const,
 };
 
-export function useStudents(query: StudentListQuery = {}) {
+export interface UseStudentsOptions {
+  /**
+   * Allows context-dependent rosters to wait until their parent class/section
+   * has been resolved. Existing directory calls remain enabled by default.
+   */
+  enabled?: boolean;
+}
+
+export function useStudents(
+  query: StudentListQuery = {},
+  options: UseStudentsOptions = {},
+) {
   return useQuery({
     queryKey: studentKeys.list(query),
     queryFn: () => getStudents(query),
+    enabled: options.enabled ?? true,
   });
 }
 
@@ -60,25 +72,19 @@ export function useCreateStudent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: CreateStudentInput) =>
-      createStudent(input),
+    mutationFn: (input: CreateStudentInput) => createStudent(input),
 
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.lists(),
-      });
-
+      queryClient.invalidateQueries({ queryKey: studentKeys.lists() });
       toast.success("Student created successfully.");
     },
 
     onError: (error) => {
       console.error("Create student error:", error);
-
       toast.error("Failed to create student.", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
       });
     },
   });
@@ -97,27 +103,17 @@ export function useUpdateStudent() {
     }) => updateStudent(studentId, input),
 
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.lists(),
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.detail(
-          variables.studentId,
-        ),
-      });
-
+      queryClient.invalidateQueries({ queryKey: studentKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: studentKeys.detail(variables.studentId) });
       toast.success("Student updated successfully.");
     },
 
     onError: (error) => {
       console.error("Update student error:", error);
-
       toast.error("Failed to update student.", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
       });
     },
   });
@@ -127,29 +123,20 @@ export function useDeactivateStudent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (studentId: string) =>
-      deactivateStudent(studentId),
+    mutationFn: (studentId: string) => deactivateStudent(studentId),
 
     onSuccess: (_, studentId) => {
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.lists(),
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.detail(studentId),
-      });
-
+      queryClient.invalidateQueries({ queryKey: studentKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: studentKeys.detail(studentId) });
       toast.success("Student deactivated successfully.");
     },
 
     onError: (error) => {
       console.error("Deactivate student error:", error);
-
       toast.error("Failed to deactivate student.", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
       });
     },
   });
@@ -159,50 +146,32 @@ export function useActivateStudent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (studentId: string) =>
-      activateStudent(studentId),
+    mutationFn: (studentId: string) => activateStudent(studentId),
 
     onSuccess: (_, studentId) => {
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.lists(),
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.detail(studentId),
-      });
-
+      queryClient.invalidateQueries({ queryKey: studentKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: studentKeys.detail(studentId) });
       toast.success("Student activated successfully.");
     },
 
     onError: (error) => {
       console.error("Activate student error:", error);
-
       toast.error("Failed to activate student.", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
       });
     },
   });
 }
 
-
-
-export function useUpdateStudentProfilePhoto(
-  studentId: string,
-) {
+export function useUpdateStudentProfilePhoto(studentId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async (file: File) => {
-      const signature =
-        await getStudentProfilePhotoSignature(studentId);
-
-      const uploaded = await uploadImageToCloudinary(
-        file,
-        signature,
-      );
+      const signature = await getStudentProfilePhotoSignature(studentId);
+      const uploaded = await uploadImageToCloudinary(file, signature);
 
       return updateStudentProfilePhoto(studentId, {
         profilePhotoUrl: uploaded.secure_url,
@@ -211,67 +180,40 @@ export function useUpdateStudentProfilePhoto(
     },
 
     onSuccess: (student) => {
-      queryClient.setQueryData(
-        studentKeys.detail(studentId),
-        student,
-      );
-
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.all,
-      });
-
+      queryClient.setQueryData(studentKeys.detail(studentId), student);
+      queryClient.invalidateQueries({ queryKey: studentKeys.all });
       toast.success("Profile photo updated successfully.");
     },
 
     onError: (error) => {
-      console.error(
-        "Update student profile photo error:",
-        error,
-      );
-
+      console.error("Update student profile photo error:", error);
       toast.error("Failed to update profile photo.", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
       });
     },
   });
 }
 
-export function useRemoveStudentProfilePhoto(
-  studentId: string,
-) {
+export function useRemoveStudentProfilePhoto(studentId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: () =>
-      removeStudentProfilePhoto(studentId),
+    mutationFn: () => removeStudentProfilePhoto(studentId),
 
     onSuccess: (student) => {
-      queryClient.setQueryData(
-        studentKeys.detail(studentId),
-        student,
-      );
-
-      queryClient.invalidateQueries({
-        queryKey: studentKeys.all,
-      });
-
+      queryClient.setQueryData(studentKeys.detail(studentId), student);
+      queryClient.invalidateQueries({ queryKey: studentKeys.all });
       toast.success("Profile photo removed successfully.");
     },
 
     onError: (error) => {
-      console.error(
-        "Remove student profile photo error:",
-        error,
-      );
-
+      console.error("Remove student profile photo error:", error);
       toast.error("Failed to remove profile photo.", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
       });
     },
   });
