@@ -33,3 +33,18 @@ export async function updateSchoolConfiguration(
     input,
   );
 }
+
+
+
+
+
+export async function skipSchoolOnboarding(
+  schoolId: string,
+) {
+  // Ensure the school's configuration exists.
+  await getSchoolConfiguration(schoolId);
+
+  return configurationRepository.markOnboardingSkipped(
+    schoolId,
+  );
+}

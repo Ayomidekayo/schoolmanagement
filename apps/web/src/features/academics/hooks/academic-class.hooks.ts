@@ -41,18 +41,36 @@ export const academicClassKeys = {
 /* Queries                                                                    */
 /* -------------------------------------------------------------------------- */
 
+// export function useAcademicClasses(
+//   query: AcademicClassListQuery = {},
+// ) {
+//   return useQuery({
+//     queryKey: academicClassKeys.list(query),
+
+//     queryFn: async () => {
+//       const response =
+//         await getAcademicClasses(query);
+
+//       return response.data;
+//     },
+
+//     placeholderData: (previousData) =>
+//       previousData,
+//   });
+// }
 export function useAcademicClasses(
   query: AcademicClassListQuery = {},
+  enabled = true,
 ) {
   return useQuery({
     queryKey: academicClassKeys.list(query),
 
     queryFn: async () => {
-      const response =
-        await getAcademicClasses(query);
-
+      const response = await getAcademicClasses(query);
       return response.data;
     },
+
+    enabled,
 
     placeholderData: (previousData) =>
       previousData,

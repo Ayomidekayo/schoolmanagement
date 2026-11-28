@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 
 import {
   getSchoolConfiguration,
@@ -85,5 +85,44 @@ export async function updateSchoolConfigurationController(
           ? error.message
           : "Unable to update school configuration",
     });
+  }
+}
+
+
+
+import * as configurationService from "../configuration/school-configuration.service.js";
+
+export async function skipSchoolOnboardingController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    if (!req.auth) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication required.",
+      });
+    }
+
+    if (!req.auth.roles?.includes("SCHOOL_OWNER")) {
+      return res.status(403).json({
+        success: false,
+        message: "Only the school owner can skip initial onboarding.",
+      });
+    }
+
+    const data =
+      await configurationService.skipSchoolOnboarding(
+        req.auth.schoolId,
+      );
+
+    return res.status(200).json({
+      success: true,
+      message: "School onboarding skipped successfully.",
+      data,
+    });
+  } catch (error) {
+    next(error);
   }
 }

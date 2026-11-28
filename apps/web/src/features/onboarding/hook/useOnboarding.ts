@@ -1,12 +1,14 @@
 import {
   useMutation,
   useQuery,
+  useQueryClient,
 } from "@tanstack/react-query";
 
 import {
   completeSchoolOnboarding,
   getAcademicTemplateByCode,
   getAcademicTemplates,
+  skipSchoolOnboarding,
 } from "../api/onboarding.api";
 
 import type {
@@ -85,3 +87,19 @@ export function useCompleteSchoolOnboarding() {
     ) => completeSchoolOnboarding(input),
   });
 }
+
+
+export function useSkipSchoolOnboarding() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: skipSchoolOnboarding,
+
+    onSuccess: async () => {
+      // Refresh cached school configuration and onboarding status.
+      await queryClient.invalidateQueries();
+    },
+  });
+}
+
+

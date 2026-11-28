@@ -5,6 +5,7 @@ import { validateBody } from '../../../middleware/validate.js'
 import { updateSchoolConfigurationSchema } from './school-configuration.schema.js'
 import {
   getSchoolConfigurationController,
+  skipSchoolOnboardingController,
   updateSchoolConfigurationController,
 } from './sschool-configuration.controller.js'
 
@@ -14,7 +15,9 @@ import { requirePermission } from '../../../middleware/requirePermission.js'
 const router = Router()
 
 router.use(authenticate)
-
+router.post(
+  "/skip",skipSchoolOnboardingController,
+);
 router.get(
   '/',
   requirePermission('SCHOOL.SETTINGS.VIEW'),

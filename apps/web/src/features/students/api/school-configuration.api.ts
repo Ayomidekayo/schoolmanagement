@@ -39,9 +39,10 @@ export interface SchoolConfiguration {
   programLabel: string;
 
   sectionEnabled: boolean;
+onboardingCompleted: boolean;
 
-  onboardingCompleted: boolean;
 
+onboardingSkippedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }

@@ -82,3 +82,18 @@ export async function completeSchoolOnboarding(
 
   return response.data;
 }
+
+
+
+
+export async function skipSchoolOnboarding() {
+  const response = await api<ApiResponse<unknown>>(
+    "/schools/onboarding/skip",
+    {
+      method: "POST",
+      auth: true,
+    },
+  );
+
+  return response.data;
+}

@@ -88,6 +88,8 @@ export interface CompleteSchoolOnboardingInput {
   sessionStartDate?: string;
   sessionEndDate?: string;
   currentTermCode: string;
+  onboardingCompleted: boolean;
+onboardingSkippedAt: string | null;
 
   /** Whether the school wants to use departments/programmes. */
   programEnabled?: boolean;

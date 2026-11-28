@@ -228,8 +228,22 @@ export default function AcademicOverviewPage() {
     page: 1,
     limit: 100,
   })
-  const classesQuery = useAcademicClasses()
+
+  // Session and term are resolved before requesting classes. The classes API
+  // currently requires a current academic context to calculate enrollment counts.
   const sessionsQuery = useAcademicSessions()
+  const sessions = sessionsQuery.data ?? []
+  const currentSession = sessions.find((session) => session.isCurrent) ?? null
+
+  const termsQuery = useAcademicTerms(currentSession?.id)
+  const terms = termsQuery.data ?? []
+  const currentTerm = terms.find((term) => term.isCurrent) ?? null
+
+  const canLoadAcademicClasses =
+    configuration?.onboardingCompleted === true &&
+    Boolean(currentSession && currentTerm)
+
+  const classesQuery = useAcademicClasses({}, canLoadAcademicClasses)
   const programsQuery = useSchoolPrograms({
     isActive: true,
     page: 1,
@@ -237,17 +251,11 @@ export default function AcademicOverviewPage() {
   })
 
   const levels = levelsQuery.data?.items ?? []
-const classes = readList<AcademicClass>(
-  classesQuery.data,
-  ["classes", "items"],
-).filter((item) => item.isActive);
-  const sessions = sessionsQuery.data ?? []
+  const classes = readList<AcademicClass>(
+    classesQuery.data,
+    ["classes", "items"],
+  ).filter((item) => item.isActive)
   const programs = programsQuery.data?.programs ?? []
-  const currentSession = sessions.find((session) => session.isCurrent) ?? null
-
-  const termsQuery = useAcademicTerms(currentSession?.id)
-  const terms = termsQuery.data ?? []
-  const currentTerm = terms.find((term) => term.isCurrent) ?? null
 
   const classIds = useMemo(
     () => classes.map((item) => item.id).sort(),
@@ -256,7 +264,7 @@ const classes = readList<AcademicClass>(
 
   const sectionsQuery = useQuery({
     queryKey: ['academic-overview', 'sections', classIds],
-    enabled: classIds.length > 0,
+    enabled: canLoadAcademicClasses && classIds.length > 0,
     staleTime: 60_000,
     queryFn: async (): Promise<SchoolSection[]> => {
       const collections = await Promise.all(
@@ -317,15 +325,17 @@ const classes = readList<AcademicClass>(
   const isLoading =
     configurationQuery.isLoading ||
     levelsQuery.isLoading ||
-    classesQuery.isLoading ||
     sessionsQuery.isLoading ||
+    Boolean(currentSession && termsQuery.isLoading) ||
+    (canLoadAcademicClasses && classesQuery.isLoading) ||
     programsQuery.isLoading
 
   const hasCoreError =
     configurationQuery.isError ||
     levelsQuery.isError ||
-    classesQuery.isError ||
     sessionsQuery.isError ||
+    (Boolean(currentSession) && termsQuery.isError) ||
+    (canLoadAcademicClasses && classesQuery.isError) ||
     programsQuery.isError
 
   if (isLoading) return <PageLoading />
@@ -354,6 +364,48 @@ const classes = readList<AcademicClass>(
               </button>
             </div>
           </div>
+        </div>
+      </main>
+    )
+  }
+
+  const needsAcademicSetup =
+    configuration?.onboardingCompleted !== true ||
+    !currentSession ||
+    !currentTerm
+
+  if (needsAcademicSetup) {
+    const setupDescription =
+      configuration?.onboardingCompleted !== true
+        ? "Your school has not completed its initial academic configuration. Complete the guided setup to activate the academic workspace."
+        : !currentSession
+          ? "Your school does not have a current academic session. Create or activate a session to continue."
+          : "Your current academic session has no current term. Select a current term to continue."
+
+    return (
+      <main className="mx-auto flex min-h-[60vh] w-full max-w-4xl items-center justify-center px-4 py-10">
+        <div className="w-full max-w-xl rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 text-center shadow-sm sm:p-10">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+            <CalendarRange size={26} />
+          </div>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-primary)]">
+            SchoolOS Academic Administration
+          </p>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--color-text)]">
+            Academic configuration required
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[var(--color-text-muted)]">
+            {setupDescription}
+          </p>
+          <Link
+            to="/onboarding"
+            className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-[var(--color-primary-foreground)] shadow-sm transition hover:opacity-90"
+          >
+            Continue school setup <ArrowRight size={16} />
+          </Link>
+          <p className="mt-4 text-xs text-[var(--color-text-muted)]">
+            You can return to your dashboard while setup is pending.
+          </p>
         </div>
       </main>
     )

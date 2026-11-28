@@ -46,3 +46,20 @@ export async function update(
     },
   });
 }
+
+
+export async function markOnboardingSkipped(
+  schoolId: string,
+) {
+  await prisma.schoolConfiguration.updateMany({
+    where: {
+      schoolId,
+      onboardingCompleted: false,
+    },
+    data: {
+      onboardingSkippedAt: new Date(),
+    },
+  });
+
+  return findBySchoolId(schoolId);
+}
