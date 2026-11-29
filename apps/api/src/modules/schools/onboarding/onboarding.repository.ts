@@ -360,125 +360,178 @@ export async function completeOnboarding(
           isCurrent: true,
           isActive: true,
         },
+        select: { id: true },
       });
 
-      const createdTerms: Array<{ id: string; templateTermCode: string }> = [];
-      for (const templateTerm of template.terms) {
-        const term = await tx.term.create({
-          data: {
-            academicSessionId: session.id,
-            name: templateTerm.name,
-            sequence: templateTerm.sequence,
-            startDate: null,
-            endDate: null,
-            isCurrent: templateTerm.id === currentTemplateTerm.id,
-            isActive: true,
-          },
-        });
-        createdTerms.push({ id: term.id, templateTermCode: templateTerm.code });
-      }
+      // Bulk-create terms. createManyAndReturn is supported by PostgreSQL;
+      // map them back by sequence because returned row order is not guaranteed.
+      const createdTermRows = await tx.term.createManyAndReturn({
+        data: template.terms.map((templateTerm) => ({
+          academicSessionId: session.id,
+          name: templateTerm.name,
+          sequence: templateTerm.sequence,
+          startDate: null,
+          endDate: null,
+          isCurrent: templateTerm.code === currentTemplateTerm.code,
+          isActive: true,
+        })),
+        select: { id: true, sequence: true },
+      });
 
-      const createdClassIdsByTemplateCode = new Map<string, string>();
-      let levelsCreated = 0;
-      let classesCreated = 0;
-      let sectionsCreated = 0;
-
-      for (const templateLevel of template.levels) {
-        const level = await tx.level.create({
-          data: {
-            schoolId,
-            name: templateLevel.name,
-            code: templateLevel.code,
-            sequence: templateLevel.sequence,
-            isActive: true,
-          },
-        });
-        levelsCreated += 1;
-
-        for (const templateClass of templateLevel.classes) {
-          const academicClass = await tx.academicClass.create({
-            data: {
-              schoolId,
-              levelId: level.id,
-              name: templateClass.name,
-              code: templateClass.code,
-              sequence: templateClass.sequence,
-              isActive: true,
-            },
-          });
-          classesCreated += 1;
-          createdClassIdsByTemplateCode.set(
-            normalizeCode(templateClass.code),
-            academicClass.id,
-          );
-
-          if (templateClass.sections.length) {
-            await tx.section.createMany({
-              data: templateClass.sections.map((section) => ({
-                classId: academicClass.id,
-                name: section.name,
-                code: section.code,
-                sequence: section.sequence,
-                isActive: true,
-              })),
-            });
-            sectionsCreated += templateClass.sections.length;
-          }
+      const templateTermBySequence = new Map(
+        template.terms.map((term) => [term.sequence, term]),
+      );
+      const createdTerms = createdTermRows.map((term) => {
+        const templateTerm = templateTermBySequence.get(term.sequence);
+        if (!templateTerm) {
+          throw new Error(`Unable to resolve created term sequence "${term.sequence}"`);
         }
+        return { id: term.id, templateTermCode: templateTerm.code };
+      });
+
+      // Create all levels in one statement, then classes in one statement.
+      const createdLevelRows = template.levels.length
+        ? await tx.level.createManyAndReturn({
+            data: template.levels.map((templateLevel) => ({
+              schoolId,
+              name: templateLevel.name,
+              code: templateLevel.code,
+              sequence: templateLevel.sequence,
+              isActive: true,
+            })),
+            select: { id: true, code: true },
+          })
+        : [];
+
+      const createdLevelIdsByCode = new Map(
+        createdLevelRows.map((level) => [normalizeCode(level.code), level.id]),
+      );
+
+      const classCreateData = template.levels.flatMap((templateLevel) => {
+        const levelId = createdLevelIdsByCode.get(normalizeCode(templateLevel.code));
+        if (!levelId) {
+          throw new Error(`Unable to resolve created level "${templateLevel.code}"`);
+        }
+
+        return templateLevel.classes.map((templateClass) => ({
+          schoolId,
+          levelId,
+          name: templateClass.name,
+          code: templateClass.code,
+          sequence: templateClass.sequence,
+          isActive: true,
+        }));
+      });
+
+      const createdClassRows = classCreateData.length
+        ? await tx.academicClass.createManyAndReturn({
+            data: classCreateData,
+            select: { id: true, code: true },
+          })
+        : [];
+
+      const createdClassIdsByTemplateCode = new Map(
+        createdClassRows.map((academicClass) => [
+          normalizeCode(academicClass.code),
+          academicClass.id,
+        ]),
+      );
+
+      // Flatten every class's sections into one bulk insert.
+      const sectionCreateData = template.levels.flatMap((templateLevel) =>
+        templateLevel.classes.flatMap((templateClass) => {
+          const classId = createdClassIdsByTemplateCode.get(
+            normalizeCode(templateClass.code),
+          );
+          if (!classId) {
+            throw new Error(`Unable to resolve school class "${templateClass.code}"`);
+          }
+
+          return templateClass.sections.map((section) => ({
+            classId,
+            name: section.name,
+            code: section.code,
+            sequence: section.sequence,
+            isActive: true,
+          }));
+        }),
+      );
+
+      if (sectionCreateData.length) {
+        await tx.section.createMany({ data: sectionCreateData });
       }
 
-      let programClassMappingsCreated = 0;
-      const createdProgramIdsByCode = new Map<string, string>();
+      // Create programmes in bulk and then create all programme/class links in bulk.
+      const programCreateData = programsToCreate.map((programInput) => ({
+        schoolId,
+        name: programInput.name.trim(),
+        code: normalizeCode(programInput.code),
+        description: programInput.description?.trim() || null,
+        isActive: true,
+      }));
 
-      for (const programInput of programsToCreate) {
-        const normalizedProgramCode = normalizeCode(programInput.code);
-        const program = await tx.program.create({
-          data: {
-            schoolId,
-            name: programInput.name.trim(),
-            code: normalizedProgramCode,
-            description: programInput.description?.trim() || null,
-            isActive: true,
-          },
-        });
+      const createdProgramRows = programCreateData.length
+        ? await tx.program.createManyAndReturn({
+            data: programCreateData,
+            select: { id: true, code: true },
+          })
+        : [];
 
-        createdProgramIdsByCode.set(normalizedProgramCode, program.id);
+      const createdProgramIdsByCode = new Map(
+        createdProgramRows.map((program) => [normalizeCode(program.code), program.id]),
+      );
 
-        const mappings = programInput.classCodes.map((rawCode) => {
+      const programClassCreateData = programsToCreate.flatMap((programInput) => {
+        const programCode = normalizeCode(programInput.code);
+        const programId = createdProgramIdsByCode.get(programCode);
+        if (!programId) {
+          throw new Error(`Unable to resolve created department "${programCode}"`);
+        }
+
+        return programInput.classCodes.map((rawCode) => {
           const classCode = normalizeCode(rawCode);
           const classId = createdClassIdsByTemplateCode.get(classCode);
           if (!classId) {
             throw new Error(`Unable to resolve school class "${classCode}"`);
           }
-          return { schoolId, programId: program.id, classId, isActive: true };
+          return { schoolId, programId, classId, isActive: true };
         });
+      });
 
-        if (mappings.length) {
-          await tx.programClass.createMany({ data: mappings });
-          programClassMappingsCreated += mappings.length;
-        }
+      if (programClassCreateData.length) {
+        await tx.programClass.createMany({ data: programClassCreateData });
       }
 
-      // Create the school's own Subject catalogue, then allocate each subject
-      // to its classes/programmes. These rows are not shared with other schools.
-      let subjectsCreated = 0;
-      let classSubjectMappingsCreated = 0;
+      // Create the school's own subject catalogue in one statement.
+      const subjectCreateData = subjectsToCreate.map((subjectInput) => ({
+        schoolId,
+        name: subjectInput.name.trim(),
+        code: normalizeCode(subjectInput.code),
+        description: subjectInput.description?.trim() || null,
+        isCompulsory: subjectInput.isCompulsory,
+        isActive: true,
+      }));
 
-      for (const subjectInput of subjectsToCreate) {
-        const subject = await tx.subject.create({
-          data: {
-            schoolId,
-            name: subjectInput.name.trim(),
-            code: normalizeCode(subjectInput.code),
-            description: subjectInput.description?.trim() || null,
-            isCompulsory: subjectInput.isCompulsory,
-            isActive: true,
-          },
-          select: { id: true },
-        });
-        subjectsCreated += 1;
+      const createdSubjectRows = subjectCreateData.length
+        ? await tx.subject.createManyAndReturn({
+            data: subjectCreateData,
+            select: { id: true, code: true },
+          })
+        : [];
 
-        const mappings = subjectInput.classMappings.map((mapping) => {
+      const createdSubjectIdsByCode = new Map(
+        createdSubjectRows.map((subject) => [normalizeCode(subject.code), subject.id]),
+      );
+
+      // Resolve and bulk-create every class/subject/programme allocation.
+      const classSubjectCreateData = subjectsToCreate.flatMap((subjectInput) => {
+        const subjectCode = normalizeCode(subjectInput.code);
+        const subjectId = createdSubjectIdsByCode.get(subjectCode);
+        if (!subjectId) {
+          throw new Error(`Unable to resolve created subject "${subjectCode}"`);
+        }
+
+        return subjectInput.classMappings.map((mapping) => {
           const classCode = normalizeCode(mapping.classCode);
           const classId = createdClassIdsByTemplateCode.get(classCode);
           if (!classId) {
@@ -503,17 +556,16 @@ export async function completeOnboarding(
           return {
             schoolId,
             classId,
-            subjectId: subject.id,
+            subjectId,
             programId,
             isCompulsory: mapping.isCompulsory,
             isActive: true,
           };
         });
+      });
 
-        if (mappings.length) {
-          await tx.classSubject.createMany({ data: mappings });
-          classSubjectMappingsCreated += mappings.length;
-        }
+      if (classSubjectCreateData.length) {
+        await tx.classSubject.createMany({ data: classSubjectCreateData });
       }
 
       await tx.schoolConfiguration.upsert({
@@ -545,14 +597,14 @@ export async function completeOnboarding(
         templateId: template.id,
         sessionId: session.id,
         currentTermId: currentTerm?.id ?? null,
-        levelsCreated,
-        classesCreated,
-        sectionsCreated,
+        levelsCreated: createdLevelRows.length,
+        classesCreated: createdClassRows.length,
+        sectionsCreated: sectionCreateData.length,
         termsCreated: createdTerms.length,
-        programsCreated: programsToCreate.length,
-        programClassMappingsCreated,
-        subjectsCreated,
-        classSubjectMappingsCreated,
+        programsCreated: createdProgramRows.length,
+        programClassMappingsCreated: programClassCreateData.length,
+        subjectsCreated: createdSubjectRows.length,
+        classSubjectMappingsCreated: classSubjectCreateData.length,
         programEnabled: programsEnabled,
         programLabel,
         schoolType: input.schoolType,
@@ -561,7 +613,7 @@ export async function completeOnboarding(
     },
     {
       maxWait: 10_000,
-      timeout: 30_000,
+      timeout: 60_000,
     },
   );
 }
