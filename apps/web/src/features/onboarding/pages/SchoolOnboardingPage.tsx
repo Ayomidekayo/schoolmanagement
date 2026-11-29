@@ -1887,24 +1887,6 @@ function DepartmentSetupStep({
    SUBJECT AND CLASS ALLOCATION SETUP STEP
 ====================================================== */
 
-interface OnboardingTemplateSubjectMapping {
-  classCode?: string;
-  programCode?: string | null;
-  isCompulsory?: boolean;
-  academicClass?: { code: string };
-  program?: { code: string } | null;
-}
-
-interface OnboardingTemplateSubject {
-  id?: string;
-  name: string;
-  code: string;
-  description?: string | null;
-  isCompulsory?: boolean;
-  sequence?: number;
-  classMappings?: OnboardingTemplateSubjectMapping[];
-}
-
 interface SubjectSetupStepProps {
   template: AcademicTemplate;
   programEnabled: boolean;
