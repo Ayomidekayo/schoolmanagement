@@ -210,6 +210,7 @@ export type AcademicTemplateWhereInput = {
   supportedSchoolTypes?: Prisma.StringNullableListFilter<"AcademicTemplate">
   supportedEducationSystems?: Prisma.EnumEducationSystemNullableListFilter<"AcademicTemplate">
   supportedCurriculumTypes?: Prisma.StringNullableListFilter<"AcademicTemplate">
+  subjects?: Prisma.AcademicTemplateSubjectListRelationFilter
   levels?: Prisma.AcademicTemplateLevelListRelationFilter
   terms?: Prisma.AcademicTemplateTermListRelationFilter
   classes?: Prisma.AcademicTemplateClassListRelationFilter
@@ -228,6 +229,7 @@ export type AcademicTemplateOrderByWithRelationInput = {
   supportedSchoolTypes?: Prisma.SortOrder
   supportedEducationSystems?: Prisma.SortOrder
   supportedCurriculumTypes?: Prisma.SortOrder
+  subjects?: Prisma.AcademicTemplateSubjectOrderByRelationAggregateInput
   levels?: Prisma.AcademicTemplateLevelOrderByRelationAggregateInput
   terms?: Prisma.AcademicTemplateTermOrderByRelationAggregateInput
   classes?: Prisma.AcademicTemplateClassOrderByRelationAggregateInput
@@ -249,6 +251,7 @@ export type AcademicTemplateWhereUniqueInput = Prisma.AtLeast<{
   supportedSchoolTypes?: Prisma.StringNullableListFilter<"AcademicTemplate">
   supportedEducationSystems?: Prisma.EnumEducationSystemNullableListFilter<"AcademicTemplate">
   supportedCurriculumTypes?: Prisma.StringNullableListFilter<"AcademicTemplate">
+  subjects?: Prisma.AcademicTemplateSubjectListRelationFilter
   levels?: Prisma.AcademicTemplateLevelListRelationFilter
   terms?: Prisma.AcademicTemplateTermListRelationFilter
   classes?: Prisma.AcademicTemplateClassListRelationFilter
@@ -299,6 +302,7 @@ export type AcademicTemplateCreateInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassCreateNestedManyWithoutTemplateInput
@@ -317,6 +321,7 @@ export type AcademicTemplateUncheckedCreateInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelUncheckedCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermUncheckedCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassUncheckedCreateNestedManyWithoutTemplateInput
@@ -335,6 +340,7 @@ export type AcademicTemplateUpdateInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUpdateManyWithoutTemplateNestedInput
@@ -353,6 +359,7 @@ export type AcademicTemplateUncheckedUpdateInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUncheckedUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUncheckedUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUncheckedUpdateManyWithoutTemplateNestedInput
@@ -557,6 +564,20 @@ export type AcademicTemplateUpdateOneWithoutSchoolConfigurationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicTemplateUpdateToOneWithWhereWithoutSchoolConfigurationsInput, Prisma.AcademicTemplateUpdateWithoutSchoolConfigurationsInput>, Prisma.AcademicTemplateUncheckedUpdateWithoutSchoolConfigurationsInput>
 }
 
+export type AcademicTemplateCreateNestedOneWithoutSubjectsInput = {
+  create?: Prisma.XOR<Prisma.AcademicTemplateCreateWithoutSubjectsInput, Prisma.AcademicTemplateUncheckedCreateWithoutSubjectsInput>
+  connectOrCreate?: Prisma.AcademicTemplateCreateOrConnectWithoutSubjectsInput
+  connect?: Prisma.AcademicTemplateWhereUniqueInput
+}
+
+export type AcademicTemplateUpdateOneRequiredWithoutSubjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicTemplateCreateWithoutSubjectsInput, Prisma.AcademicTemplateUncheckedCreateWithoutSubjectsInput>
+  connectOrCreate?: Prisma.AcademicTemplateCreateOrConnectWithoutSubjectsInput
+  upsert?: Prisma.AcademicTemplateUpsertWithoutSubjectsInput
+  connect?: Prisma.AcademicTemplateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicTemplateUpdateToOneWithWhereWithoutSubjectsInput, Prisma.AcademicTemplateUpdateWithoutSubjectsInput>, Prisma.AcademicTemplateUncheckedUpdateWithoutSubjectsInput>
+}
+
 export type AcademicTemplateCreateWithoutLevelsInput = {
   id?: string
   name: string
@@ -568,6 +589,7 @@ export type AcademicTemplateCreateWithoutLevelsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassCreateNestedManyWithoutTemplateInput
   programs?: Prisma.AcademicTemplateProgramCreateNestedManyWithoutTemplateInput
@@ -585,6 +607,7 @@ export type AcademicTemplateUncheckedCreateWithoutLevelsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermUncheckedCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassUncheckedCreateNestedManyWithoutTemplateInput
   programs?: Prisma.AcademicTemplateProgramUncheckedCreateNestedManyWithoutTemplateInput
@@ -618,6 +641,7 @@ export type AcademicTemplateUpdateWithoutLevelsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUpdateManyWithoutTemplateNestedInput
@@ -635,6 +659,7 @@ export type AcademicTemplateUncheckedUpdateWithoutLevelsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUncheckedUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUncheckedUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUncheckedUpdateManyWithoutTemplateNestedInput
@@ -652,6 +677,7 @@ export type AcademicTemplateCreateWithoutProgramsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassCreateNestedManyWithoutTemplateInput
@@ -669,6 +695,7 @@ export type AcademicTemplateUncheckedCreateWithoutProgramsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelUncheckedCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermUncheckedCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassUncheckedCreateNestedManyWithoutTemplateInput
@@ -702,6 +729,7 @@ export type AcademicTemplateUpdateWithoutProgramsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUpdateManyWithoutTemplateNestedInput
@@ -719,6 +747,7 @@ export type AcademicTemplateUncheckedUpdateWithoutProgramsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUncheckedUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUncheckedUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUncheckedUpdateManyWithoutTemplateNestedInput
@@ -736,6 +765,7 @@ export type AcademicTemplateCreateWithoutTermsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassCreateNestedManyWithoutTemplateInput
   programs?: Prisma.AcademicTemplateProgramCreateNestedManyWithoutTemplateInput
@@ -753,6 +783,7 @@ export type AcademicTemplateUncheckedCreateWithoutTermsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelUncheckedCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassUncheckedCreateNestedManyWithoutTemplateInput
   programs?: Prisma.AcademicTemplateProgramUncheckedCreateNestedManyWithoutTemplateInput
@@ -786,6 +817,7 @@ export type AcademicTemplateUpdateWithoutTermsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUpdateManyWithoutTemplateNestedInput
@@ -803,6 +835,7 @@ export type AcademicTemplateUncheckedUpdateWithoutTermsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUncheckedUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUncheckedUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUncheckedUpdateManyWithoutTemplateNestedInput
@@ -820,6 +853,7 @@ export type AcademicTemplateCreateWithoutClassesInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermCreateNestedManyWithoutTemplateInput
   programs?: Prisma.AcademicTemplateProgramCreateNestedManyWithoutTemplateInput
@@ -837,6 +871,7 @@ export type AcademicTemplateUncheckedCreateWithoutClassesInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelUncheckedCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermUncheckedCreateNestedManyWithoutTemplateInput
   programs?: Prisma.AcademicTemplateProgramUncheckedCreateNestedManyWithoutTemplateInput
@@ -870,6 +905,7 @@ export type AcademicTemplateUpdateWithoutClassesInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUpdateManyWithoutTemplateNestedInput
@@ -887,6 +923,7 @@ export type AcademicTemplateUncheckedUpdateWithoutClassesInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUncheckedUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUncheckedUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUncheckedUpdateManyWithoutTemplateNestedInput
@@ -904,6 +941,7 @@ export type AcademicTemplateCreateWithoutSchoolConfigurationsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassCreateNestedManyWithoutTemplateInput
@@ -921,6 +959,7 @@ export type AcademicTemplateUncheckedCreateWithoutSchoolConfigurationsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedCreateNestedManyWithoutTemplateInput
   levels?: Prisma.AcademicTemplateLevelUncheckedCreateNestedManyWithoutTemplateInput
   terms?: Prisma.AcademicTemplateTermUncheckedCreateNestedManyWithoutTemplateInput
   classes?: Prisma.AcademicTemplateClassUncheckedCreateNestedManyWithoutTemplateInput
@@ -954,6 +993,7 @@ export type AcademicTemplateUpdateWithoutSchoolConfigurationsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUpdateManyWithoutTemplateNestedInput
@@ -971,10 +1011,99 @@ export type AcademicTemplateUncheckedUpdateWithoutSchoolConfigurationsInput = {
   supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
   supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
   supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  subjects?: Prisma.AcademicTemplateSubjectUncheckedUpdateManyWithoutTemplateNestedInput
   levels?: Prisma.AcademicTemplateLevelUncheckedUpdateManyWithoutTemplateNestedInput
   terms?: Prisma.AcademicTemplateTermUncheckedUpdateManyWithoutTemplateNestedInput
   classes?: Prisma.AcademicTemplateClassUncheckedUpdateManyWithoutTemplateNestedInput
   programs?: Prisma.AcademicTemplateProgramUncheckedUpdateManyWithoutTemplateNestedInput
+}
+
+export type AcademicTemplateCreateWithoutSubjectsInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
+  supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
+  supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  levels?: Prisma.AcademicTemplateLevelCreateNestedManyWithoutTemplateInput
+  terms?: Prisma.AcademicTemplateTermCreateNestedManyWithoutTemplateInput
+  classes?: Prisma.AcademicTemplateClassCreateNestedManyWithoutTemplateInput
+  programs?: Prisma.AcademicTemplateProgramCreateNestedManyWithoutTemplateInput
+  schoolConfigurations?: Prisma.SchoolConfigurationCreateNestedManyWithoutAcademicTemplateInput
+}
+
+export type AcademicTemplateUncheckedCreateWithoutSubjectsInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportedSchoolTypes?: Prisma.AcademicTemplateCreatesupportedSchoolTypesInput | string[]
+  supportedEducationSystems?: Prisma.AcademicTemplateCreatesupportedEducationSystemsInput | $Enums.EducationSystem[]
+  supportedCurriculumTypes?: Prisma.AcademicTemplateCreatesupportedCurriculumTypesInput | string[]
+  levels?: Prisma.AcademicTemplateLevelUncheckedCreateNestedManyWithoutTemplateInput
+  terms?: Prisma.AcademicTemplateTermUncheckedCreateNestedManyWithoutTemplateInput
+  classes?: Prisma.AcademicTemplateClassUncheckedCreateNestedManyWithoutTemplateInput
+  programs?: Prisma.AcademicTemplateProgramUncheckedCreateNestedManyWithoutTemplateInput
+  schoolConfigurations?: Prisma.SchoolConfigurationUncheckedCreateNestedManyWithoutAcademicTemplateInput
+}
+
+export type AcademicTemplateCreateOrConnectWithoutSubjectsInput = {
+  where: Prisma.AcademicTemplateWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicTemplateCreateWithoutSubjectsInput, Prisma.AcademicTemplateUncheckedCreateWithoutSubjectsInput>
+}
+
+export type AcademicTemplateUpsertWithoutSubjectsInput = {
+  update: Prisma.XOR<Prisma.AcademicTemplateUpdateWithoutSubjectsInput, Prisma.AcademicTemplateUncheckedUpdateWithoutSubjectsInput>
+  create: Prisma.XOR<Prisma.AcademicTemplateCreateWithoutSubjectsInput, Prisma.AcademicTemplateUncheckedCreateWithoutSubjectsInput>
+  where?: Prisma.AcademicTemplateWhereInput
+}
+
+export type AcademicTemplateUpdateToOneWithWhereWithoutSubjectsInput = {
+  where?: Prisma.AcademicTemplateWhereInput
+  data: Prisma.XOR<Prisma.AcademicTemplateUpdateWithoutSubjectsInput, Prisma.AcademicTemplateUncheckedUpdateWithoutSubjectsInput>
+}
+
+export type AcademicTemplateUpdateWithoutSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
+  supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
+  supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  levels?: Prisma.AcademicTemplateLevelUpdateManyWithoutTemplateNestedInput
+  terms?: Prisma.AcademicTemplateTermUpdateManyWithoutTemplateNestedInput
+  classes?: Prisma.AcademicTemplateClassUpdateManyWithoutTemplateNestedInput
+  programs?: Prisma.AcademicTemplateProgramUpdateManyWithoutTemplateNestedInput
+  schoolConfigurations?: Prisma.SchoolConfigurationUpdateManyWithoutAcademicTemplateNestedInput
+}
+
+export type AcademicTemplateUncheckedUpdateWithoutSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportedSchoolTypes?: Prisma.AcademicTemplateUpdatesupportedSchoolTypesInput | string[]
+  supportedEducationSystems?: Prisma.AcademicTemplateUpdatesupportedEducationSystemsInput | $Enums.EducationSystem[]
+  supportedCurriculumTypes?: Prisma.AcademicTemplateUpdatesupportedCurriculumTypesInput | string[]
+  levels?: Prisma.AcademicTemplateLevelUncheckedUpdateManyWithoutTemplateNestedInput
+  terms?: Prisma.AcademicTemplateTermUncheckedUpdateManyWithoutTemplateNestedInput
+  classes?: Prisma.AcademicTemplateClassUncheckedUpdateManyWithoutTemplateNestedInput
+  programs?: Prisma.AcademicTemplateProgramUncheckedUpdateManyWithoutTemplateNestedInput
+  schoolConfigurations?: Prisma.SchoolConfigurationUncheckedUpdateManyWithoutAcademicTemplateNestedInput
 }
 
 
@@ -983,6 +1112,7 @@ export type AcademicTemplateUncheckedUpdateWithoutSchoolConfigurationsInput = {
  */
 
 export type AcademicTemplateCountOutputType = {
+  subjects: number
   levels: number
   terms: number
   classes: number
@@ -991,6 +1121,7 @@ export type AcademicTemplateCountOutputType = {
 }
 
 export type AcademicTemplateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subjects?: boolean | AcademicTemplateCountOutputTypeCountSubjectsArgs
   levels?: boolean | AcademicTemplateCountOutputTypeCountLevelsArgs
   terms?: boolean | AcademicTemplateCountOutputTypeCountTermsArgs
   classes?: boolean | AcademicTemplateCountOutputTypeCountClassesArgs
@@ -1006,6 +1137,13 @@ export type AcademicTemplateCountOutputTypeDefaultArgs<ExtArgs extends runtime.T
    * Select specific fields to fetch from the AcademicTemplateCountOutputType
    */
   select?: Prisma.AcademicTemplateCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AcademicTemplateCountOutputType without action
+ */
+export type AcademicTemplateCountOutputTypeCountSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AcademicTemplateSubjectWhereInput
 }
 
 /**
@@ -1055,6 +1193,7 @@ export type AcademicTemplateSelect<ExtArgs extends runtime.Types.Extensions.Inte
   supportedSchoolTypes?: boolean
   supportedEducationSystems?: boolean
   supportedCurriculumTypes?: boolean
+  subjects?: boolean | Prisma.AcademicTemplate$subjectsArgs<ExtArgs>
   levels?: boolean | Prisma.AcademicTemplate$levelsArgs<ExtArgs>
   terms?: boolean | Prisma.AcademicTemplate$termsArgs<ExtArgs>
   classes?: boolean | Prisma.AcademicTemplate$classesArgs<ExtArgs>
@@ -1104,6 +1243,7 @@ export type AcademicTemplateSelectScalar = {
 
 export type AcademicTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "description" | "isActive" | "createdAt" | "updatedAt" | "supportedSchoolTypes" | "supportedEducationSystems" | "supportedCurriculumTypes", ExtArgs["result"]["academicTemplate"]>
 export type AcademicTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subjects?: boolean | Prisma.AcademicTemplate$subjectsArgs<ExtArgs>
   levels?: boolean | Prisma.AcademicTemplate$levelsArgs<ExtArgs>
   terms?: boolean | Prisma.AcademicTemplate$termsArgs<ExtArgs>
   classes?: boolean | Prisma.AcademicTemplate$classesArgs<ExtArgs>
@@ -1117,6 +1257,7 @@ export type AcademicTemplateIncludeUpdateManyAndReturn<ExtArgs extends runtime.T
 export type $AcademicTemplatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AcademicTemplate"
   objects: {
+    subjects: Prisma.$AcademicTemplateSubjectPayload<ExtArgs>[]
     levels: Prisma.$AcademicTemplateLevelPayload<ExtArgs>[]
     terms: Prisma.$AcademicTemplateTermPayload<ExtArgs>[]
     classes: Prisma.$AcademicTemplateClassPayload<ExtArgs>[]
@@ -1528,6 +1669,7 @@ readonly fields: AcademicTemplateFieldRefs;
  */
 export interface Prisma__AcademicTemplateClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  subjects<T extends Prisma.AcademicTemplate$subjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplate$subjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   levels<T extends Prisma.AcademicTemplate$levelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplate$levelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   terms<T extends Prisma.AcademicTemplate$termsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplate$termsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   classes<T extends Prisma.AcademicTemplate$classesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplate$classesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1962,6 +2104,30 @@ export type AcademicTemplateDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many AcademicTemplates to delete.
    */
   limit?: number
+}
+
+/**
+ * AcademicTemplate.subjects
+ */
+export type AcademicTemplate$subjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AcademicTemplateSubject
+   */
+  select?: Prisma.AcademicTemplateSubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AcademicTemplateSubject
+   */
+  omit?: Prisma.AcademicTemplateSubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AcademicTemplateSubjectInclude<ExtArgs> | null
+  where?: Prisma.AcademicTemplateSubjectWhereInput
+  orderBy?: Prisma.AcademicTemplateSubjectOrderByWithRelationInput | Prisma.AcademicTemplateSubjectOrderByWithRelationInput[]
+  cursor?: Prisma.AcademicTemplateSubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AcademicTemplateSubjectScalarFieldEnum | Prisma.AcademicTemplateSubjectScalarFieldEnum[]
 }
 
 /**

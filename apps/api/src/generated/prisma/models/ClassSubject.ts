@@ -277,7 +277,6 @@ export type ClassSubjectOrderByWithRelationInput = {
 
 export type ClassSubjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  classId_subjectId?: Prisma.ClassSubjectClassIdSubjectIdCompoundUniqueInput
   classId_subjectId_programId?: Prisma.ClassSubjectClassIdSubjectIdProgramIdCompoundUniqueInput
   id_schoolId?: Prisma.ClassSubjectIdSchoolIdCompoundUniqueInput
   AND?: Prisma.ClassSubjectWhereInput | Prisma.ClassSubjectWhereInput[]
@@ -304,7 +303,7 @@ export type ClassSubjectWhereUniqueInput = Prisma.AtLeast<{
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
   staffAssignments?: Prisma.StaffSubjectAssignmentListRelationFilter
   program?: Prisma.XOR<Prisma.ProgramNullableScalarRelationFilter, Prisma.ProgramWhereInput> | null
-}, "id" | "classId_subjectId" | "classId_subjectId_programId" | "id_schoolId">
+}, "id" | "classId_subjectId_programId" | "id_schoolId">
 
 export type ClassSubjectOrderByWithAggregationInput = {
   isDeleted?: Prisma.SortOrder
@@ -472,11 +471,6 @@ export type ClassSubjectOrderByRelationAggregateInput = {
 export type ClassSubjectScalarRelationFilter = {
   is?: Prisma.ClassSubjectWhereInput
   isNot?: Prisma.ClassSubjectWhereInput
-}
-
-export type ClassSubjectClassIdSubjectIdCompoundUniqueInput = {
-  classId: string
-  subjectId: string
 }
 
 export type ClassSubjectClassIdSubjectIdProgramIdCompoundUniqueInput = {

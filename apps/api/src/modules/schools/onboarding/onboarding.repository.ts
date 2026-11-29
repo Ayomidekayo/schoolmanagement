@@ -8,6 +8,74 @@ type ProgramSeed = {
   classCodes: string[];
 };
 
+type SubjectClassMappingSeed = {
+  classCode: string;
+  programCode?: string | null;
+  isCompulsory: boolean;
+};
+
+type SubjectSeed = {
+  name: string;
+  code: string;
+  description?: string | null;
+  isCompulsory: boolean;
+  classMappings: SubjectClassMappingSeed[];
+};
+
+const normalizeCode = (value: string) => value.trim().toUpperCase();
+const normalizeName = (value: string) =>
+  value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+
+/**
+ * Merge duplicate template suggestions into one school-catalogue subject.
+ * The first (lowest-sequence) record supplies the canonical code/name while
+ * allocations from later same-name records are combined.
+ */
+function mergeTemplateSubjectSuggestions<T extends {
+  name: string;
+  code: string;
+  description?: string | null;
+  isCompulsory: boolean;
+  classMappings: Array<{
+    classCode: string;
+    programCode?: string | null;
+    isCompulsory: boolean;
+  }>;
+}>(subjects: T[]): T[] {
+  const merged = new Map<string, T>();
+
+  for (const subject of subjects) {
+    const key = normalizeName(subject.name);
+    const existing = merged.get(key);
+
+    if (!existing) {
+      merged.set(key, {
+        ...subject,
+        classMappings: [...subject.classMappings],
+      });
+      continue;
+    }
+
+    const mappingKeys = new Set(
+      existing.classMappings.map((mapping) =>
+        `${normalizeCode(mapping.classCode)}::${mapping.programCode ? normalizeCode(mapping.programCode) : "__ALL__"}`,
+      ),
+    );
+
+    for (const mapping of subject.classMappings) {
+      const mappingKey =
+        `${normalizeCode(mapping.classCode)}::${mapping.programCode ? normalizeCode(mapping.programCode) : "__ALL__"}`;
+
+      if (!mappingKeys.has(mappingKey)) {
+        existing.classMappings.push(mapping);
+        mappingKeys.add(mappingKey);
+      }
+    }
+  }
+
+  return [...merged.values()];
+}
+
 export async function findSchool(schoolId: string) {
   return prisma.school.findUnique({ where: { id: schoolId } });
 }
@@ -21,7 +89,7 @@ export async function completeOnboarding(
   input: CompleteSchoolOnboardingInput,
 ) {
   const template = await prisma.academicTemplate.findFirst({
-    where: { code: input.templateCode.trim().toUpperCase(), isActive: true },
+    where: { code: normalizeCode(input.templateCode), isActive: true },
     include: {
       terms: { orderBy: { sequence: "asc" } },
       levels: {
@@ -38,6 +106,19 @@ export async function completeOnboarding(
         include: {
           programClasses: {
             include: { academicClass: { select: { code: true } } },
+          },
+        },
+      },
+      // Subject suggestions are global template data. The school receives
+      // independent Subject and ClassSubject rows during this transaction.
+      subjects: {
+        orderBy: { sequence: "asc" },
+        include: {
+          classMappings: {
+            include: {
+              academicClass: { select: { code: true } },
+              program: { select: { code: true } },
+            },
           },
         },
       },
@@ -63,37 +144,55 @@ export async function completeOnboarding(
     (term) => term.code === input.currentTermCode,
   );
   if (!currentTemplateTerm) {
-    throw new Error(`Term "${input.currentTermCode}" does not exist in the selected template`);
+    throw new Error(
+      `Term "${input.currentTermCode}" does not exist in the selected template`,
+    );
   }
 
   const templatePrograms: ProgramSeed[] = template.programs.map((program) => ({
     name: program.name,
     code: program.code,
-    classCodes: program.programClasses.map((mapping) => mapping.academicClass.code),
+    classCodes: program.programClasses.map((mapping) =>
+      normalizeCode(mapping.academicClass.code),
+    ),
   }));
   const programsEnabled = input.programEnabled ?? templatePrograms.length > 0;
   const requestedPrograms: ProgramSeed[] = input.programs ?? templatePrograms;
   const programsToCreate = programsEnabled ? requestedPrograms : [];
+
   if (programsEnabled && programsToCreate.length === 0) {
-    throw new Error("Add at least one department or disable academic departments for this school");
+    throw new Error(
+      "Add at least one department or disable academic departments for this school",
+    );
   }
 
   const templateClassCodes = new Set(
-    template.levels.flatMap((level) => level.classes.map((academicClass) => academicClass.code)),
+    template.levels.flatMap((level) =>
+      level.classes.map((academicClass) => normalizeCode(academicClass.code)),
+    ),
   );
+
+  // Validate programme inputs before opening the transaction.
   const seenProgramCodes = new Set<string>();
   const seenProgramNames = new Set<string>();
+  const programsByCode = new Map<string, ProgramSeed>();
 
   for (const program of programsToCreate) {
-    const code = program.code.trim().toUpperCase();
-    const normalizedName = program.name.trim().toLocaleLowerCase();
+    const code = normalizeCode(program.code);
+    const normalizedName = normalizeName(program.name);
+
     if (!program.name.trim()) throw new Error("Department name is required");
-    if (seenProgramCodes.has(code)) throw new Error(`Duplicate department code: ${code}`);
+    if (!code) throw new Error("Department code is required");
+    if (seenProgramCodes.has(code)) {
+      throw new Error(`Duplicate department code: ${code}`);
+    }
     if (seenProgramNames.has(normalizedName)) {
       throw new Error(`Duplicate department name: ${program.name.trim()}`);
     }
+
     seenProgramCodes.add(code);
     seenProgramNames.add(normalizedName);
+    programsByCode.set(code, program);
 
     if (!program.classCodes.length) {
       throw new Error(`Department "${program.name}" must apply to at least one class`);
@@ -101,184 +200,368 @@ export async function completeOnboarding(
 
     const seenClasses = new Set<string>();
     for (const rawCode of program.classCodes) {
-      const classCode = rawCode.trim().toUpperCase();
+      const classCode = normalizeCode(rawCode);
       if (!templateClassCodes.has(classCode)) {
-        throw new Error(`Department "${program.name}" references unknown class "${rawCode}"`);
+        throw new Error(
+          `Department "${program.name}" references unknown class "${rawCode}"`,
+        );
       }
       if (seenClasses.has(classCode)) {
-        throw new Error(`Department "${program.name}" contains duplicate class "${classCode}"`);
+        throw new Error(
+          `Department "${program.name}" contains duplicate class "${classCode}"`,
+        );
       }
       seenClasses.add(classCode);
     }
   }
 
-  const programLabel = input.programLabel?.trim() || (programsEnabled ? "Department" : "Program");
-  if (programLabel.length > 40) throw new Error("Department label cannot exceed 40 characters");
+  const programLabel =
+    input.programLabel?.trim() || (programsEnabled ? "Department" : "Program");
+  if (programLabel.length > 40) {
+    throw new Error("Department label cannot exceed 40 characters");
+  }
 
-  return prisma.$transaction(async (tx) => {
-    // Prevent a second successful onboarding run from duplicating the hierarchy.
-    const existingConfiguration = await tx.schoolConfiguration.findUnique({
-      where: { schoolId },
-      select: { onboardingCompleted: true },
-    });
+  // If subjects are omitted by an older client, use the selected template's
+  // defaults. An explicit [] means the owner intentionally chose no subjects.
+  const templateSubjects: SubjectSeed[] = mergeTemplateSubjectSuggestions(
+    template.subjects.map((subject) => ({
+      name: subject.name,
+      code: subject.code,
+      description: subject.description,
+      isCompulsory: subject.isCompulsory,
+      classMappings: subject.classMappings.map((mapping) => ({
+        classCode: normalizeCode(mapping.academicClass.code),
+        programCode: mapping.program?.code ?? null,
+        isCompulsory: mapping.isCompulsory,
+      })),
+    })),
+  );
+  const subjectsToCreate: SubjectSeed[] = input.subjects ?? templateSubjects;
 
-    if (existingConfiguration?.onboardingCompleted) {
-      throw new Error("School onboarding has already been completed.");
+  // Validate subjects and all class/programme mappings before creating any rows.
+  const seenSubjectCodes = new Set<string>();
+  const seenSubjectNames = new Set<string>();
+
+  for (const subject of subjectsToCreate) {
+    const subjectCode = normalizeCode(subject.code);
+    const subjectName = normalizeName(subject.name);
+
+    if (!subject.name.trim()) throw new Error("Subject name is required");
+    if (!subjectCode) throw new Error("Subject code is required");
+    if (seenSubjectCodes.has(subjectCode)) {
+      throw new Error(`Duplicate subject code: ${subjectCode}`);
+    }
+    if (seenSubjectNames.has(subjectName)) {
+      throw new Error(`Duplicate subject name: ${subject.name.trim()}`);
+    }
+    seenSubjectCodes.add(subjectCode);
+    seenSubjectNames.add(subjectName);
+
+    if (!subject.classMappings.length) {
+      throw new Error(
+        `Subject "${subject.name}" must be allocated to at least one class.`,
+      );
     }
 
-    const existingSession = await tx.academicSession.findFirst({
-      where: { schoolId, name: input.sessionName, isDeleted: false },
-      select: { id: true },
-    });
-    if (existingSession) {
-      throw new Error(`Academic session "${input.sessionName}" already exists`);
+    const seenMappings = new Set<string>();
+    const classWideMappings = new Set<string>();
+    const departmentMappings = new Set<string>();
+
+    for (const mapping of subject.classMappings) {
+      const classCode = normalizeCode(mapping.classCode);
+      const programCode = mapping.programCode
+        ? normalizeCode(mapping.programCode)
+        : null;
+
+      if (!templateClassCodes.has(classCode)) {
+        throw new Error(
+          `Subject "${subject.name}" references unknown class "${mapping.classCode}".`,
+        );
+      }
+
+      const mappingKey = `${classCode}::${programCode ?? "*"}`;
+      if (seenMappings.has(mappingKey)) {
+        throw new Error(
+          `Subject "${subject.name}" has a duplicate allocation for class "${classCode}"${programCode ? ` and department "${programCode}"` : ""}.`,
+        );
+      }
+      seenMappings.add(mappingKey);
+
+      if (!programCode) {
+        classWideMappings.add(classCode);
+        continue;
+      }
+
+      if (!programsEnabled) {
+        throw new Error(
+          `Subject "${subject.name}" uses department "${programCode}" while departments are disabled.`,
+        );
+      }
+
+      const program = programsByCode.get(programCode);
+      if (!program) {
+        throw new Error(
+          `Subject "${subject.name}" references unknown department "${programCode}".`,
+        );
+      }
+
+      const programClassCodes = new Set(
+        program.classCodes.map((code) => normalizeCode(code)),
+      );
+      if (!programClassCodes.has(classCode)) {
+        throw new Error(
+          `Department "${program.name}" is not configured for class "${classCode}".`,
+        );
+      }
+
+      departmentMappings.add(classCode);
     }
 
-    await tx.academicSession.updateMany({
-      where: { schoolId, isCurrent: true, isDeleted: false },
-      data: { isCurrent: false },
-    });
+    for (const classCode of classWideMappings) {
+      if (departmentMappings.has(classCode)) {
+        throw new Error(
+          `Subject "${subject.name}" cannot be allocated to all departments and specific departments in class "${classCode}" at the same time.`,
+        );
+      }
+    }
+  }
 
-    const session = await tx.academicSession.create({
-      data: {
-        school: { connect: { id: schoolId } },
-        name: input.sessionName.trim(),
-        startDate: input.sessionStartDate ?? null,
-        endDate: input.sessionEndDate ?? null,
-        isCurrent: true,
-        isActive: true,
-      },
-    });
+  return prisma.$transaction(
+    async (tx) => {
+      // Prevent a second successful onboarding run from duplicating the hierarchy.
+      const existingConfiguration = await tx.schoolConfiguration.findUnique({
+        where: { schoolId },
+        select: { onboardingCompleted: true },
+      });
 
-    const createdTerms: Array<{ id: string; templateTermCode: string }> = [];
-    for (const templateTerm of template.terms) {
-      const term = await tx.term.create({
+      if (existingConfiguration?.onboardingCompleted) {
+        throw new Error("School onboarding has already been completed.");
+      }
+
+      const existingSession = await tx.academicSession.findFirst({
+        where: { schoolId, name: input.sessionName, isDeleted: false },
+        select: { id: true },
+      });
+      if (existingSession) {
+        throw new Error(`Academic session "${input.sessionName}" already exists`);
+      }
+
+      await tx.academicSession.updateMany({
+        where: { schoolId, isCurrent: true, isDeleted: false },
+        data: { isCurrent: false },
+      });
+
+      const session = await tx.academicSession.create({
         data: {
-          academicSessionId: session.id,
-          name: templateTerm.name,
-          sequence: templateTerm.sequence,
-          startDate: null,
-          endDate: null,
-          isCurrent: templateTerm.id === currentTemplateTerm.id,
+          school: { connect: { id: schoolId } },
+          name: input.sessionName.trim(),
+          startDate: input.sessionStartDate ?? null,
+          endDate: input.sessionEndDate ?? null,
+          isCurrent: true,
           isActive: true,
         },
       });
-      createdTerms.push({ id: term.id, templateTermCode: templateTerm.code });
-    }
 
-    const createdClassIdsByTemplateCode = new Map<string, string>();
-    let levelsCreated = 0;
-    let classesCreated = 0;
-    let sectionsCreated = 0;
-
-    for (const templateLevel of template.levels) {
-      const level = await tx.level.create({
-        data: {
-          schoolId,
-          name: templateLevel.name,
-          code: templateLevel.code,
-          sequence: templateLevel.sequence,
-          isActive: true,
-        },
-      });
-      levelsCreated += 1;
-
-      for (const templateClass of templateLevel.classes) {
-        const academicClass = await tx.academicClass.create({
+      const createdTerms: Array<{ id: string; templateTermCode: string }> = [];
+      for (const templateTerm of template.terms) {
+        const term = await tx.term.create({
           data: {
-            schoolId,
-            levelId: level.id,
-            name: templateClass.name,
-            code: templateClass.code,
-            sequence: templateClass.sequence,
+            academicSessionId: session.id,
+            name: templateTerm.name,
+            sequence: templateTerm.sequence,
+            startDate: null,
+            endDate: null,
+            isCurrent: templateTerm.id === currentTemplateTerm.id,
             isActive: true,
           },
         });
-        classesCreated += 1;
-        createdClassIdsByTemplateCode.set(templateClass.code, academicClass.id);
+        createdTerms.push({ id: term.id, templateTermCode: templateTerm.code });
+      }
 
-        if (templateClass.sections.length) {
-          await tx.section.createMany({
-            data: templateClass.sections.map((section) => ({
-              classId: academicClass.id,
-              name: section.name,
-              code: section.code,
-              sequence: section.sequence,
+      const createdClassIdsByTemplateCode = new Map<string, string>();
+      let levelsCreated = 0;
+      let classesCreated = 0;
+      let sectionsCreated = 0;
+
+      for (const templateLevel of template.levels) {
+        const level = await tx.level.create({
+          data: {
+            schoolId,
+            name: templateLevel.name,
+            code: templateLevel.code,
+            sequence: templateLevel.sequence,
+            isActive: true,
+          },
+        });
+        levelsCreated += 1;
+
+        for (const templateClass of templateLevel.classes) {
+          const academicClass = await tx.academicClass.create({
+            data: {
+              schoolId,
+              levelId: level.id,
+              name: templateClass.name,
+              code: templateClass.code,
+              sequence: templateClass.sequence,
               isActive: true,
-            })),
+            },
           });
-          sectionsCreated += templateClass.sections.length;
+          classesCreated += 1;
+          createdClassIdsByTemplateCode.set(
+            normalizeCode(templateClass.code),
+            academicClass.id,
+          );
+
+          if (templateClass.sections.length) {
+            await tx.section.createMany({
+              data: templateClass.sections.map((section) => ({
+                classId: academicClass.id,
+                name: section.name,
+                code: section.code,
+                sequence: section.sequence,
+                isActive: true,
+              })),
+            });
+            sectionsCreated += templateClass.sections.length;
+          }
         }
       }
-    }
 
-    let programClassMappingsCreated = 0;
-    for (const programInput of programsToCreate) {
-      const program = await tx.program.create({
-        data: {
+      let programClassMappingsCreated = 0;
+      const createdProgramIdsByCode = new Map<string, string>();
+
+      for (const programInput of programsToCreate) {
+        const normalizedProgramCode = normalizeCode(programInput.code);
+        const program = await tx.program.create({
+          data: {
+            schoolId,
+            name: programInput.name.trim(),
+            code: normalizedProgramCode,
+            description: programInput.description?.trim() || null,
+            isActive: true,
+          },
+        });
+
+        createdProgramIdsByCode.set(normalizedProgramCode, program.id);
+
+        const mappings = programInput.classCodes.map((rawCode) => {
+          const classCode = normalizeCode(rawCode);
+          const classId = createdClassIdsByTemplateCode.get(classCode);
+          if (!classId) {
+            throw new Error(`Unable to resolve school class "${classCode}"`);
+          }
+          return { schoolId, programId: program.id, classId, isActive: true };
+        });
+
+        if (mappings.length) {
+          await tx.programClass.createMany({ data: mappings });
+          programClassMappingsCreated += mappings.length;
+        }
+      }
+
+      // Create the school's own Subject catalogue, then allocate each subject
+      // to its classes/programmes. These rows are not shared with other schools.
+      let subjectsCreated = 0;
+      let classSubjectMappingsCreated = 0;
+
+      for (const subjectInput of subjectsToCreate) {
+        const subject = await tx.subject.create({
+          data: {
+            schoolId,
+            name: subjectInput.name.trim(),
+            code: normalizeCode(subjectInput.code),
+            description: subjectInput.description?.trim() || null,
+            isCompulsory: subjectInput.isCompulsory,
+            isActive: true,
+          },
+          select: { id: true },
+        });
+        subjectsCreated += 1;
+
+        const mappings = subjectInput.classMappings.map((mapping) => {
+          const classCode = normalizeCode(mapping.classCode);
+          const classId = createdClassIdsByTemplateCode.get(classCode);
+          if (!classId) {
+            throw new Error(
+              `Unable to resolve school class "${classCode}" for subject "${subjectInput.name}".`,
+            );
+          }
+
+          const programCode = mapping.programCode
+            ? normalizeCode(mapping.programCode)
+            : null;
+          const programId = programCode
+            ? createdProgramIdsByCode.get(programCode)
+            : null;
+
+          if (programCode && !programId) {
+            throw new Error(
+              `Unable to resolve department "${programCode}" for subject "${subjectInput.name}".`,
+            );
+          }
+
+          return {
+            schoolId,
+            classId,
+            subjectId: subject.id,
+            programId,
+            isCompulsory: mapping.isCompulsory,
+            isActive: true,
+          };
+        });
+
+        if (mappings.length) {
+          await tx.classSubject.createMany({ data: mappings });
+          classSubjectMappingsCreated += mappings.length;
+        }
+      }
+
+      await tx.schoolConfiguration.upsert({
+        where: { schoolId },
+        update: {
+          academicTemplateId: template.id,
+          schoolType: input.schoolType,
+          educationSystem: input.educationSystem,
+          programEnabled: programsEnabled,
+          programLabel,
+          onboardingCompleted: true,
+        },
+        create: {
           schoolId,
-          name: programInput.name.trim(),
-          code: programInput.code.trim().toUpperCase(),
-          description: programInput.description?.trim() || null,
-          isActive: true,
+          academicTemplateId: template.id,
+          schoolType: input.schoolType,
+          educationSystem: input.educationSystem,
+          programEnabled: programsEnabled,
+          programLabel,
+          onboardingCompleted: true,
         },
       });
 
-      const mappings = programInput.classCodes.map((rawCode) => {
-        const classCode = rawCode.trim().toUpperCase();
-        const classId = createdClassIdsByTemplateCode.get(classCode);
-        if (!classId) throw new Error(`Unable to resolve school class "${classCode}"`);
-        return { schoolId, programId: program.id, classId, isActive: true };
-      });
+      const currentTerm = createdTerms.find(
+        (term) => term.templateTermCode === currentTemplateTerm.code,
+      );
 
-      if (mappings.length) {
-        await tx.programClass.createMany({ data: mappings });
-        programClassMappingsCreated += mappings.length;
-      }
-    }
-
-    await tx.schoolConfiguration.upsert({
-      where: { schoolId },
-      update: {
-        academicTemplateId: template.id,
-        schoolType: input.schoolType,
-        educationSystem: input.educationSystem,
+      return {
+        templateId: template.id,
+        sessionId: session.id,
+        currentTermId: currentTerm?.id ?? null,
+        levelsCreated,
+        classesCreated,
+        sectionsCreated,
+        termsCreated: createdTerms.length,
+        programsCreated: programsToCreate.length,
+        programClassMappingsCreated,
+        subjectsCreated,
+        classSubjectMappingsCreated,
         programEnabled: programsEnabled,
         programLabel,
-        onboardingCompleted: true,
-      },
-      create: {
-        schoolId,
-        academicTemplateId: template.id,
         schoolType: input.schoolType,
         educationSystem: input.educationSystem,
-        programEnabled: programsEnabled,
-        programLabel,
-        onboardingCompleted: true,
-      },
-    });
-
-    const currentTerm = createdTerms.find(
-      (term) => term.templateTermCode === currentTemplateTerm.code,
-    );
-
-    return {
-      templateId: template.id,
-      sessionId: session.id,
-      currentTermId: currentTerm?.id ?? null,
-      levelsCreated,
-      classesCreated,
-      sectionsCreated,
-      termsCreated: createdTerms.length,
-      programsCreated: programsToCreate.length,
-      programClassMappingsCreated,
-      programEnabled: programsEnabled,
-      programLabel,
-      schoolType: input.schoolType,
-      educationSystem: input.educationSystem,
-    };
-  }, {
-    maxWait: 10_000,
-    timeout: 30_000,
-  });
+      };
+    },
+    {
+      maxWait: 10_000,
+      timeout: 30_000,
+    },
+  );
 }

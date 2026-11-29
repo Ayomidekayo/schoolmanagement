@@ -1,83 +1,4 @@
 
-
-
-// import { Navigate } from "react-router-dom";
-// import { useAuth } from "../../features/auth/useAuth";
-
-// export default function DashboardRedirect() {
-//   const { roles, isLoading } = useAuth();
-
-//   if (isLoading) {
-//     return (
-//       <div className="flex min-h-[60vh] items-center justify-center">
-//         <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--color-border)] border-t-[var(--color-primary)]" />
-//       </div>
-//     );
-//   }
-
-//   // Platform
-//   if (
-//     roles.includes("PLATFORM_ADMIN") ||
-//     roles.includes("PLATFORM_SUPPORT")
-//   ) {
-//     return <Navigate to="/platform/dashboard" replace />;
-//   }
-
-//   // School administration
-//   if (
-//     roles.includes("SCHOOL_OWNER") ||
-//     roles.includes("SCHOOL_ADMIN")
-//   ) {
-//     return <Navigate to="/dashboard/admin" replace />;
-//   }
-
-//   // Teacher
-//   if (roles.includes("TEACHER")) {
-//     return <Navigate to="/dashboard/teacher" replace />;
-//   }
-
-//   // Student
-//   if (roles.includes("STUDENT")) {
-//     return <Navigate to="/dashboard/student" replace />;
-//   }
-
-//   // Parent
-//   if (roles.includes("PARENT")) {
-//     return <Navigate to="/dashboard/parent" replace />;
-//   }
-
-//   // Finance
-//   if (
-//     roles.includes("BURSAR") ||
-//     roles.includes("FINANCE_OFFICER")
-//   ) {
-//     return <Navigate to="/dashboard/staff/finance" replace />;
-//   }
-
-//   // Information
-//   if (roles.includes("INFORMATION_OFFICER")) {
-//     return <Navigate to="/dashboard/staff/information" replace />;
-//   }
-
-//   // Administration
-//   if (roles.includes("ADMINISTRATIVE_OFFICER")) {
-//     return <Navigate to="/dashboard/staff/administration" replace />;
-//   }
-
-//   // Library
-//   if (roles.includes("LIBRARIAN")) {
-//     return <Navigate to="/dashboard/staff/library" replace />;
-//   }
-
-//   // General staff
-//   if (roles.includes("STAFF")) {
-//     return <Navigate to="/dashboard/staff" replace />;
-//   }
-
-//   return <Navigate to="/unauthorized" replace />;
-// }
-
-
 import { Navigate } from "react-router-dom";
 
 import { useAuth } from "../../features/auth/useAuth";
@@ -91,7 +12,36 @@ function RedirectLoading() {
   );
 }
 
-function SchoolDashboardRedirect() {
+function ConfigurationError({
+  onRetry,
+}: {
+  onRetry: () => void;
+}) {
+  return (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
+      <div>
+        <h2 className="text-lg font-semibold text-[var(--color-text)]">
+          Unable to load school setup
+        </h2>
+        <p className="mt-2 max-w-md text-sm text-[var(--color-text-muted)]">
+          We couldn't confirm whether your school onboarding
+          has been completed. Please check your connection
+          and try again.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={onRetry}
+        className="rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-white"
+      >
+        Try again
+      </button>
+    </div>
+  );
+}
+
+function SchoolOwnerDashboardRedirect() {
   const configurationQuery = useSchoolConfiguration();
   const configuration = configurationQuery.data;
 
@@ -99,18 +49,23 @@ function SchoolDashboardRedirect() {
     return <RedirectLoading />;
   }
 
-  // Do not trap an owner in onboarding if the configuration
-  // endpoint itself is temporarily unavailable.
-  if (configurationQuery.isError) {
-    return <Navigate to="/dashboard/admin" replace />;
+  if (configurationQuery.isError || !configuration) {
+    return (
+      <ConfigurationError
+        onRetry={() => {
+          void configurationQuery.refetch();
+        }}
+      />
+    );
   }
 
   const onboardingCompleted =
-    configuration?.onboardingCompleted === true;
+    configuration.onboardingCompleted === true;
 
   const onboardingSkipped =
-    Boolean(configuration?.onboardingSkippedAt);
+    Boolean(configuration.onboardingSkippedAt);
 
+  // Only the initial school owner setup requires onboarding.
   if (!onboardingCompleted && !onboardingSkipped) {
     return <Navigate to="/onboarding" replace />;
   }
@@ -125,7 +80,7 @@ export default function DashboardRedirect() {
     return <RedirectLoading />;
   }
 
-  // Platform
+  // Platform administrators
   if (
     roles.includes("PLATFORM_ADMIN") ||
     roles.includes("PLATFORM_SUPPORT")
@@ -133,26 +88,32 @@ export default function DashboardRedirect() {
     return <Navigate to="/platform/dashboard" replace />;
   }
 
-  // School administration
-  if (
-    roles.includes("SCHOOL_OWNER") ||
-    roles.includes("SCHOOL_ADMIN")
-  ) {
-    return <SchoolDashboardRedirect />;
+  // School owner: check persistent onboarding status.
+  if (roles.includes("SCHOOL_OWNER")) {
+    return <SchoolOwnerDashboardRedirect />;
   }
 
+  // School administrators do not repeat school-owner onboarding.
+  if (roles.includes("SCHOOL_ADMIN")) {
+    return <Navigate to="/dashboard/admin" replace />;
+  }
+
+  // Teachers
   if (roles.includes("TEACHER")) {
     return <Navigate to="/dashboard/teacher" replace />;
   }
 
+  // Students
   if (roles.includes("STUDENT")) {
     return <Navigate to="/dashboard/student" replace />;
   }
 
+  // Parents
   if (roles.includes("PARENT")) {
     return <Navigate to="/dashboard/parent" replace />;
   }
 
+  // Finance
   if (
     roles.includes("BURSAR") ||
     roles.includes("FINANCE_OFFICER")
@@ -160,18 +121,22 @@ export default function DashboardRedirect() {
     return <Navigate to="/dashboard/staff/finance" replace />;
   }
 
+  // Information officer
   if (roles.includes("INFORMATION_OFFICER")) {
     return <Navigate to="/dashboard/staff/information" replace />;
   }
 
+  // Administrative officer
   if (roles.includes("ADMINISTRATIVE_OFFICER")) {
     return <Navigate to="/dashboard/staff/administration" replace />;
   }
 
+  // Librarian
   if (roles.includes("LIBRARIAN")) {
     return <Navigate to="/dashboard/staff/library" replace />;
   }
 
+  // General staff
   if (roles.includes("STAFF")) {
     return <Navigate to="/dashboard/staff" replace />;
   }

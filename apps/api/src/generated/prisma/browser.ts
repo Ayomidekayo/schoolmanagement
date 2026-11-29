@@ -382,3 +382,13 @@ export type AcademicTemplateProgramLevel = Prisma.AcademicTemplateProgramLevelMo
  * 
  */
 export type ProgramLevel = Prisma.ProgramLevelModel
+/**
+ * Model AcademicTemplateSubject
+ * 
+ */
+export type AcademicTemplateSubject = Prisma.AcademicTemplateSubjectModel
+/**
+ * Model AcademicTemplateClassSubject
+ * 
+ */
+export type AcademicTemplateClassSubject = Prisma.AcademicTemplateClassSubjectModel

@@ -233,6 +233,7 @@ export type AcademicTemplateProgramWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AcademicTemplateProgram"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AcademicTemplateProgram"> | Date | string
   template?: Prisma.XOR<Prisma.AcademicTemplateScalarRelationFilter, Prisma.AcademicTemplateWhereInput>
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectListRelationFilter
   programClasses?: Prisma.AcademicTemplateProgramClassListRelationFilter
   programLevels?: Prisma.AcademicTemplateProgramLevelListRelationFilter
 }
@@ -246,6 +247,7 @@ export type AcademicTemplateProgramOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   template?: Prisma.AcademicTemplateOrderByWithRelationInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectOrderByRelationAggregateInput
   programClasses?: Prisma.AcademicTemplateProgramClassOrderByRelationAggregateInput
   programLevels?: Prisma.AcademicTemplateProgramLevelOrderByRelationAggregateInput
 }
@@ -265,6 +267,7 @@ export type AcademicTemplateProgramWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"AcademicTemplateProgram"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AcademicTemplateProgram"> | Date | string
   template?: Prisma.XOR<Prisma.AcademicTemplateScalarRelationFilter, Prisma.AcademicTemplateWhereInput>
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectListRelationFilter
   programClasses?: Prisma.AcademicTemplateProgramClassListRelationFilter
   programLevels?: Prisma.AcademicTemplateProgramLevelListRelationFilter
 }, "id" | "id_templateId" | "templateId_code" | "templateId_sequence">
@@ -305,6 +308,7 @@ export type AcademicTemplateProgramCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   template: Prisma.AcademicTemplateCreateNestedOneWithoutProgramsInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectCreateNestedManyWithoutProgramInput
   programClasses?: Prisma.AcademicTemplateProgramClassCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.AcademicTemplateProgramLevelCreateNestedManyWithoutProgramInput
 }
@@ -317,6 +321,7 @@ export type AcademicTemplateProgramUncheckedCreateInput = {
   sequence: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   programClasses?: Prisma.AcademicTemplateProgramClassUncheckedCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedCreateNestedManyWithoutProgramInput
 }
@@ -329,6 +334,7 @@ export type AcademicTemplateProgramUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   template?: Prisma.AcademicTemplateUpdateOneRequiredWithoutProgramsNestedInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUpdateManyWithoutProgramNestedInput
   programClasses?: Prisma.AcademicTemplateProgramClassUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUpdateManyWithoutProgramNestedInput
 }
@@ -341,6 +347,7 @@ export type AcademicTemplateProgramUncheckedUpdateInput = {
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   programClasses?: Prisma.AcademicTemplateProgramClassUncheckedUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
 }
@@ -442,6 +449,11 @@ export type AcademicTemplateProgramScalarRelationFilter = {
   isNot?: Prisma.AcademicTemplateProgramWhereInput
 }
 
+export type AcademicTemplateProgramNullableScalarRelationFilter = {
+  is?: Prisma.AcademicTemplateProgramWhereInput | null
+  isNot?: Prisma.AcademicTemplateProgramWhereInput | null
+}
+
 export type AcademicTemplateProgramCreateNestedManyWithoutTemplateInput = {
   create?: Prisma.XOR<Prisma.AcademicTemplateProgramCreateWithoutTemplateInput, Prisma.AcademicTemplateProgramUncheckedCreateWithoutTemplateInput> | Prisma.AcademicTemplateProgramCreateWithoutTemplateInput[] | Prisma.AcademicTemplateProgramUncheckedCreateWithoutTemplateInput[]
   connectOrCreate?: Prisma.AcademicTemplateProgramCreateOrConnectWithoutTemplateInput | Prisma.AcademicTemplateProgramCreateOrConnectWithoutTemplateInput[]
@@ -512,6 +524,22 @@ export type AcademicTemplateProgramUpdateOneRequiredWithoutProgramLevelsNestedIn
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicTemplateProgramUpdateToOneWithWhereWithoutProgramLevelsInput, Prisma.AcademicTemplateProgramUpdateWithoutProgramLevelsInput>, Prisma.AcademicTemplateProgramUncheckedUpdateWithoutProgramLevelsInput>
 }
 
+export type AcademicTemplateProgramCreateNestedOneWithoutSubjectMappingsInput = {
+  create?: Prisma.XOR<Prisma.AcademicTemplateProgramCreateWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUncheckedCreateWithoutSubjectMappingsInput>
+  connectOrCreate?: Prisma.AcademicTemplateProgramCreateOrConnectWithoutSubjectMappingsInput
+  connect?: Prisma.AcademicTemplateProgramWhereUniqueInput
+}
+
+export type AcademicTemplateProgramUpdateOneWithoutSubjectMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicTemplateProgramCreateWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUncheckedCreateWithoutSubjectMappingsInput>
+  connectOrCreate?: Prisma.AcademicTemplateProgramCreateOrConnectWithoutSubjectMappingsInput
+  upsert?: Prisma.AcademicTemplateProgramUpsertWithoutSubjectMappingsInput
+  disconnect?: Prisma.AcademicTemplateProgramWhereInput | boolean
+  delete?: Prisma.AcademicTemplateProgramWhereInput | boolean
+  connect?: Prisma.AcademicTemplateProgramWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicTemplateProgramUpdateToOneWithWhereWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUpdateWithoutSubjectMappingsInput>, Prisma.AcademicTemplateProgramUncheckedUpdateWithoutSubjectMappingsInput>
+}
+
 export type AcademicTemplateProgramCreateWithoutTemplateInput = {
   id?: string
   name: string
@@ -519,6 +547,7 @@ export type AcademicTemplateProgramCreateWithoutTemplateInput = {
   sequence: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectCreateNestedManyWithoutProgramInput
   programClasses?: Prisma.AcademicTemplateProgramClassCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.AcademicTemplateProgramLevelCreateNestedManyWithoutProgramInput
 }
@@ -530,6 +559,7 @@ export type AcademicTemplateProgramUncheckedCreateWithoutTemplateInput = {
   sequence: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   programClasses?: Prisma.AcademicTemplateProgramClassUncheckedCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedCreateNestedManyWithoutProgramInput
 }
@@ -581,6 +611,7 @@ export type AcademicTemplateProgramCreateWithoutProgramClassesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   template: Prisma.AcademicTemplateCreateNestedOneWithoutProgramsInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.AcademicTemplateProgramLevelCreateNestedManyWithoutProgramInput
 }
 
@@ -592,6 +623,7 @@ export type AcademicTemplateProgramUncheckedCreateWithoutProgramClassesInput = {
   sequence: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -619,6 +651,7 @@ export type AcademicTemplateProgramUpdateWithoutProgramClassesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   template?: Prisma.AcademicTemplateUpdateOneRequiredWithoutProgramsNestedInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUpdateManyWithoutProgramNestedInput
 }
 
@@ -630,6 +663,7 @@ export type AcademicTemplateProgramUncheckedUpdateWithoutProgramClassesInput = {
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -641,6 +675,7 @@ export type AcademicTemplateProgramCreateWithoutProgramLevelsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   template: Prisma.AcademicTemplateCreateNestedOneWithoutProgramsInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectCreateNestedManyWithoutProgramInput
   programClasses?: Prisma.AcademicTemplateProgramClassCreateNestedManyWithoutProgramInput
 }
 
@@ -652,6 +687,7 @@ export type AcademicTemplateProgramUncheckedCreateWithoutProgramLevelsInput = {
   sequence: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   programClasses?: Prisma.AcademicTemplateProgramClassUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -679,6 +715,7 @@ export type AcademicTemplateProgramUpdateWithoutProgramLevelsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   template?: Prisma.AcademicTemplateUpdateOneRequiredWithoutProgramsNestedInput
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUpdateManyWithoutProgramNestedInput
   programClasses?: Prisma.AcademicTemplateProgramClassUpdateManyWithoutProgramNestedInput
 }
 
@@ -690,7 +727,72 @@ export type AcademicTemplateProgramUncheckedUpdateWithoutProgramLevelsInput = {
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   programClasses?: Prisma.AcademicTemplateProgramClassUncheckedUpdateManyWithoutProgramNestedInput
+}
+
+export type AcademicTemplateProgramCreateWithoutSubjectMappingsInput = {
+  id?: string
+  name: string
+  code: string
+  sequence: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  template: Prisma.AcademicTemplateCreateNestedOneWithoutProgramsInput
+  programClasses?: Prisma.AcademicTemplateProgramClassCreateNestedManyWithoutProgramInput
+  programLevels?: Prisma.AcademicTemplateProgramLevelCreateNestedManyWithoutProgramInput
+}
+
+export type AcademicTemplateProgramUncheckedCreateWithoutSubjectMappingsInput = {
+  id?: string
+  templateId: string
+  name: string
+  code: string
+  sequence: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  programClasses?: Prisma.AcademicTemplateProgramClassUncheckedCreateNestedManyWithoutProgramInput
+  programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedCreateNestedManyWithoutProgramInput
+}
+
+export type AcademicTemplateProgramCreateOrConnectWithoutSubjectMappingsInput = {
+  where: Prisma.AcademicTemplateProgramWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicTemplateProgramCreateWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUncheckedCreateWithoutSubjectMappingsInput>
+}
+
+export type AcademicTemplateProgramUpsertWithoutSubjectMappingsInput = {
+  update: Prisma.XOR<Prisma.AcademicTemplateProgramUpdateWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUncheckedUpdateWithoutSubjectMappingsInput>
+  create: Prisma.XOR<Prisma.AcademicTemplateProgramCreateWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUncheckedCreateWithoutSubjectMappingsInput>
+  where?: Prisma.AcademicTemplateProgramWhereInput
+}
+
+export type AcademicTemplateProgramUpdateToOneWithWhereWithoutSubjectMappingsInput = {
+  where?: Prisma.AcademicTemplateProgramWhereInput
+  data: Prisma.XOR<Prisma.AcademicTemplateProgramUpdateWithoutSubjectMappingsInput, Prisma.AcademicTemplateProgramUncheckedUpdateWithoutSubjectMappingsInput>
+}
+
+export type AcademicTemplateProgramUpdateWithoutSubjectMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  template?: Prisma.AcademicTemplateUpdateOneRequiredWithoutProgramsNestedInput
+  programClasses?: Prisma.AcademicTemplateProgramClassUpdateManyWithoutProgramNestedInput
+  programLevels?: Prisma.AcademicTemplateProgramLevelUpdateManyWithoutProgramNestedInput
+}
+
+export type AcademicTemplateProgramUncheckedUpdateWithoutSubjectMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  templateId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  programClasses?: Prisma.AcademicTemplateProgramClassUncheckedUpdateManyWithoutProgramNestedInput
+  programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 export type AcademicTemplateProgramCreateManyTemplateInput = {
@@ -709,6 +811,7 @@ export type AcademicTemplateProgramUpdateWithoutTemplateInput = {
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUpdateManyWithoutProgramNestedInput
   programClasses?: Prisma.AcademicTemplateProgramClassUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUpdateManyWithoutProgramNestedInput
 }
@@ -720,6 +823,7 @@ export type AcademicTemplateProgramUncheckedUpdateWithoutTemplateInput = {
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjectMappings?: Prisma.AcademicTemplateClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   programClasses?: Prisma.AcademicTemplateProgramClassUncheckedUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.AcademicTemplateProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
 }
@@ -739,11 +843,13 @@ export type AcademicTemplateProgramUncheckedUpdateManyWithoutTemplateInput = {
  */
 
 export type AcademicTemplateProgramCountOutputType = {
+  subjectMappings: number
   programClasses: number
   programLevels: number
 }
 
 export type AcademicTemplateProgramCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subjectMappings?: boolean | AcademicTemplateProgramCountOutputTypeCountSubjectMappingsArgs
   programClasses?: boolean | AcademicTemplateProgramCountOutputTypeCountProgramClassesArgs
   programLevels?: boolean | AcademicTemplateProgramCountOutputTypeCountProgramLevelsArgs
 }
@@ -756,6 +862,13 @@ export type AcademicTemplateProgramCountOutputTypeDefaultArgs<ExtArgs extends ru
    * Select specific fields to fetch from the AcademicTemplateProgramCountOutputType
    */
   select?: Prisma.AcademicTemplateProgramCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AcademicTemplateProgramCountOutputType without action
+ */
+export type AcademicTemplateProgramCountOutputTypeCountSubjectMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AcademicTemplateClassSubjectWhereInput
 }
 
 /**
@@ -782,6 +895,7 @@ export type AcademicTemplateProgramSelect<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   template?: boolean | Prisma.AcademicTemplateDefaultArgs<ExtArgs>
+  subjectMappings?: boolean | Prisma.AcademicTemplateProgram$subjectMappingsArgs<ExtArgs>
   programClasses?: boolean | Prisma.AcademicTemplateProgram$programClassesArgs<ExtArgs>
   programLevels?: boolean | Prisma.AcademicTemplateProgram$programLevelsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicTemplateProgramCountOutputTypeDefaultArgs<ExtArgs>
@@ -822,6 +936,7 @@ export type AcademicTemplateProgramSelectScalar = {
 export type AcademicTemplateProgramOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "templateId" | "name" | "code" | "sequence" | "createdAt" | "updatedAt", ExtArgs["result"]["academicTemplateProgram"]>
 export type AcademicTemplateProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   template?: boolean | Prisma.AcademicTemplateDefaultArgs<ExtArgs>
+  subjectMappings?: boolean | Prisma.AcademicTemplateProgram$subjectMappingsArgs<ExtArgs>
   programClasses?: boolean | Prisma.AcademicTemplateProgram$programClassesArgs<ExtArgs>
   programLevels?: boolean | Prisma.AcademicTemplateProgram$programLevelsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicTemplateProgramCountOutputTypeDefaultArgs<ExtArgs>
@@ -837,6 +952,7 @@ export type $AcademicTemplateProgramPayload<ExtArgs extends runtime.Types.Extens
   name: "AcademicTemplateProgram"
   objects: {
     template: Prisma.$AcademicTemplatePayload<ExtArgs>
+    subjectMappings: Prisma.$AcademicTemplateClassSubjectPayload<ExtArgs>[]
     programClasses: Prisma.$AcademicTemplateProgramClassPayload<ExtArgs>[]
     programLevels: Prisma.$AcademicTemplateProgramLevelPayload<ExtArgs>[]
   }
@@ -1243,6 +1359,7 @@ readonly fields: AcademicTemplateProgramFieldRefs;
 export interface Prisma__AcademicTemplateProgramClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   template<T extends Prisma.AcademicTemplateDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplateDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicTemplateClient<runtime.Types.Result.GetResult<Prisma.$AcademicTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  subjectMappings<T extends Prisma.AcademicTemplateProgram$subjectMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplateProgram$subjectMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateClassSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   programClasses<T extends Prisma.AcademicTemplateProgram$programClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplateProgram$programClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateProgramClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   programLevels<T extends Prisma.AcademicTemplateProgram$programLevelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicTemplateProgram$programLevelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTemplateProgramLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1679,6 +1796,30 @@ export type AcademicTemplateProgramDeleteManyArgs<ExtArgs extends runtime.Types.
    * Limit how many AcademicTemplatePrograms to delete.
    */
   limit?: number
+}
+
+/**
+ * AcademicTemplateProgram.subjectMappings
+ */
+export type AcademicTemplateProgram$subjectMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AcademicTemplateClassSubject
+   */
+  select?: Prisma.AcademicTemplateClassSubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AcademicTemplateClassSubject
+   */
+  omit?: Prisma.AcademicTemplateClassSubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AcademicTemplateClassSubjectInclude<ExtArgs> | null
+  where?: Prisma.AcademicTemplateClassSubjectWhereInput
+  orderBy?: Prisma.AcademicTemplateClassSubjectOrderByWithRelationInput | Prisma.AcademicTemplateClassSubjectOrderByWithRelationInput[]
+  cursor?: Prisma.AcademicTemplateClassSubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AcademicTemplateClassSubjectScalarFieldEnum | Prisma.AcademicTemplateClassSubjectScalarFieldEnum[]
 }
 
 /**

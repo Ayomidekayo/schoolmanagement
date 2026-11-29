@@ -572,7 +572,7 @@ model AcademicTemplate {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-
+  subjects AcademicTemplateSubject[]
   levels               AcademicTemplateLevel[]
   terms                AcademicTemplateTerm[]
   classes              AcademicTemplateClass[]
@@ -614,6 +614,7 @@ model AcademicTemplateProgram {
   updatedAt  DateTime @updatedAt
 
   template       AcademicTemplate               @relation(fields: [templateId], references: [id], onDelete: Cascade)
+   subjectMappings AcademicTemplateClassSubject[]
   programClasses AcademicTemplateProgramClass[]
   programLevels  AcademicTemplateProgramLevel[]
 
@@ -645,6 +646,7 @@ model AcademicTemplateClass {
   name       String
   code       String
   sequence   Int
+   subjectMappings AcademicTemplateClassSubject[]
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
@@ -1132,7 +1134,6 @@ model ClassSubject {
   staffAssignments StaffSubjectAssignment[]
   programId        String?
   program          Program?                 @relation(fields: [programId, schoolId], references: [id, schoolId], onDelete: Restrict)
-  @@unique([classId, subjectId])
  @@unique([classId, subjectId, programId])
   @@index([schoolId, classId, programId, isActive])
   @@unique([id, schoolId])
@@ -2154,4 +2155,42 @@ model ProgramLevel {
   @@unique([programId, levelId])
   @@index([schoolId, levelId, isActive])
   @@index([schoolId, programId, isActive])
+}
+model AcademicTemplateSubject {
+  id            String   @id @default(uuid())
+  templateId    String
+  name          String
+  code          String
+  description   String?
+  isCompulsory  Boolean  @default(true)
+  sequence      Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  template      AcademicTemplate                 @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  classMappings AcademicTemplateClassSubject[]
+
+  @@unique([id, templateId])
+  @@unique([templateId, code])
+  @@unique([templateId, sequence])
+  @@index([templateId])
+}
+
+model AcademicTemplateClassSubject {
+  id           String   @id @default(uuid())
+  templateId   String
+  classId      String
+  subjectId    String
+  programId    String?
+  isCompulsory Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  subject       AcademicTemplateSubject      @relation(fields: [subjectId, templateId], references: [id, templateId], onDelete: Cascade)
+  academicClass AcademicTemplateClass         @relation(fields: [classId, templateId], references: [id, templateId], onDelete: Cascade)
+  program       AcademicTemplateProgram?      @relation(fields: [programId, templateId], references: [id, templateId], onDelete: Cascade)
+
+  @@index([templateId, classId])
+  @@index([templateId, subjectId])
+  @@index([templateId, programId])
 }

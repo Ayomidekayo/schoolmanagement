@@ -1,3 +1,4 @@
+
 export type SchoolType =
   | "EARLY_YEARS"
   | "PRIMARY"
@@ -53,18 +54,72 @@ export interface AcademicTemplateProgram {
   classCodes?: string[];
 }
 
+/** Maps a suggested subject to a class or specific programme. */
+export interface AcademicTemplateSubjectMapping {
+  classCode?: string;
+  programCode?: string | null;
+
+  academicClass?: {
+    code: string;
+  };
+
+  program?: {
+    code: string;
+  } | null;
+
+  isCompulsory?: boolean;
+}
+
+/** A subject suggested by a global academic template. */
+export interface AcademicTemplateSubject {
+  id?: string;
+  name: string;
+  code: string;
+  description?: string | null;
+  isCompulsory?: boolean;
+  sequence?: number;
+  classMappings?: AcademicTemplateSubjectMapping[];
+}
+
+/** Class/programme allocation submitted during onboarding. */
+export interface OnboardingSubjectClassMappingInput {
+  classCode: string;
+  programCode?: string | null;
+  isCompulsory: boolean;
+}
+
+/** Subject submitted for creation during school onboarding. */
+export interface OnboardingSubjectInput {
+  name: string;
+  code: string;
+  description?: string | null;
+  isCompulsory: boolean;
+  classMappings: OnboardingSubjectClassMappingInput[];
+}
+
 export interface AcademicTemplate {
   id: string;
   name: string;
   code: string;
   description: string | null;
+
+  // Existing property retained.
+  subject: string | null;
+
   isActive: boolean;
+
   supportedSchoolTypes?: SchoolType[];
   supportedEducationSystems?: EducationSystem[];
   supportedCurriculumTypes?: string[];
+
   levels: AcademicTemplateLevel[];
   terms: AcademicTemplateTerm[];
+
+  // Programme suggestions.
   programs?: AcademicTemplateProgram[];
+
+  // New: subject suggestions.
+  subjects?: AcademicTemplateSubject[];
 }
 
 export interface AcademicTemplateFilters {
@@ -88,8 +143,6 @@ export interface CompleteSchoolOnboardingInput {
   sessionStartDate?: string;
   sessionEndDate?: string;
   currentTermCode: string;
-  onboardingCompleted: boolean;
-onboardingSkippedAt: string | null;
 
   /** Whether the school wants to use departments/programmes. */
   programEnabled?: boolean;
@@ -97,20 +150,30 @@ onboardingSkippedAt: string | null;
   /** The terminology displayed in the school UI, e.g. Department or Track. */
   programLabel?: string;
 
-  /** Customised school list. When omitted, the backend uses template suggestions. */
+  /** Customised school programme list. */
   programs?: OnboardingProgramInput[];
+
+  /** Customised subjects and their class/programme allocations. */
+  subjects?: OnboardingSubjectInput[];
 }
 
 export interface CompleteSchoolOnboardingResponse {
   templateId: string;
   sessionId: string;
   currentTermId: string | null;
+
   levelsCreated: number;
   classesCreated: number;
   sectionsCreated: number;
   termsCreated: number;
+
   programsCreated: number;
   programClassMappingsCreated: number;
+
+  /** Subject creation counts returned by the backend. */
+  subjectsCreated?: number;
+  classSubjectMappingsCreated?: number;
+
   programEnabled: boolean;
   programLabel: string;
 }

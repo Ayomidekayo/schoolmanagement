@@ -1,3 +1,4 @@
+
 import {
   useMutation,
   useQuery,
@@ -50,11 +51,8 @@ export function useAcademicTemplates(
 
   return useQuery({
     queryKey: onboardingKeys.templates(filters),
-
     queryFn: () => getAcademicTemplates(filters),
-
     enabled: hasCompleteFilters,
-
     staleTime: 5 * 60 * 1000,
   });
 }
@@ -67,28 +65,35 @@ export function useAcademicTemplate(
 ) {
   return useQuery({
     queryKey: onboardingKeys.template(code ?? ""),
-
-    queryFn: () =>
-      getAcademicTemplateByCode(code!),
-
+    queryFn: () => getAcademicTemplateByCode(code!),
     enabled: Boolean(code),
-
     staleTime: 5 * 60 * 1000,
   });
 }
 
 /**
  * Complete school onboarding.
+ *
+ * Refresh cached configuration so DashboardRedirect
+ * receives the latest onboardingCompleted status.
  */
 export function useCompleteSchoolOnboarding() {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: (
       input: CompleteSchoolOnboardingInput,
     ) => completeSchoolOnboarding(input),
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries();
+    },
   });
 }
 
-
+/**
+ * Skip school onboarding.
+ */
 export function useSkipSchoolOnboarding() {
   const queryClient = useQueryClient();
 
@@ -96,10 +101,7 @@ export function useSkipSchoolOnboarding() {
     mutationFn: skipSchoolOnboarding,
 
     onSuccess: async () => {
-      // Refresh cached school configuration and onboarding status.
       await queryClient.invalidateQueries();
     },
   });
 }
-
-

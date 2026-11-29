@@ -76,16 +76,17 @@ export default function VerifyEmailPage() {
     }
   }
 
-  function continueAfterVerification() {
-    if (flow === "invitation") {
-      navigate("/login?verified=1", { replace: true });
-      return;
-    }
 
-    // Preserve the existing school-registration flow.
-    navigate("/complete-profile", { replace: true });
-  }
+function continueAfterVerification() {
+  const params = new URLSearchParams({
+    verified: "1",
+    flow: flow === "invitation" ? "invitation" : "registration",
+  });
 
+  navigate(`/login?${params.toString()}`, {
+    replace: true,
+  });
+}
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md">

@@ -1,3 +1,4 @@
+
 import { prisma } from "../../database/prisma.js";
 
 import type {
@@ -54,33 +55,83 @@ const academicTemplateInclude = {
       },
     },
   },
+
+  // NEW: Retrieve subject suggestions and their class/programme mappings.
+  subjects: {
+    orderBy: { sequence: "asc" as const },
+    include: {
+      classMappings: {
+        include: {
+          academicClass: {
+            select: {
+              code: true,
+            },
+          },
+          program: {
+            select: {
+              code: true,
+            },
+          },
+        },
+      },
+    },
+  },
 } as const;
 
 /**
- * Normalize template Program mappings for frontend consumption.
+ * Normalize template programmes and subjects for frontend consumption.
  *
- * The frontend expects:
+ * Programme mappings:
  * programs: [{ name, code, classCodes: [] }]
  *
- * The database stores:
- * programClasses -> academicClass -> code
+ * Subject mappings:
+ * subjects: [{
+ *   name,
+ *   code,
+ *   classMappings: [{
+ *     classCode,
+ *     programCode,
+ *     isCompulsory
+ *   }]
+ * }]
  */
-function serializeTemplate<T extends {
-  programs: Array<{
-    id: string;
-    name: string;
-    code: string;
-    sequence: number;
-    programClasses: Array<{
-      academicClass: {
-        code: string;
-      };
+function serializeTemplate<
+  T extends {
+    programs: Array<{
+      id: string;
+      name: string;
+      code: string;
+      sequence: number;
+      programClasses: Array<{
+        academicClass: {
+          code: string;
+        };
+      }>;
     }>;
-  }>;
-}>(template: T) {
+
+    subjects: Array<{
+      id: string;
+      name: string;
+      code: string;
+      description: string | null;
+      isCompulsory: boolean;
+      sequence: number;
+      classMappings: Array<{
+        isCompulsory: boolean;
+        academicClass: {
+          code: string;
+        };
+        program: {
+          code: string;
+        } | null;
+      }>;
+    }>;
+  }
+>(template: T) {
   return {
     ...template,
 
+    // Preserve existing programme serialization.
     programs: template.programs.map((program) => ({
       id: program.id,
       name: program.name,
@@ -90,6 +141,23 @@ function serializeTemplate<T extends {
       classCodes: program.programClasses.map(
         (mapping) => mapping.academicClass.code,
       ),
+    })),
+
+    // NEW: Serialize subject allocations.
+    subjects: template.subjects.map((subject) => ({
+      id: subject.id,
+      name: subject.name,
+      code: subject.code,
+      description: subject.description,
+      isCompulsory: subject.isCompulsory,
+      sequence: subject.sequence,
+
+      classMappings: subject.classMappings.map((mapping) => ({
+        ...mapping,
+
+        classCode: mapping.academicClass.code,
+        programCode: mapping.program?.code ?? null,
+      })),
     })),
   };
 }
@@ -218,6 +286,7 @@ export async function create(data: CreateAcademicTemplateInput) {
       });
     }
 
+    // Preserve existing programme creation.
     for (const programData of data.programs ?? []) {
       const classIds = programData.classCodes.map((classCode) => {
         const classId = templateClassIdsByCode.get(

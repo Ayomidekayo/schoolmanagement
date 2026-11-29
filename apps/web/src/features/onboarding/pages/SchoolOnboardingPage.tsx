@@ -17,11 +17,14 @@ import {
   School,
   Sparkles,
   Globe2,
+  Info,
   Trash2,
   Users,
 } from "lucide-react";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -33,10 +36,11 @@ import type {
   SchoolType,
   EducationSystem,
   OnboardingProgramInput,
+  OnboardingSubjectInput,
 } from "../types/onboarding.types";
 import { useAcademicTemplates, useCompleteSchoolOnboarding } from "../hook/useOnboarding";
 
-type Step = 1 | 2 | 3 | 4 | 5 | 6;
+type Step = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 const steps = [
   {
@@ -61,11 +65,16 @@ const steps = [
   },
   {
     number: 5,
+    title: "Subjects",
+    description: "Choose subjects and allocate them to classes",
+  },
+  {
+    number: 6,
     title: "Academic session",
     description: "Configure your current session",
   },
   {
-    number: 6,
+    number: 7,
     title: "Confirm setup",
     description: "Review and finish",
   },
@@ -74,6 +83,8 @@ const steps = [
 export default function OnboardingPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>(1);
+  const [stepDirection, setStepDirection] = useState<1 | -1>(1);
+  const prefersReducedMotion = useReducedMotion();
 
   const [schoolType, setSchoolType] =
     useState<SchoolType | "">("");
@@ -104,6 +115,9 @@ export default function OnboardingPage() {
 
   const [programs, setPrograms] =
     useState<OnboardingProgramInput[]>([]);
+
+  const [subjects, setSubjects] =
+    useState<OnboardingSubjectInput[]>([]);
 
   const {
     data: templates = [],
@@ -157,10 +171,24 @@ export default function OnboardingPage() {
   const termCount =
     selectedTemplate?.terms.length ?? 0;
 
+  const currentStep = steps[step - 1] ?? steps[0]!;
+  const progressPercent = Math.round((step / steps.length) * 100);
+
+  useEffect(() => {
+    if (step === 1 || typeof window === "undefined") return;
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
+
+    document.getElementById("onboarding-step-panel")?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [step, prefersReducedMotion]);
+
   function handleSchoolTypeChange(value: SchoolType) {
     setSchoolType(value);
     setSelectedTemplateCode("");
     setPrograms([]);
+    setSubjects([]);
     setCurrentTermCode("");
   }
 
@@ -168,6 +196,7 @@ export default function OnboardingPage() {
     setEducationSystem(value);
     setSelectedTemplateCode("");
     setPrograms([]);
+    setSubjects([]);
     setCurrentTermCode("");
   }
 
@@ -193,6 +222,67 @@ export default function OnboardingPage() {
       setPrograms(suggestions);
       setProgramEnabled(suggestions.length > 0);
       setProgramLabel("Department");
+
+      // Older template seeds may contain the same subject name more than once
+      // (for example, Civic Education previously had separate JSS and SS rows).
+      // The school subject catalogue must contain one subject with multiple
+      // class/programme allocations, so merge same-name suggestions here too.
+      const subjectSuggestionsByName = new Map<
+        string,
+        OnboardingSubjectInput
+      >();
+
+      const orderedSubjectSuggestions = [
+        ...(template.subjects ?? []),
+      ].sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));
+
+      for (const subject of orderedSubjectSuggestions) {
+        const normalizedName = subject.name
+          .trim()
+          .replace(/\s+/g, " ")
+          .toLocaleLowerCase();
+
+        if (!normalizedName) continue;
+
+        const incomingMappings = (subject.classMappings ?? []).map((mapping) => ({
+          classCode:
+            mapping.classCode ?? mapping.academicClass?.code ?? "",
+          programCode:
+            mapping.programCode ?? mapping.program?.code ?? null,
+          isCompulsory: mapping.isCompulsory ?? subject.isCompulsory ?? true,
+        }));
+
+        const existing = subjectSuggestionsByName.get(normalizedName);
+
+        if (!existing) {
+          subjectSuggestionsByName.set(normalizedName, {
+            name: subject.name.trim(),
+            code: subject.code,
+            description: subject.description ?? "",
+            isCompulsory: subject.isCompulsory ?? true,
+            classMappings: incomingMappings,
+          });
+          continue;
+        }
+
+        const existingMappingKeys = new Set(
+          existing.classMappings.map((mapping) =>
+            `${mapping.classCode.trim().toUpperCase()}::${mapping.programCode?.trim().toUpperCase() ?? "__ALL__"}`,
+          ),
+        );
+
+        for (const mapping of incomingMappings) {
+          const mappingKey =
+            `${mapping.classCode.trim().toUpperCase()}::${mapping.programCode?.trim().toUpperCase() ?? "__ALL__"}`;
+
+          if (!existingMappingKeys.has(mappingKey)) {
+            existing.classMappings.push(mapping);
+            existingMappingKeys.add(mappingKey);
+          }
+        }
+      }
+
+      setSubjects([...subjectSuggestionsByName.values()]);
 
       setCurrentTermCode((currentCode) =>
         template.terms.some((term) => term.code === currentCode)
@@ -254,13 +344,121 @@ export default function OnboardingPage() {
     return null;
   }
 
+  function getSubjectConfigurationError(): string | null {
+    if (!selectedTemplate) {
+      return "Select an academic template first.";
+    }
+
+    const availableClassCodes = new Set(
+      selectedTemplate.levels.flatMap((level) =>
+        level.classes.map((academicClass) => academicClass.code.toUpperCase()),
+      ),
+    );
+
+    const names = new Set<string>();
+    const codes = new Set<string>();
+
+    for (const [subjectIndex, subject] of subjects.entries()) {
+      const name = subject.name.trim();
+      const code = subject.code.trim().toUpperCase();
+
+      if (name.length < 2 || name.length > 80) {
+        return `Enter a valid name for subject ${subjectIndex + 1} (2–80 characters).`;
+      }
+
+      if (!/^[A-Za-z0-9_-]{2,30}$/.test(code)) {
+        return `Enter a valid code for "${name}". Use 2–30 letters, numbers, hyphens or underscores.`;
+      }
+
+      if (names.has(name.toLocaleLowerCase())) {
+        return `The subject name "${name}" is duplicated.`;
+      }
+
+      if (codes.has(code)) {
+        return `The subject code "${code}" is duplicated.`;
+      }
+
+      names.add(name.toLocaleLowerCase());
+      codes.add(code);
+
+      if (subject.classMappings.length === 0) {
+        return `Allocate "${name}" to at least one class, or remove it and configure it later.`;
+      }
+
+      const seenMappings = new Set<string>();
+      const scopesByClass = new Map<string, Set<string>>();
+
+      for (const mapping of subject.classMappings) {
+        const classCode = mapping.classCode.trim().toUpperCase();
+        const programCode = mapping.programCode?.trim().toUpperCase() || null;
+
+        if (!availableClassCodes.has(classCode)) {
+          return `"${name}" refers to a class that is not in the selected academic template.`;
+        }
+
+        if (programCode) {
+          if (!programEnabled) {
+            return `Enable ${programLabel.toLowerCase()}s or change the allocation for "${name}" to the whole class.`;
+          }
+
+          const program = programs.find(
+            (item) => item.code.trim().toUpperCase() === programCode,
+          );
+
+          if (!program) {
+            return `"${name}" refers to an unknown ${programLabel.toLowerCase()}.`;
+          }
+
+          if (!program.classCodes.some(
+            (item) => item.trim().toUpperCase() === classCode,
+          )) {
+            return `${program.name} is not mapped to ${classCode}.`;
+          }
+        }
+
+        const scopeKey = programCode ?? "__ALL__";
+        const mappingKey = `${classCode}::${scopeKey}`;
+
+        if (seenMappings.has(mappingKey)) {
+          return `"${name}" has a duplicate allocation for ${classCode}${programCode ? ` / ${programCode}` : ""}.`;
+        }
+        seenMappings.add(mappingKey);
+
+        const scopes = scopesByClass.get(classCode) ?? new Set<string>();
+        scopes.add(scopeKey);
+        scopesByClass.set(classCode, scopes);
+
+        if (scopes.has("__ALL__") && scopes.size > 1) {
+          return `"${name}" cannot be allocated to the whole of ${classCode} and individual ${programLabel.toLowerCase()}s at the same time.`;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function handleProgramEnabledChange(enabled: boolean) {
+    setProgramEnabled(enabled);
+
+    // Department-specific mappings cannot remain active when the feature is
+    // switched off. Keep the user's entries visible so they can convert them
+    // to whole-class allocations in the subject step rather than silently
+    // broadening student eligibility.
+  }
+
+  function moveToStep(nextStep: Step, direction: 1 | -1) {
+    setStepDirection(direction);
+    setStep(nextStep);
+  }
+
   function goNext() {
+    setStepDirection(1);
     if (step === 1) {
       if (!schoolType || !educationSystem) {
         return;
       }
 
-      setStep(2);
+      moveToStep(2, 1);
       return;
     }
 
@@ -269,12 +467,12 @@ export default function OnboardingPage() {
         return;
       }
 
-      setStep(3);
+      moveToStep(3, 1);
       return;
     }
 
     if (step === 3) {
-      setStep(4);
+      moveToStep(4, 1);
       return;
     }
 
@@ -288,11 +486,25 @@ export default function OnboardingPage() {
         return;
       }
 
-      setStep(5);
+      moveToStep(5, 1);
       return;
     }
 
     if (step === 5) {
+      const subjectError = getSubjectConfigurationError();
+
+      if (subjectError) {
+        toast.error("Check your subject setup", {
+          description: subjectError,
+        });
+        return;
+      }
+
+      moveToStep(6, 1);
+      return;
+    }
+
+    if (step === 6) {
       if (!sessionName.trim() || !currentTermCode) {
         return;
       }
@@ -308,7 +520,7 @@ export default function OnboardingPage() {
         return;
       }
 
-      setStep(6);
+      moveToStep(7, 1);
     }
   }
 
@@ -317,6 +529,7 @@ export default function OnboardingPage() {
       return;
     }
 
+    setStepDirection(-1);
     setStep((current) =>
       (current - 1) as Step,
     );
@@ -338,7 +551,17 @@ export default function OnboardingPage() {
       toast.error("Check your department setup", {
         description: departmentError,
       });
-      setStep(4);
+      moveToStep(4, -1);
+      return;
+    }
+
+    const subjectError = getSubjectConfigurationError();
+
+    if (subjectError) {
+      toast.error("Check your subject setup", {
+        description: subjectError,
+      });
+      moveToStep(5, -1);
       return;
     }
 
@@ -362,6 +585,21 @@ export default function OnboardingPage() {
             classCodes: program.classCodes.map((code) => code.trim().toUpperCase()),
           }))
         : [],
+      subjects: subjects.map((subject) => ({
+        name: subject.name.trim(),
+        code: subject.code.trim().toUpperCase(),
+        ...(subject.description?.trim()
+          ? { description: subject.description.trim() }
+          : {}),
+        isCompulsory: subject.isCompulsory,
+        classMappings: subject.classMappings.map((mapping) => ({
+          classCode: mapping.classCode.trim().toUpperCase(),
+          programCode: mapping.programCode?.trim()
+            ? mapping.programCode.trim().toUpperCase()
+            : null,
+          isCompulsory: mapping.isCompulsory,
+        })),
+      })),
     };
 
     try {
@@ -373,7 +611,7 @@ export default function OnboardingPage() {
         duration: 4500,
       });
 
-     navigate("/complete-school-profile", {
+     navigate("/dashboard", {
         replace: true,
       });
     } catch (error) {
@@ -386,6 +624,7 @@ export default function OnboardingPage() {
       });
     }
   }
+
 
   if (step >= 2 && templatesLoading) {
     return (
@@ -404,137 +643,148 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)]">
-      {/* Background decoration */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[var(--color-primary)]/5 blur-3xl" />
-
-        <div className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[var(--color-primary)]/5 blur-3xl" />
+    <div
+      className="min-h-screen bg-[var(--onboarding-background)] text-[#172B3D]"
+      style={
+        {
+          "--onboarding-primary": "#173653",
+          "--onboarding-accent": "#D5AD63",
+          "--onboarding-background": "#F4F3EF",
+          "--onboarding-surface": "#FFFFFF",
+        } as CSSProperties
+      }
+    >
+      {/* Soft brand atmosphere; intentionally decorative and non-interactive. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -left-40 -top-48 h-[26rem] w-[26rem] rounded-full bg-[#D5AD63]/10 blur-3xl" />
+        <div className="absolute -bottom-48 -right-40 h-[30rem] w-[30rem] rounded-full bg-[#173653]/[0.06] blur-3xl" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D5AD63]/70 to-transparent" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-        {/* Header */}
-        <header className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white shadow-lg shadow-[var(--color-primary)]/20">
-              <School className="h-5 w-5" />
+      <div className="relative mx-auto w-full max-w-[1440px] px-3 pb-6 pt-4 sm:px-6 sm:pb-10 sm:pt-7 lg:px-8 lg:pt-9">
+        {/* Brand header */}
+        <header className="mb-5 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#173653] text-white shadow-lg shadow-[#173653]/15">
+              <School className="h-5 w-5" strokeWidth={1.8} />
+              <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-[#F4F3EF] bg-[#D5AD63]" />
             </div>
 
-            <div>
-              <p className="text-sm font-semibold text-[var(--color-primary)]">
-                SchoolOS
-              </p>
-
-              <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                School setup
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#173653]/70">
+                  SchoolOS
+                </p>
+                <span className="h-1 w-1 rounded-full bg-[#D5AD63]" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                  School setup
+                </p>
+              </div>
+              <h1 className="mt-0.5 truncate text-xl font-bold tracking-tight text-[#173653] sm:text-2xl">
+                Let&apos;s configure your school
               </h1>
+              <p className="mt-0.5 hidden text-xs text-slate-500 sm:block">
+                A guided setup for your school&apos;s academic foundation.
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--color-primary)]" />
-            Setup takes just a few minutes
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E7DFD1] bg-white/85 px-3 py-2 text-[11px] font-semibold text-slate-600 shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#B38A43]" />
+              Usually takes a few minutes
+            </div>
           </div>
         </header>
 
-        {/* Main */}
-        <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
-          {/* Sidebar */}
+        {/* Responsive setup layout */}
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-8">
+          {/* Desktop progress navigation */}
           <aside className="hidden lg:block">
-            <div className="sticky top-8 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                Setup progress
-              </p>
-
-              <div className="space-y-1">
-                {steps.map(
-                  (item, index) => {
-                    const completed =
-                      step > item.number;
-
-                    const active =
-                      step ===
-                      item.number;
-
-                    return (
-                      <div
-                        key={
-                          item.number
-                        }
-                        className="relative"
-                      >
-                        {index <
-                          steps.length -
-                            1 && (
-                          <div
-                            className={`absolute left-[18px] top-10 h-10 w-px ${
-                              completed
-                                ? "bg-[var(--color-primary)]"
-                                : "bg-slate-200 dark:bg-slate-700"
-                            }`}
-                          />
-                        )}
-
-                        <div className="flex gap-3 py-3">
-                          <div
-                            className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
-                              completed
-                                ? "bg-[var(--color-primary)] text-white"
-                                : active
-                                  ? "bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/20"
-                                  : "border border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900"
-                            }`}
-                          >
-                            {completed ? (
-                              <Check className="h-4 w-4" />
-                            ) : (
-                              item.number
-                            )}
-                          </div>
-
-                          <div className="min-w-0 pt-0.5">
-                            <p
-                              className={`text-sm font-semibold ${
-                                active ||
-                                completed
-                                  ? "text-slate-900 dark:text-white"
-                                  : "text-slate-400"
-                              }`}
-                            >
-                              {
-                                item.title
-                              }
-                            </p>
-
-                            <p className="mt-0.5 text-xs leading-5 text-slate-400">
-                              {
-                                item.description
-                              }
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  },
-                )}
+            <div className="sticky top-6 rounded-[26px] border border-[#E6E0D5] bg-white/95 p-5 shadow-[0_16px_45px_-36px_rgba(23,54,83,0.35)]">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                  Setup journey
+                </p>
+                <span className="rounded-full bg-[#F5F0E7] px-2.5 py-1 text-[10px] font-bold text-[#173653]">
+                  {step} / {steps.length}
+                </span>
               </div>
 
-              <div className="mt-6 rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                <div className="flex gap-3">
-                  <div className="mt-0.5 text-[var(--color-primary)]">
-                    <Sparkles className="h-4 w-4" />
+              <div
+                className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#EEEAE2]"
+                role="progressbar"
+                aria-label="Onboarding progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progressPercent}
+              >
+                <motion.div
+                  className="h-full rounded-full bg-[#D5AD63]"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: "easeOut" }}
+                />
+              </div>
+
+              <div className="mt-5 space-y-1">
+                {steps.map((item) => {
+                  const completed = step > item.number;
+                  const active = step === item.number;
+
+                  return (
+                    <div
+                      key={item.number}
+                      aria-current={active ? "step" : undefined}
+                      className={[
+                        "relative flex items-start gap-3 rounded-2xl px-3 py-3 transition-colors duration-200",
+                        active
+                          ? "border border-[#E7DFD1] bg-[#F8F5EF]"
+                          : "border border-transparent",
+                      ].join(" ")}
+                    >
+                      <div
+                        className={[
+                          "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-all duration-200",
+                          completed
+                            ? "bg-[#173653] text-white"
+                            : active
+                              ? "bg-[#173653] text-white shadow-md shadow-[#173653]/15 ring-2 ring-[#D5AD63]/40"
+                              : "border border-[#E7E2D9] bg-white text-slate-400",
+                        ].join(" ")}
+                      >
+                        {completed ? <Check className="h-4 w-4" strokeWidth={2.5} /> : item.number}
+                      </div>
+
+                      <div className="min-w-0 pt-0.5">
+                        <p
+                          className={[
+                            "text-xs font-bold",
+                            active || completed ? "text-[#173653]" : "text-slate-400",
+                          ].join(" ")}
+                        >
+                          {item.title}
+                        </p>
+                        <p className="mt-1 text-[10px] leading-4 text-slate-400">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-[#E9E1D4] bg-[#F8F5EF] p-4">
+                <div className="flex items-start gap-2.5">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#B38A43] shadow-sm">
+                    <Info className="h-3.5 w-3.5" />
                   </div>
-
                   <div>
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                      You're in control
+                    <p className="text-xs font-bold text-[#173653]">
+                      You stay in control
                     </p>
-
-                    <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                      Templates provide a
-                      starting point. You can
-                      customize your academic
-                      structure later.
+                    <p className="mt-1 text-[11px] leading-5 text-slate-500">
+                      Recommendations are starting points. You can customise your academic structure now and continue managing it from the dashboard later.
                     </p>
                   </div>
                 </div>
@@ -542,225 +792,246 @@ export default function OnboardingPage() {
             </div>
           </aside>
 
-          {/* Content */}
           <main className="min-w-0">
-            {/* Mobile stepper */}
-            <div className="mb-5 lg:hidden">
-              <div className="flex items-center justify-between">
-                {steps.map(
-                  (item, index) => {
-                    const completed =
-                      step > item.number;
+            {/* Mobile progress: concise, readable and thumb-friendly. */}
+            <section
+              className="mb-4 rounded-2xl border border-[#E6E0D5] bg-white px-4 py-3.5 shadow-sm lg:hidden"
+              aria-label={`Step ${step} of ${steps.length}`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#B38A43]">
+                    Step {step} of {steps.length}
+                  </p>
+                  <h2 className="mt-1 text-sm font-bold text-[#173653]">
+                    {currentStep.title}
+                  </h2>
+                  <p className="mt-0.5 text-[11px] leading-4 text-slate-500">
+                    {currentStep.description}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#F5F0E7] px-2.5 py-1 text-[10px] font-bold tabular-nums text-[#173653]">
+                  {progressPercent}%
+                </span>
+              </div>
+              <div
+                className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#EEEAE2]"
+                role="progressbar"
+                aria-label="Onboarding progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progressPercent}
+              >
+                <motion.div
+                  className="h-full rounded-full bg-[#D5AD63]"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: "easeOut" }}
+                />
+              </div>
+            </section>
 
-                    const active =
-                      step ===
-                      item.number;
+            {/* Active step */}
+            <div
+              id="onboarding-step-panel"
+              className="scroll-mt-4 rounded-[24px] border border-[#E6E0D5] bg-white shadow-[0_18px_55px_-38px_rgba(23,54,83,0.38)] sm:rounded-[28px]"
+            >
+              <div className="min-w-0">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={step}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : {
+                            opacity: 0,
+                            x: stepDirection > 0 ? 16 : -16,
+                            y: 6,
+                          }
+                    }
+                    animate={{ opacity: 1, x: 0, y: 0 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : {
+                            opacity: 0,
+                            x: stepDirection > 0 ? -10 : 10,
+                            y: -4,
+                          }
+                    }
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.22,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    aria-live="polite"
+                    aria-label={`Step ${step}: ${currentStep.title}`}
+                  >
+                                {/* Step 1: School profile */}
+                                {step === 1 && (
+                                  <SchoolProfileStep
+                                    schoolType={schoolType}
+                                    educationSystem={educationSystem}
+                                    onSchoolTypeChange={handleSchoolTypeChange}
+                                    onEducationSystemChange={handleEducationSystemChange}
+                                  />
+                                )}
 
-                    return (
-                      <div
-                        key={
-                          item.number
-                        }
-                        className="flex flex-1 items-center last:flex-none"
-                      >
-                        <div
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                            completed ||
-                            active
-                              ? "bg-[var(--color-primary)] text-white"
-                              : "border border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900"
-                          }`}
-                        >
-                          {completed ? (
-                            <Check className="h-3.5 w-3.5" />
-                          ) : (
-                            item.number
-                          )}
-                        </div>
+                                {/* Step 2: Matching academic templates */}
+                                {step === 2 && (
+                                  <TemplateStep
+                                    templates={templates}
+                                    selectedTemplateCode={selectedTemplateCode}
+                                    onSelect={handleSelectTemplate}
+                                    schoolType={schoolType}
+                                    educationSystem={educationSystem}
+                                    loading={templatesLoading}
+                                  />
+                                )}
 
-                        {index <
-                          steps.length -
-                            1 && (
-                          <div
-                            className={`mx-2 h-px flex-1 ${
-                              completed
-                                ? "bg-[var(--color-primary)]"
-                                : "bg-slate-200 dark:bg-slate-700"
-                            }`}
-                          />
-                        )}
-                      </div>
-                    );
-                  },
-                )}
+                                {/* Step 3: Review structure */}
+                                {step === 3 && selectedTemplate && (
+                                  <ReviewStep
+                                    template={selectedTemplate}
+                                    levelCount={levelCount}
+                                    classCount={classCount}
+                                    sectionCount={sectionCount}
+                                    termCount={termCount}
+                                  />
+                                )}
+
+                                {/* Step 4: Departments / programmes */}
+                                {step === 4 && selectedTemplate && (
+                                  <DepartmentSetupStep
+                                    template={selectedTemplate}
+                                    enabled={programEnabled}
+                                    label={programLabel}
+                                    programs={programs}
+                                    onEnabledChange={handleProgramEnabledChange}
+                                    onLabelChange={setProgramLabel}
+                                    onProgramsChange={setPrograms}
+                                  />
+                                )}
+
+                                {/* Step 5: Subjects and class allocations */}
+                                {step === 5 && selectedTemplate && (
+                                  <SubjectSetupStep
+                                    template={selectedTemplate}
+                                    programEnabled={programEnabled}
+                                    programLabel={programLabel}
+                                    programs={programs}
+                                    subjects={subjects}
+                                    onSubjectsChange={setSubjects}
+                                  />
+                                )}
+
+                                {/* Step 6: Academic session */}
+                                {step === 6 && selectedTemplate && (
+                                  <SessionStep
+                                    template={selectedTemplate}
+                                    sessionName={sessionName}
+                                    sessionStartDate={sessionStartDate}
+                                    sessionEndDate={sessionEndDate}
+                                    currentTermCode={currentTermCode}
+                                    onSessionNameChange={setSessionName}
+                                    onStartDateChange={setSessionStartDate}
+                                    onEndDateChange={setSessionEndDate}
+                                    onTermChange={setCurrentTermCode}
+                                  />
+                                )}
+
+                                {/* Step 7: Confirmation */}
+                                {step === 7 && selectedTemplate && schoolType && educationSystem && (
+                                  <ConfirmStep
+                                    template={selectedTemplate}
+                                    schoolType={schoolType}
+                                    educationSystem={educationSystem}
+                                    sessionName={sessionName}
+                                    sessionStartDate={sessionStartDate}
+                                    sessionEndDate={sessionEndDate}
+                                    currentTermCode={currentTermCode}
+                                    levelCount={levelCount}
+                                    classCount={classCount}
+                                    sectionCount={sectionCount}
+                                    termCount={termCount}
+                                    programEnabled={programEnabled}
+                                    programLabel={programLabel}
+                                    programs={programs}
+                                    subjects={subjects}
+                                  />
+                                )}
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              <div className="mt-3">
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                  {
-                    steps[
-                      step - 1
-                    ].title
-                  }
-                </p>
-
-                <p className="text-xs text-slate-500">
-                  {
-                    steps[
-                      step - 1
-                    ].description
-                  }
-                </p>
-              </div>
-            </div>
-
-            <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              {/* Step 1: School profile */}
-              {step === 1 && (
-                <SchoolProfileStep
-                  schoolType={schoolType}
-                  educationSystem={educationSystem}
-                  onSchoolTypeChange={handleSchoolTypeChange}
-                  onEducationSystemChange={handleEducationSystemChange}
-                />
-              )}
-
-              {/* Step 2: Matching academic templates */}
-              {step === 2 && (
-                <TemplateStep
-                  templates={templates}
-                  selectedTemplateCode={selectedTemplateCode}
-                  onSelect={handleSelectTemplate}
-                  schoolType={schoolType}
-                  educationSystem={educationSystem}
-                  loading={templatesLoading}
-                />
-              )}
-
-              {/* Step 3: Review structure */}
-              {step === 3 && selectedTemplate && (
-                <ReviewStep
-                  template={selectedTemplate}
-                  levelCount={levelCount}
-                  classCount={classCount}
-                  sectionCount={sectionCount}
-                  termCount={termCount}
-                />
-              )}
-
-              {/* Step 4: Departments / programmes */}
-              {step === 4 && selectedTemplate && (
-                <DepartmentSetupStep
-                  template={selectedTemplate}
-                  enabled={programEnabled}
-                  label={programLabel}
-                  programs={programs}
-                  onEnabledChange={setProgramEnabled}
-                  onLabelChange={setProgramLabel}
-                  onProgramsChange={setPrograms}
-                />
-              )}
-
-              {/* Step 5: Academic session */}
-              {step === 5 && selectedTemplate && (
-                <SessionStep
-                  template={selectedTemplate}
-                  sessionName={sessionName}
-                  sessionStartDate={sessionStartDate}
-                  sessionEndDate={sessionEndDate}
-                  currentTermCode={currentTermCode}
-                  onSessionNameChange={setSessionName}
-                  onStartDateChange={setSessionStartDate}
-                  onEndDateChange={setSessionEndDate}
-                  onTermChange={setCurrentTermCode}
-                />
-              )}
-
-              {/* Step 6: Confirmation */}
-              {step === 6 && selectedTemplate && schoolType && educationSystem && (
-                <ConfirmStep
-                  template={selectedTemplate}
-                  schoolType={schoolType}
-                  educationSystem={educationSystem}
-                  sessionName={sessionName}
-                  sessionStartDate={sessionStartDate}
-                  sessionEndDate={sessionEndDate}
-                  currentTermCode={currentTermCode}
-                  levelCount={levelCount}
-                  classCount={classCount}
-                  sectionCount={sectionCount}
-                  termCount={termCount}
-                  programEnabled={programEnabled}
-                  programLabel={programLabel}
-                  programs={programs}
-                />
-              )}
-
-              {/* Footer */}
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:border-slate-800">
+              {/* Persistent navigation. On phones it stays reachable near the bottom. */}
+              <footer
+                className="sticky bottom-0 z-20 flex items-center justify-between gap-3 rounded-b-[24px] border-t border-[#EAE5DC] bg-white/95 px-4 py-3 backdrop-blur-xl sm:static sm:rounded-b-[28px] sm:px-7 sm:py-4"
+                style={{
+                  paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+                }}
+              >
                 <button
                   type="button"
-                  onClick={
-                    goBack
-                  }
+                  onClick={goBack}
                   disabled={
                     step === 1 ||
                     onboardingMutation.isPending
                   }
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border border-[#E6E0D5] bg-white px-3 text-sm font-semibold text-slate-600 transition hover:border-[#D5AD63] hover:bg-[#F8F5EF] hover:text-[#173653] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5AD63] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:px-5"
                 >
-                  <ArrowLeft className="h-4 w-4" />
-                  Back
+                  <ArrowLeft className="h-4 w-4 shrink-0" />
+                  <span>Back</span>
                 </button>
 
-                {step < 6 ? (
+                {step < 7 ? (
                   <button
                     type="button"
                     onClick={goNext}
                     disabled={
                       (step === 1 && (!schoolType || !educationSystem)) ||
                       (step === 2 && !selectedTemplate) ||
-                      (step === 4 && programEnabled && programs.length === 0) ||
-                      (step === 5 &&
+                      (step === 6 &&
                         (!sessionName.trim() ||
                           !currentTermCode ||
                           Boolean(
                             sessionStartDate &&
-                            sessionEndDate &&
-                            new Date(sessionEndDate) <= new Date(sessionStartDate),
+                              sessionEndDate &&
+                              new Date(sessionEndDate) <= new Date(sessionStartDate),
                           )))
                     }
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-6 text-sm font-semibold text-white shadow-lg shadow-[var(--color-primary)]/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 min-w-0 flex-[1.35] items-center justify-center gap-2 rounded-xl bg-[#173653] px-4 text-sm font-semibold text-white shadow-md shadow-[#173653]/15 transition hover:bg-[#21496B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5AD63] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 sm:flex-none sm:min-w-[170px] sm:px-6"
                   >
-                    Continue
-                    <ArrowRight className="h-4 w-4" />
+                    <span>{step === 6 ? "Review setup" : "Continue"}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </button>
                 ) : (
                   <button
                     type="button"
-                    onClick={
-                      handleComplete
-                    }
+                    onClick={handleComplete}
                     disabled={
                       onboardingMutation.isPending
                     }
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-6 text-sm font-semibold text-white shadow-lg shadow-[var(--color-primary)]/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 min-w-0 flex-[1.35] items-center justify-center gap-2 rounded-xl bg-[#173653] px-4 text-sm font-semibold text-white shadow-md shadow-[#173653]/15 transition hover:bg-[#21496B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5AD63] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 sm:flex-none sm:min-w-[190px] sm:px-6"
                   >
                     {onboardingMutation.isPending ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Setting up school...
+                        <span>Setting up...</span>
                       </>
                     ) : (
                       <>
-                        Complete setup
+                        <span>Complete setup</span>
                         <CheckCircle2 className="h-4 w-4" />
                       </>
                     )}
                   </button>
                 )}
-              </div>
+              </footer>
             </div>
+
+            <p className="mt-4 px-1 text-center text-[10px] leading-5 text-slate-400 sm:text-xs">
+              Your school&apos;s own colours and identity can be configured after setup.
+            </p>
           </main>
         </div>
       </div>
@@ -811,7 +1082,7 @@ function SchoolProfileStep({
   onEducationSystemChange,
 }: SchoolProfileStepProps) {
   return (
-    <section className="p-5 sm:p-8 lg:p-10">
+    <section className="p-4 sm:p-7 lg:p-9">
       <StepHeader
         eyebrow="Step 1"
         icon={<School className="h-5 w-5" />}
@@ -835,12 +1106,12 @@ function SchoolProfileStep({
                 aria-pressed={selected}
                 onClick={() => onSchoolTypeChange(option.value)}
                 className={`rounded-2xl border p-4 text-left transition ${selected
-                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/[0.05] ring-1 ring-[var(--color-primary)]"
+                  ? "border-[var(--onboarding-primary)] bg-[var(--onboarding-primary)]/[0.05] ring-1 ring-[var(--onboarding-primary)]"
                   : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-sm font-semibold text-slate-900 dark:text-white">{option.label}</span>
-                  {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />}
+                  {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--onboarding-primary)]" />}
                 </div>
                 <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{option.description}</p>
               </button>
@@ -865,12 +1136,12 @@ function SchoolProfileStep({
                 aria-pressed={selected}
                 onClick={() => onEducationSystemChange(option.value)}
                 className={`rounded-2xl border p-4 text-left transition ${selected
-                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/[0.05] ring-1 ring-[var(--color-primary)]"
+                  ? "border-[var(--onboarding-primary)] bg-[var(--onboarding-primary)]/[0.05] ring-1 ring-[var(--onboarding-primary)]"
                   : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-semibold text-slate-900 dark:text-white">{option.label}</span>
-                  {selected && <Check className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />}
+                  {selected && <Check className="h-4 w-4 shrink-0 text-[var(--onboarding-primary)]" />}
                 </div>
                 <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{option.description}</p>
               </button>
@@ -879,10 +1150,10 @@ function SchoolProfileStep({
         </div>
       </div>
 
-      <div className="mt-7 rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/50 dark:bg-blue-950/20">
+      <div className="mt-7 rounded-2xl border border-[#D5AD63]/50 bg-[#F5F0E7] p-4 dark:border-[#D5AD63]/40 dark:bg-[#173653]/[0.08]">
         <div className="flex gap-3">
-          <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
-          <p className="text-xs leading-5 text-blue-800 dark:text-blue-300">
+          <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-[#173653] dark:text-[#173653]/70" />
+          <p className="text-xs leading-5 text-[#173653] dark:text-[#D5AD63]">
             You can configure curriculum details and school-specific terminology later. At this stage, SchoolOS uses the school type and education system to find compatible templates.
           </p>
         </div>
@@ -914,9 +1185,9 @@ function TemplateStep({
 }: TemplateStepProps) {
   if (loading) {
     return (
-      <section className="p-5 sm:p-8 lg:p-10">
+      <section className="p-4 sm:p-7 lg:p-9">
         <div className="flex min-h-64 flex-col items-center justify-center text-center">
-          <Loader2 className="h-7 w-7 animate-spin text-[var(--color-primary)]" />
+          <Loader2 className="h-7 w-7 animate-spin text-[var(--onboarding-primary)]" />
           <p className="mt-4 text-sm font-semibold text-slate-900 dark:text-white">Finding matching academic structures</p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Checking templates for your school profile.</p>
         </div>
@@ -926,7 +1197,7 @@ function TemplateStep({
 
   if (templates.length === 0) {
     return (
-      <section className="p-5 sm:p-8 lg:p-10">
+      <section className="p-4 sm:p-7 lg:p-9">
         <StepHeader
           eyebrow="Step 2"
           icon={<GraduationCap className="h-5 w-5" />}
@@ -941,7 +1212,7 @@ function TemplateStep({
   }
 
   return (
-    <section className="p-5 sm:p-8 lg:p-10">
+    <section className="p-4 sm:p-7 lg:p-9">
       <StepHeader
         eyebrow="Step 2"
         icon={<GraduationCap className="h-5 w-5" />}
@@ -949,7 +1220,7 @@ function TemplateStep({
         description={`Showing structures compatible with ${schoolType ? schoolTypeLabel(schoolType) : "your school"} and the ${educationSystem ? educationSystemLabel(educationSystem) : "selected"} education system.`}
       />
 
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid min-w-0 gap-3 sm:gap-4 md:grid-cols-3">
         {templates.map(
           (template) => {
             const selected =
@@ -976,12 +1247,12 @@ function TemplateStep({
                 }
                 className={`group relative overflow-hidden rounded-2xl border p-5 text-left transition duration-200 ${
                   selected
-                    ? "border-[var(--color-primary)] bg-[var(--color-primary)]/[0.04] shadow-lg shadow-[var(--color-primary)]/10"
+                    ? "border-[var(--onboarding-primary)] bg-[var(--onboarding-primary)]/[0.04] shadow-lg shadow-[var(--onboarding-primary)]/10"
                     : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"
                 }`}
               >
                 {selected && (
-                  <div className="absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-primary)] text-white">
+                  <div className="absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--onboarding-primary)] text-white">
                     <Check className="h-3.5 w-3.5" />
                   </div>
                 )}
@@ -989,7 +1260,7 @@ function TemplateStep({
                 <div
                   className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${
                     selected
-                      ? "bg-[var(--color-primary)] text-white"
+                      ? "bg-[var(--onboarding-primary)] text-white"
                       : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                   }`}
                 >
@@ -1045,12 +1316,17 @@ function TemplateStep({
                     value={template.programs?.length ?? 0}
                     label="department suggestions"
                   />
+                  <MiniStat
+                    icon={<BookOpen className="h-3.5 w-3.5" />}
+                    value={template.subjects?.length ?? 0}
+                    label="subject suggestions"
+                  />
                 </div>
 
                 <div
                   className={`mt-5 flex items-center gap-1 text-xs font-semibold ${
                     selected
-                      ? "text-[var(--color-primary)]"
+                      ? "text-[var(--onboarding-primary)]"
                       : "text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200"
                   }`}
                 >
@@ -1091,7 +1367,7 @@ function ReviewStep({
   termCount,
 }: ReviewStepProps) {
   return (
-    <section className="p-5 sm:p-8 lg:p-10">
+    <section className="p-4 sm:p-7 lg:p-9">
       <StepHeader
         eyebrow="Step 3"
         icon={<Layers3 className="h-5 w-5" />}
@@ -1215,9 +1491,9 @@ function ReviewStep({
         )}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-[var(--color-primary)]/10 bg-[var(--color-primary)]/[0.04] p-4">
+      <div className="mt-6 rounded-2xl border border-[var(--onboarding-primary)]/10 bg-[var(--onboarding-primary)]/[0.04] p-4">
         <div className="flex gap-3">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]" />
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--onboarding-primary)]" />
 
           <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
             This template is only a starting
@@ -1326,7 +1602,7 @@ function DepartmentSetupStep({
   }
 
   return (
-    <section className="p-5 sm:p-8 lg:p-10">
+    <section className="p-4 sm:p-7 lg:p-9">
       <StepHeader
         eyebrow="Step 4"
         icon={<Users className="h-5 w-5" />}
@@ -1337,7 +1613,7 @@ function DepartmentSetupStep({
       <div className="mt-8 rounded-2xl border border-slate-200 p-4 sm:p-5 dark:border-slate-700">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--onboarding-primary)]/10 text-[var(--onboarding-primary)]">
               <Layers3 className="h-5 w-5" />
             </div>
             <div>
@@ -1358,7 +1634,7 @@ function DepartmentSetupStep({
             onClick={() => onEnabledChange(!enabled)}
             className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
               enabled
-                ? "bg-[var(--color-primary)] text-white"
+                ? "bg-[var(--onboarding-primary)] text-white"
                 : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
             }`}
           >
@@ -1409,7 +1685,7 @@ function DepartmentSetupStep({
                     onClick={() => onLabelChange(option)}
                     className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
                       label.toLowerCase() === option.toLowerCase()
-                        ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
+                        ? "border-[var(--onboarding-primary)] bg-[var(--onboarding-primary)]/10 text-[var(--onboarding-primary)]"
                         : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                     }`}
                   >
@@ -1432,7 +1708,7 @@ function DepartmentSetupStep({
             <button
               type="button"
               onClick={addProgram}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/5 px-4 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary)]/10"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--onboarding-primary)]/30 bg-[var(--onboarding-primary)]/5 px-4 text-sm font-semibold text-[var(--onboarding-primary)] transition hover:bg-[var(--onboarding-primary)]/10"
             >
               <Plus className="h-4 w-4" />
               Add {label.toLowerCase()}
@@ -1453,7 +1729,7 @@ function DepartmentSetupStep({
               <button
                 type="button"
                 onClick={addProgram}
-                className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--color-primary)] px-3 text-xs font-semibold text-white"
+                className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--onboarding-primary)] px-3 text-xs font-semibold text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add first {label.toLowerCase()}
@@ -1485,7 +1761,7 @@ function DepartmentSetupStep({
                     </button>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid min-w-0 gap-3 sm:gap-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
                         {label} name <span className="text-red-500">*</span>
@@ -1563,7 +1839,7 @@ function DepartmentSetupStep({
                                     type="checkbox"
                                     checked={checked}
                                     onChange={() => toggleClass(index, academicClass.code)}
-                                    className="h-4 w-4 rounded border-slate-300 text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+                                    className="h-4 w-4 rounded border-slate-300 text-[var(--onboarding-primary)] focus:ring-[var(--onboarding-primary)]"
                                   />
                                   <span className="font-medium text-slate-700 dark:text-slate-200">
                                     {academicClass.name}
@@ -1587,8 +1863,8 @@ function DepartmentSetupStep({
             </div>
           )}
 
-          <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 dark:border-blue-900/40 dark:bg-blue-950/20">
-            <p className="text-xs leading-5 text-blue-800 dark:text-blue-300">
+          <div className="rounded-xl border border-[#E9DFC9] bg-[#F5F0E7]/80 p-4 dark:border-[#D5AD63]/40 dark:bg-[#173653]/[0.08]">
+            <p className="text-xs leading-5 text-[#173653] dark:text-[#D5AD63]">
               These settings create your school&apos;s own {label.toLowerCase()} records. They do not change the global academic template or other schools&apos; configurations.
             </p>
           </div>
@@ -1603,6 +1879,456 @@ function DepartmentSetupStep({
           </p>
         </div>
       )}
+    </section>
+  );
+}
+
+/* ======================================================
+   SUBJECT AND CLASS ALLOCATION SETUP STEP
+====================================================== */
+
+interface OnboardingTemplateSubjectMapping {
+  classCode?: string;
+  programCode?: string | null;
+  isCompulsory?: boolean;
+  academicClass?: { code: string };
+  program?: { code: string } | null;
+}
+
+interface OnboardingTemplateSubject {
+  id?: string;
+  name: string;
+  code: string;
+  description?: string | null;
+  isCompulsory?: boolean;
+  sequence?: number;
+  classMappings?: OnboardingTemplateSubjectMapping[];
+}
+
+interface SubjectSetupStepProps {
+  template: AcademicTemplate;
+  programEnabled: boolean;
+  programLabel: string;
+  programs: OnboardingProgramInput[];
+  subjects: OnboardingSubjectInput[];
+  onSubjectsChange: (subjects: OnboardingSubjectInput[]) => void;
+}
+
+function SubjectSetupStep({
+  template,
+  programEnabled,
+  programLabel,
+  programs,
+  subjects,
+  onSubjectsChange,
+}: SubjectSetupStepProps) {
+  const availableClasses = template.levels.flatMap((level) =>
+    level.classes.map((academicClass) => ({
+      id: academicClass.id,
+      name: academicClass.name,
+      code: academicClass.code,
+      levelName: level.name,
+    })),
+  );
+
+  function updateSubject(
+    index: number,
+    patch: Partial<OnboardingSubjectInput>,
+  ) {
+    onSubjectsChange(
+      subjects.map((subject, subjectIndex) =>
+        subjectIndex === index
+          ? { ...subject, ...patch }
+          : subject,
+      ),
+    );
+  }
+
+  function addSubject() {
+    const name = "";
+    onSubjectsChange([
+      ...subjects,
+      {
+        name,
+        code: "",
+        description: "",
+        isCompulsory: true,
+        classMappings: availableClasses.length > 0
+          ? [{
+              classCode: availableClasses[0].code,
+              programCode: null,
+              isCompulsory: true,
+            }]
+          : [],
+      },
+    ]);
+  }
+
+  function removeSubject(index: number) {
+    onSubjectsChange(
+      subjects.filter((_, subjectIndex) => subjectIndex !== index),
+    );
+  }
+
+  function handleSubjectNameChange(index: number, name: string) {
+    const current = subjects[index];
+    if (!current) return;
+
+    const previousSuggestedCode = toProgramCode(current.name);
+    const nextSuggestedCode = toProgramCode(name);
+    const shouldRefreshCode =
+      !current.code || current.code === previousSuggestedCode;
+
+    updateSubject(index, {
+      name,
+      ...(shouldRefreshCode ? { code: nextSuggestedCode } : {}),
+    });
+  }
+
+  function addClassMapping(subjectIndex: number) {
+    const current = subjects[subjectIndex];
+    if (!current || availableClasses.length === 0) return;
+
+    updateSubject(subjectIndex, {
+      classMappings: [
+        ...current.classMappings,
+        {
+          classCode: availableClasses[0].code,
+          programCode: null,
+          isCompulsory: true,
+        },
+      ],
+    });
+  }
+
+  function updateClassMapping(
+    subjectIndex: number,
+    mappingIndex: number,
+    patch: Partial<OnboardingSubjectInput["classMappings"][number]>,
+  ) {
+    const current = subjects[subjectIndex];
+    if (!current) return;
+
+    updateSubject(subjectIndex, {
+      classMappings: current.classMappings.map((mapping, index) =>
+        index === mappingIndex
+          ? {
+              ...mapping,
+              ...patch,
+              ...(patch.classCode && patch.classCode !== mapping.classCode
+                ? { programCode: null }
+                : {}),
+            }
+          : mapping,
+      ),
+    });
+  }
+
+  function removeClassMapping(subjectIndex: number, mappingIndex: number) {
+    const current = subjects[subjectIndex];
+    if (!current) return;
+
+    updateSubject(subjectIndex, {
+      classMappings: current.classMappings.filter(
+        (_, index) => index !== mappingIndex,
+      ),
+    });
+  }
+
+  return (
+    <section className="p-4 sm:p-7 lg:p-9">
+      <StepHeader
+        eyebrow="Step 5"
+        icon={<BookOpen className="h-5 w-5" />}
+        title="Configure your school subjects"
+        description="Start with the curriculum suggestions, then add, remove or customise subjects. Allocate each subject to a class and, where applicable, to one or more specific departments."
+      />
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/50">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Subjects</p>
+          <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">{subjects.length}</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/50">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Classes available</p>
+          <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">{availableClasses.length}</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/50">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Allocations</p>
+          <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+            {subjects.reduce((total, subject) => total + subject.classMappings.length, 0)}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#E9DFC9] bg-[#F5F0E7]/80 p-4 dark:border-[#D5AD63]/40 dark:bg-[#173653]/[0.08] sm:flex-row sm:items-start">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#173653] dark:text-[#173653]/70" />
+        <div>
+          <p className="text-sm font-semibold text-[#173653] dark:text-[#F5F0E7]">
+            Your school stays in control
+          </p>
+          <p className="mt-1 text-xs leading-5 text-[#173653] dark:text-[#D5AD63]">
+            These are your school's own subject records. You can continue adding,
+            editing and allocating subjects from Academic Management after setup.
+            Leaving this list empty is allowed; you can configure subjects later.
+          </p>
+        </div>
+      </div>
+
+      {!programEnabled && subjects.some((subject) =>
+        subject.classMappings.some((mapping) => Boolean(mapping.programCode)),
+      ) && (
+        <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-300">
+          Academic pathways are turned off, but some suggested allocations still refer to a {programLabel.toLowerCase()}.
+          Change those allocations to “Whole class” before continuing.
+        </div>
+      )}
+
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            Subject catalogue
+          </h3>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            {subjects.length} subject{subjects.length === 1 ? "" : "s"} configured.
+            Each subject needs at least one class allocation.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={addSubject}
+          disabled={availableClasses.length === 0}
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--onboarding-primary)]/30 bg-[var(--onboarding-primary)]/5 px-4 text-sm font-semibold text-[var(--onboarding-primary)] transition hover:bg-[var(--onboarding-primary)]/10 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Plus className="h-4 w-4" />
+          Add subject
+        </button>
+      </div>
+
+      {subjects.length === 0 ? (
+        <div className="mt-5 rounded-2xl border border-dashed border-slate-300 px-5 py-10 text-center dark:border-slate-700">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+            <BookOpen className="h-5 w-5" />
+          </div>
+          <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
+            No subjects added yet
+          </p>
+          <p className="mx-auto mt-1 max-w-md text-xs leading-5 text-slate-500 dark:text-slate-400">
+            Add your school's subjects now, or continue without them and configure
+            the subject catalogue later from Academic Management.
+          </p>
+          <button
+            type="button"
+            onClick={addSubject}
+            disabled={availableClasses.length === 0}
+            className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--onboarding-primary)] px-3 text-xs font-semibold text-white disabled:opacity-50"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add your first subject
+          </button>
+        </div>
+      ) : (
+        <div className="mt-5 space-y-4">
+          {subjects.map((subject, subjectIndex) => (
+            <article
+              key={`${subject.code || "new-subject"}-${subjectIndex}`}
+              className="rounded-2xl border border-slate-200 p-4 sm:p-5 dark:border-slate-700"
+            >
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--onboarding-primary)]/10 text-xs font-bold text-[var(--onboarding-primary)]">
+                    {subjectIndex + 1}
+                  </span>
+                  <div>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      {subject.name.trim() || `New subject ${subjectIndex + 1}`}
+                    </h4>
+                    <p className="text-[11px] text-slate-400">{subject.code || "Subject code required"}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => removeSubject(subjectIndex)}
+                  aria-label={`Remove ${subject.name || `subject ${subjectIndex + 1}`}`}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="grid min-w-0 gap-3 sm:gap-4 sm:grid-cols-2">
+                <FormField label="Subject name" required>
+                  <input
+                    value={subject.name}
+                    onChange={(event) => handleSubjectNameChange(subjectIndex, event.target.value)}
+                    placeholder="e.g. Mathematics"
+                    maxLength={80}
+                    className={inputClass}
+                  />
+                </FormField>
+                <FormField label="Unique subject code" required hint="2–30 characters">
+                  <input
+                    value={subject.code}
+                    onChange={(event) =>
+                      updateSubject(subjectIndex, {
+                        code: event.target.value.toUpperCase().replace(/\s+/g, "_"),
+                      })
+                    }
+                    placeholder="e.g. MATHEMATICS"
+                    maxLength={30}
+                    className={inputClass}
+                  />
+                </FormField>
+                <div className="sm:col-span-2">
+                  <FormField label="Description" hint="Optional">
+                    <input
+                      value={subject.description ?? ""}
+                      onChange={(event) => updateSubject(subjectIndex, { description: event.target.value })}
+                      placeholder="Brief description of this subject"
+                      maxLength={500}
+                      className={inputClass}
+                    />
+                  </FormField>
+                </div>
+              </div>
+
+              <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={subject.isCompulsory}
+                  onChange={(event) => updateSubject(subjectIndex, { isCompulsory: event.target.checked })}
+                  className="h-4 w-4 rounded border-slate-300 text-[var(--onboarding-primary)] focus:ring-[var(--onboarding-primary)]"
+                />
+                Compulsory by default in the school subject catalogue
+              </label>
+
+              <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                      Class allocations
+                    </p>
+                    <p className="mt-1 text-[11px] leading-5 text-slate-400">
+                      Allocate this subject to a whole class or to a specific {programLabel.toLowerCase()}.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addClassMapping(subjectIndex)}
+                    className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add allocation
+                  </button>
+                </div>
+
+                {subject.classMappings.length === 0 ? (
+                  <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                    Add at least one class allocation before continuing.
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {subject.classMappings.map((mapping, mappingIndex) => {
+                      const eligiblePrograms = programs.filter((program) =>
+                        program.classCodes.some(
+                          (classCode) =>
+                            classCode.toUpperCase() === mapping.classCode.toUpperCase(),
+                        ),
+                      );
+
+                      return (
+                        <div
+                          key={`${subjectIndex}-${mappingIndex}`}
+                          className="grid gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+                        >
+                          <FormField label="Class">
+                            <select
+                              value={mapping.classCode}
+                              onChange={(event) =>
+                                updateClassMapping(subjectIndex, mappingIndex, {
+                                  classCode: event.target.value,
+                                })
+                              }
+                              className={inputClass}
+                            >
+                              <option value="">Select class</option>
+                              {availableClasses.map((academicClass) => (
+                                <option key={academicClass.id} value={academicClass.code}>
+                                  {academicClass.name} · {academicClass.levelName}
+                                </option>
+                              ))}
+                            </select>
+                          </FormField>
+
+                          <FormField
+                            label={programEnabled ? `${programLabel} scope` : "Allocation scope"}
+                          >
+                            <select
+                              value={mapping.programCode ?? ""}
+                              onChange={(event) =>
+                                updateClassMapping(subjectIndex, mappingIndex, {
+                                  programCode: event.target.value || null,
+                                })
+                              }
+                              disabled={(!programEnabled && !mapping.programCode) || (eligiblePrograms.length === 0 && !mapping.programCode)}
+                              className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-60`}
+                            >
+                              <option value="">
+                                {programEnabled ? "Whole class / all departments" : "Whole class"}
+                              </option>
+                              {eligiblePrograms.map((program) => (
+                                <option key={program.code} value={program.code}>
+                                  {program.name}
+                                </option>
+                              ))}
+                            </select>
+                          </FormField>
+
+                          <div className="flex items-end gap-3 sm:pb-1">
+                            <label className="inline-flex min-h-11 items-center gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                              <input
+                                type="checkbox"
+                                checked={mapping.isCompulsory}
+                                onChange={(event) =>
+                                  updateClassMapping(subjectIndex, mappingIndex, {
+                                    isCompulsory: event.target.checked,
+                                  })
+                                }
+                                className="h-4 w-4 rounded border-slate-300 text-[var(--onboarding-primary)]"
+                              />
+                              Compulsory
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => removeClassMapping(subjectIndex, mappingIndex)}
+                              aria-label="Remove class allocation"
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {programEnabled && programs.length === 0 && (
+        <p className="mt-4 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+          Your {programLabel.toLowerCase()} feature is enabled but no {programLabel.toLowerCase()}s are configured. Whole-class subject allocations are still available.
+        </p>
+      )}
+
+      <p className="mt-5 text-[11px] leading-5 text-slate-400">
+        Note: A whole-class allocation cannot coexist with department-specific
+        allocations for the same subject and class. You can use multiple distinct
+        departments for one subject where needed.
+      </p>
     </section>
   );
 }
@@ -1652,7 +2378,7 @@ function SessionStep({
   onTermChange,
 }: SessionStepProps) {
   return (
-    <section className="p-5 sm:p-8 lg:p-10">
+    <section className="p-4 sm:p-7 lg:p-9">
       <StepHeader
         eyebrow="Step 5"
         icon={<CalendarDays className="h-5 w-5" />}
@@ -1660,7 +2386,7 @@ function SessionStep({
         description="Tell us about the academic session your school is currently operating."
       />
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_280px]">
+      <div className="mt-8 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="space-y-5">
           <FormField
             label="Academic session name"
@@ -1680,7 +2406,7 @@ function SessionStep({
             />
           </FormField>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
             <FormField
               label="Start date"
               hint="Optional"
@@ -1759,7 +2485,7 @@ function SessionStep({
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/50">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--color-primary)] shadow-sm dark:bg-slate-900">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--onboarding-primary)] shadow-sm dark:bg-slate-900">
             <CalendarDays className="h-5 w-5" />
           </div>
 
@@ -1781,7 +2507,7 @@ function SessionStep({
                   className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs ${
                     term.code ===
                     currentTermCode
-                      ? "bg-[var(--color-primary)]/10 font-semibold text-[var(--color-primary)]"
+                      ? "bg-[var(--onboarding-primary)]/10 font-semibold text-[var(--onboarding-primary)]"
                       : "bg-white text-slate-500 dark:bg-slate-900 dark:text-slate-400"
                   }`}
                 >
@@ -1822,6 +2548,7 @@ interface ConfirmStepProps {
   programEnabled: boolean;
   programLabel: string;
   programs: OnboardingProgramInput[];
+  subjects: OnboardingSubjectInput[];
 }
 
 function ConfirmStep({
@@ -1839,6 +2566,7 @@ function ConfirmStep({
   programEnabled,
   programLabel,
   programs,
+  subjects,
 }: ConfirmStepProps) {
   const currentTerm =
     template.terms.find(
@@ -1849,15 +2577,15 @@ function ConfirmStep({
   const displayProgramLabel = programLabel.trim() || "Department";
 
   return (
-    <section className="p-5 sm:p-8 lg:p-10">
+    <section className="p-4 sm:p-7 lg:p-9">
       <StepHeader
-        eyebrow="Step 6"
+        eyebrow="Step 7"
         icon={<CheckCircle2 className="h-5 w-5" />}
         title="Everything looks good"
         description="Review your setup before we create your school's academic structure."
       />
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 grid min-w-0 gap-3 sm:gap-4 sm:grid-cols-2">
         <ReviewCard
           icon={<School className="h-4 w-4" />}
           label="School type"
@@ -1922,6 +2650,17 @@ function ConfirmStep({
           value={programEnabled ? `${programs.length} configured` : "Disabled"}
           description={programEnabled ? `${displayProgramLabel}s will be available during student placement` : "Students will be placed directly into classes"}
         />
+
+        <ReviewCard
+          icon={<BookOpen className="h-4 w-4" />}
+          label="Subject catalogue"
+          value={`${subjects.length} subjects`}
+          description={
+            subjects.length > 0
+              ? `${subjects.reduce((total, subject) => total + subject.classMappings.length, 0)} class allocations`
+              : "No subjects added yet; you can configure them later"
+          }
+        />
       </div>
 
       {programEnabled && programs.length > 0 && (
@@ -1962,6 +2701,57 @@ function ConfirmStep({
         </div>
       )}
 
+      {subjects.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-slate-200 p-4 sm:p-5 dark:border-slate-700">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            Subject allocations
+          </h3>
+          <div className="mt-3 space-y-3">
+            {subjects.map((subject, index) => (
+              <div
+                key={`${subject.code}-${index}`}
+                className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                      {subject.name}
+                    </p>
+                    <p className="text-[11px] text-slate-400">
+                      {subject.code} · {subject.isCompulsory ? "Compulsory catalogue subject" : "Optional catalogue subject"}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-500 dark:bg-slate-900 dark:text-slate-300">
+                    {subject.classMappings.length} allocations
+                  </span>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {subject.classMappings.map((mapping, mappingIndex) => {
+                    const className = template.levels
+                      .flatMap((level) => level.classes)
+                      .find((item) => item.code.toUpperCase() === mapping.classCode.toUpperCase())?.name
+                      ?? mapping.classCode;
+                    const programName = mapping.programCode
+                      ? programs.find((item) => item.code.toUpperCase() === mapping.programCode?.toUpperCase())?.name
+                      : null;
+
+                    return (
+                      <span
+                        key={`${mapping.classCode}-${mapping.programCode ?? "all"}-${mappingIndex}`}
+                        className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      >
+                        {className}{programName ? ` · ${programName}` : " · All departments"}
+                        {mapping.isCompulsory ? " · Compulsory" : " · Optional"}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/20">
         <div className="flex gap-3">
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
@@ -1974,7 +2764,7 @@ function ConfirmStep({
             <p className="mt-1 text-xs leading-5 text-emerald-700/80 dark:text-emerald-400/80">
               SchoolOS will create your academic
               session, terms, levels, classes and
-              sections{programEnabled ? `, plus your ${programLabel.toLowerCase()} configuration` : ""} from this setup.
+              sections{programEnabled ? `, ${programLabel.toLowerCase()}s` : ""}, and {subjects.length} subjects with their class allocations from this setup.
             </p>
           </div>
         </div>
@@ -2000,7 +2790,7 @@ function StepHeader({
 }) {
   return (
     <div>
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-primary)]">
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--onboarding-primary)]">
         {icon}
         {eyebrow}
       </div>
@@ -2047,7 +2837,7 @@ function SummaryMetric({
 }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[var(--color-primary)] shadow-sm dark:bg-slate-900">
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[var(--onboarding-primary)] shadow-sm dark:bg-slate-900">
         {icon}
       </div>
 
@@ -2076,7 +2866,7 @@ function ReviewCard({
   return (
     <div className="rounded-2xl border border-slate-200 p-4 sm:p-5 dark:border-slate-700">
       <div className="flex gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--onboarding-primary)]/10 text-[var(--onboarding-primary)]">
           {icon}
         </div>
 
@@ -2135,9 +2925,9 @@ function FormField({
 
 function OnboardingLoading() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--color-background)] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--onboarding-background)] px-4">
       <div className="text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary)] text-white shadow-lg shadow-[var(--color-primary)]/20">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--onboarding-primary)] text-white shadow-lg shadow-[var(--onboarding-primary)]/20">
           <Loader2 className="h-5 w-5 animate-spin" />
         </div>
 
@@ -2159,7 +2949,7 @@ function OnboardingError({
   onRetry: () => void;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--color-background)] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--onboarding-background)] px-4">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-500 dark:bg-red-950/30">
           <School className="h-5 w-5" />
@@ -2177,7 +2967,7 @@ function OnboardingError({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-6 inline-flex h-10 items-center justify-center rounded-xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-xl bg-[var(--onboarding-primary)] px-5 text-sm font-semibold text-white"
         >
           Try again
         </button>
@@ -2206,4 +2996,4 @@ function formatDate(
 }
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500";
+  "min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[var(--onboarding-primary)] focus:ring-4 focus:ring-[var(--onboarding-accent)]/25 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500";

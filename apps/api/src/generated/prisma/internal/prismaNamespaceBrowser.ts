@@ -123,7 +123,9 @@ export const ModelName = {
   AcademicTemplateProgramClass: 'AcademicTemplateProgramClass',
   ProgramClass: 'ProgramClass',
   AcademicTemplateProgramLevel: 'AcademicTemplateProgramLevel',
-  ProgramLevel: 'ProgramLevel'
+  ProgramLevel: 'ProgramLevel',
+  AcademicTemplateSubject: 'AcademicTemplateSubject',
+  AcademicTemplateClassSubject: 'AcademicTemplateClassSubject'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1385,6 +1387,35 @@ export const ProgramLevelScalarFieldEnum = {
 } as const
 
 export type ProgramLevelScalarFieldEnum = (typeof ProgramLevelScalarFieldEnum)[keyof typeof ProgramLevelScalarFieldEnum]
+
+
+export const AcademicTemplateSubjectScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  isCompulsory: 'isCompulsory',
+  sequence: 'sequence',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicTemplateSubjectScalarFieldEnum = (typeof AcademicTemplateSubjectScalarFieldEnum)[keyof typeof AcademicTemplateSubjectScalarFieldEnum]
+
+
+export const AcademicTemplateClassSubjectScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  classId: 'classId',
+  subjectId: 'subjectId',
+  programId: 'programId',
+  isCompulsory: 'isCompulsory',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicTemplateClassSubjectScalarFieldEnum = (typeof AcademicTemplateClassSubjectScalarFieldEnum)[keyof typeof AcademicTemplateClassSubjectScalarFieldEnum]
 
 
 export const SortOrder = {

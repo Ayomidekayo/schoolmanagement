@@ -469,7 +469,9 @@ export const ModelName = {
   AcademicTemplateProgramClass: 'AcademicTemplateProgramClass',
   ProgramClass: 'ProgramClass',
   AcademicTemplateProgramLevel: 'AcademicTemplateProgramLevel',
-  ProgramLevel: 'ProgramLevel'
+  ProgramLevel: 'ProgramLevel',
+  AcademicTemplateSubject: 'AcademicTemplateSubject',
+  AcademicTemplateClassSubject: 'AcademicTemplateClassSubject'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -485,7 +487,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "school" | "user" | "emailVerificationToken" | "passwordResetToken" | "platformUserRole" | "schoolMembership" | "role" | "permission" | "schoolRole" | "userRole" | "rolePermission" | "schoolRolePermission" | "membershipPermissionOverride" | "schoolAccessDelegation" | "schoolDelegablePermission" | "schoolDelegableRole" | "authorizationAuditLog" | "invitation" | "program" | "schoolSetting" | "academicTemplate" | "academicTemplateLevel" | "academicTemplateProgram" | "academicTemplateTerm" | "academicTemplateClass" | "academicTemplateSection" | "schoolConfiguration" | "campus" | "membershipCampusAssignment" | "staffClassAssignment" | "staffSubjectAssignment" | "academicSession" | "term" | "level" | "academicClass" | "section" | "student" | "enrollment" | "parent" | "studentParent" | "staff" | "subject" | "classSubject" | "timetableConfiguration" | "timetableBreak" | "timetablePeriod" | "timetableRoom" | "timetableEntry" | "attendanceSession" | "attendanceRecord" | "exam" | "examPublicationEvent" | "examSubject" | "examQuestion" | "examQuestionOption" | "examAttempt" | "examAnswer" | "resultItem" | "assessment" | "assessmentScore" | "gradingConfiguration" | "gradingComponent" | "subjectResult" | "termResult" | "resultAmendment" | "attendanceCorrection" | "aIRequestLog" | "timetableSchedule" | "timetableRoomAvailability" | "academicTemplateProgramClass" | "programClass" | "academicTemplateProgramLevel" | "programLevel"
+    modelProps: "school" | "user" | "emailVerificationToken" | "passwordResetToken" | "platformUserRole" | "schoolMembership" | "role" | "permission" | "schoolRole" | "userRole" | "rolePermission" | "schoolRolePermission" | "membershipPermissionOverride" | "schoolAccessDelegation" | "schoolDelegablePermission" | "schoolDelegableRole" | "authorizationAuditLog" | "invitation" | "program" | "schoolSetting" | "academicTemplate" | "academicTemplateLevel" | "academicTemplateProgram" | "academicTemplateTerm" | "academicTemplateClass" | "academicTemplateSection" | "schoolConfiguration" | "campus" | "membershipCampusAssignment" | "staffClassAssignment" | "staffSubjectAssignment" | "academicSession" | "term" | "level" | "academicClass" | "section" | "student" | "enrollment" | "parent" | "studentParent" | "staff" | "subject" | "classSubject" | "timetableConfiguration" | "timetableBreak" | "timetablePeriod" | "timetableRoom" | "timetableEntry" | "attendanceSession" | "attendanceRecord" | "exam" | "examPublicationEvent" | "examSubject" | "examQuestion" | "examQuestionOption" | "examAttempt" | "examAnswer" | "resultItem" | "assessment" | "assessmentScore" | "gradingConfiguration" | "gradingComponent" | "subjectResult" | "termResult" | "resultAmendment" | "attendanceCorrection" | "aIRequestLog" | "timetableSchedule" | "timetableRoomAvailability" | "academicTemplateProgramClass" | "programClass" | "academicTemplateProgramLevel" | "programLevel" | "academicTemplateSubject" | "academicTemplateClassSubject"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5891,6 +5893,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AcademicTemplateSubject: {
+      payload: Prisma.$AcademicTemplateSubjectPayload<ExtArgs>
+      fields: Prisma.AcademicTemplateSubjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AcademicTemplateSubjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AcademicTemplateSubjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>
+        }
+        findFirst: {
+          args: Prisma.AcademicTemplateSubjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AcademicTemplateSubjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>
+        }
+        findMany: {
+          args: Prisma.AcademicTemplateSubjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>[]
+        }
+        create: {
+          args: Prisma.AcademicTemplateSubjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>
+        }
+        createMany: {
+          args: Prisma.AcademicTemplateSubjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AcademicTemplateSubjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>[]
+        }
+        delete: {
+          args: Prisma.AcademicTemplateSubjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>
+        }
+        update: {
+          args: Prisma.AcademicTemplateSubjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.AcademicTemplateSubjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AcademicTemplateSubjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AcademicTemplateSubjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.AcademicTemplateSubjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateSubjectPayload>
+        }
+        aggregate: {
+          args: Prisma.AcademicTemplateSubjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAcademicTemplateSubject>
+        }
+        groupBy: {
+          args: Prisma.AcademicTemplateSubjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AcademicTemplateSubjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AcademicTemplateSubjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AcademicTemplateSubjectCountAggregateOutputType> | number
+        }
+      }
+    }
+    AcademicTemplateClassSubject: {
+      payload: Prisma.$AcademicTemplateClassSubjectPayload<ExtArgs>
+      fields: Prisma.AcademicTemplateClassSubjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AcademicTemplateClassSubjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AcademicTemplateClassSubjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>
+        }
+        findFirst: {
+          args: Prisma.AcademicTemplateClassSubjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AcademicTemplateClassSubjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>
+        }
+        findMany: {
+          args: Prisma.AcademicTemplateClassSubjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>[]
+        }
+        create: {
+          args: Prisma.AcademicTemplateClassSubjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>
+        }
+        createMany: {
+          args: Prisma.AcademicTemplateClassSubjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AcademicTemplateClassSubjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>[]
+        }
+        delete: {
+          args: Prisma.AcademicTemplateClassSubjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>
+        }
+        update: {
+          args: Prisma.AcademicTemplateClassSubjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.AcademicTemplateClassSubjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AcademicTemplateClassSubjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AcademicTemplateClassSubjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.AcademicTemplateClassSubjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AcademicTemplateClassSubjectPayload>
+        }
+        aggregate: {
+          args: Prisma.AcademicTemplateClassSubjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAcademicTemplateClassSubject>
+        }
+        groupBy: {
+          args: Prisma.AcademicTemplateClassSubjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AcademicTemplateClassSubjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AcademicTemplateClassSubjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AcademicTemplateClassSubjectCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7175,6 +7325,35 @@ export const ProgramLevelScalarFieldEnum = {
 export type ProgramLevelScalarFieldEnum = (typeof ProgramLevelScalarFieldEnum)[keyof typeof ProgramLevelScalarFieldEnum]
 
 
+export const AcademicTemplateSubjectScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  isCompulsory: 'isCompulsory',
+  sequence: 'sequence',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicTemplateSubjectScalarFieldEnum = (typeof AcademicTemplateSubjectScalarFieldEnum)[keyof typeof AcademicTemplateSubjectScalarFieldEnum]
+
+
+export const AcademicTemplateClassSubjectScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  classId: 'classId',
+  subjectId: 'subjectId',
+  programId: 'programId',
+  isCompulsory: 'isCompulsory',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicTemplateClassSubjectScalarFieldEnum = (typeof AcademicTemplateClassSubjectScalarFieldEnum)[keyof typeof AcademicTemplateClassSubjectScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8131,6 +8310,8 @@ export type GlobalOmitConfig = {
   programClass?: Prisma.ProgramClassOmit
   academicTemplateProgramLevel?: Prisma.AcademicTemplateProgramLevelOmit
   programLevel?: Prisma.ProgramLevelOmit
+  academicTemplateSubject?: Prisma.AcademicTemplateSubjectOmit
+  academicTemplateClassSubject?: Prisma.AcademicTemplateClassSubjectOmit
 }
 
 /* Types for Logging */
