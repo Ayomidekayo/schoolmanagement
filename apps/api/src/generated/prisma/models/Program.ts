@@ -219,6 +219,7 @@ export type ProgramWhereInput = {
   programLevels?: Prisma.ProgramLevelListRelationFilter
   classSubjects?: Prisma.ClassSubjectListRelationFilter
   enrollments?: Prisma.EnrollmentListRelationFilter
+  termResults?: Prisma.TermResultListRelationFilter
 }
 
 export type ProgramOrderByWithRelationInput = {
@@ -236,6 +237,7 @@ export type ProgramOrderByWithRelationInput = {
   programLevels?: Prisma.ProgramLevelOrderByRelationAggregateInput
   classSubjects?: Prisma.ClassSubjectOrderByRelationAggregateInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
+  termResults?: Prisma.TermResultOrderByRelationAggregateInput
 }
 
 export type ProgramWhereUniqueInput = Prisma.AtLeast<{
@@ -258,6 +260,7 @@ export type ProgramWhereUniqueInput = Prisma.AtLeast<{
   programLevels?: Prisma.ProgramLevelListRelationFilter
   classSubjects?: Prisma.ClassSubjectListRelationFilter
   enrollments?: Prisma.EnrollmentListRelationFilter
+  termResults?: Prisma.TermResultListRelationFilter
 }, "id" | "id_schoolId" | "schoolId_code">
 
 export type ProgramOrderByWithAggregationInput = {
@@ -304,6 +307,7 @@ export type ProgramCreateInput = {
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateInput = {
@@ -320,6 +324,7 @@ export type ProgramUncheckedCreateInput = {
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUpdateInput = {
@@ -336,6 +341,7 @@ export type ProgramUpdateInput = {
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateInput = {
@@ -352,6 +358,7 @@ export type ProgramUncheckedUpdateInput = {
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramCreateManyInput = {
@@ -529,6 +536,22 @@ export type ProgramUpdateOneWithoutClassSubjectsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramUpdateToOneWithWhereWithoutClassSubjectsInput, Prisma.ProgramUpdateWithoutClassSubjectsInput>, Prisma.ProgramUncheckedUpdateWithoutClassSubjectsInput>
 }
 
+export type ProgramCreateNestedOneWithoutTermResultsInput = {
+  create?: Prisma.XOR<Prisma.ProgramCreateWithoutTermResultsInput, Prisma.ProgramUncheckedCreateWithoutTermResultsInput>
+  connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutTermResultsInput
+  connect?: Prisma.ProgramWhereUniqueInput
+}
+
+export type ProgramUpdateOneWithoutTermResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramCreateWithoutTermResultsInput, Prisma.ProgramUncheckedCreateWithoutTermResultsInput>
+  connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutTermResultsInput
+  upsert?: Prisma.ProgramUpsertWithoutTermResultsInput
+  disconnect?: Prisma.ProgramWhereInput | boolean
+  delete?: Prisma.ProgramWhereInput | boolean
+  connect?: Prisma.ProgramWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramUpdateToOneWithWhereWithoutTermResultsInput, Prisma.ProgramUpdateWithoutTermResultsInput>, Prisma.ProgramUncheckedUpdateWithoutTermResultsInput>
+}
+
 export type ProgramCreateNestedOneWithoutProgramClassesInput = {
   create?: Prisma.XOR<Prisma.ProgramCreateWithoutProgramClassesInput, Prisma.ProgramUncheckedCreateWithoutProgramClassesInput>
   connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutProgramClassesInput
@@ -570,6 +593,7 @@ export type ProgramCreateWithoutSchoolInput = {
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateWithoutSchoolInput = {
@@ -585,6 +609,7 @@ export type ProgramUncheckedCreateWithoutSchoolInput = {
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramCreateOrConnectWithoutSchoolInput = {
@@ -641,6 +666,7 @@ export type ProgramCreateWithoutEnrollmentsInput = {
   programClasses?: Prisma.ProgramClassCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateWithoutEnrollmentsInput = {
@@ -656,6 +682,7 @@ export type ProgramUncheckedCreateWithoutEnrollmentsInput = {
   programClasses?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramCreateOrConnectWithoutEnrollmentsInput = {
@@ -687,6 +714,7 @@ export type ProgramUpdateWithoutEnrollmentsInput = {
   programClasses?: Prisma.ProgramClassUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateWithoutEnrollmentsInput = {
@@ -702,6 +730,7 @@ export type ProgramUncheckedUpdateWithoutEnrollmentsInput = {
   programClasses?: Prisma.ProgramClassUncheckedUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramCreateWithoutClassSubjectsInput = {
@@ -717,6 +746,7 @@ export type ProgramCreateWithoutClassSubjectsInput = {
   programClasses?: Prisma.ProgramClassCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateWithoutClassSubjectsInput = {
@@ -732,6 +762,7 @@ export type ProgramUncheckedCreateWithoutClassSubjectsInput = {
   programClasses?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutProgramInput
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramCreateOrConnectWithoutClassSubjectsInput = {
@@ -763,6 +794,7 @@ export type ProgramUpdateWithoutClassSubjectsInput = {
   programClasses?: Prisma.ProgramClassUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateWithoutClassSubjectsInput = {
@@ -777,6 +809,87 @@ export type ProgramUncheckedUpdateWithoutClassSubjectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programClasses?: Prisma.ProgramClassUncheckedUpdateManyWithoutProgramNestedInput
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutProgramNestedInput
+}
+
+export type ProgramCreateWithoutTermResultsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutProgramsInput
+  programClasses?: Prisma.ProgramClassCreateNestedManyWithoutProgramInput
+  programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutProgramInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutProgramInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutProgramInput
+}
+
+export type ProgramUncheckedCreateWithoutTermResultsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  name: string
+  code: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  programClasses?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutProgramInput
+  programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutProgramInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutProgramInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutProgramInput
+}
+
+export type ProgramCreateOrConnectWithoutTermResultsInput = {
+  where: Prisma.ProgramWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramCreateWithoutTermResultsInput, Prisma.ProgramUncheckedCreateWithoutTermResultsInput>
+}
+
+export type ProgramUpsertWithoutTermResultsInput = {
+  update: Prisma.XOR<Prisma.ProgramUpdateWithoutTermResultsInput, Prisma.ProgramUncheckedUpdateWithoutTermResultsInput>
+  create: Prisma.XOR<Prisma.ProgramCreateWithoutTermResultsInput, Prisma.ProgramUncheckedCreateWithoutTermResultsInput>
+  where?: Prisma.ProgramWhereInput
+}
+
+export type ProgramUpdateToOneWithWhereWithoutTermResultsInput = {
+  where?: Prisma.ProgramWhereInput
+  data: Prisma.XOR<Prisma.ProgramUpdateWithoutTermResultsInput, Prisma.ProgramUncheckedUpdateWithoutTermResultsInput>
+}
+
+export type ProgramUpdateWithoutTermResultsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutProgramsNestedInput
+  programClasses?: Prisma.ProgramClassUpdateManyWithoutProgramNestedInput
+  programLevels?: Prisma.ProgramLevelUpdateManyWithoutProgramNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutProgramNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutProgramNestedInput
+}
+
+export type ProgramUncheckedUpdateWithoutTermResultsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  programClasses?: Prisma.ProgramClassUncheckedUpdateManyWithoutProgramNestedInput
+  programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -793,6 +906,7 @@ export type ProgramCreateWithoutProgramClassesInput = {
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateWithoutProgramClassesInput = {
@@ -808,6 +922,7 @@ export type ProgramUncheckedCreateWithoutProgramClassesInput = {
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramCreateOrConnectWithoutProgramClassesInput = {
@@ -839,6 +954,7 @@ export type ProgramUpdateWithoutProgramClassesInput = {
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateWithoutProgramClassesInput = {
@@ -854,6 +970,7 @@ export type ProgramUncheckedUpdateWithoutProgramClassesInput = {
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramCreateWithoutProgramLevelsInput = {
@@ -869,6 +986,7 @@ export type ProgramCreateWithoutProgramLevelsInput = {
   programClasses?: Prisma.ProgramClassCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateWithoutProgramLevelsInput = {
@@ -884,6 +1002,7 @@ export type ProgramUncheckedCreateWithoutProgramLevelsInput = {
   programClasses?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutProgramInput
   classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutProgramInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutProgramInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramCreateOrConnectWithoutProgramLevelsInput = {
@@ -915,6 +1034,7 @@ export type ProgramUpdateWithoutProgramLevelsInput = {
   programClasses?: Prisma.ProgramClassUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateWithoutProgramLevelsInput = {
@@ -930,6 +1050,7 @@ export type ProgramUncheckedUpdateWithoutProgramLevelsInput = {
   programClasses?: Prisma.ProgramClassUncheckedUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramCreateManySchoolInput = {
@@ -956,6 +1077,7 @@ export type ProgramUpdateWithoutSchoolInput = {
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateWithoutSchoolInput = {
@@ -971,6 +1093,7 @@ export type ProgramUncheckedUpdateWithoutSchoolInput = {
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutProgramNestedInput
   classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutProgramNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutProgramNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateManyWithoutSchoolInput = {
@@ -994,6 +1117,7 @@ export type ProgramCountOutputType = {
   programLevels: number
   classSubjects: number
   enrollments: number
+  termResults: number
 }
 
 export type ProgramCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1001,6 +1125,7 @@ export type ProgramCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   programLevels?: boolean | ProgramCountOutputTypeCountProgramLevelsArgs
   classSubjects?: boolean | ProgramCountOutputTypeCountClassSubjectsArgs
   enrollments?: boolean | ProgramCountOutputTypeCountEnrollmentsArgs
+  termResults?: boolean | ProgramCountOutputTypeCountTermResultsArgs
 }
 
 /**
@@ -1041,6 +1166,13 @@ export type ProgramCountOutputTypeCountEnrollmentsArgs<ExtArgs extends runtime.T
   where?: Prisma.EnrollmentWhereInput
 }
 
+/**
+ * ProgramCountOutputType without action
+ */
+export type ProgramCountOutputTypeCountTermResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TermResultWhereInput
+}
+
 
 export type ProgramSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -1057,6 +1189,7 @@ export type ProgramSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   programLevels?: boolean | Prisma.Program$programLevelsArgs<ExtArgs>
   classSubjects?: boolean | Prisma.Program$classSubjectsArgs<ExtArgs>
   enrollments?: boolean | Prisma.Program$enrollmentsArgs<ExtArgs>
+  termResults?: boolean | Prisma.Program$termResultsArgs<ExtArgs>
   _count?: boolean | Prisma.ProgramCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["program"]>
 
@@ -1105,6 +1238,7 @@ export type ProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   programLevels?: boolean | Prisma.Program$programLevelsArgs<ExtArgs>
   classSubjects?: boolean | Prisma.Program$classSubjectsArgs<ExtArgs>
   enrollments?: boolean | Prisma.Program$enrollmentsArgs<ExtArgs>
+  termResults?: boolean | Prisma.Program$termResultsArgs<ExtArgs>
   _count?: boolean | Prisma.ProgramCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProgramIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1122,6 +1256,7 @@ export type $ProgramPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     programLevels: Prisma.$ProgramLevelPayload<ExtArgs>[]
     classSubjects: Prisma.$ClassSubjectPayload<ExtArgs>[]
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
+    termResults: Prisma.$TermResultPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1532,6 +1667,7 @@ export interface Prisma__ProgramClient<T, Null = never, ExtArgs extends runtime.
   programLevels<T extends Prisma.Program$programLevelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$programLevelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   classSubjects<T extends Prisma.Program$classSubjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$classSubjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enrollments<T extends Prisma.Program$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  termResults<T extends Prisma.Program$termResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$termResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2064,6 +2200,30 @@ export type Program$enrollmentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.EnrollmentScalarFieldEnum | Prisma.EnrollmentScalarFieldEnum[]
+}
+
+/**
+ * Program.termResults
+ */
+export type Program$termResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TermResult
+   */
+  select?: Prisma.TermResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TermResult
+   */
+  omit?: Prisma.TermResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TermResultInclude<ExtArgs> | null
+  where?: Prisma.TermResultWhereInput
+  orderBy?: Prisma.TermResultOrderByWithRelationInput | Prisma.TermResultOrderByWithRelationInput[]
+  cursor?: Prisma.TermResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TermResultScalarFieldEnum | Prisma.TermResultScalarFieldEnum[]
 }
 
 /**

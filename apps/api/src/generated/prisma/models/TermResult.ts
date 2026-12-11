@@ -65,6 +65,8 @@ export type TermResultMinAggregateOutputType = {
   position: number | null
   classId: string | null
   sectionId: string | null
+  programId: string | null
+  gradingConfigurationId: string | null
 }
 
 export type TermResultMaxAggregateOutputType = {
@@ -88,6 +90,8 @@ export type TermResultMaxAggregateOutputType = {
   position: number | null
   classId: string | null
   sectionId: string | null
+  programId: string | null
+  gradingConfigurationId: string | null
 }
 
 export type TermResultCountAggregateOutputType = {
@@ -111,6 +115,8 @@ export type TermResultCountAggregateOutputType = {
   position: number
   classId: number
   sectionId: number
+  programId: number
+  gradingConfigurationId: number
   _all: number
 }
 
@@ -154,6 +160,8 @@ export type TermResultMinAggregateInputType = {
   position?: true
   classId?: true
   sectionId?: true
+  programId?: true
+  gradingConfigurationId?: true
 }
 
 export type TermResultMaxAggregateInputType = {
@@ -177,6 +185,8 @@ export type TermResultMaxAggregateInputType = {
   position?: true
   classId?: true
   sectionId?: true
+  programId?: true
+  gradingConfigurationId?: true
 }
 
 export type TermResultCountAggregateInputType = {
@@ -200,6 +210,8 @@ export type TermResultCountAggregateInputType = {
   position?: true
   classId?: true
   sectionId?: true
+  programId?: true
+  gradingConfigurationId?: true
   _all?: true
 }
 
@@ -310,6 +322,8 @@ export type TermResultGroupByOutputType = {
   position: number | null
   classId: string
   sectionId: string | null
+  programId: string | null
+  gradingConfigurationId: string | null
   _count: TermResultCountAggregateOutputType | null
   _avg: TermResultAvgAggregateOutputType | null
   _sum: TermResultSumAggregateOutputType | null
@@ -356,13 +370,18 @@ export type TermResultWhereInput = {
   position?: Prisma.IntNullableFilter<"TermResult"> | number | null
   classId?: Prisma.StringFilter<"TermResult"> | string
   sectionId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+  programId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+  gradingConfigurationId?: Prisma.StringNullableFilter<"TermResult"> | string | null
   amendments?: Prisma.ResultAmendmentListRelationFilter
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemListRelationFilter
+  program?: Prisma.XOR<Prisma.ProgramNullableScalarRelationFilter, Prisma.ProgramWhereInput> | null
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   academicClass?: Prisma.XOR<Prisma.AcademicClassScalarRelationFilter, Prisma.AcademicClassWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   term?: Prisma.XOR<Prisma.TermScalarRelationFilter, Prisma.TermWhereInput>
+  gradingConfiguration?: Prisma.XOR<Prisma.GradingConfigurationNullableScalarRelationFilter, Prisma.GradingConfigurationWhereInput> | null
 }
 
 export type TermResultOrderByWithRelationInput = {
@@ -386,17 +405,23 @@ export type TermResultOrderByWithRelationInput = {
   position?: Prisma.SortOrderInput | Prisma.SortOrder
   classId?: Prisma.SortOrder
   sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  programId?: Prisma.SortOrderInput | Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   amendments?: Prisma.ResultAmendmentOrderByRelationAggregateInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemOrderByRelationAggregateInput
+  program?: Prisma.ProgramOrderByWithRelationInput
   academicSession?: Prisma.AcademicSessionOrderByWithRelationInput
   academicClass?: Prisma.AcademicClassOrderByWithRelationInput
   school?: Prisma.SchoolOrderByWithRelationInput
   section?: Prisma.SectionOrderByWithRelationInput
   student?: Prisma.StudentOrderByWithRelationInput
   term?: Prisma.TermOrderByWithRelationInput
+  gradingConfiguration?: Prisma.GradingConfigurationOrderByWithRelationInput
 }
 
 export type TermResultWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  id_schoolId?: Prisma.TermResultIdSchoolIdCompoundUniqueInput
   studentId_academicSessionId_termId?: Prisma.TermResultStudentIdAcademicSessionIdTermIdCompoundUniqueInput
   AND?: Prisma.TermResultWhereInput | Prisma.TermResultWhereInput[]
   OR?: Prisma.TermResultWhereInput[]
@@ -420,14 +445,19 @@ export type TermResultWhereUniqueInput = Prisma.AtLeast<{
   position?: Prisma.IntNullableFilter<"TermResult"> | number | null
   classId?: Prisma.StringFilter<"TermResult"> | string
   sectionId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+  programId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+  gradingConfigurationId?: Prisma.StringNullableFilter<"TermResult"> | string | null
   amendments?: Prisma.ResultAmendmentListRelationFilter
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemListRelationFilter
+  program?: Prisma.XOR<Prisma.ProgramNullableScalarRelationFilter, Prisma.ProgramWhereInput> | null
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   academicClass?: Prisma.XOR<Prisma.AcademicClassScalarRelationFilter, Prisma.AcademicClassWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   term?: Prisma.XOR<Prisma.TermScalarRelationFilter, Prisma.TermWhereInput>
-}, "id" | "studentId_academicSessionId_termId">
+  gradingConfiguration?: Prisma.XOR<Prisma.GradingConfigurationNullableScalarRelationFilter, Prisma.GradingConfigurationWhereInput> | null
+}, "id" | "id_schoolId" | "studentId_academicSessionId_termId">
 
 export type TermResultOrderByWithAggregationInput = {
   isDeleted?: Prisma.SortOrder
@@ -450,6 +480,8 @@ export type TermResultOrderByWithAggregationInput = {
   position?: Prisma.SortOrderInput | Prisma.SortOrder
   classId?: Prisma.SortOrder
   sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  programId?: Prisma.SortOrderInput | Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TermResultCountOrderByAggregateInput
   _avg?: Prisma.TermResultAvgOrderByAggregateInput
   _max?: Prisma.TermResultMaxOrderByAggregateInput
@@ -481,6 +513,8 @@ export type TermResultScalarWhereWithAggregatesInput = {
   position?: Prisma.IntNullableWithAggregatesFilter<"TermResult"> | number | null
   classId?: Prisma.StringWithAggregatesFilter<"TermResult"> | string
   sectionId?: Prisma.StringNullableWithAggregatesFilter<"TermResult"> | string | null
+  programId?: Prisma.StringNullableWithAggregatesFilter<"TermResult"> | string | null
+  gradingConfigurationId?: Prisma.StringNullableWithAggregatesFilter<"TermResult"> | string | null
 }
 
 export type TermResultCreateInput = {
@@ -499,12 +533,15 @@ export type TermResultCreateInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateInput = {
@@ -528,7 +565,10 @@ export type TermResultUncheckedCreateInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultUpdateInput = {
@@ -547,12 +587,15 @@ export type TermResultUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateInput = {
@@ -576,7 +619,10 @@ export type TermResultUncheckedUpdateInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultCreateManyInput = {
@@ -600,6 +646,8 @@ export type TermResultCreateManyInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateManyMutationInput = {
@@ -640,6 +688,8 @@ export type TermResultUncheckedUpdateManyInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TermResultListRelationFilter = {
@@ -650,6 +700,11 @@ export type TermResultListRelationFilter = {
 
 export type TermResultOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type TermResultIdSchoolIdCompoundUniqueInput = {
+  id: string
+  schoolId: string
 }
 
 export type TermResultStudentIdAcademicSessionIdTermIdCompoundUniqueInput = {
@@ -679,6 +734,8 @@ export type TermResultCountOrderByAggregateInput = {
   position?: Prisma.SortOrder
   classId?: Prisma.SortOrder
   sectionId?: Prisma.SortOrder
+  programId?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrder
 }
 
 export type TermResultAvgOrderByAggregateInput = {
@@ -711,6 +768,8 @@ export type TermResultMaxOrderByAggregateInput = {
   position?: Prisma.SortOrder
   classId?: Prisma.SortOrder
   sectionId?: Prisma.SortOrder
+  programId?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrder
 }
 
 export type TermResultMinOrderByAggregateInput = {
@@ -734,6 +793,8 @@ export type TermResultMinOrderByAggregateInput = {
   position?: Prisma.SortOrder
   classId?: Prisma.SortOrder
   sectionId?: Prisma.SortOrder
+  programId?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrder
 }
 
 export type TermResultSumOrderByAggregateInput = {
@@ -789,6 +850,48 @@ export type TermResultUncheckedUpdateManyWithoutSchoolNestedInput = {
   connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
   update?: Prisma.TermResultUpdateWithWhereUniqueWithoutSchoolInput | Prisma.TermResultUpdateWithWhereUniqueWithoutSchoolInput[]
   updateMany?: Prisma.TermResultUpdateManyWithWhereWithoutSchoolInput | Prisma.TermResultUpdateManyWithWhereWithoutSchoolInput[]
+  deleteMany?: Prisma.TermResultScalarWhereInput | Prisma.TermResultScalarWhereInput[]
+}
+
+export type TermResultCreateNestedManyWithoutProgramInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutProgramInput, Prisma.TermResultUncheckedCreateWithoutProgramInput> | Prisma.TermResultCreateWithoutProgramInput[] | Prisma.TermResultUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutProgramInput | Prisma.TermResultCreateOrConnectWithoutProgramInput[]
+  createMany?: Prisma.TermResultCreateManyProgramInputEnvelope
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+}
+
+export type TermResultUncheckedCreateNestedManyWithoutProgramInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutProgramInput, Prisma.TermResultUncheckedCreateWithoutProgramInput> | Prisma.TermResultCreateWithoutProgramInput[] | Prisma.TermResultUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutProgramInput | Prisma.TermResultCreateOrConnectWithoutProgramInput[]
+  createMany?: Prisma.TermResultCreateManyProgramInputEnvelope
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+}
+
+export type TermResultUpdateManyWithoutProgramNestedInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutProgramInput, Prisma.TermResultUncheckedCreateWithoutProgramInput> | Prisma.TermResultCreateWithoutProgramInput[] | Prisma.TermResultUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutProgramInput | Prisma.TermResultCreateOrConnectWithoutProgramInput[]
+  upsert?: Prisma.TermResultUpsertWithWhereUniqueWithoutProgramInput | Prisma.TermResultUpsertWithWhereUniqueWithoutProgramInput[]
+  createMany?: Prisma.TermResultCreateManyProgramInputEnvelope
+  set?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  disconnect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  delete?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  update?: Prisma.TermResultUpdateWithWhereUniqueWithoutProgramInput | Prisma.TermResultUpdateWithWhereUniqueWithoutProgramInput[]
+  updateMany?: Prisma.TermResultUpdateManyWithWhereWithoutProgramInput | Prisma.TermResultUpdateManyWithWhereWithoutProgramInput[]
+  deleteMany?: Prisma.TermResultScalarWhereInput | Prisma.TermResultScalarWhereInput[]
+}
+
+export type TermResultUncheckedUpdateManyWithoutProgramNestedInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutProgramInput, Prisma.TermResultUncheckedCreateWithoutProgramInput> | Prisma.TermResultCreateWithoutProgramInput[] | Prisma.TermResultUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutProgramInput | Prisma.TermResultCreateOrConnectWithoutProgramInput[]
+  upsert?: Prisma.TermResultUpsertWithWhereUniqueWithoutProgramInput | Prisma.TermResultUpsertWithWhereUniqueWithoutProgramInput[]
+  createMany?: Prisma.TermResultCreateManyProgramInputEnvelope
+  set?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  disconnect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  delete?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  update?: Prisma.TermResultUpdateWithWhereUniqueWithoutProgramInput | Prisma.TermResultUpdateWithWhereUniqueWithoutProgramInput[]
+  updateMany?: Prisma.TermResultUpdateManyWithWhereWithoutProgramInput | Prisma.TermResultUpdateManyWithWhereWithoutProgramInput[]
   deleteMany?: Prisma.TermResultScalarWhereInput | Prisma.TermResultScalarWhereInput[]
 }
 
@@ -1002,6 +1105,48 @@ export type TermResultUncheckedUpdateManyWithoutStudentNestedInput = {
   deleteMany?: Prisma.TermResultScalarWhereInput | Prisma.TermResultScalarWhereInput[]
 }
 
+export type TermResultCreateNestedManyWithoutGradingConfigurationInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.TermResultCreateWithoutGradingConfigurationInput[] | Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput[]
+  createMany?: Prisma.TermResultCreateManyGradingConfigurationInputEnvelope
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+}
+
+export type TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.TermResultCreateWithoutGradingConfigurationInput[] | Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput[]
+  createMany?: Prisma.TermResultCreateManyGradingConfigurationInputEnvelope
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+}
+
+export type TermResultUpdateManyWithoutGradingConfigurationNestedInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.TermResultCreateWithoutGradingConfigurationInput[] | Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput[]
+  upsert?: Prisma.TermResultUpsertWithWhereUniqueWithoutGradingConfigurationInput | Prisma.TermResultUpsertWithWhereUniqueWithoutGradingConfigurationInput[]
+  createMany?: Prisma.TermResultCreateManyGradingConfigurationInputEnvelope
+  set?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  disconnect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  delete?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  update?: Prisma.TermResultUpdateWithWhereUniqueWithoutGradingConfigurationInput | Prisma.TermResultUpdateWithWhereUniqueWithoutGradingConfigurationInput[]
+  updateMany?: Prisma.TermResultUpdateManyWithWhereWithoutGradingConfigurationInput | Prisma.TermResultUpdateManyWithWhereWithoutGradingConfigurationInput[]
+  deleteMany?: Prisma.TermResultScalarWhereInput | Prisma.TermResultScalarWhereInput[]
+}
+
+export type TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.TermResultCreateWithoutGradingConfigurationInput[] | Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.TermResultCreateOrConnectWithoutGradingConfigurationInput[]
+  upsert?: Prisma.TermResultUpsertWithWhereUniqueWithoutGradingConfigurationInput | Prisma.TermResultUpsertWithWhereUniqueWithoutGradingConfigurationInput[]
+  createMany?: Prisma.TermResultCreateManyGradingConfigurationInputEnvelope
+  set?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  disconnect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  delete?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  connect?: Prisma.TermResultWhereUniqueInput | Prisma.TermResultWhereUniqueInput[]
+  update?: Prisma.TermResultUpdateWithWhereUniqueWithoutGradingConfigurationInput | Prisma.TermResultUpdateWithWhereUniqueWithoutGradingConfigurationInput[]
+  updateMany?: Prisma.TermResultUpdateManyWithWhereWithoutGradingConfigurationInput | Prisma.TermResultUpdateManyWithWhereWithoutGradingConfigurationInput[]
+  deleteMany?: Prisma.TermResultScalarWhereInput | Prisma.TermResultScalarWhereInput[]
+}
+
 export type EnumTermResultStatusFieldUpdateOperationsInput = {
   set?: $Enums.TermResultStatus
 }
@@ -1022,6 +1167,22 @@ export type TermResultUpdateOneWithoutAmendmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TermResultUpdateToOneWithWhereWithoutAmendmentsInput, Prisma.TermResultUpdateWithoutAmendmentsInput>, Prisma.TermResultUncheckedUpdateWithoutAmendmentsInput>
 }
 
+export type TermResultCreateNestedOneWithoutPublicationBatchItemsInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutPublicationBatchItemsInput, Prisma.TermResultUncheckedCreateWithoutPublicationBatchItemsInput>
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutPublicationBatchItemsInput
+  connect?: Prisma.TermResultWhereUniqueInput
+}
+
+export type TermResultUpdateOneWithoutPublicationBatchItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.TermResultCreateWithoutPublicationBatchItemsInput, Prisma.TermResultUncheckedCreateWithoutPublicationBatchItemsInput>
+  connectOrCreate?: Prisma.TermResultCreateOrConnectWithoutPublicationBatchItemsInput
+  upsert?: Prisma.TermResultUpsertWithoutPublicationBatchItemsInput
+  disconnect?: Prisma.TermResultWhereInput | boolean
+  delete?: Prisma.TermResultWhereInput | boolean
+  connect?: Prisma.TermResultWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TermResultUpdateToOneWithWhereWithoutPublicationBatchItemsInput, Prisma.TermResultUpdateWithoutPublicationBatchItemsInput>, Prisma.TermResultUncheckedUpdateWithoutPublicationBatchItemsInput>
+}
+
 export type TermResultCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -1038,11 +1199,14 @@ export type TermResultCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutSchoolInput = {
@@ -1065,7 +1229,10 @@ export type TermResultUncheckedCreateWithoutSchoolInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutSchoolInput = {
@@ -1118,6 +1285,85 @@ export type TermResultScalarWhereInput = {
   position?: Prisma.IntNullableFilter<"TermResult"> | number | null
   classId?: Prisma.StringFilter<"TermResult"> | string
   sectionId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+  programId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+  gradingConfigurationId?: Prisma.StringNullableFilter<"TermResult"> | string | null
+}
+
+export type TermResultCreateWithoutProgramInput = {
+  isDeleted?: boolean
+  id?: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
+  academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
+  school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
+  section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
+  student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
+  term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
+}
+
+export type TermResultUncheckedCreateWithoutProgramInput = {
+  isDeleted?: boolean
+  id?: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  classId: string
+  sectionId?: string | null
+  gradingConfigurationId?: string | null
+  amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
+}
+
+export type TermResultCreateOrConnectWithoutProgramInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  create: Prisma.XOR<Prisma.TermResultCreateWithoutProgramInput, Prisma.TermResultUncheckedCreateWithoutProgramInput>
+}
+
+export type TermResultCreateManyProgramInputEnvelope = {
+  data: Prisma.TermResultCreateManyProgramInput | Prisma.TermResultCreateManyProgramInput[]
+  skipDuplicates?: boolean
+}
+
+export type TermResultUpsertWithWhereUniqueWithoutProgramInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  update: Prisma.XOR<Prisma.TermResultUpdateWithoutProgramInput, Prisma.TermResultUncheckedUpdateWithoutProgramInput>
+  create: Prisma.XOR<Prisma.TermResultCreateWithoutProgramInput, Prisma.TermResultUncheckedCreateWithoutProgramInput>
+}
+
+export type TermResultUpdateWithWhereUniqueWithoutProgramInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  data: Prisma.XOR<Prisma.TermResultUpdateWithoutProgramInput, Prisma.TermResultUncheckedUpdateWithoutProgramInput>
+}
+
+export type TermResultUpdateManyWithWhereWithoutProgramInput = {
+  where: Prisma.TermResultScalarWhereInput
+  data: Prisma.XOR<Prisma.TermResultUpdateManyMutationInput, Prisma.TermResultUncheckedUpdateManyWithoutProgramInput>
 }
 
 export type TermResultCreateWithoutAcademicSessionInput = {
@@ -1136,11 +1382,14 @@ export type TermResultCreateWithoutAcademicSessionInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutAcademicSessionInput = {
@@ -1163,7 +1412,10 @@ export type TermResultUncheckedCreateWithoutAcademicSessionInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutAcademicSessionInput = {
@@ -1208,11 +1460,14 @@ export type TermResultCreateWithoutTermInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutTermInput = {
@@ -1235,7 +1490,10 @@ export type TermResultUncheckedCreateWithoutTermInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutTermInput = {
@@ -1280,11 +1538,14 @@ export type TermResultCreateWithoutAcademicClassInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutAcademicClassInput = {
@@ -1307,7 +1568,10 @@ export type TermResultUncheckedCreateWithoutAcademicClassInput = {
   updatedAt?: Date | string
   position?: number | null
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutAcademicClassInput = {
@@ -1352,11 +1616,14 @@ export type TermResultCreateWithoutSectionInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutSectionInput = {
@@ -1379,7 +1646,10 @@ export type TermResultUncheckedCreateWithoutSectionInput = {
   updatedAt?: Date | string
   position?: number | null
   classId: string
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutSectionInput = {
@@ -1424,11 +1694,14 @@ export type TermResultCreateWithoutStudentInput = {
   updatedAt?: Date | string
   position?: number | null
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutStudentInput = {
@@ -1451,7 +1724,10 @@ export type TermResultUncheckedCreateWithoutStudentInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutStudentInput = {
@@ -1480,6 +1756,84 @@ export type TermResultUpdateManyWithWhereWithoutStudentInput = {
   data: Prisma.XOR<Prisma.TermResultUpdateManyMutationInput, Prisma.TermResultUncheckedUpdateManyWithoutStudentInput>
 }
 
+export type TermResultCreateWithoutGradingConfigurationInput = {
+  isDeleted?: boolean
+  id?: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
+  academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
+  school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
+  section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
+  student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
+  term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+}
+
+export type TermResultUncheckedCreateWithoutGradingConfigurationInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  classId: string
+  sectionId?: string | null
+  programId?: string | null
+  amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
+}
+
+export type TermResultCreateOrConnectWithoutGradingConfigurationInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  create: Prisma.XOR<Prisma.TermResultCreateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput>
+}
+
+export type TermResultCreateManyGradingConfigurationInputEnvelope = {
+  data: Prisma.TermResultCreateManyGradingConfigurationInput | Prisma.TermResultCreateManyGradingConfigurationInput[]
+  skipDuplicates?: boolean
+}
+
+export type TermResultUpsertWithWhereUniqueWithoutGradingConfigurationInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  update: Prisma.XOR<Prisma.TermResultUpdateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedUpdateWithoutGradingConfigurationInput>
+  create: Prisma.XOR<Prisma.TermResultCreateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedCreateWithoutGradingConfigurationInput>
+}
+
+export type TermResultUpdateWithWhereUniqueWithoutGradingConfigurationInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  data: Prisma.XOR<Prisma.TermResultUpdateWithoutGradingConfigurationInput, Prisma.TermResultUncheckedUpdateWithoutGradingConfigurationInput>
+}
+
+export type TermResultUpdateManyWithWhereWithoutGradingConfigurationInput = {
+  where: Prisma.TermResultScalarWhereInput
+  data: Prisma.XOR<Prisma.TermResultUpdateManyMutationInput, Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationInput>
+}
+
 export type TermResultCreateWithoutAmendmentsInput = {
   isDeleted?: boolean
   id?: string
@@ -1495,12 +1849,15 @@ export type TermResultCreateWithoutAmendmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   position?: number | null
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
   section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
   student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
   term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
 }
 
 export type TermResultUncheckedCreateWithoutAmendmentsInput = {
@@ -1524,6 +1881,9 @@ export type TermResultUncheckedCreateWithoutAmendmentsInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutTermResultInput
 }
 
 export type TermResultCreateOrConnectWithoutAmendmentsInput = {
@@ -1557,12 +1917,15 @@ export type TermResultUpdateWithoutAmendmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutAmendmentsInput = {
@@ -1586,6 +1949,129 @@ export type TermResultUncheckedUpdateWithoutAmendmentsInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
+}
+
+export type TermResultCreateWithoutPublicationBatchItemsInput = {
+  isDeleted?: boolean
+  id?: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutTermResultInput
+  program?: Prisma.ProgramCreateNestedOneWithoutTermResultsInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutTermResultsInput
+  academicClass: Prisma.AcademicClassCreateNestedOneWithoutTermResultsInput
+  school: Prisma.SchoolCreateNestedOneWithoutTermResultsInput
+  section?: Prisma.SectionCreateNestedOneWithoutTermResultsInput
+  student: Prisma.StudentCreateNestedOneWithoutTermResultsInput
+  term: Prisma.TermCreateNestedOneWithoutTermResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutTermResultsInput
+}
+
+export type TermResultUncheckedCreateWithoutPublicationBatchItemsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  classId: string
+  sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
+  amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutTermResultInput
+}
+
+export type TermResultCreateOrConnectWithoutPublicationBatchItemsInput = {
+  where: Prisma.TermResultWhereUniqueInput
+  create: Prisma.XOR<Prisma.TermResultCreateWithoutPublicationBatchItemsInput, Prisma.TermResultUncheckedCreateWithoutPublicationBatchItemsInput>
+}
+
+export type TermResultUpsertWithoutPublicationBatchItemsInput = {
+  update: Prisma.XOR<Prisma.TermResultUpdateWithoutPublicationBatchItemsInput, Prisma.TermResultUncheckedUpdateWithoutPublicationBatchItemsInput>
+  create: Prisma.XOR<Prisma.TermResultCreateWithoutPublicationBatchItemsInput, Prisma.TermResultUncheckedCreateWithoutPublicationBatchItemsInput>
+  where?: Prisma.TermResultWhereInput
+}
+
+export type TermResultUpdateToOneWithWhereWithoutPublicationBatchItemsInput = {
+  where?: Prisma.TermResultWhereInput
+  data: Prisma.XOR<Prisma.TermResultUpdateWithoutPublicationBatchItemsInput, Prisma.TermResultUncheckedUpdateWithoutPublicationBatchItemsInput>
+}
+
+export type TermResultUpdateWithoutPublicationBatchItemsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
+  academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
+  term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
+}
+
+export type TermResultUncheckedUpdateWithoutPublicationBatchItemsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultCreateManySchoolInput = {
@@ -1608,6 +2094,8 @@ export type TermResultCreateManySchoolInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateWithoutSchoolInput = {
@@ -1626,11 +2114,14 @@ export type TermResultUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutSchoolInput = {
@@ -1653,7 +2144,10 @@ export type TermResultUncheckedUpdateWithoutSchoolInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultUncheckedUpdateManyWithoutSchoolInput = {
@@ -1676,6 +2170,105 @@ export type TermResultUncheckedUpdateManyWithoutSchoolInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type TermResultCreateManyProgramInput = {
+  isDeleted?: boolean
+  id?: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  classId: string
+  sectionId?: string | null
+  gradingConfigurationId?: string | null
+}
+
+export type TermResultUpdateWithoutProgramInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
+  academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
+  term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
+}
+
+export type TermResultUncheckedUpdateWithoutProgramInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
+}
+
+export type TermResultUncheckedUpdateManyWithoutProgramInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TermResultCreateManyAcademicSessionInput = {
@@ -1698,6 +2291,8 @@ export type TermResultCreateManyAcademicSessionInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateWithoutAcademicSessionInput = {
@@ -1716,11 +2311,14 @@ export type TermResultUpdateWithoutAcademicSessionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutAcademicSessionInput = {
@@ -1743,7 +2341,10 @@ export type TermResultUncheckedUpdateWithoutAcademicSessionInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultUncheckedUpdateManyWithoutAcademicSessionInput = {
@@ -1766,6 +2367,8 @@ export type TermResultUncheckedUpdateManyWithoutAcademicSessionInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TermResultCreateManyTermInput = {
@@ -1788,6 +2391,8 @@ export type TermResultCreateManyTermInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateWithoutTermInput = {
@@ -1806,11 +2411,14 @@ export type TermResultUpdateWithoutTermInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutTermInput = {
@@ -1833,7 +2441,10 @@ export type TermResultUncheckedUpdateWithoutTermInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultUncheckedUpdateManyWithoutTermInput = {
@@ -1856,6 +2467,8 @@ export type TermResultUncheckedUpdateManyWithoutTermInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TermResultCreateManyAcademicClassInput = {
@@ -1878,6 +2491,8 @@ export type TermResultCreateManyAcademicClassInput = {
   updatedAt?: Date | string
   position?: number | null
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateWithoutAcademicClassInput = {
@@ -1896,11 +2511,14 @@ export type TermResultUpdateWithoutAcademicClassInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutAcademicClassInput = {
@@ -1923,7 +2541,10 @@ export type TermResultUncheckedUpdateWithoutAcademicClassInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultUncheckedUpdateManyWithoutAcademicClassInput = {
@@ -1946,6 +2567,8 @@ export type TermResultUncheckedUpdateManyWithoutAcademicClassInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TermResultCreateManySectionInput = {
@@ -1968,6 +2591,8 @@ export type TermResultCreateManySectionInput = {
   updatedAt?: Date | string
   position?: number | null
   classId: string
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateWithoutSectionInput = {
@@ -1986,11 +2611,14 @@ export type TermResultUpdateWithoutSectionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutSectionInput = {
@@ -2013,7 +2641,10 @@ export type TermResultUncheckedUpdateWithoutSectionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultUncheckedUpdateManyWithoutSectionInput = {
@@ -2036,6 +2667,8 @@ export type TermResultUncheckedUpdateManyWithoutSectionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TermResultCreateManyStudentInput = {
@@ -2058,6 +2691,8 @@ export type TermResultCreateManyStudentInput = {
   position?: number | null
   classId: string
   sectionId?: string | null
+  programId?: string | null
+  gradingConfigurationId?: string | null
 }
 
 export type TermResultUpdateWithoutStudentInput = {
@@ -2076,11 +2711,14 @@ export type TermResultUpdateWithoutStudentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
   section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutTermResultsNestedInput
 }
 
 export type TermResultUncheckedUpdateWithoutStudentInput = {
@@ -2103,7 +2741,10 @@ export type TermResultUncheckedUpdateWithoutStudentInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
 }
 
 export type TermResultUncheckedUpdateManyWithoutStudentInput = {
@@ -2126,6 +2767,108 @@ export type TermResultUncheckedUpdateManyWithoutStudentInput = {
   position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
   sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type TermResultCreateManyGradingConfigurationInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  totalScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects: number
+  passedSubjects: number
+  failedSubjects: number
+  grade: string
+  remark: string
+  status?: $Enums.TermResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  position?: number | null
+  classId: string
+  sectionId?: string | null
+  programId?: string | null
+}
+
+export type TermResultUpdateWithoutGradingConfigurationInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  amendments?: Prisma.ResultAmendmentUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutTermResultNestedInput
+  program?: Prisma.ProgramUpdateOneWithoutTermResultsNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutTermResultsNestedInput
+  academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutTermResultsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutTermResultsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutTermResultsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutTermResultsNestedInput
+  term?: Prisma.TermUpdateOneRequiredWithoutTermResultsNestedInput
+}
+
+export type TermResultUncheckedUpdateWithoutGradingConfigurationInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutTermResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutTermResultNestedInput
+}
+
+export type TermResultUncheckedUpdateManyWithoutGradingConfigurationInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageScore?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTermResultStatusFieldUpdateOperationsInput | $Enums.TermResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -2135,10 +2878,12 @@ export type TermResultUncheckedUpdateManyWithoutStudentInput = {
 
 export type TermResultCountOutputType = {
   amendments: number
+  publicationBatchItems: number
 }
 
 export type TermResultCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   amendments?: boolean | TermResultCountOutputTypeCountAmendmentsArgs
+  publicationBatchItems?: boolean | TermResultCountOutputTypeCountPublicationBatchItemsArgs
 }
 
 /**
@@ -2156,6 +2901,13 @@ export type TermResultCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type TermResultCountOutputTypeCountAmendmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ResultAmendmentWhereInput
+}
+
+/**
+ * TermResultCountOutputType without action
+ */
+export type TermResultCountOutputTypeCountPublicationBatchItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationBatchItemWhereInput
 }
 
 
@@ -2180,13 +2932,18 @@ export type TermResultSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   position?: boolean
   classId?: boolean
   sectionId?: boolean
+  programId?: boolean
+  gradingConfigurationId?: boolean
   amendments?: boolean | Prisma.TermResult$amendmentsArgs<ExtArgs>
+  publicationBatchItems?: boolean | Prisma.TermResult$publicationBatchItemsArgs<ExtArgs>
+  program?: boolean | Prisma.TermResult$programArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   academicClass?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   section?: boolean | Prisma.TermResult$sectionArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.TermResult$gradingConfigurationArgs<ExtArgs>
   _count?: boolean | Prisma.TermResultCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["termResult"]>
 
@@ -2211,12 +2968,16 @@ export type TermResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   position?: boolean
   classId?: boolean
   sectionId?: boolean
+  programId?: boolean
+  gradingConfigurationId?: boolean
+  program?: boolean | Prisma.TermResult$programArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   academicClass?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   section?: boolean | Prisma.TermResult$sectionArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.TermResult$gradingConfigurationArgs<ExtArgs>
 }, ExtArgs["result"]["termResult"]>
 
 export type TermResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2240,12 +3001,16 @@ export type TermResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   position?: boolean
   classId?: boolean
   sectionId?: boolean
+  programId?: boolean
+  gradingConfigurationId?: boolean
+  program?: boolean | Prisma.TermResult$programArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   academicClass?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   section?: boolean | Prisma.TermResult$sectionArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.TermResult$gradingConfigurationArgs<ExtArgs>
 }, ExtArgs["result"]["termResult"]>
 
 export type TermResultSelectScalar = {
@@ -2269,46 +3034,58 @@ export type TermResultSelectScalar = {
   position?: boolean
   classId?: boolean
   sectionId?: boolean
+  programId?: boolean
+  gradingConfigurationId?: boolean
 }
 
-export type TermResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "studentId" | "academicSessionId" | "termId" | "totalScore" | "averageScore" | "totalSubjects" | "passedSubjects" | "failedSubjects" | "grade" | "remark" | "status" | "publishedAt" | "createdAt" | "updatedAt" | "position" | "classId" | "sectionId", ExtArgs["result"]["termResult"]>
+export type TermResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "studentId" | "academicSessionId" | "termId" | "totalScore" | "averageScore" | "totalSubjects" | "passedSubjects" | "failedSubjects" | "grade" | "remark" | "status" | "publishedAt" | "createdAt" | "updatedAt" | "position" | "classId" | "sectionId" | "programId" | "gradingConfigurationId", ExtArgs["result"]["termResult"]>
 export type TermResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   amendments?: boolean | Prisma.TermResult$amendmentsArgs<ExtArgs>
+  publicationBatchItems?: boolean | Prisma.TermResult$publicationBatchItemsArgs<ExtArgs>
+  program?: boolean | Prisma.TermResult$programArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   academicClass?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   section?: boolean | Prisma.TermResult$sectionArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.TermResult$gradingConfigurationArgs<ExtArgs>
   _count?: boolean | Prisma.TermResultCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TermResultIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  program?: boolean | Prisma.TermResult$programArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   academicClass?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   section?: boolean | Prisma.TermResult$sectionArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.TermResult$gradingConfigurationArgs<ExtArgs>
 }
 export type TermResultIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  program?: boolean | Prisma.TermResult$programArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   academicClass?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   section?: boolean | Prisma.TermResult$sectionArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.TermResult$gradingConfigurationArgs<ExtArgs>
 }
 
 export type $TermResultPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TermResult"
   objects: {
     amendments: Prisma.$ResultAmendmentPayload<ExtArgs>[]
+    publicationBatchItems: Prisma.$ResultPublicationBatchItemPayload<ExtArgs>[]
+    program: Prisma.$ProgramPayload<ExtArgs> | null
     academicSession: Prisma.$AcademicSessionPayload<ExtArgs>
     academicClass: Prisma.$AcademicClassPayload<ExtArgs>
     school: Prisma.$SchoolPayload<ExtArgs>
     section: Prisma.$SectionPayload<ExtArgs> | null
     student: Prisma.$StudentPayload<ExtArgs>
     term: Prisma.$TermPayload<ExtArgs>
+    gradingConfiguration: Prisma.$GradingConfigurationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -2331,6 +3108,8 @@ export type $TermResultPayload<ExtArgs extends runtime.Types.Extensions.Internal
     position: number | null
     classId: string
     sectionId: string | null
+    programId: string | null
+    gradingConfigurationId: string | null
   }, ExtArgs["result"]["termResult"]>
   composites: {}
 }
@@ -2726,12 +3505,15 @@ readonly fields: TermResultFieldRefs;
 export interface Prisma__TermResultClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   amendments<T extends Prisma.TermResult$amendmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermResult$amendmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultAmendmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  publicationBatchItems<T extends Prisma.TermResult$publicationBatchItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermResult$publicationBatchItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  program<T extends Prisma.TermResult$programArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermResult$programArgs<ExtArgs>>): Prisma.Prisma__ProgramClient<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   academicSession<T extends Prisma.AcademicSessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSessionDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicSessionClient<runtime.Types.Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   academicClass<T extends Prisma.AcademicClassDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClassDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicClassClient<runtime.Types.Result.GetResult<Prisma.$AcademicClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   section<T extends Prisma.TermResult$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermResult$sectionArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   term<T extends Prisma.TermDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermDefaultArgs<ExtArgs>>): Prisma.Prisma__TermClient<runtime.Types.Result.GetResult<Prisma.$TermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  gradingConfiguration<T extends Prisma.TermResult$gradingConfigurationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermResult$gradingConfigurationArgs<ExtArgs>>): Prisma.Prisma__GradingConfigurationClient<runtime.Types.Result.GetResult<Prisma.$GradingConfigurationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2781,6 +3563,8 @@ export interface TermResultFieldRefs {
   readonly position: Prisma.FieldRef<"TermResult", 'Int'>
   readonly classId: Prisma.FieldRef<"TermResult", 'String'>
   readonly sectionId: Prisma.FieldRef<"TermResult", 'String'>
+  readonly programId: Prisma.FieldRef<"TermResult", 'String'>
+  readonly gradingConfigurationId: Prisma.FieldRef<"TermResult", 'String'>
 }
     
 
@@ -3206,6 +3990,49 @@ export type TermResult$amendmentsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * TermResult.publicationBatchItems
+ */
+export type TermResult$publicationBatchItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationBatchItem
+   */
+  select?: Prisma.ResultPublicationBatchItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationBatchItem
+   */
+  omit?: Prisma.ResultPublicationBatchItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationBatchItemInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationBatchItemWhereInput
+  orderBy?: Prisma.ResultPublicationBatchItemOrderByWithRelationInput | Prisma.ResultPublicationBatchItemOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationBatchItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationBatchItemScalarFieldEnum | Prisma.ResultPublicationBatchItemScalarFieldEnum[]
+}
+
+/**
+ * TermResult.program
+ */
+export type TermResult$programArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Program
+   */
+  select?: Prisma.ProgramSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Program
+   */
+  omit?: Prisma.ProgramOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgramInclude<ExtArgs> | null
+  where?: Prisma.ProgramWhereInput
+}
+
+/**
  * TermResult.section
  */
 export type TermResult$sectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3222,6 +4049,25 @@ export type TermResult$sectionArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.SectionInclude<ExtArgs> | null
   where?: Prisma.SectionWhereInput
+}
+
+/**
+ * TermResult.gradingConfiguration
+ */
+export type TermResult$gradingConfigurationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradingConfiguration
+   */
+  select?: Prisma.GradingConfigurationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradingConfiguration
+   */
+  omit?: Prisma.GradingConfigurationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradingConfigurationInclude<ExtArgs> | null
+  where?: Prisma.GradingConfigurationWhereInput
 }
 
 /**

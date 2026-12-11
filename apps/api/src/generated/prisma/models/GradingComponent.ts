@@ -28,10 +28,14 @@ export type AggregateGradingComponent = {
 
 export type GradingComponentAvgAggregateOutputType = {
   weight: runtime.Decimal | null
+  maximumMarks: runtime.Decimal | null
+  sequence: number | null
 }
 
 export type GradingComponentSumAggregateOutputType = {
   weight: runtime.Decimal | null
+  maximumMarks: runtime.Decimal | null
+  sequence: number | null
 }
 
 export type GradingComponentMinAggregateOutputType = {
@@ -43,6 +47,8 @@ export type GradingComponentMinAggregateOutputType = {
   weight: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
+  maximumMarks: runtime.Decimal | null
+  sequence: number | null
 }
 
 export type GradingComponentMaxAggregateOutputType = {
@@ -54,6 +60,8 @@ export type GradingComponentMaxAggregateOutputType = {
   weight: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
+  maximumMarks: runtime.Decimal | null
+  sequence: number | null
 }
 
 export type GradingComponentCountAggregateOutputType = {
@@ -65,16 +73,22 @@ export type GradingComponentCountAggregateOutputType = {
   weight: number
   createdAt: number
   updatedAt: number
+  maximumMarks: number
+  sequence: number
   _all: number
 }
 
 
 export type GradingComponentAvgAggregateInputType = {
   weight?: true
+  maximumMarks?: true
+  sequence?: true
 }
 
 export type GradingComponentSumAggregateInputType = {
   weight?: true
+  maximumMarks?: true
+  sequence?: true
 }
 
 export type GradingComponentMinAggregateInputType = {
@@ -86,6 +100,8 @@ export type GradingComponentMinAggregateInputType = {
   weight?: true
   createdAt?: true
   updatedAt?: true
+  maximumMarks?: true
+  sequence?: true
 }
 
 export type GradingComponentMaxAggregateInputType = {
@@ -97,6 +113,8 @@ export type GradingComponentMaxAggregateInputType = {
   weight?: true
   createdAt?: true
   updatedAt?: true
+  maximumMarks?: true
+  sequence?: true
 }
 
 export type GradingComponentCountAggregateInputType = {
@@ -108,6 +126,8 @@ export type GradingComponentCountAggregateInputType = {
   weight?: true
   createdAt?: true
   updatedAt?: true
+  maximumMarks?: true
+  sequence?: true
   _all?: true
 }
 
@@ -206,6 +226,8 @@ export type GradingComponentGroupByOutputType = {
   weight: runtime.Decimal
   createdAt: Date
   updatedAt: Date
+  maximumMarks: runtime.Decimal
+  sequence: number
   _count: GradingComponentCountAggregateOutputType | null
   _avg: GradingComponentAvgAggregateOutputType | null
   _sum: GradingComponentSumAggregateOutputType | null
@@ -240,6 +262,11 @@ export type GradingComponentWhereInput = {
   weight?: Prisma.DecimalFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"GradingComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingComponent"> | Date | string
+  maximumMarks?: Prisma.DecimalFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFilter<"GradingComponent"> | number
+  assessments?: Prisma.AssessmentListRelationFilter
+  examSubjects?: Prisma.ExamSubjectListRelationFilter
+  resultScores?: Prisma.SubjectComponentScoreListRelationFilter
   configuration?: Prisma.XOR<Prisma.GradingConfigurationScalarRelationFilter, Prisma.GradingConfigurationWhereInput>
 }
 
@@ -252,6 +279,11 @@ export type GradingComponentOrderByWithRelationInput = {
   weight?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
+  assessments?: Prisma.AssessmentOrderByRelationAggregateInput
+  examSubjects?: Prisma.ExamSubjectOrderByRelationAggregateInput
+  resultScores?: Prisma.SubjectComponentScoreOrderByRelationAggregateInput
   configuration?: Prisma.GradingConfigurationOrderByWithRelationInput
 }
 
@@ -267,6 +299,11 @@ export type GradingComponentWhereUniqueInput = Prisma.AtLeast<{
   weight?: Prisma.DecimalFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"GradingComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingComponent"> | Date | string
+  maximumMarks?: Prisma.DecimalFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFilter<"GradingComponent"> | number
+  assessments?: Prisma.AssessmentListRelationFilter
+  examSubjects?: Prisma.ExamSubjectListRelationFilter
+  resultScores?: Prisma.SubjectComponentScoreListRelationFilter
   configuration?: Prisma.XOR<Prisma.GradingConfigurationScalarRelationFilter, Prisma.GradingConfigurationWhereInput>
 }, "id">
 
@@ -279,6 +316,8 @@ export type GradingComponentOrderByWithAggregationInput = {
   weight?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
   _count?: Prisma.GradingComponentCountOrderByAggregateInput
   _avg?: Prisma.GradingComponentAvgOrderByAggregateInput
   _max?: Prisma.GradingComponentMaxOrderByAggregateInput
@@ -298,6 +337,8 @@ export type GradingComponentScalarWhereWithAggregatesInput = {
   weight?: Prisma.DecimalWithAggregatesFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GradingComponent"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"GradingComponent"> | Date | string
+  maximumMarks?: Prisma.DecimalWithAggregatesFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntWithAggregatesFilter<"GradingComponent"> | number
 }
 
 export type GradingComponentCreateInput = {
@@ -308,6 +349,11 @@ export type GradingComponentCreateInput = {
   weight: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutGradingComponentInput
+  examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutGradingComponentInput
   configuration: Prisma.GradingConfigurationCreateNestedOneWithoutComponentsInput
 }
 
@@ -320,6 +366,11 @@ export type GradingComponentUncheckedCreateInput = {
   weight: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutGradingComponentInput
+  examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutGradingComponentInput
 }
 
 export type GradingComponentUpdateInput = {
@@ -330,6 +381,11 @@ export type GradingComponentUpdateInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUpdateManyWithoutGradingComponentNestedInput
+  examSubjects?: Prisma.ExamSubjectUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUpdateManyWithoutGradingComponentNestedInput
   configuration?: Prisma.GradingConfigurationUpdateOneRequiredWithoutComponentsNestedInput
 }
 
@@ -342,6 +398,11 @@ export type GradingComponentUncheckedUpdateInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutGradingComponentNestedInput
+  examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutGradingComponentNestedInput
 }
 
 export type GradingComponentCreateManyInput = {
@@ -353,6 +414,8 @@ export type GradingComponentCreateManyInput = {
   weight: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
 }
 
 export type GradingComponentUpdateManyMutationInput = {
@@ -363,6 +426,8 @@ export type GradingComponentUpdateManyMutationInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type GradingComponentUncheckedUpdateManyInput = {
@@ -374,6 +439,13 @@ export type GradingComponentUncheckedUpdateManyInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type GradingComponentNullableScalarRelationFilter = {
+  is?: Prisma.GradingComponentWhereInput | null
+  isNot?: Prisma.GradingComponentWhereInput | null
 }
 
 export type GradingComponentListRelationFilter = {
@@ -395,10 +467,14 @@ export type GradingComponentCountOrderByAggregateInput = {
   weight?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
 }
 
 export type GradingComponentAvgOrderByAggregateInput = {
   weight?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
 }
 
 export type GradingComponentMaxOrderByAggregateInput = {
@@ -410,6 +486,8 @@ export type GradingComponentMaxOrderByAggregateInput = {
   weight?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
 }
 
 export type GradingComponentMinOrderByAggregateInput = {
@@ -421,10 +499,51 @@ export type GradingComponentMinOrderByAggregateInput = {
   weight?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
 }
 
 export type GradingComponentSumOrderByAggregateInput = {
   weight?: Prisma.SortOrder
+  maximumMarks?: Prisma.SortOrder
+  sequence?: Prisma.SortOrder
+}
+
+export type GradingComponentScalarRelationFilter = {
+  is?: Prisma.GradingComponentWhereInput
+  isNot?: Prisma.GradingComponentWhereInput
+}
+
+export type GradingComponentCreateNestedOneWithoutExamSubjectsInput = {
+  create?: Prisma.XOR<Prisma.GradingComponentCreateWithoutExamSubjectsInput, Prisma.GradingComponentUncheckedCreateWithoutExamSubjectsInput>
+  connectOrCreate?: Prisma.GradingComponentCreateOrConnectWithoutExamSubjectsInput
+  connect?: Prisma.GradingComponentWhereUniqueInput
+}
+
+export type GradingComponentUpdateOneWithoutExamSubjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingComponentCreateWithoutExamSubjectsInput, Prisma.GradingComponentUncheckedCreateWithoutExamSubjectsInput>
+  connectOrCreate?: Prisma.GradingComponentCreateOrConnectWithoutExamSubjectsInput
+  upsert?: Prisma.GradingComponentUpsertWithoutExamSubjectsInput
+  disconnect?: Prisma.GradingComponentWhereInput | boolean
+  delete?: Prisma.GradingComponentWhereInput | boolean
+  connect?: Prisma.GradingComponentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingComponentUpdateToOneWithWhereWithoutExamSubjectsInput, Prisma.GradingComponentUpdateWithoutExamSubjectsInput>, Prisma.GradingComponentUncheckedUpdateWithoutExamSubjectsInput>
+}
+
+export type GradingComponentCreateNestedOneWithoutAssessmentsInput = {
+  create?: Prisma.XOR<Prisma.GradingComponentCreateWithoutAssessmentsInput, Prisma.GradingComponentUncheckedCreateWithoutAssessmentsInput>
+  connectOrCreate?: Prisma.GradingComponentCreateOrConnectWithoutAssessmentsInput
+  connect?: Prisma.GradingComponentWhereUniqueInput
+}
+
+export type GradingComponentUpdateOneWithoutAssessmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingComponentCreateWithoutAssessmentsInput, Prisma.GradingComponentUncheckedCreateWithoutAssessmentsInput>
+  connectOrCreate?: Prisma.GradingComponentCreateOrConnectWithoutAssessmentsInput
+  upsert?: Prisma.GradingComponentUpsertWithoutAssessmentsInput
+  disconnect?: Prisma.GradingComponentWhereInput | boolean
+  delete?: Prisma.GradingComponentWhereInput | boolean
+  connect?: Prisma.GradingComponentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingComponentUpdateToOneWithWhereWithoutAssessmentsInput, Prisma.GradingComponentUpdateWithoutAssessmentsInput>, Prisma.GradingComponentUncheckedUpdateWithoutAssessmentsInput>
 }
 
 export type GradingComponentCreateNestedManyWithoutConfigurationInput = {
@@ -473,6 +592,172 @@ export type EnumGradingComponentTypeFieldUpdateOperationsInput = {
   set?: $Enums.GradingComponentType
 }
 
+export type GradingComponentCreateNestedOneWithoutResultScoresInput = {
+  create?: Prisma.XOR<Prisma.GradingComponentCreateWithoutResultScoresInput, Prisma.GradingComponentUncheckedCreateWithoutResultScoresInput>
+  connectOrCreate?: Prisma.GradingComponentCreateOrConnectWithoutResultScoresInput
+  connect?: Prisma.GradingComponentWhereUniqueInput
+}
+
+export type GradingComponentUpdateOneRequiredWithoutResultScoresNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingComponentCreateWithoutResultScoresInput, Prisma.GradingComponentUncheckedCreateWithoutResultScoresInput>
+  connectOrCreate?: Prisma.GradingComponentCreateOrConnectWithoutResultScoresInput
+  upsert?: Prisma.GradingComponentUpsertWithoutResultScoresInput
+  connect?: Prisma.GradingComponentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingComponentUpdateToOneWithWhereWithoutResultScoresInput, Prisma.GradingComponentUpdateWithoutResultScoresInput>, Prisma.GradingComponentUncheckedUpdateWithoutResultScoresInput>
+}
+
+export type GradingComponentCreateWithoutExamSubjectsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  type: $Enums.GradingComponentType
+  weight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutGradingComponentInput
+  configuration: Prisma.GradingConfigurationCreateNestedOneWithoutComponentsInput
+}
+
+export type GradingComponentUncheckedCreateWithoutExamSubjectsInput = {
+  isDeleted?: boolean
+  id?: string
+  configurationId: string
+  name: string
+  type: $Enums.GradingComponentType
+  weight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutGradingComponentInput
+}
+
+export type GradingComponentCreateOrConnectWithoutExamSubjectsInput = {
+  where: Prisma.GradingComponentWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingComponentCreateWithoutExamSubjectsInput, Prisma.GradingComponentUncheckedCreateWithoutExamSubjectsInput>
+}
+
+export type GradingComponentUpsertWithoutExamSubjectsInput = {
+  update: Prisma.XOR<Prisma.GradingComponentUpdateWithoutExamSubjectsInput, Prisma.GradingComponentUncheckedUpdateWithoutExamSubjectsInput>
+  create: Prisma.XOR<Prisma.GradingComponentCreateWithoutExamSubjectsInput, Prisma.GradingComponentUncheckedCreateWithoutExamSubjectsInput>
+  where?: Prisma.GradingComponentWhereInput
+}
+
+export type GradingComponentUpdateToOneWithWhereWithoutExamSubjectsInput = {
+  where?: Prisma.GradingComponentWhereInput
+  data: Prisma.XOR<Prisma.GradingComponentUpdateWithoutExamSubjectsInput, Prisma.GradingComponentUncheckedUpdateWithoutExamSubjectsInput>
+}
+
+export type GradingComponentUpdateWithoutExamSubjectsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumGradingComponentTypeFieldUpdateOperationsInput | $Enums.GradingComponentType
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUpdateManyWithoutGradingComponentNestedInput
+  configuration?: Prisma.GradingConfigurationUpdateOneRequiredWithoutComponentsNestedInput
+}
+
+export type GradingComponentUncheckedUpdateWithoutExamSubjectsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumGradingComponentTypeFieldUpdateOperationsInput | $Enums.GradingComponentType
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutGradingComponentNestedInput
+}
+
+export type GradingComponentCreateWithoutAssessmentsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  type: $Enums.GradingComponentType
+  weight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutGradingComponentInput
+  configuration: Prisma.GradingConfigurationCreateNestedOneWithoutComponentsInput
+}
+
+export type GradingComponentUncheckedCreateWithoutAssessmentsInput = {
+  isDeleted?: boolean
+  id?: string
+  configurationId: string
+  name: string
+  type: $Enums.GradingComponentType
+  weight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutGradingComponentInput
+}
+
+export type GradingComponentCreateOrConnectWithoutAssessmentsInput = {
+  where: Prisma.GradingComponentWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingComponentCreateWithoutAssessmentsInput, Prisma.GradingComponentUncheckedCreateWithoutAssessmentsInput>
+}
+
+export type GradingComponentUpsertWithoutAssessmentsInput = {
+  update: Prisma.XOR<Prisma.GradingComponentUpdateWithoutAssessmentsInput, Prisma.GradingComponentUncheckedUpdateWithoutAssessmentsInput>
+  create: Prisma.XOR<Prisma.GradingComponentCreateWithoutAssessmentsInput, Prisma.GradingComponentUncheckedCreateWithoutAssessmentsInput>
+  where?: Prisma.GradingComponentWhereInput
+}
+
+export type GradingComponentUpdateToOneWithWhereWithoutAssessmentsInput = {
+  where?: Prisma.GradingComponentWhereInput
+  data: Prisma.XOR<Prisma.GradingComponentUpdateWithoutAssessmentsInput, Prisma.GradingComponentUncheckedUpdateWithoutAssessmentsInput>
+}
+
+export type GradingComponentUpdateWithoutAssessmentsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumGradingComponentTypeFieldUpdateOperationsInput | $Enums.GradingComponentType
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  examSubjects?: Prisma.ExamSubjectUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUpdateManyWithoutGradingComponentNestedInput
+  configuration?: Prisma.GradingConfigurationUpdateOneRequiredWithoutComponentsNestedInput
+}
+
+export type GradingComponentUncheckedUpdateWithoutAssessmentsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumGradingComponentTypeFieldUpdateOperationsInput | $Enums.GradingComponentType
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutGradingComponentNestedInput
+}
+
 export type GradingComponentCreateWithoutConfigurationInput = {
   isDeleted?: boolean
   id?: string
@@ -481,6 +766,11 @@ export type GradingComponentCreateWithoutConfigurationInput = {
   weight: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutGradingComponentInput
+  examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutGradingComponentInput
 }
 
 export type GradingComponentUncheckedCreateWithoutConfigurationInput = {
@@ -491,6 +781,11 @@ export type GradingComponentUncheckedCreateWithoutConfigurationInput = {
   weight: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutGradingComponentInput
+  examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutGradingComponentInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutGradingComponentInput
 }
 
 export type GradingComponentCreateOrConnectWithoutConfigurationInput = {
@@ -531,6 +826,84 @@ export type GradingComponentScalarWhereInput = {
   weight?: Prisma.DecimalFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"GradingComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingComponent"> | Date | string
+  maximumMarks?: Prisma.DecimalFilter<"GradingComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFilter<"GradingComponent"> | number
+}
+
+export type GradingComponentCreateWithoutResultScoresInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  type: $Enums.GradingComponentType
+  weight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutGradingComponentInput
+  examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutGradingComponentInput
+  configuration: Prisma.GradingConfigurationCreateNestedOneWithoutComponentsInput
+}
+
+export type GradingComponentUncheckedCreateWithoutResultScoresInput = {
+  isDeleted?: boolean
+  id?: string
+  configurationId: string
+  name: string
+  type: $Enums.GradingComponentType
+  weight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutGradingComponentInput
+  examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutGradingComponentInput
+}
+
+export type GradingComponentCreateOrConnectWithoutResultScoresInput = {
+  where: Prisma.GradingComponentWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingComponentCreateWithoutResultScoresInput, Prisma.GradingComponentUncheckedCreateWithoutResultScoresInput>
+}
+
+export type GradingComponentUpsertWithoutResultScoresInput = {
+  update: Prisma.XOR<Prisma.GradingComponentUpdateWithoutResultScoresInput, Prisma.GradingComponentUncheckedUpdateWithoutResultScoresInput>
+  create: Prisma.XOR<Prisma.GradingComponentCreateWithoutResultScoresInput, Prisma.GradingComponentUncheckedCreateWithoutResultScoresInput>
+  where?: Prisma.GradingComponentWhereInput
+}
+
+export type GradingComponentUpdateToOneWithWhereWithoutResultScoresInput = {
+  where?: Prisma.GradingComponentWhereInput
+  data: Prisma.XOR<Prisma.GradingComponentUpdateWithoutResultScoresInput, Prisma.GradingComponentUncheckedUpdateWithoutResultScoresInput>
+}
+
+export type GradingComponentUpdateWithoutResultScoresInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumGradingComponentTypeFieldUpdateOperationsInput | $Enums.GradingComponentType
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUpdateManyWithoutGradingComponentNestedInput
+  examSubjects?: Prisma.ExamSubjectUpdateManyWithoutGradingComponentNestedInput
+  configuration?: Prisma.GradingConfigurationUpdateOneRequiredWithoutComponentsNestedInput
+}
+
+export type GradingComponentUncheckedUpdateWithoutResultScoresInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  configurationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumGradingComponentTypeFieldUpdateOperationsInput | $Enums.GradingComponentType
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutGradingComponentNestedInput
+  examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutGradingComponentNestedInput
 }
 
 export type GradingComponentCreateManyConfigurationInput = {
@@ -541,6 +914,8 @@ export type GradingComponentCreateManyConfigurationInput = {
   weight: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  maximumMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: number
 }
 
 export type GradingComponentUpdateWithoutConfigurationInput = {
@@ -551,6 +926,11 @@ export type GradingComponentUpdateWithoutConfigurationInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUpdateManyWithoutGradingComponentNestedInput
+  examSubjects?: Prisma.ExamSubjectUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUpdateManyWithoutGradingComponentNestedInput
 }
 
 export type GradingComponentUncheckedUpdateWithoutConfigurationInput = {
@@ -561,6 +941,11 @@ export type GradingComponentUncheckedUpdateWithoutConfigurationInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutGradingComponentNestedInput
+  examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutGradingComponentNestedInput
+  resultScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutGradingComponentNestedInput
 }
 
 export type GradingComponentUncheckedUpdateManyWithoutConfigurationInput = {
@@ -571,8 +956,57 @@ export type GradingComponentUncheckedUpdateManyWithoutConfigurationInput = {
   weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  maximumMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
+
+/**
+ * Count Type GradingComponentCountOutputType
+ */
+
+export type GradingComponentCountOutputType = {
+  assessments: number
+  examSubjects: number
+  resultScores: number
+}
+
+export type GradingComponentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assessments?: boolean | GradingComponentCountOutputTypeCountAssessmentsArgs
+  examSubjects?: boolean | GradingComponentCountOutputTypeCountExamSubjectsArgs
+  resultScores?: boolean | GradingComponentCountOutputTypeCountResultScoresArgs
+}
+
+/**
+ * GradingComponentCountOutputType without action
+ */
+export type GradingComponentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradingComponentCountOutputType
+   */
+  select?: Prisma.GradingComponentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * GradingComponentCountOutputType without action
+ */
+export type GradingComponentCountOutputTypeCountAssessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssessmentWhereInput
+}
+
+/**
+ * GradingComponentCountOutputType without action
+ */
+export type GradingComponentCountOutputTypeCountExamSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamSubjectWhereInput
+}
+
+/**
+ * GradingComponentCountOutputType without action
+ */
+export type GradingComponentCountOutputTypeCountResultScoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubjectComponentScoreWhereInput
+}
 
 
 export type GradingComponentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -584,7 +1018,13 @@ export type GradingComponentSelect<ExtArgs extends runtime.Types.Extensions.Inte
   weight?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  maximumMarks?: boolean
+  sequence?: boolean
+  assessments?: boolean | Prisma.GradingComponent$assessmentsArgs<ExtArgs>
+  examSubjects?: boolean | Prisma.GradingComponent$examSubjectsArgs<ExtArgs>
+  resultScores?: boolean | Prisma.GradingComponent$resultScoresArgs<ExtArgs>
   configuration?: boolean | Prisma.GradingConfigurationDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.GradingComponentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gradingComponent"]>
 
 export type GradingComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -596,6 +1036,8 @@ export type GradingComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   weight?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  maximumMarks?: boolean
+  sequence?: boolean
   configuration?: boolean | Prisma.GradingConfigurationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gradingComponent"]>
 
@@ -608,6 +1050,8 @@ export type GradingComponentSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   weight?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  maximumMarks?: boolean
+  sequence?: boolean
   configuration?: boolean | Prisma.GradingConfigurationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gradingComponent"]>
 
@@ -620,11 +1064,17 @@ export type GradingComponentSelectScalar = {
   weight?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  maximumMarks?: boolean
+  sequence?: boolean
 }
 
-export type GradingComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "configurationId" | "name" | "type" | "weight" | "createdAt" | "updatedAt", ExtArgs["result"]["gradingComponent"]>
+export type GradingComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "configurationId" | "name" | "type" | "weight" | "createdAt" | "updatedAt" | "maximumMarks" | "sequence", ExtArgs["result"]["gradingComponent"]>
 export type GradingComponentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assessments?: boolean | Prisma.GradingComponent$assessmentsArgs<ExtArgs>
+  examSubjects?: boolean | Prisma.GradingComponent$examSubjectsArgs<ExtArgs>
+  resultScores?: boolean | Prisma.GradingComponent$resultScoresArgs<ExtArgs>
   configuration?: boolean | Prisma.GradingConfigurationDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.GradingComponentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GradingComponentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   configuration?: boolean | Prisma.GradingConfigurationDefaultArgs<ExtArgs>
@@ -636,6 +1086,9 @@ export type GradingComponentIncludeUpdateManyAndReturn<ExtArgs extends runtime.T
 export type $GradingComponentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "GradingComponent"
   objects: {
+    assessments: Prisma.$AssessmentPayload<ExtArgs>[]
+    examSubjects: Prisma.$ExamSubjectPayload<ExtArgs>[]
+    resultScores: Prisma.$SubjectComponentScorePayload<ExtArgs>[]
     configuration: Prisma.$GradingConfigurationPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -647,6 +1100,8 @@ export type $GradingComponentPayload<ExtArgs extends runtime.Types.Extensions.In
     weight: runtime.Decimal
     createdAt: Date
     updatedAt: Date
+    maximumMarks: runtime.Decimal
+    sequence: number
   }, ExtArgs["result"]["gradingComponent"]>
   composites: {}
 }
@@ -1041,6 +1496,9 @@ readonly fields: GradingComponentFieldRefs;
  */
 export interface Prisma__GradingComponentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  assessments<T extends Prisma.GradingComponent$assessmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingComponent$assessmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  examSubjects<T extends Prisma.GradingComponent$examSubjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingComponent$examSubjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultScores<T extends Prisma.GradingComponent$resultScoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingComponent$resultScoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectComponentScorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   configuration<T extends Prisma.GradingConfigurationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfigurationDefaultArgs<ExtArgs>>): Prisma.Prisma__GradingConfigurationClient<runtime.Types.Result.GetResult<Prisma.$GradingConfigurationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1079,6 +1537,8 @@ export interface GradingComponentFieldRefs {
   readonly weight: Prisma.FieldRef<"GradingComponent", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"GradingComponent", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"GradingComponent", 'DateTime'>
+  readonly maximumMarks: Prisma.FieldRef<"GradingComponent", 'Decimal'>
+  readonly sequence: Prisma.FieldRef<"GradingComponent", 'Int'>
 }
     
 
@@ -1477,6 +1937,78 @@ export type GradingComponentDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many GradingComponents to delete.
    */
   limit?: number
+}
+
+/**
+ * GradingComponent.assessments
+ */
+export type GradingComponent$assessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assessment
+   */
+  select?: Prisma.AssessmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assessment
+   */
+  omit?: Prisma.AssessmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentInclude<ExtArgs> | null
+  where?: Prisma.AssessmentWhereInput
+  orderBy?: Prisma.AssessmentOrderByWithRelationInput | Prisma.AssessmentOrderByWithRelationInput[]
+  cursor?: Prisma.AssessmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssessmentScalarFieldEnum | Prisma.AssessmentScalarFieldEnum[]
+}
+
+/**
+ * GradingComponent.examSubjects
+ */
+export type GradingComponent$examSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExamSubject
+   */
+  select?: Prisma.ExamSubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExamSubject
+   */
+  omit?: Prisma.ExamSubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamSubjectInclude<ExtArgs> | null
+  where?: Prisma.ExamSubjectWhereInput
+  orderBy?: Prisma.ExamSubjectOrderByWithRelationInput | Prisma.ExamSubjectOrderByWithRelationInput[]
+  cursor?: Prisma.ExamSubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExamSubjectScalarFieldEnum | Prisma.ExamSubjectScalarFieldEnum[]
+}
+
+/**
+ * GradingComponent.resultScores
+ */
+export type GradingComponent$resultScoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SubjectComponentScore
+   */
+  select?: Prisma.SubjectComponentScoreSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SubjectComponentScore
+   */
+  omit?: Prisma.SubjectComponentScoreOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubjectComponentScoreInclude<ExtArgs> | null
+  where?: Prisma.SubjectComponentScoreWhereInput
+  orderBy?: Prisma.SubjectComponentScoreOrderByWithRelationInput | Prisma.SubjectComponentScoreOrderByWithRelationInput[]
+  cursor?: Prisma.SubjectComponentScoreWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubjectComponentScoreScalarFieldEnum | Prisma.SubjectComponentScoreScalarFieldEnum[]
 }
 
 /**

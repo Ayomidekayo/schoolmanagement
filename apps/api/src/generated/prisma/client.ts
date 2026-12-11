@@ -352,6 +352,11 @@ export type GradingConfiguration = Prisma.GradingConfigurationModel
  */
 export type GradingComponent = Prisma.GradingComponentModel
 /**
+ * Model GradeBand
+ * 
+ */
+export type GradeBand = Prisma.GradeBandModel
+/**
  * Model SubjectResult
  * 
  */
@@ -416,3 +421,28 @@ export type AcademicTemplateSubject = Prisma.AcademicTemplateSubjectModel
  * 
  */
 export type AcademicTemplateClassSubject = Prisma.AcademicTemplateClassSubjectModel
+/**
+ * Model SubjectComponentScore
+ * 
+ */
+export type SubjectComponentScore = Prisma.SubjectComponentScoreModel
+/**
+ * Model ResultPublicationBatch
+ * 
+ */
+export type ResultPublicationBatch = Prisma.ResultPublicationBatchModel
+/**
+ * Model ResultPublicationBatchItem
+ * 
+ */
+export type ResultPublicationBatchItem = Prisma.ResultPublicationBatchItemModel
+/**
+ * Model ResultPublicationEvent
+ * 
+ */
+export type ResultPublicationEvent = Prisma.ResultPublicationEventModel
+/**
+ * Model TermReportCardDetails
+ * 
+ */
+export type TermReportCardDetails = Prisma.TermReportCardDetailsModel

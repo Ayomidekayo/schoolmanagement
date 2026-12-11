@@ -23,9 +23,37 @@ export function hasPermission(
   return permissions.includes(permission);
 }
 
+// export function getPortalFromRoles(
+//   roles: string[],
+// ): Portal {
+//   if (
+//     hasAnyRole(roles, [
+//       "PLATFORM_ADMIN",
+//       "PLATFORM_SUPPORT",
+//     ])
+//   ) {
+//     return "PLATFORM";
+//   }
+
+//   if (roles.includes("STUDENT")) {
+//     return "STUDENT";
+//   }
+
+//   if (roles.includes("PARENT")) {
+//     return "PARENT";
+//   }
+
+//   if (roles.includes("TEACHER")) {
+//     return "TEACHER";
+//   }
+
+//   return "SCHOOL";
+// }
+
 export function getPortalFromRoles(
   roles: string[],
 ): Portal {
+  // Platform workspace takes priority.
   if (
     hasAnyRole(roles, [
       "PLATFORM_ADMIN",
@@ -35,15 +63,26 @@ export function getPortalFromRoles(
     return "PLATFORM";
   }
 
-  if (roles.includes("STUDENT")) {
+  // School administrators always use the School Portal.
+  if (
+    hasAnyRole(roles, [
+      "SCHOOL_OWNER",
+      "SCHOOL_ADMIN",
+    ])
+  ) {
+    return "SCHOOL";
+  }
+
+  // Individual portals.
+  if (hasRole(roles, "STUDENT")) {
     return "STUDENT";
   }
 
-  if (roles.includes("PARENT")) {
+  if (hasRole(roles, "PARENT")) {
     return "PARENT";
   }
 
-  if (roles.includes("TEACHER")) {
+  if (hasRole(roles, "TEACHER")) {
     return "TEACHER";
   }
 

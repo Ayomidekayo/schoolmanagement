@@ -5,6 +5,7 @@ import {
   getAcademicPrograms,
   getAcademicProgramsForClass,
   getAcademicSessions,
+  getAcademicSessionsForResults,
   getAcademicTerms,
   getSections,
  
@@ -125,4 +126,20 @@ export function useAcademicTerms(sessionId?: string) {
 // Keep the old hook name working for existing screens.
 export function useTerms(sessionId?: string) {
   return useAcademicTerms(sessionId);
+}
+
+
+
+
+export function useAcademicSessionsForResults() {
+  return useQuery({
+    queryKey: [
+      "academic-context",
+      "results",
+      "sessions",
+      "historical",
+    ],
+    queryFn: getAcademicSessionsForResults,
+    staleTime: 5 * 60 * 1000,
+  });
 }

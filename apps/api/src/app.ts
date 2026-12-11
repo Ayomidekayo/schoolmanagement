@@ -57,6 +57,8 @@ import roleRoutes from "./modules/role/role.routes.js";
 import teachingAssignmentRoutes from "./modules/teachers/teaching-assignment/teaching-assignment.router.js";
 import teacherRoutes from "./modules/teachers/teacher.routes.js";
 
+
+import  studentPortalRoutes  from  "./modules/portal/student-portal/student-portal.routes.js";
 // ─────────────────────────────────────────────
 // EXPRESS APPLICATION
 // ─────────────────────────────────────────────
@@ -336,4 +338,11 @@ app.use(
 // EXPORT APPLICATION
 // ─────────────────────────────────────────────
 
+
+//student portal 
+
+app.use(
+  "/api/v1/student-portal",
+  studentPortalRoutes,
+);
 export default app;

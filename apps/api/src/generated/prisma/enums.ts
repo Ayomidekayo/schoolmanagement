@@ -68,6 +68,15 @@ export const TimetableScheduleScope = {
 export type TimetableScheduleScope = (typeof TimetableScheduleScope)[keyof typeof TimetableScheduleScope]
 
 
+export const ResultEntryMode = {
+  AUTOMATIC: 'AUTOMATIC',
+  MANUAL: 'MANUAL',
+  HYBRID: 'HYBRID'
+} as const
+
+export type ResultEntryMode = (typeof ResultEntryMode)[keyof typeof ResultEntryMode]
+
+
 export const EmailVerificationPurpose = {
   SCHOOL_REGISTRATION: 'SCHOOL_REGISTRATION',
   INVITATION_ACCEPTANCE: 'INVITATION_ACCEPTANCE'
@@ -427,3 +436,47 @@ export const ExamTeacherAccessPolicy = {
 } as const
 
 export type ExamTeacherAccessPolicy = (typeof ExamTeacherAccessPolicy)[keyof typeof ExamTeacherAccessPolicy]
+
+
+export const ResultScoreSource = {
+  MANUAL: 'MANUAL',
+  AUTOMATIC: 'AUTOMATIC'
+} as const
+
+export type ResultScoreSource = (typeof ResultScoreSource)[keyof typeof ResultScoreSource]
+
+
+export const ResultPublicationScope = {
+  SUBJECT: 'SUBJECT',
+  TERM: 'TERM'
+} as const
+
+export type ResultPublicationScope = (typeof ResultPublicationScope)[keyof typeof ResultPublicationScope]
+
+
+export const ResultPublicationStatus = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED'
+} as const
+
+export type ResultPublicationStatus = (typeof ResultPublicationStatus)[keyof typeof ResultPublicationStatus]
+
+
+export const ResultPublicationAction = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED'
+} as const
+
+export type ResultPublicationAction = (typeof ResultPublicationAction)[keyof typeof ResultPublicationAction]
+
+
+export const ReportCardDetailsStatus = {
+  DRAFT: 'DRAFT',
+  FINALIZED: 'FINALIZED'
+} as const
+
+export type ReportCardDetailsStatus = (typeof ReportCardDetailsStatus)[keyof typeof ReportCardDetailsStatus]

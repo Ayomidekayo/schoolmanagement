@@ -34,6 +34,7 @@ export type GradingConfigurationMinAggregateOutputType = {
   status: $Enums.GradingConfigStatus | null
   createdAt: Date | null
   updatedAt: Date | null
+  entryMode: $Enums.ResultEntryMode | null
 }
 
 export type GradingConfigurationMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type GradingConfigurationMaxAggregateOutputType = {
   status: $Enums.GradingConfigStatus | null
   createdAt: Date | null
   updatedAt: Date | null
+  entryMode: $Enums.ResultEntryMode | null
 }
 
 export type GradingConfigurationCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type GradingConfigurationCountAggregateOutputType = {
   status: number
   createdAt: number
   updatedAt: number
+  entryMode: number
   _all: number
 }
 
@@ -72,6 +75,7 @@ export type GradingConfigurationMinAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  entryMode?: true
 }
 
 export type GradingConfigurationMaxAggregateInputType = {
@@ -84,6 +88,7 @@ export type GradingConfigurationMaxAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  entryMode?: true
 }
 
 export type GradingConfigurationCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type GradingConfigurationCountAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  entryMode?: true
   _all?: true
 }
 
@@ -181,6 +187,7 @@ export type GradingConfigurationGroupByOutputType = {
   status: $Enums.GradingConfigStatus
   createdAt: Date
   updatedAt: Date
+  entryMode: $Enums.ResultEntryMode
   _count: GradingConfigurationCountAggregateOutputType | null
   _min: GradingConfigurationMinAggregateOutputType | null
   _max: GradingConfigurationMaxAggregateOutputType | null
@@ -214,10 +221,15 @@ export type GradingConfigurationWhereInput = {
   status?: Prisma.EnumGradingConfigStatusFilter<"GradingConfiguration"> | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentListRelationFilter
+  subjectResults?: Prisma.SubjectResultListRelationFilter
+  termResults?: Prisma.TermResultListRelationFilter
+  resultPublicationBatches?: Prisma.ResultPublicationBatchListRelationFilter
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
+  gradeBands?: Prisma.GradeBandListRelationFilter
 }
 
 export type GradingConfigurationOrderByWithRelationInput = {
@@ -230,10 +242,15 @@ export type GradingConfigurationOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  entryMode?: Prisma.SortOrder
   components?: Prisma.GradingComponentOrderByRelationAggregateInput
+  subjectResults?: Prisma.SubjectResultOrderByRelationAggregateInput
+  termResults?: Prisma.TermResultOrderByRelationAggregateInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchOrderByRelationAggregateInput
   academicSession?: Prisma.AcademicSessionOrderByWithRelationInput
   school?: Prisma.SchoolOrderByWithRelationInput
   term?: Prisma.TermOrderByWithRelationInput
+  gradeBands?: Prisma.GradeBandOrderByRelationAggregateInput
 }
 
 export type GradingConfigurationWhereUniqueInput = Prisma.AtLeast<{
@@ -249,10 +266,15 @@ export type GradingConfigurationWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumGradingConfigStatusFilter<"GradingConfiguration"> | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentListRelationFilter
+  subjectResults?: Prisma.SubjectResultListRelationFilter
+  termResults?: Prisma.TermResultListRelationFilter
+  resultPublicationBatches?: Prisma.ResultPublicationBatchListRelationFilter
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
+  gradeBands?: Prisma.GradeBandListRelationFilter
 }, "id">
 
 export type GradingConfigurationOrderByWithAggregationInput = {
@@ -265,6 +287,7 @@ export type GradingConfigurationOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  entryMode?: Prisma.SortOrder
   _count?: Prisma.GradingConfigurationCountOrderByAggregateInput
   _max?: Prisma.GradingConfigurationMaxOrderByAggregateInput
   _min?: Prisma.GradingConfigurationMinOrderByAggregateInput
@@ -283,6 +306,7 @@ export type GradingConfigurationScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumGradingConfigStatusWithAggregatesFilter<"GradingConfiguration"> | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"GradingConfiguration"> | Date | string
+  entryMode?: Prisma.EnumResultEntryModeWithAggregatesFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationCreateInput = {
@@ -292,10 +316,15 @@ export type GradingConfigurationCreateInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
   school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
   term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationUncheckedCreateInput = {
@@ -308,7 +337,12 @@ export type GradingConfigurationUncheckedCreateInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationUpdateInput = {
@@ -318,10 +352,15 @@ export type GradingConfigurationUpdateInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateInput = {
@@ -334,7 +373,12 @@ export type GradingConfigurationUncheckedUpdateInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationCreateManyInput = {
@@ -347,6 +391,7 @@ export type GradingConfigurationCreateManyInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationUpdateManyMutationInput = {
@@ -356,6 +401,7 @@ export type GradingConfigurationUpdateManyMutationInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationUncheckedUpdateManyInput = {
@@ -368,6 +414,7 @@ export type GradingConfigurationUncheckedUpdateManyInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationListRelationFilter = {
@@ -390,6 +437,7 @@ export type GradingConfigurationCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  entryMode?: Prisma.SortOrder
 }
 
 export type GradingConfigurationMaxOrderByAggregateInput = {
@@ -402,6 +450,7 @@ export type GradingConfigurationMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  entryMode?: Prisma.SortOrder
 }
 
 export type GradingConfigurationMinOrderByAggregateInput = {
@@ -414,11 +463,17 @@ export type GradingConfigurationMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  entryMode?: Prisma.SortOrder
 }
 
 export type GradingConfigurationScalarRelationFilter = {
   is?: Prisma.GradingConfigurationWhereInput
   isNot?: Prisma.GradingConfigurationWhereInput
+}
+
+export type GradingConfigurationNullableScalarRelationFilter = {
+  is?: Prisma.GradingConfigurationWhereInput | null
+  isNot?: Prisma.GradingConfigurationWhereInput | null
 }
 
 export type GradingConfigurationCreateNestedManyWithoutSchoolInput = {
@@ -551,6 +606,10 @@ export type EnumGradingConfigStatusFieldUpdateOperationsInput = {
   set?: $Enums.GradingConfigStatus
 }
 
+export type EnumResultEntryModeFieldUpdateOperationsInput = {
+  set?: $Enums.ResultEntryMode
+}
+
 export type GradingConfigurationCreateNestedOneWithoutComponentsInput = {
   create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutComponentsInput, Prisma.GradingConfigurationUncheckedCreateWithoutComponentsInput>
   connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutComponentsInput
@@ -565,6 +624,66 @@ export type GradingConfigurationUpdateOneRequiredWithoutComponentsNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.GradingConfigurationUpdateToOneWithWhereWithoutComponentsInput, Prisma.GradingConfigurationUpdateWithoutComponentsInput>, Prisma.GradingConfigurationUncheckedUpdateWithoutComponentsInput>
 }
 
+export type GradingConfigurationCreateNestedOneWithoutGradeBandsInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutGradeBandsInput, Prisma.GradingConfigurationUncheckedCreateWithoutGradeBandsInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutGradeBandsInput
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+}
+
+export type GradingConfigurationUpdateOneRequiredWithoutGradeBandsNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutGradeBandsInput, Prisma.GradingConfigurationUncheckedCreateWithoutGradeBandsInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutGradeBandsInput
+  upsert?: Prisma.GradingConfigurationUpsertWithoutGradeBandsInput
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingConfigurationUpdateToOneWithWhereWithoutGradeBandsInput, Prisma.GradingConfigurationUpdateWithoutGradeBandsInput>, Prisma.GradingConfigurationUncheckedUpdateWithoutGradeBandsInput>
+}
+
+export type GradingConfigurationCreateNestedOneWithoutSubjectResultsInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutSubjectResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutSubjectResultsInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutSubjectResultsInput
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+}
+
+export type GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutSubjectResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutSubjectResultsInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutSubjectResultsInput
+  upsert?: Prisma.GradingConfigurationUpsertWithoutSubjectResultsInput
+  disconnect?: Prisma.GradingConfigurationWhereInput | boolean
+  delete?: Prisma.GradingConfigurationWhereInput | boolean
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingConfigurationUpdateToOneWithWhereWithoutSubjectResultsInput, Prisma.GradingConfigurationUpdateWithoutSubjectResultsInput>, Prisma.GradingConfigurationUncheckedUpdateWithoutSubjectResultsInput>
+}
+
+export type GradingConfigurationCreateNestedOneWithoutTermResultsInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutTermResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutTermResultsInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutTermResultsInput
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+}
+
+export type GradingConfigurationUpdateOneWithoutTermResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutTermResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutTermResultsInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutTermResultsInput
+  upsert?: Prisma.GradingConfigurationUpsertWithoutTermResultsInput
+  disconnect?: Prisma.GradingConfigurationWhereInput | boolean
+  delete?: Prisma.GradingConfigurationWhereInput | boolean
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingConfigurationUpdateToOneWithWhereWithoutTermResultsInput, Prisma.GradingConfigurationUpdateWithoutTermResultsInput>, Prisma.GradingConfigurationUncheckedUpdateWithoutTermResultsInput>
+}
+
+export type GradingConfigurationCreateNestedOneWithoutResultPublicationBatchesInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUncheckedCreateWithoutResultPublicationBatchesInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutResultPublicationBatchesInput
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+}
+
+export type GradingConfigurationUpdateOneRequiredWithoutResultPublicationBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUncheckedCreateWithoutResultPublicationBatchesInput>
+  connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutResultPublicationBatchesInput
+  upsert?: Prisma.GradingConfigurationUpsertWithoutResultPublicationBatchesInput
+  connect?: Prisma.GradingConfigurationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradingConfigurationUpdateToOneWithWhereWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUpdateWithoutResultPublicationBatchesInput>, Prisma.GradingConfigurationUncheckedUpdateWithoutResultPublicationBatchesInput>
+}
+
 export type GradingConfigurationCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -572,9 +691,14 @@ export type GradingConfigurationCreateWithoutSchoolInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
   term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationUncheckedCreateWithoutSchoolInput = {
@@ -586,7 +710,12 @@ export type GradingConfigurationUncheckedCreateWithoutSchoolInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationCreateOrConnectWithoutSchoolInput = {
@@ -628,6 +757,7 @@ export type GradingConfigurationScalarWhereInput = {
   status?: Prisma.EnumGradingConfigStatusFilter<"GradingConfiguration"> | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationCreateWithoutAcademicSessionInput = {
@@ -637,9 +767,14 @@ export type GradingConfigurationCreateWithoutAcademicSessionInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
   school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
   term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationUncheckedCreateWithoutAcademicSessionInput = {
@@ -651,7 +786,12 @@ export type GradingConfigurationUncheckedCreateWithoutAcademicSessionInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationCreateOrConnectWithoutAcademicSessionInput = {
@@ -687,9 +827,14 @@ export type GradingConfigurationCreateWithoutTermInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
   school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationUncheckedCreateWithoutTermInput = {
@@ -701,7 +846,12 @@ export type GradingConfigurationUncheckedCreateWithoutTermInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationCreateOrConnectWithoutTermInput = {
@@ -737,9 +887,14 @@ export type GradingConfigurationCreateWithoutComponentsInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
   school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
   term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationUncheckedCreateWithoutComponentsInput = {
@@ -752,6 +907,11 @@ export type GradingConfigurationUncheckedCreateWithoutComponentsInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
 }
 
 export type GradingConfigurationCreateOrConnectWithoutComponentsInput = {
@@ -777,9 +937,14 @@ export type GradingConfigurationUpdateWithoutComponentsInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateWithoutComponentsInput = {
@@ -792,6 +957,347 @@ export type GradingConfigurationUncheckedUpdateWithoutComponentsInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
+}
+
+export type GradingConfigurationCreateWithoutGradeBandsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
+  school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
+  term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+}
+
+export type GradingConfigurationUncheckedCreateWithoutGradeBandsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  academicSessionId: string
+  termId?: string | null
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+}
+
+export type GradingConfigurationCreateOrConnectWithoutGradeBandsInput = {
+  where: Prisma.GradingConfigurationWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutGradeBandsInput, Prisma.GradingConfigurationUncheckedCreateWithoutGradeBandsInput>
+}
+
+export type GradingConfigurationUpsertWithoutGradeBandsInput = {
+  update: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutGradeBandsInput, Prisma.GradingConfigurationUncheckedUpdateWithoutGradeBandsInput>
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutGradeBandsInput, Prisma.GradingConfigurationUncheckedCreateWithoutGradeBandsInput>
+  where?: Prisma.GradingConfigurationWhereInput
+}
+
+export type GradingConfigurationUpdateToOneWithWhereWithoutGradeBandsInput = {
+  where?: Prisma.GradingConfigurationWhereInput
+  data: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutGradeBandsInput, Prisma.GradingConfigurationUncheckedUpdateWithoutGradeBandsInput>
+}
+
+export type GradingConfigurationUpdateWithoutGradeBandsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+}
+
+export type GradingConfigurationUncheckedUpdateWithoutGradeBandsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+}
+
+export type GradingConfigurationCreateWithoutSubjectResultsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
+  school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
+  term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
+}
+
+export type GradingConfigurationUncheckedCreateWithoutSubjectResultsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  academicSessionId: string
+  termId?: string | null
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
+}
+
+export type GradingConfigurationCreateOrConnectWithoutSubjectResultsInput = {
+  where: Prisma.GradingConfigurationWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutSubjectResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutSubjectResultsInput>
+}
+
+export type GradingConfigurationUpsertWithoutSubjectResultsInput = {
+  update: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutSubjectResultsInput, Prisma.GradingConfigurationUncheckedUpdateWithoutSubjectResultsInput>
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutSubjectResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutSubjectResultsInput>
+  where?: Prisma.GradingConfigurationWhereInput
+}
+
+export type GradingConfigurationUpdateToOneWithWhereWithoutSubjectResultsInput = {
+  where?: Prisma.GradingConfigurationWhereInput
+  data: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutSubjectResultsInput, Prisma.GradingConfigurationUncheckedUpdateWithoutSubjectResultsInput>
+}
+
+export type GradingConfigurationUpdateWithoutSubjectResultsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
+}
+
+export type GradingConfigurationUncheckedUpdateWithoutSubjectResultsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
+}
+
+export type GradingConfigurationCreateWithoutTermResultsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
+  school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
+  term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
+}
+
+export type GradingConfigurationUncheckedCreateWithoutTermResultsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  academicSessionId: string
+  termId?: string | null
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
+}
+
+export type GradingConfigurationCreateOrConnectWithoutTermResultsInput = {
+  where: Prisma.GradingConfigurationWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutTermResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutTermResultsInput>
+}
+
+export type GradingConfigurationUpsertWithoutTermResultsInput = {
+  update: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutTermResultsInput, Prisma.GradingConfigurationUncheckedUpdateWithoutTermResultsInput>
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutTermResultsInput, Prisma.GradingConfigurationUncheckedCreateWithoutTermResultsInput>
+  where?: Prisma.GradingConfigurationWhereInput
+}
+
+export type GradingConfigurationUpdateToOneWithWhereWithoutTermResultsInput = {
+  where?: Prisma.GradingConfigurationWhereInput
+  data: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutTermResultsInput, Prisma.GradingConfigurationUncheckedUpdateWithoutTermResultsInput>
+}
+
+export type GradingConfigurationUpdateWithoutTermResultsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
+}
+
+export type GradingConfigurationUncheckedUpdateWithoutTermResultsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
+}
+
+export type GradingConfigurationCreateWithoutResultPublicationBatchesInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutGradingConfigurationsInput
+  school: Prisma.SchoolCreateNestedOneWithoutGradingConfigurationsInput
+  term?: Prisma.TermCreateNestedOneWithoutGradingConfigurationsInput
+  gradeBands?: Prisma.GradeBandCreateNestedManyWithoutConfigurationInput
+}
+
+export type GradingConfigurationUncheckedCreateWithoutResultPublicationBatchesInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  academicSessionId: string
+  termId?: string | null
+  name: string
+  status?: $Enums.GradingConfigStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
+  gradeBands?: Prisma.GradeBandUncheckedCreateNestedManyWithoutConfigurationInput
+}
+
+export type GradingConfigurationCreateOrConnectWithoutResultPublicationBatchesInput = {
+  where: Prisma.GradingConfigurationWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUncheckedCreateWithoutResultPublicationBatchesInput>
+}
+
+export type GradingConfigurationUpsertWithoutResultPublicationBatchesInput = {
+  update: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUncheckedUpdateWithoutResultPublicationBatchesInput>
+  create: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUncheckedCreateWithoutResultPublicationBatchesInput>
+  where?: Prisma.GradingConfigurationWhereInput
+}
+
+export type GradingConfigurationUpdateToOneWithWhereWithoutResultPublicationBatchesInput = {
+  where?: Prisma.GradingConfigurationWhereInput
+  data: Prisma.XOR<Prisma.GradingConfigurationUpdateWithoutResultPublicationBatchesInput, Prisma.GradingConfigurationUncheckedUpdateWithoutResultPublicationBatchesInput>
+}
+
+export type GradingConfigurationUpdateWithoutResultPublicationBatchesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
+}
+
+export type GradingConfigurationUncheckedUpdateWithoutResultPublicationBatchesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationCreateManySchoolInput = {
@@ -803,6 +1309,7 @@ export type GradingConfigurationCreateManySchoolInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationUpdateWithoutSchoolInput = {
@@ -812,9 +1319,14 @@ export type GradingConfigurationUpdateWithoutSchoolInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateWithoutSchoolInput = {
@@ -826,7 +1338,12 @@ export type GradingConfigurationUncheckedUpdateWithoutSchoolInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateManyWithoutSchoolInput = {
@@ -838,6 +1355,7 @@ export type GradingConfigurationUncheckedUpdateManyWithoutSchoolInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationCreateManyAcademicSessionInput = {
@@ -849,6 +1367,7 @@ export type GradingConfigurationCreateManyAcademicSessionInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationUpdateWithoutAcademicSessionInput = {
@@ -858,9 +1377,14 @@ export type GradingConfigurationUpdateWithoutAcademicSessionInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   term?: Prisma.TermUpdateOneWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateWithoutAcademicSessionInput = {
@@ -872,7 +1396,12 @@ export type GradingConfigurationUncheckedUpdateWithoutAcademicSessionInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionInput = {
@@ -884,6 +1413,7 @@ export type GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionInput =
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationCreateManyTermInput = {
@@ -895,6 +1425,7 @@ export type GradingConfigurationCreateManyTermInput = {
   status?: $Enums.GradingConfigStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  entryMode?: $Enums.ResultEntryMode
 }
 
 export type GradingConfigurationUpdateWithoutTermInput = {
@@ -904,9 +1435,14 @@ export type GradingConfigurationUpdateWithoutTermInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutGradingConfigurationsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutGradingConfigurationsNestedInput
+  gradeBands?: Prisma.GradeBandUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateWithoutTermInput = {
@@ -918,7 +1454,12 @@ export type GradingConfigurationUncheckedUpdateWithoutTermInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
+  gradeBands?: Prisma.GradeBandUncheckedUpdateManyWithoutConfigurationNestedInput
 }
 
 export type GradingConfigurationUncheckedUpdateManyWithoutTermInput = {
@@ -930,6 +1471,7 @@ export type GradingConfigurationUncheckedUpdateManyWithoutTermInput = {
   status?: Prisma.EnumGradingConfigStatusFieldUpdateOperationsInput | $Enums.GradingConfigStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
 }
 
 
@@ -939,10 +1481,18 @@ export type GradingConfigurationUncheckedUpdateManyWithoutTermInput = {
 
 export type GradingConfigurationCountOutputType = {
   components: number
+  subjectResults: number
+  termResults: number
+  resultPublicationBatches: number
+  gradeBands: number
 }
 
 export type GradingConfigurationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   components?: boolean | GradingConfigurationCountOutputTypeCountComponentsArgs
+  subjectResults?: boolean | GradingConfigurationCountOutputTypeCountSubjectResultsArgs
+  termResults?: boolean | GradingConfigurationCountOutputTypeCountTermResultsArgs
+  resultPublicationBatches?: boolean | GradingConfigurationCountOutputTypeCountResultPublicationBatchesArgs
+  gradeBands?: boolean | GradingConfigurationCountOutputTypeCountGradeBandsArgs
 }
 
 /**
@@ -962,6 +1512,34 @@ export type GradingConfigurationCountOutputTypeCountComponentsArgs<ExtArgs exten
   where?: Prisma.GradingComponentWhereInput
 }
 
+/**
+ * GradingConfigurationCountOutputType without action
+ */
+export type GradingConfigurationCountOutputTypeCountSubjectResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubjectResultWhereInput
+}
+
+/**
+ * GradingConfigurationCountOutputType without action
+ */
+export type GradingConfigurationCountOutputTypeCountTermResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TermResultWhereInput
+}
+
+/**
+ * GradingConfigurationCountOutputType without action
+ */
+export type GradingConfigurationCountOutputTypeCountResultPublicationBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationBatchWhereInput
+}
+
+/**
+ * GradingConfigurationCountOutputType without action
+ */
+export type GradingConfigurationCountOutputTypeCountGradeBandsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GradeBandWhereInput
+}
+
 
 export type GradingConfigurationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -973,10 +1551,15 @@ export type GradingConfigurationSelect<ExtArgs extends runtime.Types.Extensions.
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  entryMode?: boolean
   components?: boolean | Prisma.GradingConfiguration$componentsArgs<ExtArgs>
+  subjectResults?: boolean | Prisma.GradingConfiguration$subjectResultsArgs<ExtArgs>
+  termResults?: boolean | Prisma.GradingConfiguration$termResultsArgs<ExtArgs>
+  resultPublicationBatches?: boolean | Prisma.GradingConfiguration$resultPublicationBatchesArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.GradingConfiguration$termArgs<ExtArgs>
+  gradeBands?: boolean | Prisma.GradingConfiguration$gradeBandsArgs<ExtArgs>
   _count?: boolean | Prisma.GradingConfigurationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gradingConfiguration"]>
 
@@ -990,6 +1573,7 @@ export type GradingConfigurationSelectCreateManyAndReturn<ExtArgs extends runtim
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  entryMode?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.GradingConfiguration$termArgs<ExtArgs>
@@ -1005,6 +1589,7 @@ export type GradingConfigurationSelectUpdateManyAndReturn<ExtArgs extends runtim
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  entryMode?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.GradingConfiguration$termArgs<ExtArgs>
@@ -1020,14 +1605,19 @@ export type GradingConfigurationSelectScalar = {
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  entryMode?: boolean
 }
 
-export type GradingConfigurationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "name" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["gradingConfiguration"]>
+export type GradingConfigurationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "name" | "status" | "createdAt" | "updatedAt" | "entryMode", ExtArgs["result"]["gradingConfiguration"]>
 export type GradingConfigurationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   components?: boolean | Prisma.GradingConfiguration$componentsArgs<ExtArgs>
+  subjectResults?: boolean | Prisma.GradingConfiguration$subjectResultsArgs<ExtArgs>
+  termResults?: boolean | Prisma.GradingConfiguration$termResultsArgs<ExtArgs>
+  resultPublicationBatches?: boolean | Prisma.GradingConfiguration$resultPublicationBatchesArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.GradingConfiguration$termArgs<ExtArgs>
+  gradeBands?: boolean | Prisma.GradingConfiguration$gradeBandsArgs<ExtArgs>
   _count?: boolean | Prisma.GradingConfigurationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GradingConfigurationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1045,9 +1635,13 @@ export type $GradingConfigurationPayload<ExtArgs extends runtime.Types.Extension
   name: "GradingConfiguration"
   objects: {
     components: Prisma.$GradingComponentPayload<ExtArgs>[]
+    subjectResults: Prisma.$SubjectResultPayload<ExtArgs>[]
+    termResults: Prisma.$TermResultPayload<ExtArgs>[]
+    resultPublicationBatches: Prisma.$ResultPublicationBatchPayload<ExtArgs>[]
     academicSession: Prisma.$AcademicSessionPayload<ExtArgs>
     school: Prisma.$SchoolPayload<ExtArgs>
     term: Prisma.$TermPayload<ExtArgs> | null
+    gradeBands: Prisma.$GradeBandPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1059,6 +1653,7 @@ export type $GradingConfigurationPayload<ExtArgs extends runtime.Types.Extension
     status: $Enums.GradingConfigStatus
     createdAt: Date
     updatedAt: Date
+    entryMode: $Enums.ResultEntryMode
   }, ExtArgs["result"]["gradingConfiguration"]>
   composites: {}
 }
@@ -1454,9 +2049,13 @@ readonly fields: GradingConfigurationFieldRefs;
 export interface Prisma__GradingConfigurationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   components<T extends Prisma.GradingConfiguration$componentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfiguration$componentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradingComponentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subjectResults<T extends Prisma.GradingConfiguration$subjectResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfiguration$subjectResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  termResults<T extends Prisma.GradingConfiguration$termResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfiguration$termResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultPublicationBatches<T extends Prisma.GradingConfiguration$resultPublicationBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfiguration$resultPublicationBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academicSession<T extends Prisma.AcademicSessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSessionDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicSessionClient<runtime.Types.Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   term<T extends Prisma.GradingConfiguration$termArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfiguration$termArgs<ExtArgs>>): Prisma.Prisma__TermClient<runtime.Types.Result.GetResult<Prisma.$TermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  gradeBands<T extends Prisma.GradingConfiguration$gradeBandsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GradingConfiguration$gradeBandsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradeBandPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1495,6 +2094,7 @@ export interface GradingConfigurationFieldRefs {
   readonly status: Prisma.FieldRef<"GradingConfiguration", 'GradingConfigStatus'>
   readonly createdAt: Prisma.FieldRef<"GradingConfiguration", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"GradingConfiguration", 'DateTime'>
+  readonly entryMode: Prisma.FieldRef<"GradingConfiguration", 'ResultEntryMode'>
 }
     
 
@@ -1920,6 +2520,78 @@ export type GradingConfiguration$componentsArgs<ExtArgs extends runtime.Types.Ex
 }
 
 /**
+ * GradingConfiguration.subjectResults
+ */
+export type GradingConfiguration$subjectResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SubjectResult
+   */
+  select?: Prisma.SubjectResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SubjectResult
+   */
+  omit?: Prisma.SubjectResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubjectResultInclude<ExtArgs> | null
+  where?: Prisma.SubjectResultWhereInput
+  orderBy?: Prisma.SubjectResultOrderByWithRelationInput | Prisma.SubjectResultOrderByWithRelationInput[]
+  cursor?: Prisma.SubjectResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubjectResultScalarFieldEnum | Prisma.SubjectResultScalarFieldEnum[]
+}
+
+/**
+ * GradingConfiguration.termResults
+ */
+export type GradingConfiguration$termResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TermResult
+   */
+  select?: Prisma.TermResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TermResult
+   */
+  omit?: Prisma.TermResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TermResultInclude<ExtArgs> | null
+  where?: Prisma.TermResultWhereInput
+  orderBy?: Prisma.TermResultOrderByWithRelationInput | Prisma.TermResultOrderByWithRelationInput[]
+  cursor?: Prisma.TermResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TermResultScalarFieldEnum | Prisma.TermResultScalarFieldEnum[]
+}
+
+/**
+ * GradingConfiguration.resultPublicationBatches
+ */
+export type GradingConfiguration$resultPublicationBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationBatch
+   */
+  select?: Prisma.ResultPublicationBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationBatch
+   */
+  omit?: Prisma.ResultPublicationBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationBatchInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationBatchWhereInput
+  orderBy?: Prisma.ResultPublicationBatchOrderByWithRelationInput | Prisma.ResultPublicationBatchOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationBatchScalarFieldEnum | Prisma.ResultPublicationBatchScalarFieldEnum[]
+}
+
+/**
  * GradingConfiguration.term
  */
 export type GradingConfiguration$termArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1936,6 +2608,30 @@ export type GradingConfiguration$termArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.TermInclude<ExtArgs> | null
   where?: Prisma.TermWhereInput
+}
+
+/**
+ * GradingConfiguration.gradeBands
+ */
+export type GradingConfiguration$gradeBandsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradeBand
+   */
+  select?: Prisma.GradeBandSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradeBand
+   */
+  omit?: Prisma.GradeBandOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradeBandInclude<ExtArgs> | null
+  where?: Prisma.GradeBandWhereInput
+  orderBy?: Prisma.GradeBandOrderByWithRelationInput | Prisma.GradeBandOrderByWithRelationInput[]
+  cursor?: Prisma.GradeBandWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GradeBandScalarFieldEnum | Prisma.GradeBandScalarFieldEnum[]
 }
 
 /**

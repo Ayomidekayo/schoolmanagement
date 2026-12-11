@@ -261,6 +261,11 @@ export type UserWhereInput = {
   memberships?: Prisma.SchoolMembershipListRelationFilter
   staff?: Prisma.StaffListRelationFilter
   students?: Prisma.StudentListRelationFilter
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreListRelationFilter
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchListRelationFilter
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchListRelationFilter
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchListRelationFilter
+  resultPublicationEvents?: Prisma.ResultPublicationEventListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -292,6 +297,11 @@ export type UserOrderByWithRelationInput = {
   memberships?: Prisma.SchoolMembershipOrderByRelationAggregateInput
   staff?: Prisma.StaffOrderByRelationAggregateInput
   students?: Prisma.StudentOrderByRelationAggregateInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreOrderByRelationAggregateInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchOrderByRelationAggregateInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchOrderByRelationAggregateInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchOrderByRelationAggregateInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -326,6 +336,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   memberships?: Prisma.SchoolMembershipListRelationFilter
   staff?: Prisma.StaffListRelationFilter
   students?: Prisma.StudentListRelationFilter
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreListRelationFilter
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchListRelationFilter
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchListRelationFilter
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchListRelationFilter
+  resultPublicationEvents?: Prisma.ResultPublicationEventListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -395,6 +410,11 @@ export type UserCreateInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -426,6 +446,11 @@ export type UserUncheckedCreateInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -457,6 +482,11 @@ export type UserUpdateInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -488,6 +518,11 @@ export type UserUncheckedUpdateInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -828,6 +863,82 @@ export type UserUpdateOneWithoutAiRequestLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiRequestLogsInput, Prisma.UserUpdateWithoutAiRequestLogsInput>, Prisma.UserUncheckedUpdateWithoutAiRequestLogsInput>
 }
 
+export type UserCreateNestedOneWithoutSubjectComponentScoresEnteredInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSubjectComponentScoresEnteredInput, Prisma.UserUncheckedCreateWithoutSubjectComponentScoresEnteredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubjectComponentScoresEnteredInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSubjectComponentScoresEnteredNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSubjectComponentScoresEnteredInput, Prisma.UserUncheckedCreateWithoutSubjectComponentScoresEnteredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubjectComponentScoresEnteredInput
+  upsert?: Prisma.UserUpsertWithoutSubjectComponentScoresEnteredInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSubjectComponentScoresEnteredInput, Prisma.UserUpdateWithoutSubjectComponentScoresEnteredInput>, Prisma.UserUncheckedUpdateWithoutSubjectComponentScoresEnteredInput>
+}
+
+export type UserCreateNestedOneWithoutResultPublicationBatchesSubmittedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationBatchesSubmittedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutResultPublicationBatchesReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesReviewedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationBatchesReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutResultPublicationBatchesPublishedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesPublishedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesPublishedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationBatchesPublishedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutResultPublicationBatchesSubmittedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationBatchesSubmittedInput
+  upsert?: Prisma.UserUpsertWithoutResultPublicationBatchesSubmittedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUpdateWithoutResultPublicationBatchesSubmittedInput>, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesSubmittedInput>
+}
+
+export type UserUpdateOneWithoutResultPublicationBatchesReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesReviewedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationBatchesReviewedInput
+  upsert?: Prisma.UserUpsertWithoutResultPublicationBatchesReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResultPublicationBatchesReviewedInput, Prisma.UserUpdateWithoutResultPublicationBatchesReviewedInput>, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesReviewedInput>
+}
+
+export type UserUpdateOneWithoutResultPublicationBatchesPublishedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesPublishedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesPublishedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationBatchesPublishedInput
+  upsert?: Prisma.UserUpsertWithoutResultPublicationBatchesPublishedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResultPublicationBatchesPublishedInput, Prisma.UserUpdateWithoutResultPublicationBatchesPublishedInput>, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesPublishedInput>
+}
+
+export type UserCreateNestedOneWithoutResultPublicationEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationEventsInput, Prisma.UserUncheckedCreateWithoutResultPublicationEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutResultPublicationEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationEventsInput, Prisma.UserUncheckedCreateWithoutResultPublicationEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultPublicationEventsInput
+  upsert?: Prisma.UserUpsertWithoutResultPublicationEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResultPublicationEventsInput, Prisma.UserUpdateWithoutResultPublicationEventsInput>, Prisma.UserUncheckedUpdateWithoutResultPublicationEventsInput>
+}
+
 export type UserCreateWithoutEmailVerificationTokensInput = {
   id?: string
   email: string
@@ -856,6 +967,11 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
@@ -886,6 +1002,11 @@ export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationTokensInput = {
@@ -932,6 +1053,11 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
@@ -962,6 +1088,11 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -992,6 +1123,11 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1022,6 +1158,11 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1068,6 +1209,11 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1098,6 +1244,11 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutPlatformRolesInput = {
@@ -1128,6 +1279,11 @@ export type UserCreateWithoutPlatformRolesInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPlatformRolesInput = {
@@ -1158,6 +1314,11 @@ export type UserUncheckedCreateWithoutPlatformRolesInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPlatformRolesInput = {
@@ -1204,6 +1365,11 @@ export type UserUpdateWithoutPlatformRolesInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformRolesInput = {
@@ -1234,6 +1400,11 @@ export type UserUncheckedUpdateWithoutPlatformRolesInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -1264,6 +1435,11 @@ export type UserCreateWithoutMembershipsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1294,6 +1470,11 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1340,6 +1521,11 @@ export type UserUpdateWithoutMembershipsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1370,6 +1556,11 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutInvitationsSentInput = {
@@ -1400,6 +1591,11 @@ export type UserCreateWithoutInvitationsSentInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutInvitationsSentInput = {
@@ -1430,6 +1626,11 @@ export type UserUncheckedCreateWithoutInvitationsSentInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutInvitationsSentInput = {
@@ -1476,6 +1677,11 @@ export type UserUpdateWithoutInvitationsSentInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvitationsSentInput = {
@@ -1506,6 +1712,11 @@ export type UserUncheckedUpdateWithoutInvitationsSentInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutStudentsInput = {
@@ -1536,6 +1747,11 @@ export type UserCreateWithoutStudentsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutStudentsInput = {
@@ -1566,6 +1782,11 @@ export type UserUncheckedCreateWithoutStudentsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutStudentsInput = {
@@ -1612,6 +1833,11 @@ export type UserUpdateWithoutStudentsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudentsInput = {
@@ -1642,6 +1868,11 @@ export type UserUncheckedUpdateWithoutStudentsInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutParentsInput = {
@@ -1672,6 +1903,11 @@ export type UserCreateWithoutParentsInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutParentsInput = {
@@ -1702,6 +1938,11 @@ export type UserUncheckedCreateWithoutParentsInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutParentsInput = {
@@ -1748,6 +1989,11 @@ export type UserUpdateWithoutParentsInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParentsInput = {
@@ -1778,6 +2024,11 @@ export type UserUncheckedUpdateWithoutParentsInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutStaffInput = {
@@ -1808,6 +2059,11 @@ export type UserCreateWithoutStaffInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutStaffInput = {
@@ -1838,6 +2094,11 @@ export type UserUncheckedCreateWithoutStaffInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutStaffInput = {
@@ -1884,6 +2145,11 @@ export type UserUpdateWithoutStaffInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffInput = {
@@ -1914,6 +2180,11 @@ export type UserUncheckedUpdateWithoutStaffInput = {
   resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAttendanceSessionsMarkedInput = {
@@ -1944,6 +2215,11 @@ export type UserCreateWithoutAttendanceSessionsMarkedInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceSessionsMarkedInput = {
@@ -1974,6 +2250,11 @@ export type UserUncheckedCreateWithoutAttendanceSessionsMarkedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceSessionsMarkedInput = {
@@ -2020,6 +2301,11 @@ export type UserUpdateWithoutAttendanceSessionsMarkedInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceSessionsMarkedInput = {
@@ -2050,6 +2336,11 @@ export type UserUncheckedUpdateWithoutAttendanceSessionsMarkedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAttendanceRecordsMarkedInput = {
@@ -2080,6 +2371,11 @@ export type UserCreateWithoutAttendanceRecordsMarkedInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceRecordsMarkedInput = {
@@ -2110,6 +2406,11 @@ export type UserUncheckedCreateWithoutAttendanceRecordsMarkedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceRecordsMarkedInput = {
@@ -2156,6 +2457,11 @@ export type UserUpdateWithoutAttendanceRecordsMarkedInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceRecordsMarkedInput = {
@@ -2186,6 +2492,11 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsMarkedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutExamsCreatedInput = {
@@ -2216,6 +2527,11 @@ export type UserCreateWithoutExamsCreatedInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutExamsCreatedInput = {
@@ -2246,6 +2562,11 @@ export type UserUncheckedCreateWithoutExamsCreatedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutExamsCreatedInput = {
@@ -2292,6 +2613,11 @@ export type UserUpdateWithoutExamsCreatedInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExamsCreatedInput = {
@@ -2322,6 +2648,11 @@ export type UserUncheckedUpdateWithoutExamsCreatedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutResultAmendmentsApprovedInput = {
@@ -2352,6 +2683,11 @@ export type UserCreateWithoutResultAmendmentsApprovedInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutResultAmendmentsApprovedInput = {
@@ -2382,6 +2718,11 @@ export type UserUncheckedCreateWithoutResultAmendmentsApprovedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutResultAmendmentsApprovedInput = {
@@ -2417,6 +2758,11 @@ export type UserCreateWithoutResultAmendmentsRequestedInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutResultAmendmentsRequestedInput = {
@@ -2447,6 +2793,11 @@ export type UserUncheckedCreateWithoutResultAmendmentsRequestedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutResultAmendmentsRequestedInput = {
@@ -2493,6 +2844,11 @@ export type UserUpdateWithoutResultAmendmentsApprovedInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResultAmendmentsApprovedInput = {
@@ -2523,6 +2879,11 @@ export type UserUncheckedUpdateWithoutResultAmendmentsApprovedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutResultAmendmentsRequestedInput = {
@@ -2564,6 +2925,11 @@ export type UserUpdateWithoutResultAmendmentsRequestedInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResultAmendmentsRequestedInput = {
@@ -2594,6 +2960,11 @@ export type UserUncheckedUpdateWithoutResultAmendmentsRequestedInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAttendanceCorrectionsInput = {
@@ -2624,6 +2995,11 @@ export type UserCreateWithoutAttendanceCorrectionsInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceCorrectionsInput = {
@@ -2654,6 +3030,11 @@ export type UserUncheckedCreateWithoutAttendanceCorrectionsInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceCorrectionsInput = {
@@ -2700,6 +3081,11 @@ export type UserUpdateWithoutAttendanceCorrectionsInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceCorrectionsInput = {
@@ -2730,6 +3116,11 @@ export type UserUncheckedUpdateWithoutAttendanceCorrectionsInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAiRequestLogsInput = {
@@ -2760,6 +3151,11 @@ export type UserCreateWithoutAiRequestLogsInput = {
   memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffCreateNestedManyWithoutUserInput
   students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAiRequestLogsInput = {
@@ -2790,6 +3186,11 @@ export type UserUncheckedCreateWithoutAiRequestLogsInput = {
   memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAiRequestLogsInput = {
@@ -2836,6 +3237,11 @@ export type UserUpdateWithoutAiRequestLogsInput = {
   memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiRequestLogsInput = {
@@ -2866,6 +3272,791 @@ export type UserUncheckedUpdateWithoutAiRequestLogsInput = {
   memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
   staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutSubjectComponentScoresEnteredInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutSubjectComponentScoresEnteredInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutSubjectComponentScoresEnteredInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSubjectComponentScoresEnteredInput, Prisma.UserUncheckedCreateWithoutSubjectComponentScoresEnteredInput>
+}
+
+export type UserUpsertWithoutSubjectComponentScoresEnteredInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSubjectComponentScoresEnteredInput, Prisma.UserUncheckedUpdateWithoutSubjectComponentScoresEnteredInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSubjectComponentScoresEnteredInput, Prisma.UserUncheckedCreateWithoutSubjectComponentScoresEnteredInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSubjectComponentScoresEnteredInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSubjectComponentScoresEnteredInput, Prisma.UserUncheckedUpdateWithoutSubjectComponentScoresEnteredInput>
+}
+
+export type UserUpdateWithoutSubjectComponentScoresEnteredInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSubjectComponentScoresEnteredInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutResultPublicationBatchesSubmittedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutResultPublicationBatchesSubmittedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutResultPublicationBatchesSubmittedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesSubmittedInput>
+}
+
+export type UserCreateWithoutResultPublicationBatchesReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutResultPublicationBatchesReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutResultPublicationBatchesReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesReviewedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesReviewedInput>
+}
+
+export type UserCreateWithoutResultPublicationBatchesPublishedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutResultPublicationBatchesPublishedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutResultPublicationBatchesPublishedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesPublishedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesPublishedInput>
+}
+
+export type UserUpsertWithoutResultPublicationBatchesSubmittedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesSubmittedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesSubmittedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResultPublicationBatchesSubmittedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationBatchesSubmittedInput, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesSubmittedInput>
+}
+
+export type UserUpdateWithoutResultPublicationBatchesSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResultPublicationBatchesSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutResultPublicationBatchesReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationBatchesReviewedInput, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesReviewedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResultPublicationBatchesReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationBatchesReviewedInput, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesReviewedInput>
+}
+
+export type UserUpdateWithoutResultPublicationBatchesReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResultPublicationBatchesReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutResultPublicationBatchesPublishedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationBatchesPublishedInput, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesPublishedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationBatchesPublishedInput, Prisma.UserUncheckedCreateWithoutResultPublicationBatchesPublishedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResultPublicationBatchesPublishedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationBatchesPublishedInput, Prisma.UserUncheckedUpdateWithoutResultPublicationBatchesPublishedInput>
+}
+
+export type UserUpdateWithoutResultPublicationBatchesPublishedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResultPublicationBatchesPublishedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutResultPublicationEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+}
+
+export type UserUncheckedCreateWithoutResultPublicationEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+}
+
+export type UserCreateOrConnectWithoutResultPublicationEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationEventsInput, Prisma.UserUncheckedCreateWithoutResultPublicationEventsInput>
+}
+
+export type UserUpsertWithoutResultPublicationEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationEventsInput, Prisma.UserUncheckedUpdateWithoutResultPublicationEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultPublicationEventsInput, Prisma.UserUncheckedCreateWithoutResultPublicationEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResultPublicationEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResultPublicationEventsInput, Prisma.UserUncheckedUpdateWithoutResultPublicationEventsInput>
+}
+
+export type UserUpdateWithoutResultPublicationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResultPublicationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
 }
 
 
@@ -2889,6 +4080,11 @@ export type UserCountOutputType = {
   memberships: number
   staff: number
   students: number
+  subjectComponentScoresEntered: number
+  resultPublicationBatchesSubmitted: number
+  resultPublicationBatchesReviewed: number
+  resultPublicationBatchesPublished: number
+  resultPublicationEvents: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2907,6 +4103,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   staff?: boolean | UserCountOutputTypeCountStaffArgs
   students?: boolean | UserCountOutputTypeCountStudentsArgs
+  subjectComponentScoresEntered?: boolean | UserCountOutputTypeCountSubjectComponentScoresEnteredArgs
+  resultPublicationBatchesSubmitted?: boolean | UserCountOutputTypeCountResultPublicationBatchesSubmittedArgs
+  resultPublicationBatchesReviewed?: boolean | UserCountOutputTypeCountResultPublicationBatchesReviewedArgs
+  resultPublicationBatchesPublished?: boolean | UserCountOutputTypeCountResultPublicationBatchesPublishedArgs
+  resultPublicationEvents?: boolean | UserCountOutputTypeCountResultPublicationEventsArgs
 }
 
 /**
@@ -3024,6 +4225,41 @@ export type UserCountOutputTypeCountStudentsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.StudentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSubjectComponentScoresEnteredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubjectComponentScoreWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResultPublicationBatchesSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResultPublicationBatchesReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResultPublicationBatchesPublishedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResultPublicationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationEventWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3054,6 +4290,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   staff?: boolean | Prisma.User$staffArgs<ExtArgs>
   students?: boolean | Prisma.User$studentsArgs<ExtArgs>
+  subjectComponentScoresEntered?: boolean | Prisma.User$subjectComponentScoresEnteredArgs<ExtArgs>
+  resultPublicationBatchesSubmitted?: boolean | Prisma.User$resultPublicationBatchesSubmittedArgs<ExtArgs>
+  resultPublicationBatchesReviewed?: boolean | Prisma.User$resultPublicationBatchesReviewedArgs<ExtArgs>
+  resultPublicationBatchesPublished?: boolean | Prisma.User$resultPublicationBatchesPublishedArgs<ExtArgs>
+  resultPublicationEvents?: boolean | Prisma.User$resultPublicationEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3122,6 +4363,11 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   staff?: boolean | Prisma.User$staffArgs<ExtArgs>
   students?: boolean | Prisma.User$studentsArgs<ExtArgs>
+  subjectComponentScoresEntered?: boolean | Prisma.User$subjectComponentScoresEnteredArgs<ExtArgs>
+  resultPublicationBatchesSubmitted?: boolean | Prisma.User$resultPublicationBatchesSubmittedArgs<ExtArgs>
+  resultPublicationBatchesReviewed?: boolean | Prisma.User$resultPublicationBatchesReviewedArgs<ExtArgs>
+  resultPublicationBatchesPublished?: boolean | Prisma.User$resultPublicationBatchesPublishedArgs<ExtArgs>
+  resultPublicationEvents?: boolean | Prisma.User$resultPublicationEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3145,6 +4391,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     memberships: Prisma.$SchoolMembershipPayload<ExtArgs>[]
     staff: Prisma.$StaffPayload<ExtArgs>[]
     students: Prisma.$StudentPayload<ExtArgs>[]
+    subjectComponentScoresEntered: Prisma.$SubjectComponentScorePayload<ExtArgs>[]
+    resultPublicationBatchesSubmitted: Prisma.$ResultPublicationBatchPayload<ExtArgs>[]
+    resultPublicationBatchesReviewed: Prisma.$ResultPublicationBatchPayload<ExtArgs>[]
+    resultPublicationBatchesPublished: Prisma.$ResultPublicationBatchPayload<ExtArgs>[]
+    resultPublicationEvents: Prisma.$ResultPublicationEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3569,6 +4820,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staff<T extends Prisma.User$staffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$staffArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   students<T extends Prisma.User$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subjectComponentScoresEntered<T extends Prisma.User$subjectComponentScoresEnteredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subjectComponentScoresEnteredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectComponentScorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultPublicationBatchesSubmitted<T extends Prisma.User$resultPublicationBatchesSubmittedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resultPublicationBatchesSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultPublicationBatchesReviewed<T extends Prisma.User$resultPublicationBatchesReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resultPublicationBatchesReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultPublicationBatchesPublished<T extends Prisma.User$resultPublicationBatchesPublishedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resultPublicationBatchesPublishedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultPublicationEvents<T extends Prisma.User$resultPublicationEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resultPublicationEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4361,6 +5617,126 @@ export type User$studentsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+}
+
+/**
+ * User.subjectComponentScoresEntered
+ */
+export type User$subjectComponentScoresEnteredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SubjectComponentScore
+   */
+  select?: Prisma.SubjectComponentScoreSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SubjectComponentScore
+   */
+  omit?: Prisma.SubjectComponentScoreOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubjectComponentScoreInclude<ExtArgs> | null
+  where?: Prisma.SubjectComponentScoreWhereInput
+  orderBy?: Prisma.SubjectComponentScoreOrderByWithRelationInput | Prisma.SubjectComponentScoreOrderByWithRelationInput[]
+  cursor?: Prisma.SubjectComponentScoreWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubjectComponentScoreScalarFieldEnum | Prisma.SubjectComponentScoreScalarFieldEnum[]
+}
+
+/**
+ * User.resultPublicationBatchesSubmitted
+ */
+export type User$resultPublicationBatchesSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationBatch
+   */
+  select?: Prisma.ResultPublicationBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationBatch
+   */
+  omit?: Prisma.ResultPublicationBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationBatchInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationBatchWhereInput
+  orderBy?: Prisma.ResultPublicationBatchOrderByWithRelationInput | Prisma.ResultPublicationBatchOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationBatchScalarFieldEnum | Prisma.ResultPublicationBatchScalarFieldEnum[]
+}
+
+/**
+ * User.resultPublicationBatchesReviewed
+ */
+export type User$resultPublicationBatchesReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationBatch
+   */
+  select?: Prisma.ResultPublicationBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationBatch
+   */
+  omit?: Prisma.ResultPublicationBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationBatchInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationBatchWhereInput
+  orderBy?: Prisma.ResultPublicationBatchOrderByWithRelationInput | Prisma.ResultPublicationBatchOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationBatchScalarFieldEnum | Prisma.ResultPublicationBatchScalarFieldEnum[]
+}
+
+/**
+ * User.resultPublicationBatchesPublished
+ */
+export type User$resultPublicationBatchesPublishedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationBatch
+   */
+  select?: Prisma.ResultPublicationBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationBatch
+   */
+  omit?: Prisma.ResultPublicationBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationBatchInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationBatchWhereInput
+  orderBy?: Prisma.ResultPublicationBatchOrderByWithRelationInput | Prisma.ResultPublicationBatchOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationBatchScalarFieldEnum | Prisma.ResultPublicationBatchScalarFieldEnum[]
+}
+
+/**
+ * User.resultPublicationEvents
+ */
+export type User$resultPublicationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationEvent
+   */
+  select?: Prisma.ResultPublicationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationEvent
+   */
+  omit?: Prisma.ResultPublicationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationEventInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationEventWhereInput
+  orderBy?: Prisma.ResultPublicationEventOrderByWithRelationInput | Prisma.ResultPublicationEventOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationEventScalarFieldEnum | Prisma.ResultPublicationEventScalarFieldEnum[]
 }
 
 /**

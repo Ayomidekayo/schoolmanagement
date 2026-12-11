@@ -807,6 +807,7 @@ import AcademicProgramsPage from '../features/program/pages/programs/AcademicPro
 import AcademicProgramFormPage from '../features/program/pages/programs/AcademicProgramFormPage'
 import AcademicProgramDetailsPage from '../features/program/pages/programs/AcademicProgramDetailsPage'
 import AcademicOverviewPage from '../features/academics/pages/AcademicOverviewPage'
+import ResultsDashboardPage from '../features/results/dashboard/ResultsDashboardPage'
 export const schoolPortalRoutes = createRoutesFromElements(
   <Route element={<PortalRoute allowedPortals={['SCHOOL']} />}>
     <Route element={<AppLayout />}>
@@ -889,6 +890,16 @@ export const schoolPortalRoutes = createRoutesFromElements(
     </PermissionRoute>
   }
 /> */}
+
+
+<Route
+  path="/results"
+  element={
+    <PermissionRoute permission="SCHOOL.RESULTS.VIEW">
+      <ResultsDashboardPage/>
+    </PermissionRoute>
+  }
+/>
 
       <Route
         path="/classes/sections/:sectionId/students"

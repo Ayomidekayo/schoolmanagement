@@ -113,6 +113,7 @@ export const ModelName = {
   AssessmentScore: 'AssessmentScore',
   GradingConfiguration: 'GradingConfiguration',
   GradingComponent: 'GradingComponent',
+  GradeBand: 'GradeBand',
   SubjectResult: 'SubjectResult',
   TermResult: 'TermResult',
   ResultAmendment: 'ResultAmendment',
@@ -125,7 +126,12 @@ export const ModelName = {
   AcademicTemplateProgramLevel: 'AcademicTemplateProgramLevel',
   ProgramLevel: 'ProgramLevel',
   AcademicTemplateSubject: 'AcademicTemplateSubject',
-  AcademicTemplateClassSubject: 'AcademicTemplateClassSubject'
+  AcademicTemplateClassSubject: 'AcademicTemplateClassSubject',
+  SubjectComponentScore: 'SubjectComponentScore',
+  ResultPublicationBatch: 'ResultPublicationBatch',
+  ResultPublicationBatchItem: 'ResultPublicationBatchItem',
+  ResultPublicationEvent: 'ResultPublicationEvent',
+  TermReportCardDetails: 'TermReportCardDetails'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1038,7 +1044,8 @@ export const ExamSubjectScalarFieldEnum = {
   passMark: 'passMark',
   shuffleQuestions: 'shuffleQuestions',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gradingComponentId: 'gradingComponentId'
 } as const
 
 export type ExamSubjectScalarFieldEnum = (typeof ExamSubjectScalarFieldEnum)[keyof typeof ExamSubjectScalarFieldEnum]
@@ -1144,7 +1151,8 @@ export const AssessmentScalarFieldEnum = {
   totalMarks: 'totalMarks',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gradingComponentId: 'gradingComponentId'
 } as const
 
 export type AssessmentScalarFieldEnum = (typeof AssessmentScalarFieldEnum)[keyof typeof AssessmentScalarFieldEnum]
@@ -1173,7 +1181,8 @@ export const GradingConfigurationScalarFieldEnum = {
   name: 'name',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  entryMode: 'entryMode'
 } as const
 
 export type GradingConfigurationScalarFieldEnum = (typeof GradingConfigurationScalarFieldEnum)[keyof typeof GradingConfigurationScalarFieldEnum]
@@ -1187,10 +1196,29 @@ export const GradingComponentScalarFieldEnum = {
   type: 'type',
   weight: 'weight',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  maximumMarks: 'maximumMarks',
+  sequence: 'sequence'
 } as const
 
 export type GradingComponentScalarFieldEnum = (typeof GradingComponentScalarFieldEnum)[keyof typeof GradingComponentScalarFieldEnum]
+
+
+export const GradeBandScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  configurationId: 'configurationId',
+  isPassing: 'isPassing',
+  minimumScore: 'minimumScore',
+  maximumScore: 'maximumScore',
+  grade: 'grade',
+  remark: 'remark',
+  sequence: 'sequence',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GradeBandScalarFieldEnum = (typeof GradeBandScalarFieldEnum)[keyof typeof GradeBandScalarFieldEnum]
 
 
 export const SubjectResultScalarFieldEnum = {
@@ -1201,6 +1229,7 @@ export const SubjectResultScalarFieldEnum = {
   academicSessionId: 'academicSessionId',
   termId: 'termId',
   classSubjectId: 'classSubjectId',
+  position: 'position',
   assessmentPercentage: 'assessmentPercentage',
   assessmentContribution: 'assessmentContribution',
   examPercentage: 'examPercentage',
@@ -1211,7 +1240,8 @@ export const SubjectResultScalarFieldEnum = {
   status: 'status',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gradingConfigurationId: 'gradingConfigurationId'
 } as const
 
 export type SubjectResultScalarFieldEnum = (typeof SubjectResultScalarFieldEnum)[keyof typeof SubjectResultScalarFieldEnum]
@@ -1237,7 +1267,9 @@ export const TermResultScalarFieldEnum = {
   updatedAt: 'updatedAt',
   position: 'position',
   classId: 'classId',
-  sectionId: 'sectionId'
+  sectionId: 'sectionId',
+  programId: 'programId',
+  gradingConfigurationId: 'gradingConfigurationId'
 } as const
 
 export type TermResultScalarFieldEnum = (typeof TermResultScalarFieldEnum)[keyof typeof TermResultScalarFieldEnum]
@@ -1416,6 +1448,115 @@ export const AcademicTemplateClassSubjectScalarFieldEnum = {
 } as const
 
 export type AcademicTemplateClassSubjectScalarFieldEnum = (typeof AcademicTemplateClassSubjectScalarFieldEnum)[keyof typeof AcademicTemplateClassSubjectScalarFieldEnum]
+
+
+export const SubjectComponentScoreScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  classSubjectId: 'classSubjectId',
+  gradingComponentId: 'gradingComponentId',
+  componentName: 'componentName',
+  score: 'score',
+  maximumMarks: 'maximumMarks',
+  weight: 'weight',
+  percentage: 'percentage',
+  contribution: 'contribution',
+  source: 'source',
+  enteredById: 'enteredById',
+  sourceReferences: 'sourceReferences',
+  syncedAt: 'syncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubjectComponentScoreScalarFieldEnum = (typeof SubjectComponentScoreScalarFieldEnum)[keyof typeof SubjectComponentScoreScalarFieldEnum]
+
+
+export const ResultPublicationBatchScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  schoolId: 'schoolId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  scope: 'scope',
+  classId: 'classId',
+  classSubjectId: 'classSubjectId',
+  gradingConfigurationId: 'gradingConfigurationId',
+  status: 'status',
+  submittedById: 'submittedById',
+  reviewedById: 'reviewedById',
+  publishedById: 'publishedById',
+  submissionNote: 'submissionNote',
+  reviewNote: 'reviewNote',
+  publicationNote: 'publicationNote',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResultPublicationBatchScalarFieldEnum = (typeof ResultPublicationBatchScalarFieldEnum)[keyof typeof ResultPublicationBatchScalarFieldEnum]
+
+
+export const ResultPublicationBatchItemScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  batchId: 'batchId',
+  subjectResultId: 'subjectResultId',
+  termResultId: 'termResultId',
+  snapshot: 'snapshot',
+  createdAt: 'createdAt'
+} as const
+
+export type ResultPublicationBatchItemScalarFieldEnum = (typeof ResultPublicationBatchItemScalarFieldEnum)[keyof typeof ResultPublicationBatchItemScalarFieldEnum]
+
+
+export const ResultPublicationEventScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  batchId: 'batchId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  note: 'note',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type ResultPublicationEventScalarFieldEnum = (typeof ResultPublicationEventScalarFieldEnum)[keyof typeof ResultPublicationEventScalarFieldEnum]
+
+
+export const TermReportCardDetailsScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  teacherRemark: 'teacherRemark',
+  principalRemark: 'principalRemark',
+  affectiveRatings: 'affectiveRatings',
+  psychomotorRatings: 'psychomotorRatings',
+  nextTermBegins: 'nextTermBegins',
+  status: 'status',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  teacherRemarkById: 'teacherRemarkById',
+  principalRemarkById: 'principalRemarkById',
+  ratingsUpdatedById: 'ratingsUpdatedById',
+  finalizedById: 'finalizedById',
+  finalizedAt: 'finalizedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TermReportCardDetailsScalarFieldEnum = (typeof TermReportCardDetailsScalarFieldEnum)[keyof typeof TermReportCardDetailsScalarFieldEnum]
 
 
 export const SortOrder = {

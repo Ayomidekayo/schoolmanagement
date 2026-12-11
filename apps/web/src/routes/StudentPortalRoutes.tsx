@@ -10,23 +10,38 @@ import StudentExamsPage from "../features/examinations/pages/StudentExamsPage";
 import StudentExamAttemptPage from "../features/examinations/pages/StudentExamAttemptPage";
 
 import { ModulePlaceholder } from "./routeComponents";
+import StudentProfilePage from "../portal/student-portal/pages/StudentProfilePage";
+
+import StudentAttendancePage from "../portal/student-portal/pages/StudentAttendancePage";
+import StudentDashboardPage from "../portal/student-portal/pages/StudentDashboardPage";
+import StudentTimetablePage from "../portal/student-portal/pages/StudentTimetablePage";
+import StudentResultsPage from "../portal/student-portal/pages/StudentresultsPage";
 
 export const studentPortalRoutes = createRoutesFromElements(
   <Route element={<PortalRoute allowedPortals={["STUDENT"]} />}>
     <Route element={<AppLayout />}>
 
       {/* STUDENT DASHBOARD */}
-      <Route
-        path="/dashboard/student"
-        element={
-          <RoleRoute allowedRoles={["STUDENT"]}>
-            <ModulePlaceholder
-              title="Student Dashboard"
-              description="Your student dashboard will show your classes, subjects, timetable, attendance, examinations, results and announcements."
-            />
-          </RoleRoute>
-        }
-      />
+   
+<Route
+  path="/dashboard/student"
+  element={
+    <RoleRoute allowedRoles={["STUDENT"]}>
+      <StudentDashboardPage />
+    </RoleRoute>
+  }
+/>
+
+3. Add the profile route inside the existing STUDENT PortalRoute + AppLayout:
+
+<Route
+  path="/student/profile"
+  element={
+    <RoleRoute allowedRoles={["STUDENT"]}>
+      <StudentProfilePage />
+    </RoleRoute>
+  }
+/>
 
       {/* STUDENT CLASSES */}
       <Route
@@ -55,30 +70,25 @@ export const studentPortalRoutes = createRoutesFromElements(
       />
 
       {/* STUDENT TIMETABLE */}
-      <Route
-        path="/student/timetable"
-        element={
-          <RoleRoute allowedRoles={["STUDENT"]}>
-            <ModulePlaceholder
-              title="My Timetable"
-              description="View your timetable and scheduled lessons."
-            />
-          </RoleRoute>
-        }
-      />
+
+   <Route
+     path="/student/timetable"
+     element={
+       <RoleRoute allowedRoles={["STUDENT"]}>
+         <StudentTimetablePage />
+       </RoleRoute>
+     }
+   />
 
       {/* STUDENT ATTENDANCE */}
-      <Route
-        path="/student/attendance"
-        element={
-          <RoleRoute allowedRoles={["STUDENT"]}>
-            <ModulePlaceholder
-              title="My Attendance"
-              description="View your attendance records and history."
-            />
-          </RoleRoute>
-        }
-      />
+   <Route
+  path="/student/attendance"
+  element={
+    <RoleRoute allowedRoles={["STUDENT"]}>
+      <StudentAttendancePage />
+    </RoleRoute>
+  }
+/>
 
       {/* STUDENT EXAMINATIONS */}
   {/* STUDENT EXAMINATIONS */}
@@ -137,17 +147,14 @@ export const studentPortalRoutes = createRoutesFromElements(
       /> */}
 
       {/* STUDENT RESULTS */}
-      <Route
-        path="/student/results"
-        element={
-          <RoleRoute allowedRoles={["STUDENT"]}>
-            <ModulePlaceholder
-              title="My Results"
-              description="View your published academic results."
-            />
-          </RoleRoute>
-        }
-      />
+ <Route
+  path="/student/results"
+  element={
+    <RoleRoute allowedRoles={["STUDENT"]}>
+      <StudentResultsPage />
+    </RoleRoute>
+  }
+/>
 
       {/* STUDENT ANNOUNCEMENTS */}
       <Route

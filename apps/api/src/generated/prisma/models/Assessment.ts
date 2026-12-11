@@ -47,6 +47,7 @@ export type AssessmentMinAggregateOutputType = {
   status: $Enums.AssessmentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
+  gradingComponentId: string | null
 }
 
 export type AssessmentMaxAggregateOutputType = {
@@ -62,6 +63,7 @@ export type AssessmentMaxAggregateOutputType = {
   status: $Enums.AssessmentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
+  gradingComponentId: string | null
 }
 
 export type AssessmentCountAggregateOutputType = {
@@ -77,6 +79,7 @@ export type AssessmentCountAggregateOutputType = {
   status: number
   createdAt: number
   updatedAt: number
+  gradingComponentId: number
   _all: number
 }
 
@@ -102,6 +105,7 @@ export type AssessmentMinAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  gradingComponentId?: true
 }
 
 export type AssessmentMaxAggregateInputType = {
@@ -117,6 +121,7 @@ export type AssessmentMaxAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  gradingComponentId?: true
 }
 
 export type AssessmentCountAggregateInputType = {
@@ -132,6 +137,7 @@ export type AssessmentCountAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  gradingComponentId?: true
   _all?: true
 }
 
@@ -234,6 +240,7 @@ export type AssessmentGroupByOutputType = {
   status: $Enums.AssessmentStatus
   createdAt: Date
   updatedAt: Date
+  gradingComponentId: string | null
   _count: AssessmentCountAggregateOutputType | null
   _avg: AssessmentAvgAggregateOutputType | null
   _sum: AssessmentSumAggregateOutputType | null
@@ -272,11 +279,13 @@ export type AssessmentWhereInput = {
   status?: Prisma.EnumAssessmentStatusFilter<"Assessment"> | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
+  gradingComponentId?: Prisma.StringNullableFilter<"Assessment"> | string | null
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   classSubject?: Prisma.XOR<Prisma.ClassSubjectScalarRelationFilter, Prisma.ClassSubjectWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
   scores?: Prisma.AssessmentScoreListRelationFilter
+  gradingComponent?: Prisma.XOR<Prisma.GradingComponentNullableScalarRelationFilter, Prisma.GradingComponentWhereInput> | null
 }
 
 export type AssessmentOrderByWithRelationInput = {
@@ -292,11 +301,13 @@ export type AssessmentOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingComponentId?: Prisma.SortOrderInput | Prisma.SortOrder
   academicSession?: Prisma.AcademicSessionOrderByWithRelationInput
   classSubject?: Prisma.ClassSubjectOrderByWithRelationInput
   school?: Prisma.SchoolOrderByWithRelationInput
   term?: Prisma.TermOrderByWithRelationInput
   scores?: Prisma.AssessmentScoreOrderByRelationAggregateInput
+  gradingComponent?: Prisma.GradingComponentOrderByWithRelationInput
 }
 
 export type AssessmentWhereUniqueInput = Prisma.AtLeast<{
@@ -315,11 +326,13 @@ export type AssessmentWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumAssessmentStatusFilter<"Assessment"> | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
+  gradingComponentId?: Prisma.StringNullableFilter<"Assessment"> | string | null
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   classSubject?: Prisma.XOR<Prisma.ClassSubjectScalarRelationFilter, Prisma.ClassSubjectWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
   scores?: Prisma.AssessmentScoreListRelationFilter
+  gradingComponent?: Prisma.XOR<Prisma.GradingComponentNullableScalarRelationFilter, Prisma.GradingComponentWhereInput> | null
 }, "id">
 
 export type AssessmentOrderByWithAggregationInput = {
@@ -335,6 +348,7 @@ export type AssessmentOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingComponentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AssessmentCountOrderByAggregateInput
   _avg?: Prisma.AssessmentAvgOrderByAggregateInput
   _max?: Prisma.AssessmentMaxOrderByAggregateInput
@@ -358,6 +372,7 @@ export type AssessmentScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumAssessmentStatusWithAggregatesFilter<"Assessment"> | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Assessment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Assessment"> | Date | string
+  gradingComponentId?: Prisma.StringNullableWithAggregatesFilter<"Assessment"> | string | null
 }
 
 export type AssessmentCreateInput = {
@@ -374,6 +389,7 @@ export type AssessmentCreateInput = {
   school: Prisma.SchoolCreateNestedOneWithoutAssessmentsInput
   term?: Prisma.TermCreateNestedOneWithoutAssessmentsInput
   scores?: Prisma.AssessmentScoreCreateNestedManyWithoutAssessmentInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutAssessmentsInput
 }
 
 export type AssessmentUncheckedCreateInput = {
@@ -389,6 +405,7 @@ export type AssessmentUncheckedCreateInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
   scores?: Prisma.AssessmentScoreUncheckedCreateNestedManyWithoutAssessmentInput
 }
 
@@ -406,6 +423,7 @@ export type AssessmentUpdateInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutAssessmentsNestedInput
   term?: Prisma.TermUpdateOneWithoutAssessmentsNestedInput
   scores?: Prisma.AssessmentScoreUpdateManyWithoutAssessmentNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutAssessmentsNestedInput
 }
 
 export type AssessmentUncheckedUpdateInput = {
@@ -421,6 +439,7 @@ export type AssessmentUncheckedUpdateInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scores?: Prisma.AssessmentScoreUncheckedUpdateManyWithoutAssessmentNestedInput
 }
 
@@ -437,6 +456,7 @@ export type AssessmentCreateManyInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
 }
 
 export type AssessmentUpdateManyMutationInput = {
@@ -463,6 +483,7 @@ export type AssessmentUncheckedUpdateManyInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AssessmentListRelationFilter = {
@@ -488,6 +509,7 @@ export type AssessmentCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingComponentId?: Prisma.SortOrder
 }
 
 export type AssessmentAvgOrderByAggregateInput = {
@@ -507,6 +529,7 @@ export type AssessmentMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingComponentId?: Prisma.SortOrder
 }
 
 export type AssessmentMinOrderByAggregateInput = {
@@ -522,6 +545,7 @@ export type AssessmentMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingComponentId?: Prisma.SortOrder
 }
 
 export type AssessmentSumOrderByAggregateInput = {
@@ -723,6 +747,48 @@ export type AssessmentUpdateOneRequiredWithoutScoresNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AssessmentUpdateToOneWithWhereWithoutScoresInput, Prisma.AssessmentUpdateWithoutScoresInput>, Prisma.AssessmentUncheckedUpdateWithoutScoresInput>
 }
 
+export type AssessmentCreateNestedManyWithoutGradingComponentInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutGradingComponentInput, Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput> | Prisma.AssessmentCreateWithoutGradingComponentInput[] | Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput | Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput[]
+  createMany?: Prisma.AssessmentCreateManyGradingComponentInputEnvelope
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+}
+
+export type AssessmentUncheckedCreateNestedManyWithoutGradingComponentInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutGradingComponentInput, Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput> | Prisma.AssessmentCreateWithoutGradingComponentInput[] | Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput | Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput[]
+  createMany?: Prisma.AssessmentCreateManyGradingComponentInputEnvelope
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+}
+
+export type AssessmentUpdateManyWithoutGradingComponentNestedInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutGradingComponentInput, Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput> | Prisma.AssessmentCreateWithoutGradingComponentInput[] | Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput | Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput[]
+  upsert?: Prisma.AssessmentUpsertWithWhereUniqueWithoutGradingComponentInput | Prisma.AssessmentUpsertWithWhereUniqueWithoutGradingComponentInput[]
+  createMany?: Prisma.AssessmentCreateManyGradingComponentInputEnvelope
+  set?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  disconnect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  delete?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  update?: Prisma.AssessmentUpdateWithWhereUniqueWithoutGradingComponentInput | Prisma.AssessmentUpdateWithWhereUniqueWithoutGradingComponentInput[]
+  updateMany?: Prisma.AssessmentUpdateManyWithWhereWithoutGradingComponentInput | Prisma.AssessmentUpdateManyWithWhereWithoutGradingComponentInput[]
+  deleteMany?: Prisma.AssessmentScalarWhereInput | Prisma.AssessmentScalarWhereInput[]
+}
+
+export type AssessmentUncheckedUpdateManyWithoutGradingComponentNestedInput = {
+  create?: Prisma.XOR<Prisma.AssessmentCreateWithoutGradingComponentInput, Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput> | Prisma.AssessmentCreateWithoutGradingComponentInput[] | Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput[]
+  connectOrCreate?: Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput | Prisma.AssessmentCreateOrConnectWithoutGradingComponentInput[]
+  upsert?: Prisma.AssessmentUpsertWithWhereUniqueWithoutGradingComponentInput | Prisma.AssessmentUpsertWithWhereUniqueWithoutGradingComponentInput[]
+  createMany?: Prisma.AssessmentCreateManyGradingComponentInputEnvelope
+  set?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  disconnect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  delete?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  connect?: Prisma.AssessmentWhereUniqueInput | Prisma.AssessmentWhereUniqueInput[]
+  update?: Prisma.AssessmentUpdateWithWhereUniqueWithoutGradingComponentInput | Prisma.AssessmentUpdateWithWhereUniqueWithoutGradingComponentInput[]
+  updateMany?: Prisma.AssessmentUpdateManyWithWhereWithoutGradingComponentInput | Prisma.AssessmentUpdateManyWithWhereWithoutGradingComponentInput[]
+  deleteMany?: Prisma.AssessmentScalarWhereInput | Prisma.AssessmentScalarWhereInput[]
+}
+
 export type AssessmentCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -736,6 +802,7 @@ export type AssessmentCreateWithoutSchoolInput = {
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutAssessmentsInput
   term?: Prisma.TermCreateNestedOneWithoutAssessmentsInput
   scores?: Prisma.AssessmentScoreCreateNestedManyWithoutAssessmentInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutAssessmentsInput
 }
 
 export type AssessmentUncheckedCreateWithoutSchoolInput = {
@@ -750,6 +817,7 @@ export type AssessmentUncheckedCreateWithoutSchoolInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
   scores?: Prisma.AssessmentScoreUncheckedCreateNestedManyWithoutAssessmentInput
 }
 
@@ -795,6 +863,7 @@ export type AssessmentScalarWhereInput = {
   status?: Prisma.EnumAssessmentStatusFilter<"Assessment"> | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Assessment"> | Date | string
+  gradingComponentId?: Prisma.StringNullableFilter<"Assessment"> | string | null
 }
 
 export type AssessmentCreateWithoutAcademicSessionInput = {
@@ -810,6 +879,7 @@ export type AssessmentCreateWithoutAcademicSessionInput = {
   school: Prisma.SchoolCreateNestedOneWithoutAssessmentsInput
   term?: Prisma.TermCreateNestedOneWithoutAssessmentsInput
   scores?: Prisma.AssessmentScoreCreateNestedManyWithoutAssessmentInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutAssessmentsInput
 }
 
 export type AssessmentUncheckedCreateWithoutAcademicSessionInput = {
@@ -824,6 +894,7 @@ export type AssessmentUncheckedCreateWithoutAcademicSessionInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
   scores?: Prisma.AssessmentScoreUncheckedCreateNestedManyWithoutAssessmentInput
 }
 
@@ -866,6 +937,7 @@ export type AssessmentCreateWithoutTermInput = {
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutAssessmentsInput
   school: Prisma.SchoolCreateNestedOneWithoutAssessmentsInput
   scores?: Prisma.AssessmentScoreCreateNestedManyWithoutAssessmentInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutAssessmentsInput
 }
 
 export type AssessmentUncheckedCreateWithoutTermInput = {
@@ -880,6 +952,7 @@ export type AssessmentUncheckedCreateWithoutTermInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
   scores?: Prisma.AssessmentScoreUncheckedCreateNestedManyWithoutAssessmentInput
 }
 
@@ -922,6 +995,7 @@ export type AssessmentCreateWithoutClassSubjectInput = {
   school: Prisma.SchoolCreateNestedOneWithoutAssessmentsInput
   term?: Prisma.TermCreateNestedOneWithoutAssessmentsInput
   scores?: Prisma.AssessmentScoreCreateNestedManyWithoutAssessmentInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutAssessmentsInput
 }
 
 export type AssessmentUncheckedCreateWithoutClassSubjectInput = {
@@ -936,6 +1010,7 @@ export type AssessmentUncheckedCreateWithoutClassSubjectInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
   scores?: Prisma.AssessmentScoreUncheckedCreateNestedManyWithoutAssessmentInput
 }
 
@@ -978,6 +1053,7 @@ export type AssessmentCreateWithoutScoresInput = {
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutAssessmentsInput
   school: Prisma.SchoolCreateNestedOneWithoutAssessmentsInput
   term?: Prisma.TermCreateNestedOneWithoutAssessmentsInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutAssessmentsInput
 }
 
 export type AssessmentUncheckedCreateWithoutScoresInput = {
@@ -993,6 +1069,7 @@ export type AssessmentUncheckedCreateWithoutScoresInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
 }
 
 export type AssessmentCreateOrConnectWithoutScoresInput = {
@@ -1024,6 +1101,7 @@ export type AssessmentUpdateWithoutScoresInput = {
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutAssessmentsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAssessmentsNestedInput
   term?: Prisma.TermUpdateOneWithoutAssessmentsNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutAssessmentsNestedInput
 }
 
 export type AssessmentUncheckedUpdateWithoutScoresInput = {
@@ -1039,6 +1117,65 @@ export type AssessmentUncheckedUpdateWithoutScoresInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type AssessmentCreateWithoutGradingComponentInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  type: $Enums.AssessmentType
+  totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.AssessmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutAssessmentsInput
+  classSubject: Prisma.ClassSubjectCreateNestedOneWithoutAssessmentsInput
+  school: Prisma.SchoolCreateNestedOneWithoutAssessmentsInput
+  term?: Prisma.TermCreateNestedOneWithoutAssessmentsInput
+  scores?: Prisma.AssessmentScoreCreateNestedManyWithoutAssessmentInput
+}
+
+export type AssessmentUncheckedCreateWithoutGradingComponentInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  academicSessionId: string
+  termId?: string | null
+  classSubjectId: string
+  name: string
+  type: $Enums.AssessmentType
+  totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.AssessmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scores?: Prisma.AssessmentScoreUncheckedCreateNestedManyWithoutAssessmentInput
+}
+
+export type AssessmentCreateOrConnectWithoutGradingComponentInput = {
+  where: Prisma.AssessmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssessmentCreateWithoutGradingComponentInput, Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput>
+}
+
+export type AssessmentCreateManyGradingComponentInputEnvelope = {
+  data: Prisma.AssessmentCreateManyGradingComponentInput | Prisma.AssessmentCreateManyGradingComponentInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssessmentUpsertWithWhereUniqueWithoutGradingComponentInput = {
+  where: Prisma.AssessmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssessmentUpdateWithoutGradingComponentInput, Prisma.AssessmentUncheckedUpdateWithoutGradingComponentInput>
+  create: Prisma.XOR<Prisma.AssessmentCreateWithoutGradingComponentInput, Prisma.AssessmentUncheckedCreateWithoutGradingComponentInput>
+}
+
+export type AssessmentUpdateWithWhereUniqueWithoutGradingComponentInput = {
+  where: Prisma.AssessmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssessmentUpdateWithoutGradingComponentInput, Prisma.AssessmentUncheckedUpdateWithoutGradingComponentInput>
+}
+
+export type AssessmentUpdateManyWithWhereWithoutGradingComponentInput = {
+  where: Prisma.AssessmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssessmentUpdateManyMutationInput, Prisma.AssessmentUncheckedUpdateManyWithoutGradingComponentInput>
 }
 
 export type AssessmentCreateManySchoolInput = {
@@ -1053,6 +1190,7 @@ export type AssessmentCreateManySchoolInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
 }
 
 export type AssessmentUpdateWithoutSchoolInput = {
@@ -1068,6 +1206,7 @@ export type AssessmentUpdateWithoutSchoolInput = {
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutAssessmentsNestedInput
   term?: Prisma.TermUpdateOneWithoutAssessmentsNestedInput
   scores?: Prisma.AssessmentScoreUpdateManyWithoutAssessmentNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutAssessmentsNestedInput
 }
 
 export type AssessmentUncheckedUpdateWithoutSchoolInput = {
@@ -1082,6 +1221,7 @@ export type AssessmentUncheckedUpdateWithoutSchoolInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scores?: Prisma.AssessmentScoreUncheckedUpdateManyWithoutAssessmentNestedInput
 }
 
@@ -1097,6 +1237,7 @@ export type AssessmentUncheckedUpdateManyWithoutSchoolInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AssessmentCreateManyAcademicSessionInput = {
@@ -1111,6 +1252,7 @@ export type AssessmentCreateManyAcademicSessionInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
 }
 
 export type AssessmentUpdateWithoutAcademicSessionInput = {
@@ -1126,6 +1268,7 @@ export type AssessmentUpdateWithoutAcademicSessionInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutAssessmentsNestedInput
   term?: Prisma.TermUpdateOneWithoutAssessmentsNestedInput
   scores?: Prisma.AssessmentScoreUpdateManyWithoutAssessmentNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutAssessmentsNestedInput
 }
 
 export type AssessmentUncheckedUpdateWithoutAcademicSessionInput = {
@@ -1140,6 +1283,7 @@ export type AssessmentUncheckedUpdateWithoutAcademicSessionInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scores?: Prisma.AssessmentScoreUncheckedUpdateManyWithoutAssessmentNestedInput
 }
 
@@ -1155,6 +1299,7 @@ export type AssessmentUncheckedUpdateManyWithoutAcademicSessionInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AssessmentCreateManyTermInput = {
@@ -1169,6 +1314,7 @@ export type AssessmentCreateManyTermInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
 }
 
 export type AssessmentUpdateWithoutTermInput = {
@@ -1184,6 +1330,7 @@ export type AssessmentUpdateWithoutTermInput = {
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutAssessmentsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAssessmentsNestedInput
   scores?: Prisma.AssessmentScoreUpdateManyWithoutAssessmentNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutAssessmentsNestedInput
 }
 
 export type AssessmentUncheckedUpdateWithoutTermInput = {
@@ -1198,6 +1345,7 @@ export type AssessmentUncheckedUpdateWithoutTermInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scores?: Prisma.AssessmentScoreUncheckedUpdateManyWithoutAssessmentNestedInput
 }
 
@@ -1213,6 +1361,7 @@ export type AssessmentUncheckedUpdateManyWithoutTermInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AssessmentCreateManyClassSubjectInput = {
@@ -1227,6 +1376,7 @@ export type AssessmentCreateManyClassSubjectInput = {
   status?: $Enums.AssessmentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingComponentId?: string | null
 }
 
 export type AssessmentUpdateWithoutClassSubjectInput = {
@@ -1242,6 +1392,7 @@ export type AssessmentUpdateWithoutClassSubjectInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutAssessmentsNestedInput
   term?: Prisma.TermUpdateOneWithoutAssessmentsNestedInput
   scores?: Prisma.AssessmentScoreUpdateManyWithoutAssessmentNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutAssessmentsNestedInput
 }
 
 export type AssessmentUncheckedUpdateWithoutClassSubjectInput = {
@@ -1256,6 +1407,7 @@ export type AssessmentUncheckedUpdateWithoutClassSubjectInput = {
   status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scores?: Prisma.AssessmentScoreUncheckedUpdateManyWithoutAssessmentNestedInput
 }
 
@@ -1265,6 +1417,69 @@ export type AssessmentUncheckedUpdateManyWithoutClassSubjectInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAssessmentTypeFieldUpdateOperationsInput | $Enums.AssessmentType
+  totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type AssessmentCreateManyGradingComponentInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  academicSessionId: string
+  termId?: string | null
+  classSubjectId: string
+  name: string
+  type: $Enums.AssessmentType
+  totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.AssessmentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssessmentUpdateWithoutGradingComponentInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAssessmentTypeFieldUpdateOperationsInput | $Enums.AssessmentType
+  totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutAssessmentsNestedInput
+  classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutAssessmentsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAssessmentsNestedInput
+  term?: Prisma.TermUpdateOneWithoutAssessmentsNestedInput
+  scores?: Prisma.AssessmentScoreUpdateManyWithoutAssessmentNestedInput
+}
+
+export type AssessmentUncheckedUpdateWithoutGradingComponentInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAssessmentTypeFieldUpdateOperationsInput | $Enums.AssessmentType
+  totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumAssessmentStatusFieldUpdateOperationsInput | $Enums.AssessmentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scores?: Prisma.AssessmentScoreUncheckedUpdateManyWithoutAssessmentNestedInput
+}
+
+export type AssessmentUncheckedUpdateManyWithoutGradingComponentInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssessmentTypeFieldUpdateOperationsInput | $Enums.AssessmentType
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1317,11 +1532,13 @@ export type AssessmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingComponentId?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.Assessment$termArgs<ExtArgs>
   scores?: boolean | Prisma.Assessment$scoresArgs<ExtArgs>
+  gradingComponent?: boolean | Prisma.Assessment$gradingComponentArgs<ExtArgs>
   _count?: boolean | Prisma.AssessmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assessment"]>
 
@@ -1338,10 +1555,12 @@ export type AssessmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingComponentId?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.Assessment$termArgs<ExtArgs>
+  gradingComponent?: boolean | Prisma.Assessment$gradingComponentArgs<ExtArgs>
 }, ExtArgs["result"]["assessment"]>
 
 export type AssessmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1357,10 +1576,12 @@ export type AssessmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingComponentId?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.Assessment$termArgs<ExtArgs>
+  gradingComponent?: boolean | Prisma.Assessment$gradingComponentArgs<ExtArgs>
 }, ExtArgs["result"]["assessment"]>
 
 export type AssessmentSelectScalar = {
@@ -1376,15 +1597,17 @@ export type AssessmentSelectScalar = {
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingComponentId?: boolean
 }
 
-export type AssessmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "classSubjectId" | "name" | "type" | "totalMarks" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["assessment"]>
+export type AssessmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "classSubjectId" | "name" | "type" | "totalMarks" | "status" | "createdAt" | "updatedAt" | "gradingComponentId", ExtArgs["result"]["assessment"]>
 export type AssessmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.Assessment$termArgs<ExtArgs>
   scores?: boolean | Prisma.Assessment$scoresArgs<ExtArgs>
+  gradingComponent?: boolean | Prisma.Assessment$gradingComponentArgs<ExtArgs>
   _count?: boolean | Prisma.AssessmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AssessmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1392,12 +1615,14 @@ export type AssessmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.E
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.Assessment$termArgs<ExtArgs>
+  gradingComponent?: boolean | Prisma.Assessment$gradingComponentArgs<ExtArgs>
 }
 export type AssessmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.Assessment$termArgs<ExtArgs>
+  gradingComponent?: boolean | Prisma.Assessment$gradingComponentArgs<ExtArgs>
 }
 
 export type $AssessmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1408,6 +1633,7 @@ export type $AssessmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     school: Prisma.$SchoolPayload<ExtArgs>
     term: Prisma.$TermPayload<ExtArgs> | null
     scores: Prisma.$AssessmentScorePayload<ExtArgs>[]
+    gradingComponent: Prisma.$GradingComponentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1422,6 +1648,7 @@ export type $AssessmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     status: $Enums.AssessmentStatus
     createdAt: Date
     updatedAt: Date
+    gradingComponentId: string | null
   }, ExtArgs["result"]["assessment"]>
   composites: {}
 }
@@ -1821,6 +2048,7 @@ export interface Prisma__AssessmentClient<T, Null = never, ExtArgs extends runti
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   term<T extends Prisma.Assessment$termArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assessment$termArgs<ExtArgs>>): Prisma.Prisma__TermClient<runtime.Types.Result.GetResult<Prisma.$TermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   scores<T extends Prisma.Assessment$scoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assessment$scoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  gradingComponent<T extends Prisma.Assessment$gradingComponentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assessment$gradingComponentArgs<ExtArgs>>): Prisma.Prisma__GradingComponentClient<runtime.Types.Result.GetResult<Prisma.$GradingComponentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1862,6 +2090,7 @@ export interface AssessmentFieldRefs {
   readonly status: Prisma.FieldRef<"Assessment", 'AssessmentStatus'>
   readonly createdAt: Prisma.FieldRef<"Assessment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Assessment", 'DateTime'>
+  readonly gradingComponentId: Prisma.FieldRef<"Assessment", 'String'>
 }
     
 
@@ -2303,6 +2532,25 @@ export type Assessment$scoresArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AssessmentScoreScalarFieldEnum | Prisma.AssessmentScoreScalarFieldEnum[]
+}
+
+/**
+ * Assessment.gradingComponent
+ */
+export type Assessment$gradingComponentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradingComponent
+   */
+  select?: Prisma.GradingComponentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradingComponent
+   */
+  omit?: Prisma.GradingComponentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradingComponentInclude<ExtArgs> | null
+  where?: Prisma.GradingComponentWhereInput
 }
 
 /**

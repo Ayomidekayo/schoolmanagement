@@ -23,6 +23,7 @@ interface PaginatedResponse<T> {
 export interface AcademicSessionOption {
   id: string;
   name: string;
+ campusId?: string | null;
   startDate?: string | null;
   endDate?: string | null;
   isCurrent?: boolean;
@@ -266,4 +267,14 @@ export async function getAcademicTerms(
   const response = await fetchAcademicTerms(academicSessionId);
 
   return normalizeTermsResponse<AcademicTerm>(response);
+}
+
+export async function getAcademicSessionsForResults(): Promise<
+  AcademicSessionOption[]
+> {
+  const response = await api<
+    ApiResponse<PaginatedResponse<AcademicSessionOption>>
+  >("/academic-sessions?page=1&limit=100");
+
+  return response.data.items;
 }

@@ -459,6 +459,7 @@ export const ModelName = {
   AssessmentScore: 'AssessmentScore',
   GradingConfiguration: 'GradingConfiguration',
   GradingComponent: 'GradingComponent',
+  GradeBand: 'GradeBand',
   SubjectResult: 'SubjectResult',
   TermResult: 'TermResult',
   ResultAmendment: 'ResultAmendment',
@@ -471,7 +472,12 @@ export const ModelName = {
   AcademicTemplateProgramLevel: 'AcademicTemplateProgramLevel',
   ProgramLevel: 'ProgramLevel',
   AcademicTemplateSubject: 'AcademicTemplateSubject',
-  AcademicTemplateClassSubject: 'AcademicTemplateClassSubject'
+  AcademicTemplateClassSubject: 'AcademicTemplateClassSubject',
+  SubjectComponentScore: 'SubjectComponentScore',
+  ResultPublicationBatch: 'ResultPublicationBatch',
+  ResultPublicationBatchItem: 'ResultPublicationBatchItem',
+  ResultPublicationEvent: 'ResultPublicationEvent',
+  TermReportCardDetails: 'TermReportCardDetails'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -487,7 +493,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "school" | "user" | "emailVerificationToken" | "passwordResetToken" | "platformUserRole" | "schoolMembership" | "role" | "permission" | "schoolRole" | "userRole" | "rolePermission" | "schoolRolePermission" | "membershipPermissionOverride" | "schoolAccessDelegation" | "schoolDelegablePermission" | "schoolDelegableRole" | "authorizationAuditLog" | "invitation" | "program" | "schoolSetting" | "academicTemplate" | "academicTemplateLevel" | "academicTemplateProgram" | "academicTemplateTerm" | "academicTemplateClass" | "academicTemplateSection" | "schoolConfiguration" | "campus" | "membershipCampusAssignment" | "staffClassAssignment" | "staffSubjectAssignment" | "academicSession" | "term" | "level" | "academicClass" | "section" | "student" | "enrollment" | "parent" | "studentParent" | "staff" | "subject" | "classSubject" | "timetableConfiguration" | "timetableBreak" | "timetablePeriod" | "timetableRoom" | "timetableEntry" | "attendanceSession" | "attendanceRecord" | "exam" | "examPublicationEvent" | "examSubject" | "examQuestion" | "examQuestionOption" | "examAttempt" | "examAnswer" | "resultItem" | "assessment" | "assessmentScore" | "gradingConfiguration" | "gradingComponent" | "subjectResult" | "termResult" | "resultAmendment" | "attendanceCorrection" | "aIRequestLog" | "timetableSchedule" | "timetableRoomAvailability" | "academicTemplateProgramClass" | "programClass" | "academicTemplateProgramLevel" | "programLevel" | "academicTemplateSubject" | "academicTemplateClassSubject"
+    modelProps: "school" | "user" | "emailVerificationToken" | "passwordResetToken" | "platformUserRole" | "schoolMembership" | "role" | "permission" | "schoolRole" | "userRole" | "rolePermission" | "schoolRolePermission" | "membershipPermissionOverride" | "schoolAccessDelegation" | "schoolDelegablePermission" | "schoolDelegableRole" | "authorizationAuditLog" | "invitation" | "program" | "schoolSetting" | "academicTemplate" | "academicTemplateLevel" | "academicTemplateProgram" | "academicTemplateTerm" | "academicTemplateClass" | "academicTemplateSection" | "schoolConfiguration" | "campus" | "membershipCampusAssignment" | "staffClassAssignment" | "staffSubjectAssignment" | "academicSession" | "term" | "level" | "academicClass" | "section" | "student" | "enrollment" | "parent" | "studentParent" | "staff" | "subject" | "classSubject" | "timetableConfiguration" | "timetableBreak" | "timetablePeriod" | "timetableRoom" | "timetableEntry" | "attendanceSession" | "attendanceRecord" | "exam" | "examPublicationEvent" | "examSubject" | "examQuestion" | "examQuestionOption" | "examAttempt" | "examAnswer" | "resultItem" | "assessment" | "assessmentScore" | "gradingConfiguration" | "gradingComponent" | "gradeBand" | "subjectResult" | "termResult" | "resultAmendment" | "attendanceCorrection" | "aIRequestLog" | "timetableSchedule" | "timetableRoomAvailability" | "academicTemplateProgramClass" | "programClass" | "academicTemplateProgramLevel" | "programLevel" | "academicTemplateSubject" | "academicTemplateClassSubject" | "subjectComponentScore" | "resultPublicationBatch" | "resultPublicationBatchItem" | "resultPublicationEvent" | "termReportCardDetails"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5079,6 +5085,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GradeBand: {
+      payload: Prisma.$GradeBandPayload<ExtArgs>
+      fields: Prisma.GradeBandFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GradeBandFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GradeBandFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>
+        }
+        findFirst: {
+          args: Prisma.GradeBandFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GradeBandFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>
+        }
+        findMany: {
+          args: Prisma.GradeBandFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>[]
+        }
+        create: {
+          args: Prisma.GradeBandCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>
+        }
+        createMany: {
+          args: Prisma.GradeBandCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GradeBandCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>[]
+        }
+        delete: {
+          args: Prisma.GradeBandDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>
+        }
+        update: {
+          args: Prisma.GradeBandUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>
+        }
+        deleteMany: {
+          args: Prisma.GradeBandDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GradeBandUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GradeBandUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>[]
+        }
+        upsert: {
+          args: Prisma.GradeBandUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GradeBandPayload>
+        }
+        aggregate: {
+          args: Prisma.GradeBandAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGradeBand>
+        }
+        groupBy: {
+          args: Prisma.GradeBandGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GradeBandGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GradeBandCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GradeBandCountAggregateOutputType> | number
+        }
+      }
+    }
     SubjectResult: {
       payload: Prisma.$SubjectResultPayload<ExtArgs>
       fields: Prisma.SubjectResultFieldRefs
@@ -6041,6 +6121,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SubjectComponentScore: {
+      payload: Prisma.$SubjectComponentScorePayload<ExtArgs>
+      fields: Prisma.SubjectComponentScoreFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SubjectComponentScoreFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SubjectComponentScoreFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>
+        }
+        findFirst: {
+          args: Prisma.SubjectComponentScoreFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SubjectComponentScoreFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>
+        }
+        findMany: {
+          args: Prisma.SubjectComponentScoreFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>[]
+        }
+        create: {
+          args: Prisma.SubjectComponentScoreCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>
+        }
+        createMany: {
+          args: Prisma.SubjectComponentScoreCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SubjectComponentScoreCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>[]
+        }
+        delete: {
+          args: Prisma.SubjectComponentScoreDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>
+        }
+        update: {
+          args: Prisma.SubjectComponentScoreUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>
+        }
+        deleteMany: {
+          args: Prisma.SubjectComponentScoreDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SubjectComponentScoreUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SubjectComponentScoreUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>[]
+        }
+        upsert: {
+          args: Prisma.SubjectComponentScoreUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubjectComponentScorePayload>
+        }
+        aggregate: {
+          args: Prisma.SubjectComponentScoreAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSubjectComponentScore>
+        }
+        groupBy: {
+          args: Prisma.SubjectComponentScoreGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SubjectComponentScoreGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SubjectComponentScoreCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SubjectComponentScoreCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResultPublicationBatch: {
+      payload: Prisma.$ResultPublicationBatchPayload<ExtArgs>
+      fields: Prisma.ResultPublicationBatchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResultPublicationBatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResultPublicationBatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>
+        }
+        findFirst: {
+          args: Prisma.ResultPublicationBatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResultPublicationBatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>
+        }
+        findMany: {
+          args: Prisma.ResultPublicationBatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>[]
+        }
+        create: {
+          args: Prisma.ResultPublicationBatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>
+        }
+        createMany: {
+          args: Prisma.ResultPublicationBatchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResultPublicationBatchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>[]
+        }
+        delete: {
+          args: Prisma.ResultPublicationBatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>
+        }
+        update: {
+          args: Prisma.ResultPublicationBatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResultPublicationBatchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResultPublicationBatchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResultPublicationBatchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResultPublicationBatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchPayload>
+        }
+        aggregate: {
+          args: Prisma.ResultPublicationBatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResultPublicationBatch>
+        }
+        groupBy: {
+          args: Prisma.ResultPublicationBatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResultPublicationBatchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResultPublicationBatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResultPublicationBatchCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResultPublicationBatchItem: {
+      payload: Prisma.$ResultPublicationBatchItemPayload<ExtArgs>
+      fields: Prisma.ResultPublicationBatchItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResultPublicationBatchItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResultPublicationBatchItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>
+        }
+        findFirst: {
+          args: Prisma.ResultPublicationBatchItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResultPublicationBatchItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>
+        }
+        findMany: {
+          args: Prisma.ResultPublicationBatchItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>[]
+        }
+        create: {
+          args: Prisma.ResultPublicationBatchItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>
+        }
+        createMany: {
+          args: Prisma.ResultPublicationBatchItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResultPublicationBatchItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>[]
+        }
+        delete: {
+          args: Prisma.ResultPublicationBatchItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>
+        }
+        update: {
+          args: Prisma.ResultPublicationBatchItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResultPublicationBatchItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResultPublicationBatchItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResultPublicationBatchItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResultPublicationBatchItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationBatchItemPayload>
+        }
+        aggregate: {
+          args: Prisma.ResultPublicationBatchItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResultPublicationBatchItem>
+        }
+        groupBy: {
+          args: Prisma.ResultPublicationBatchItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResultPublicationBatchItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResultPublicationBatchItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResultPublicationBatchItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResultPublicationEvent: {
+      payload: Prisma.$ResultPublicationEventPayload<ExtArgs>
+      fields: Prisma.ResultPublicationEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResultPublicationEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResultPublicationEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>
+        }
+        findFirst: {
+          args: Prisma.ResultPublicationEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResultPublicationEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>
+        }
+        findMany: {
+          args: Prisma.ResultPublicationEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>[]
+        }
+        create: {
+          args: Prisma.ResultPublicationEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>
+        }
+        createMany: {
+          args: Prisma.ResultPublicationEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResultPublicationEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>[]
+        }
+        delete: {
+          args: Prisma.ResultPublicationEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>
+        }
+        update: {
+          args: Prisma.ResultPublicationEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResultPublicationEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResultPublicationEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResultPublicationEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResultPublicationEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResultPublicationEventPayload>
+        }
+        aggregate: {
+          args: Prisma.ResultPublicationEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResultPublicationEvent>
+        }
+        groupBy: {
+          args: Prisma.ResultPublicationEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResultPublicationEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResultPublicationEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResultPublicationEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    TermReportCardDetails: {
+      payload: Prisma.$TermReportCardDetailsPayload<ExtArgs>
+      fields: Prisma.TermReportCardDetailsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TermReportCardDetailsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TermReportCardDetailsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>
+        }
+        findFirst: {
+          args: Prisma.TermReportCardDetailsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TermReportCardDetailsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>
+        }
+        findMany: {
+          args: Prisma.TermReportCardDetailsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>[]
+        }
+        create: {
+          args: Prisma.TermReportCardDetailsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>
+        }
+        createMany: {
+          args: Prisma.TermReportCardDetailsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TermReportCardDetailsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>[]
+        }
+        delete: {
+          args: Prisma.TermReportCardDetailsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>
+        }
+        update: {
+          args: Prisma.TermReportCardDetailsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>
+        }
+        deleteMany: {
+          args: Prisma.TermReportCardDetailsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TermReportCardDetailsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TermReportCardDetailsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>[]
+        }
+        upsert: {
+          args: Prisma.TermReportCardDetailsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermReportCardDetailsPayload>
+        }
+        aggregate: {
+          args: Prisma.TermReportCardDetailsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTermReportCardDetails>
+        }
+        groupBy: {
+          args: Prisma.TermReportCardDetailsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TermReportCardDetailsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TermReportCardDetailsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TermReportCardDetailsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -6974,7 +7424,8 @@ export const ExamSubjectScalarFieldEnum = {
   passMark: 'passMark',
   shuffleQuestions: 'shuffleQuestions',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gradingComponentId: 'gradingComponentId'
 } as const
 
 export type ExamSubjectScalarFieldEnum = (typeof ExamSubjectScalarFieldEnum)[keyof typeof ExamSubjectScalarFieldEnum]
@@ -7080,7 +7531,8 @@ export const AssessmentScalarFieldEnum = {
   totalMarks: 'totalMarks',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gradingComponentId: 'gradingComponentId'
 } as const
 
 export type AssessmentScalarFieldEnum = (typeof AssessmentScalarFieldEnum)[keyof typeof AssessmentScalarFieldEnum]
@@ -7109,7 +7561,8 @@ export const GradingConfigurationScalarFieldEnum = {
   name: 'name',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  entryMode: 'entryMode'
 } as const
 
 export type GradingConfigurationScalarFieldEnum = (typeof GradingConfigurationScalarFieldEnum)[keyof typeof GradingConfigurationScalarFieldEnum]
@@ -7123,10 +7576,29 @@ export const GradingComponentScalarFieldEnum = {
   type: 'type',
   weight: 'weight',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  maximumMarks: 'maximumMarks',
+  sequence: 'sequence'
 } as const
 
 export type GradingComponentScalarFieldEnum = (typeof GradingComponentScalarFieldEnum)[keyof typeof GradingComponentScalarFieldEnum]
+
+
+export const GradeBandScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  configurationId: 'configurationId',
+  isPassing: 'isPassing',
+  minimumScore: 'minimumScore',
+  maximumScore: 'maximumScore',
+  grade: 'grade',
+  remark: 'remark',
+  sequence: 'sequence',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GradeBandScalarFieldEnum = (typeof GradeBandScalarFieldEnum)[keyof typeof GradeBandScalarFieldEnum]
 
 
 export const SubjectResultScalarFieldEnum = {
@@ -7137,6 +7609,7 @@ export const SubjectResultScalarFieldEnum = {
   academicSessionId: 'academicSessionId',
   termId: 'termId',
   classSubjectId: 'classSubjectId',
+  position: 'position',
   assessmentPercentage: 'assessmentPercentage',
   assessmentContribution: 'assessmentContribution',
   examPercentage: 'examPercentage',
@@ -7147,7 +7620,8 @@ export const SubjectResultScalarFieldEnum = {
   status: 'status',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gradingConfigurationId: 'gradingConfigurationId'
 } as const
 
 export type SubjectResultScalarFieldEnum = (typeof SubjectResultScalarFieldEnum)[keyof typeof SubjectResultScalarFieldEnum]
@@ -7173,7 +7647,9 @@ export const TermResultScalarFieldEnum = {
   updatedAt: 'updatedAt',
   position: 'position',
   classId: 'classId',
-  sectionId: 'sectionId'
+  sectionId: 'sectionId',
+  programId: 'programId',
+  gradingConfigurationId: 'gradingConfigurationId'
 } as const
 
 export type TermResultScalarFieldEnum = (typeof TermResultScalarFieldEnum)[keyof typeof TermResultScalarFieldEnum]
@@ -7352,6 +7828,115 @@ export const AcademicTemplateClassSubjectScalarFieldEnum = {
 } as const
 
 export type AcademicTemplateClassSubjectScalarFieldEnum = (typeof AcademicTemplateClassSubjectScalarFieldEnum)[keyof typeof AcademicTemplateClassSubjectScalarFieldEnum]
+
+
+export const SubjectComponentScoreScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  classSubjectId: 'classSubjectId',
+  gradingComponentId: 'gradingComponentId',
+  componentName: 'componentName',
+  score: 'score',
+  maximumMarks: 'maximumMarks',
+  weight: 'weight',
+  percentage: 'percentage',
+  contribution: 'contribution',
+  source: 'source',
+  enteredById: 'enteredById',
+  sourceReferences: 'sourceReferences',
+  syncedAt: 'syncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubjectComponentScoreScalarFieldEnum = (typeof SubjectComponentScoreScalarFieldEnum)[keyof typeof SubjectComponentScoreScalarFieldEnum]
+
+
+export const ResultPublicationBatchScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  schoolId: 'schoolId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  scope: 'scope',
+  classId: 'classId',
+  classSubjectId: 'classSubjectId',
+  gradingConfigurationId: 'gradingConfigurationId',
+  status: 'status',
+  submittedById: 'submittedById',
+  reviewedById: 'reviewedById',
+  publishedById: 'publishedById',
+  submissionNote: 'submissionNote',
+  reviewNote: 'reviewNote',
+  publicationNote: 'publicationNote',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResultPublicationBatchScalarFieldEnum = (typeof ResultPublicationBatchScalarFieldEnum)[keyof typeof ResultPublicationBatchScalarFieldEnum]
+
+
+export const ResultPublicationBatchItemScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  batchId: 'batchId',
+  subjectResultId: 'subjectResultId',
+  termResultId: 'termResultId',
+  snapshot: 'snapshot',
+  createdAt: 'createdAt'
+} as const
+
+export type ResultPublicationBatchItemScalarFieldEnum = (typeof ResultPublicationBatchItemScalarFieldEnum)[keyof typeof ResultPublicationBatchItemScalarFieldEnum]
+
+
+export const ResultPublicationEventScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  batchId: 'batchId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  note: 'note',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type ResultPublicationEventScalarFieldEnum = (typeof ResultPublicationEventScalarFieldEnum)[keyof typeof ResultPublicationEventScalarFieldEnum]
+
+
+export const TermReportCardDetailsScalarFieldEnum = {
+  isDeleted: 'isDeleted',
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  teacherRemark: 'teacherRemark',
+  principalRemark: 'principalRemark',
+  affectiveRatings: 'affectiveRatings',
+  psychomotorRatings: 'psychomotorRatings',
+  nextTermBegins: 'nextTermBegins',
+  status: 'status',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  teacherRemarkById: 'teacherRemarkById',
+  principalRemarkById: 'principalRemarkById',
+  ratingsUpdatedById: 'ratingsUpdatedById',
+  finalizedById: 'finalizedById',
+  finalizedAt: 'finalizedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TermReportCardDetailsScalarFieldEnum = (typeof TermReportCardDetailsScalarFieldEnum)[keyof typeof TermReportCardDetailsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -7990,6 +8575,20 @@ export type ListEnumGradingConfigStatusFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'ResultEntryMode'
+ */
+export type EnumResultEntryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultEntryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultEntryMode[]'
+ */
+export type ListEnumResultEntryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultEntryMode[]'>
+    
+
+
+/**
  * Reference to a field of type 'GradingComponentType'
  */
 export type EnumGradingComponentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GradingComponentType'>
@@ -8070,6 +8669,76 @@ export type EnumTimetableScheduleStatusFieldRefInput<$PrismaModel> = FieldRefInp
  * Reference to a field of type 'TimetableScheduleStatus[]'
  */
 export type ListEnumTimetableScheduleStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimetableScheduleStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultScoreSource'
+ */
+export type EnumResultScoreSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultScoreSource'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultScoreSource[]'
+ */
+export type ListEnumResultScoreSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultScoreSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultPublicationScope'
+ */
+export type EnumResultPublicationScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultPublicationScope'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultPublicationScope[]'
+ */
+export type ListEnumResultPublicationScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultPublicationScope[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultPublicationStatus'
+ */
+export type EnumResultPublicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultPublicationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultPublicationStatus[]'
+ */
+export type ListEnumResultPublicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultPublicationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultPublicationAction'
+ */
+export type EnumResultPublicationActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultPublicationAction'>
+    
+
+
+/**
+ * Reference to a field of type 'ResultPublicationAction[]'
+ */
+export type ListEnumResultPublicationActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultPublicationAction[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportCardDetailsStatus'
+ */
+export type EnumReportCardDetailsStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportCardDetailsStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportCardDetailsStatus[]'
+ */
+export type ListEnumReportCardDetailsStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportCardDetailsStatus[]'>
     
 
 
@@ -8299,6 +8968,7 @@ export type GlobalOmitConfig = {
   assessmentScore?: Prisma.AssessmentScoreOmit
   gradingConfiguration?: Prisma.GradingConfigurationOmit
   gradingComponent?: Prisma.GradingComponentOmit
+  gradeBand?: Prisma.GradeBandOmit
   subjectResult?: Prisma.SubjectResultOmit
   termResult?: Prisma.TermResultOmit
   resultAmendment?: Prisma.ResultAmendmentOmit
@@ -8312,6 +8982,11 @@ export type GlobalOmitConfig = {
   programLevel?: Prisma.ProgramLevelOmit
   academicTemplateSubject?: Prisma.AcademicTemplateSubjectOmit
   academicTemplateClassSubject?: Prisma.AcademicTemplateClassSubjectOmit
+  subjectComponentScore?: Prisma.SubjectComponentScoreOmit
+  resultPublicationBatch?: Prisma.ResultPublicationBatchOmit
+  resultPublicationBatchItem?: Prisma.ResultPublicationBatchItemOmit
+  resultPublicationEvent?: Prisma.ResultPublicationEventOmit
+  termReportCardDetails?: Prisma.TermReportCardDetailsOmit
 }
 
 /* Types for Logging */

@@ -12,6 +12,7 @@ import Sidebar from "./Sidebar";
 import { ThemeToggle } from "../components/ui/ThemeToggle";
 import { useAuth } from "../features/auth/useAuth";
 import Avatar from "../components/ui/Avatar";
+import { AcademicContextProvider } from "../features/academic-context/AcademicContextProvider";
 
 export default function AppLayout() {
   const {
@@ -34,7 +35,8 @@ export default function AppLayout() {
     .join(" ");
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text)] transition-colors">
+    <AcademicContextProvider key={school?.id ?? "no-school"}>
+      <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text)] transition-colors">
       <Sidebar />
 
       <div className="lg:pl-[272px]">
@@ -146,5 +148,6 @@ export default function AppLayout() {
         </main>
       </div>
     </div>
+    </AcademicContextProvider>
   );
 }

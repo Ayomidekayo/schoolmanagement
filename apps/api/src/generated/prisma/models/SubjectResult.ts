@@ -27,6 +27,7 @@ export type AggregateSubjectResult = {
 }
 
 export type SubjectResultAvgAggregateOutputType = {
+  position: number | null
   assessmentPercentage: runtime.Decimal | null
   assessmentContribution: runtime.Decimal | null
   examPercentage: runtime.Decimal | null
@@ -35,6 +36,7 @@ export type SubjectResultAvgAggregateOutputType = {
 }
 
 export type SubjectResultSumAggregateOutputType = {
+  position: number | null
   assessmentPercentage: runtime.Decimal | null
   assessmentContribution: runtime.Decimal | null
   examPercentage: runtime.Decimal | null
@@ -50,6 +52,7 @@ export type SubjectResultMinAggregateOutputType = {
   academicSessionId: string | null
   termId: string | null
   classSubjectId: string | null
+  position: number | null
   assessmentPercentage: runtime.Decimal | null
   assessmentContribution: runtime.Decimal | null
   examPercentage: runtime.Decimal | null
@@ -61,6 +64,7 @@ export type SubjectResultMinAggregateOutputType = {
   publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  gradingConfigurationId: string | null
 }
 
 export type SubjectResultMaxAggregateOutputType = {
@@ -71,6 +75,7 @@ export type SubjectResultMaxAggregateOutputType = {
   academicSessionId: string | null
   termId: string | null
   classSubjectId: string | null
+  position: number | null
   assessmentPercentage: runtime.Decimal | null
   assessmentContribution: runtime.Decimal | null
   examPercentage: runtime.Decimal | null
@@ -82,6 +87,7 @@ export type SubjectResultMaxAggregateOutputType = {
   publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  gradingConfigurationId: string | null
 }
 
 export type SubjectResultCountAggregateOutputType = {
@@ -92,6 +98,7 @@ export type SubjectResultCountAggregateOutputType = {
   academicSessionId: number
   termId: number
   classSubjectId: number
+  position: number
   assessmentPercentage: number
   assessmentContribution: number
   examPercentage: number
@@ -103,11 +110,13 @@ export type SubjectResultCountAggregateOutputType = {
   publishedAt: number
   createdAt: number
   updatedAt: number
+  gradingConfigurationId: number
   _all: number
 }
 
 
 export type SubjectResultAvgAggregateInputType = {
+  position?: true
   assessmentPercentage?: true
   assessmentContribution?: true
   examPercentage?: true
@@ -116,6 +125,7 @@ export type SubjectResultAvgAggregateInputType = {
 }
 
 export type SubjectResultSumAggregateInputType = {
+  position?: true
   assessmentPercentage?: true
   assessmentContribution?: true
   examPercentage?: true
@@ -131,6 +141,7 @@ export type SubjectResultMinAggregateInputType = {
   academicSessionId?: true
   termId?: true
   classSubjectId?: true
+  position?: true
   assessmentPercentage?: true
   assessmentContribution?: true
   examPercentage?: true
@@ -142,6 +153,7 @@ export type SubjectResultMinAggregateInputType = {
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
+  gradingConfigurationId?: true
 }
 
 export type SubjectResultMaxAggregateInputType = {
@@ -152,6 +164,7 @@ export type SubjectResultMaxAggregateInputType = {
   academicSessionId?: true
   termId?: true
   classSubjectId?: true
+  position?: true
   assessmentPercentage?: true
   assessmentContribution?: true
   examPercentage?: true
@@ -163,6 +176,7 @@ export type SubjectResultMaxAggregateInputType = {
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
+  gradingConfigurationId?: true
 }
 
 export type SubjectResultCountAggregateInputType = {
@@ -173,6 +187,7 @@ export type SubjectResultCountAggregateInputType = {
   academicSessionId?: true
   termId?: true
   classSubjectId?: true
+  position?: true
   assessmentPercentage?: true
   assessmentContribution?: true
   examPercentage?: true
@@ -184,6 +199,7 @@ export type SubjectResultCountAggregateInputType = {
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
+  gradingConfigurationId?: true
   _all?: true
 }
 
@@ -281,6 +297,7 @@ export type SubjectResultGroupByOutputType = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position: number | null
   assessmentPercentage: runtime.Decimal
   assessmentContribution: runtime.Decimal
   examPercentage: runtime.Decimal
@@ -292,6 +309,7 @@ export type SubjectResultGroupByOutputType = {
   publishedAt: Date | null
   createdAt: Date
   updatedAt: Date
+  gradingConfigurationId: string | null
   _count: SubjectResultCountAggregateOutputType | null
   _avg: SubjectResultAvgAggregateOutputType | null
   _sum: SubjectResultSumAggregateOutputType | null
@@ -325,6 +343,7 @@ export type SubjectResultWhereInput = {
   academicSessionId?: Prisma.StringFilter<"SubjectResult"> | string
   termId?: Prisma.StringFilter<"SubjectResult"> | string
   classSubjectId?: Prisma.StringFilter<"SubjectResult"> | string
+  position?: Prisma.IntNullableFilter<"SubjectResult"> | number | null
   assessmentPercentage?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -336,12 +355,15 @@ export type SubjectResultWhereInput = {
   publishedAt?: Prisma.DateTimeNullableFilter<"SubjectResult"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SubjectResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SubjectResult"> | Date | string
+  gradingConfigurationId?: Prisma.StringNullableFilter<"SubjectResult"> | string | null
   amendments?: Prisma.ResultAmendmentListRelationFilter
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemListRelationFilter
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   classSubject?: Prisma.XOR<Prisma.ClassSubjectScalarRelationFilter, Prisma.ClassSubjectWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   term?: Prisma.XOR<Prisma.TermScalarRelationFilter, Prisma.TermWhereInput>
+  gradingConfiguration?: Prisma.XOR<Prisma.GradingConfigurationNullableScalarRelationFilter, Prisma.GradingConfigurationWhereInput> | null
 }
 
 export type SubjectResultOrderByWithRelationInput = {
@@ -352,6 +374,7 @@ export type SubjectResultOrderByWithRelationInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrder
   classSubjectId?: Prisma.SortOrder
+  position?: Prisma.SortOrderInput | Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -363,16 +386,20 @@ export type SubjectResultOrderByWithRelationInput = {
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   amendments?: Prisma.ResultAmendmentOrderByRelationAggregateInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemOrderByRelationAggregateInput
   academicSession?: Prisma.AcademicSessionOrderByWithRelationInput
   classSubject?: Prisma.ClassSubjectOrderByWithRelationInput
   school?: Prisma.SchoolOrderByWithRelationInput
   student?: Prisma.StudentOrderByWithRelationInput
   term?: Prisma.TermOrderByWithRelationInput
+  gradingConfiguration?: Prisma.GradingConfigurationOrderByWithRelationInput
 }
 
 export type SubjectResultWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  id_schoolId?: Prisma.SubjectResultIdSchoolIdCompoundUniqueInput
   studentId_academicSessionId_termId_classSubjectId?: Prisma.SubjectResultStudentIdAcademicSessionIdTermIdClassSubjectIdCompoundUniqueInput
   AND?: Prisma.SubjectResultWhereInput | Prisma.SubjectResultWhereInput[]
   OR?: Prisma.SubjectResultWhereInput[]
@@ -383,6 +410,7 @@ export type SubjectResultWhereUniqueInput = Prisma.AtLeast<{
   academicSessionId?: Prisma.StringFilter<"SubjectResult"> | string
   termId?: Prisma.StringFilter<"SubjectResult"> | string
   classSubjectId?: Prisma.StringFilter<"SubjectResult"> | string
+  position?: Prisma.IntNullableFilter<"SubjectResult"> | number | null
   assessmentPercentage?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -394,13 +422,16 @@ export type SubjectResultWhereUniqueInput = Prisma.AtLeast<{
   publishedAt?: Prisma.DateTimeNullableFilter<"SubjectResult"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SubjectResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SubjectResult"> | Date | string
+  gradingConfigurationId?: Prisma.StringNullableFilter<"SubjectResult"> | string | null
   amendments?: Prisma.ResultAmendmentListRelationFilter
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemListRelationFilter
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   classSubject?: Prisma.XOR<Prisma.ClassSubjectScalarRelationFilter, Prisma.ClassSubjectWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   term?: Prisma.XOR<Prisma.TermScalarRelationFilter, Prisma.TermWhereInput>
-}, "id" | "studentId_academicSessionId_termId_classSubjectId">
+  gradingConfiguration?: Prisma.XOR<Prisma.GradingConfigurationNullableScalarRelationFilter, Prisma.GradingConfigurationWhereInput> | null
+}, "id" | "id_schoolId" | "studentId_academicSessionId_termId_classSubjectId">
 
 export type SubjectResultOrderByWithAggregationInput = {
   isDeleted?: Prisma.SortOrder
@@ -410,6 +441,7 @@ export type SubjectResultOrderByWithAggregationInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrder
   classSubjectId?: Prisma.SortOrder
+  position?: Prisma.SortOrderInput | Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -421,6 +453,7 @@ export type SubjectResultOrderByWithAggregationInput = {
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SubjectResultCountOrderByAggregateInput
   _avg?: Prisma.SubjectResultAvgOrderByAggregateInput
   _max?: Prisma.SubjectResultMaxOrderByAggregateInput
@@ -439,6 +472,7 @@ export type SubjectResultScalarWhereWithAggregatesInput = {
   academicSessionId?: Prisma.StringWithAggregatesFilter<"SubjectResult"> | string
   termId?: Prisma.StringWithAggregatesFilter<"SubjectResult"> | string
   classSubjectId?: Prisma.StringWithAggregatesFilter<"SubjectResult"> | string
+  position?: Prisma.IntNullableWithAggregatesFilter<"SubjectResult"> | number | null
   assessmentPercentage?: Prisma.DecimalWithAggregatesFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalWithAggregatesFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalWithAggregatesFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -450,11 +484,13 @@ export type SubjectResultScalarWhereWithAggregatesInput = {
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SubjectResult"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SubjectResult"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SubjectResult"> | Date | string
+  gradingConfigurationId?: Prisma.StringNullableWithAggregatesFilter<"SubjectResult"> | string | null
 }
 
 export type SubjectResultCreateInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -467,11 +503,13 @@ export type SubjectResultCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
   student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
   term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateInput = {
@@ -482,6 +520,7 @@ export type SubjectResultUncheckedCreateInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -493,12 +532,15 @@ export type SubjectResultUncheckedCreateInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultUpdateInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -511,11 +553,13 @@ export type SubjectResultUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
 }
 
 export type SubjectResultUncheckedUpdateInput = {
@@ -526,6 +570,7 @@ export type SubjectResultUncheckedUpdateInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -537,7 +582,9 @@ export type SubjectResultUncheckedUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
 export type SubjectResultCreateManyInput = {
@@ -548,6 +595,7 @@ export type SubjectResultCreateManyInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -559,11 +607,13 @@ export type SubjectResultCreateManyInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
 }
 
 export type SubjectResultUpdateManyMutationInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -585,6 +635,7 @@ export type SubjectResultUncheckedUpdateManyInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -596,6 +647,7 @@ export type SubjectResultUncheckedUpdateManyInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SubjectResultListRelationFilter = {
@@ -606,6 +658,11 @@ export type SubjectResultListRelationFilter = {
 
 export type SubjectResultOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SubjectResultIdSchoolIdCompoundUniqueInput = {
+  id: string
+  schoolId: string
 }
 
 export type SubjectResultStudentIdAcademicSessionIdTermIdClassSubjectIdCompoundUniqueInput = {
@@ -623,6 +680,7 @@ export type SubjectResultCountOrderByAggregateInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrder
   classSubjectId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -634,9 +692,11 @@ export type SubjectResultCountOrderByAggregateInput = {
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrder
 }
 
 export type SubjectResultAvgOrderByAggregateInput = {
+  position?: Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -652,6 +712,7 @@ export type SubjectResultMaxOrderByAggregateInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrder
   classSubjectId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -663,6 +724,7 @@ export type SubjectResultMaxOrderByAggregateInput = {
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrder
 }
 
 export type SubjectResultMinOrderByAggregateInput = {
@@ -673,6 +735,7 @@ export type SubjectResultMinOrderByAggregateInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrder
   classSubjectId?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -684,9 +747,11 @@ export type SubjectResultMinOrderByAggregateInput = {
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  gradingConfigurationId?: Prisma.SortOrder
 }
 
 export type SubjectResultSumOrderByAggregateInput = {
+  position?: Prisma.SortOrder
   assessmentPercentage?: Prisma.SortOrder
   assessmentContribution?: Prisma.SortOrder
   examPercentage?: Prisma.SortOrder
@@ -909,6 +974,48 @@ export type SubjectResultUncheckedUpdateManyWithoutClassSubjectNestedInput = {
   deleteMany?: Prisma.SubjectResultScalarWhereInput | Prisma.SubjectResultScalarWhereInput[]
 }
 
+export type SubjectResultCreateNestedManyWithoutGradingConfigurationInput = {
+  create?: Prisma.XOR<Prisma.SubjectResultCreateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.SubjectResultCreateWithoutGradingConfigurationInput[] | Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput[]
+  createMany?: Prisma.SubjectResultCreateManyGradingConfigurationInputEnvelope
+  connect?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+}
+
+export type SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput = {
+  create?: Prisma.XOR<Prisma.SubjectResultCreateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.SubjectResultCreateWithoutGradingConfigurationInput[] | Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput[]
+  createMany?: Prisma.SubjectResultCreateManyGradingConfigurationInputEnvelope
+  connect?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+}
+
+export type SubjectResultUpdateManyWithoutGradingConfigurationNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectResultCreateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.SubjectResultCreateWithoutGradingConfigurationInput[] | Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput[]
+  upsert?: Prisma.SubjectResultUpsertWithWhereUniqueWithoutGradingConfigurationInput | Prisma.SubjectResultUpsertWithWhereUniqueWithoutGradingConfigurationInput[]
+  createMany?: Prisma.SubjectResultCreateManyGradingConfigurationInputEnvelope
+  set?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  disconnect?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  delete?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  connect?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  update?: Prisma.SubjectResultUpdateWithWhereUniqueWithoutGradingConfigurationInput | Prisma.SubjectResultUpdateWithWhereUniqueWithoutGradingConfigurationInput[]
+  updateMany?: Prisma.SubjectResultUpdateManyWithWhereWithoutGradingConfigurationInput | Prisma.SubjectResultUpdateManyWithWhereWithoutGradingConfigurationInput[]
+  deleteMany?: Prisma.SubjectResultScalarWhereInput | Prisma.SubjectResultScalarWhereInput[]
+}
+
+export type SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectResultCreateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput> | Prisma.SubjectResultCreateWithoutGradingConfigurationInput[] | Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput[]
+  connectOrCreate?: Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput | Prisma.SubjectResultCreateOrConnectWithoutGradingConfigurationInput[]
+  upsert?: Prisma.SubjectResultUpsertWithWhereUniqueWithoutGradingConfigurationInput | Prisma.SubjectResultUpsertWithWhereUniqueWithoutGradingConfigurationInput[]
+  createMany?: Prisma.SubjectResultCreateManyGradingConfigurationInputEnvelope
+  set?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  disconnect?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  delete?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  connect?: Prisma.SubjectResultWhereUniqueInput | Prisma.SubjectResultWhereUniqueInput[]
+  update?: Prisma.SubjectResultUpdateWithWhereUniqueWithoutGradingConfigurationInput | Prisma.SubjectResultUpdateWithWhereUniqueWithoutGradingConfigurationInput[]
+  updateMany?: Prisma.SubjectResultUpdateManyWithWhereWithoutGradingConfigurationInput | Prisma.SubjectResultUpdateManyWithWhereWithoutGradingConfigurationInput[]
+  deleteMany?: Prisma.SubjectResultScalarWhereInput | Prisma.SubjectResultScalarWhereInput[]
+}
+
 export type EnumSubjectResultStatusFieldUpdateOperationsInput = {
   set?: $Enums.SubjectResultStatus
 }
@@ -929,9 +1036,26 @@ export type SubjectResultUpdateOneWithoutAmendmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectResultUpdateToOneWithWhereWithoutAmendmentsInput, Prisma.SubjectResultUpdateWithoutAmendmentsInput>, Prisma.SubjectResultUncheckedUpdateWithoutAmendmentsInput>
 }
 
+export type SubjectResultCreateNestedOneWithoutPublicationBatchItemsInput = {
+  create?: Prisma.XOR<Prisma.SubjectResultCreateWithoutPublicationBatchItemsInput, Prisma.SubjectResultUncheckedCreateWithoutPublicationBatchItemsInput>
+  connectOrCreate?: Prisma.SubjectResultCreateOrConnectWithoutPublicationBatchItemsInput
+  connect?: Prisma.SubjectResultWhereUniqueInput
+}
+
+export type SubjectResultUpdateOneWithoutPublicationBatchItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectResultCreateWithoutPublicationBatchItemsInput, Prisma.SubjectResultUncheckedCreateWithoutPublicationBatchItemsInput>
+  connectOrCreate?: Prisma.SubjectResultCreateOrConnectWithoutPublicationBatchItemsInput
+  upsert?: Prisma.SubjectResultUpsertWithoutPublicationBatchItemsInput
+  disconnect?: Prisma.SubjectResultWhereInput | boolean
+  delete?: Prisma.SubjectResultWhereInput | boolean
+  connect?: Prisma.SubjectResultWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectResultUpdateToOneWithWhereWithoutPublicationBatchItemsInput, Prisma.SubjectResultUpdateWithoutPublicationBatchItemsInput>, Prisma.SubjectResultUncheckedUpdateWithoutPublicationBatchItemsInput>
+}
+
 export type SubjectResultCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -944,10 +1068,12 @@ export type SubjectResultCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
   student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
   term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateWithoutSchoolInput = {
@@ -957,6 +1083,7 @@ export type SubjectResultUncheckedCreateWithoutSchoolInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -968,7 +1095,9 @@ export type SubjectResultUncheckedCreateWithoutSchoolInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultCreateOrConnectWithoutSchoolInput = {
@@ -1008,6 +1137,7 @@ export type SubjectResultScalarWhereInput = {
   academicSessionId?: Prisma.StringFilter<"SubjectResult"> | string
   termId?: Prisma.StringFilter<"SubjectResult"> | string
   classSubjectId?: Prisma.StringFilter<"SubjectResult"> | string
+  position?: Prisma.IntNullableFilter<"SubjectResult"> | number | null
   assessmentPercentage?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFilter<"SubjectResult"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1019,11 +1149,13 @@ export type SubjectResultScalarWhereInput = {
   publishedAt?: Prisma.DateTimeNullableFilter<"SubjectResult"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SubjectResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SubjectResult"> | Date | string
+  gradingConfigurationId?: Prisma.StringNullableFilter<"SubjectResult"> | string | null
 }
 
 export type SubjectResultCreateWithoutAcademicSessionInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1036,10 +1168,12 @@ export type SubjectResultCreateWithoutAcademicSessionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
   student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
   term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateWithoutAcademicSessionInput = {
@@ -1049,6 +1183,7 @@ export type SubjectResultUncheckedCreateWithoutAcademicSessionInput = {
   studentId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1060,7 +1195,9 @@ export type SubjectResultUncheckedCreateWithoutAcademicSessionInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultCreateOrConnectWithoutAcademicSessionInput = {
@@ -1092,6 +1229,7 @@ export type SubjectResultUpdateManyWithWhereWithoutAcademicSessionInput = {
 export type SubjectResultCreateWithoutTermInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1104,10 +1242,12 @@ export type SubjectResultCreateWithoutTermInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
   student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateWithoutTermInput = {
@@ -1117,6 +1257,7 @@ export type SubjectResultUncheckedCreateWithoutTermInput = {
   studentId: string
   academicSessionId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1128,7 +1269,9 @@ export type SubjectResultUncheckedCreateWithoutTermInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultCreateOrConnectWithoutTermInput = {
@@ -1160,6 +1303,7 @@ export type SubjectResultUpdateManyWithWhereWithoutTermInput = {
 export type SubjectResultCreateWithoutStudentInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1172,10 +1316,12 @@ export type SubjectResultCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
   term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateWithoutStudentInput = {
@@ -1185,6 +1331,7 @@ export type SubjectResultUncheckedCreateWithoutStudentInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1196,7 +1343,9 @@ export type SubjectResultUncheckedCreateWithoutStudentInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultCreateOrConnectWithoutStudentInput = {
@@ -1228,6 +1377,7 @@ export type SubjectResultUpdateManyWithWhereWithoutStudentInput = {
 export type SubjectResultCreateWithoutClassSubjectInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1240,10 +1390,12 @@ export type SubjectResultCreateWithoutClassSubjectInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
   student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
   term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateWithoutClassSubjectInput = {
@@ -1253,6 +1405,7 @@ export type SubjectResultUncheckedCreateWithoutClassSubjectInput = {
   studentId: string
   academicSessionId: string
   termId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1264,7 +1417,9 @@ export type SubjectResultUncheckedCreateWithoutClassSubjectInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
   amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultCreateOrConnectWithoutClassSubjectInput = {
@@ -1293,9 +1448,10 @@ export type SubjectResultUpdateManyWithWhereWithoutClassSubjectInput = {
   data: Prisma.XOR<Prisma.SubjectResultUpdateManyMutationInput, Prisma.SubjectResultUncheckedUpdateManyWithoutClassSubjectInput>
 }
 
-export type SubjectResultCreateWithoutAmendmentsInput = {
+export type SubjectResultCreateWithoutGradingConfigurationInput = {
   isDeleted?: boolean
   id?: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1307,11 +1463,87 @@ export type SubjectResultCreateWithoutAmendmentsInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
   school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
   student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
   term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+}
+
+export type SubjectResultUncheckedCreateWithoutGradingConfigurationInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  classSubjectId: string
+  position?: number | null
+  assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade: string
+  remark: string
+  status?: $Enums.SubjectResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
+}
+
+export type SubjectResultCreateOrConnectWithoutGradingConfigurationInput = {
+  where: Prisma.SubjectResultWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubjectResultCreateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput>
+}
+
+export type SubjectResultCreateManyGradingConfigurationInputEnvelope = {
+  data: Prisma.SubjectResultCreateManyGradingConfigurationInput | Prisma.SubjectResultCreateManyGradingConfigurationInput[]
+  skipDuplicates?: boolean
+}
+
+export type SubjectResultUpsertWithWhereUniqueWithoutGradingConfigurationInput = {
+  where: Prisma.SubjectResultWhereUniqueInput
+  update: Prisma.XOR<Prisma.SubjectResultUpdateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedUpdateWithoutGradingConfigurationInput>
+  create: Prisma.XOR<Prisma.SubjectResultCreateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedCreateWithoutGradingConfigurationInput>
+}
+
+export type SubjectResultUpdateWithWhereUniqueWithoutGradingConfigurationInput = {
+  where: Prisma.SubjectResultWhereUniqueInput
+  data: Prisma.XOR<Prisma.SubjectResultUpdateWithoutGradingConfigurationInput, Prisma.SubjectResultUncheckedUpdateWithoutGradingConfigurationInput>
+}
+
+export type SubjectResultUpdateManyWithWhereWithoutGradingConfigurationInput = {
+  where: Prisma.SubjectResultScalarWhereInput
+  data: Prisma.XOR<Prisma.SubjectResultUpdateManyMutationInput, Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationInput>
+}
+
+export type SubjectResultCreateWithoutAmendmentsInput = {
+  isDeleted?: boolean
+  id?: string
+  position?: number | null
+  assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade: string
+  remark: string
+  status?: $Enums.SubjectResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemCreateNestedManyWithoutSubjectResultInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
+  classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
+  school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
+  student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
+  term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
 }
 
 export type SubjectResultUncheckedCreateWithoutAmendmentsInput = {
@@ -1322,6 +1554,7 @@ export type SubjectResultUncheckedCreateWithoutAmendmentsInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1333,6 +1566,8 @@ export type SubjectResultUncheckedCreateWithoutAmendmentsInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutSubjectResultInput
 }
 
 export type SubjectResultCreateOrConnectWithoutAmendmentsInput = {
@@ -1354,6 +1589,7 @@ export type SubjectResultUpdateToOneWithWhereWithoutAmendmentsInput = {
 export type SubjectResultUpdateWithoutAmendmentsInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1365,11 +1601,13 @@ export type SubjectResultUpdateWithoutAmendmentsInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
 }
 
 export type SubjectResultUncheckedUpdateWithoutAmendmentsInput = {
@@ -1380,6 +1618,7 @@ export type SubjectResultUncheckedUpdateWithoutAmendmentsInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1391,6 +1630,120 @@ export type SubjectResultUncheckedUpdateWithoutAmendmentsInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
+}
+
+export type SubjectResultCreateWithoutPublicationBatchItemsInput = {
+  isDeleted?: boolean
+  id?: string
+  position?: number | null
+  assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade: string
+  remark: string
+  status?: $Enums.SubjectResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  amendments?: Prisma.ResultAmendmentCreateNestedManyWithoutSubjectResultInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutSubjectResultsInput
+  classSubject: Prisma.ClassSubjectCreateNestedOneWithoutSubjectResultsInput
+  school: Prisma.SchoolCreateNestedOneWithoutSubjectResultsInput
+  student: Prisma.StudentCreateNestedOneWithoutSubjectResultsInput
+  term: Prisma.TermCreateNestedOneWithoutSubjectResultsInput
+  gradingConfiguration?: Prisma.GradingConfigurationCreateNestedOneWithoutSubjectResultsInput
+}
+
+export type SubjectResultUncheckedCreateWithoutPublicationBatchItemsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  classSubjectId: string
+  position?: number | null
+  assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade: string
+  remark: string
+  status?: $Enums.SubjectResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gradingConfigurationId?: string | null
+  amendments?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutSubjectResultInput
+}
+
+export type SubjectResultCreateOrConnectWithoutPublicationBatchItemsInput = {
+  where: Prisma.SubjectResultWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubjectResultCreateWithoutPublicationBatchItemsInput, Prisma.SubjectResultUncheckedCreateWithoutPublicationBatchItemsInput>
+}
+
+export type SubjectResultUpsertWithoutPublicationBatchItemsInput = {
+  update: Prisma.XOR<Prisma.SubjectResultUpdateWithoutPublicationBatchItemsInput, Prisma.SubjectResultUncheckedUpdateWithoutPublicationBatchItemsInput>
+  create: Prisma.XOR<Prisma.SubjectResultCreateWithoutPublicationBatchItemsInput, Prisma.SubjectResultUncheckedCreateWithoutPublicationBatchItemsInput>
+  where?: Prisma.SubjectResultWhereInput
+}
+
+export type SubjectResultUpdateToOneWithWhereWithoutPublicationBatchItemsInput = {
+  where?: Prisma.SubjectResultWhereInput
+  data: Prisma.XOR<Prisma.SubjectResultUpdateWithoutPublicationBatchItemsInput, Prisma.SubjectResultUncheckedUpdateWithoutPublicationBatchItemsInput>
+}
+
+export type SubjectResultUpdateWithoutPublicationBatchItemsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSubjectResultStatusFieldUpdateOperationsInput | $Enums.SubjectResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
+  classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
+  term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
+}
+
+export type SubjectResultUncheckedUpdateWithoutPublicationBatchItemsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSubjectResultStatusFieldUpdateOperationsInput | $Enums.SubjectResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
 export type SubjectResultCreateManySchoolInput = {
@@ -1400,6 +1753,7 @@ export type SubjectResultCreateManySchoolInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1411,11 +1765,13 @@ export type SubjectResultCreateManySchoolInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
 }
 
 export type SubjectResultUpdateWithoutSchoolInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1428,10 +1784,12 @@ export type SubjectResultUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
 }
 
 export type SubjectResultUncheckedUpdateWithoutSchoolInput = {
@@ -1441,6 +1799,7 @@ export type SubjectResultUncheckedUpdateWithoutSchoolInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1452,7 +1811,9 @@ export type SubjectResultUncheckedUpdateWithoutSchoolInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
 export type SubjectResultUncheckedUpdateManyWithoutSchoolInput = {
@@ -1462,6 +1823,7 @@ export type SubjectResultUncheckedUpdateManyWithoutSchoolInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1473,6 +1835,7 @@ export type SubjectResultUncheckedUpdateManyWithoutSchoolInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SubjectResultCreateManyAcademicSessionInput = {
@@ -1482,6 +1845,7 @@ export type SubjectResultCreateManyAcademicSessionInput = {
   studentId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1493,11 +1857,13 @@ export type SubjectResultCreateManyAcademicSessionInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
 }
 
 export type SubjectResultUpdateWithoutAcademicSessionInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1510,10 +1876,12 @@ export type SubjectResultUpdateWithoutAcademicSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
 }
 
 export type SubjectResultUncheckedUpdateWithoutAcademicSessionInput = {
@@ -1523,6 +1891,7 @@ export type SubjectResultUncheckedUpdateWithoutAcademicSessionInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1534,7 +1903,9 @@ export type SubjectResultUncheckedUpdateWithoutAcademicSessionInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
 export type SubjectResultUncheckedUpdateManyWithoutAcademicSessionInput = {
@@ -1544,6 +1915,7 @@ export type SubjectResultUncheckedUpdateManyWithoutAcademicSessionInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1555,6 +1927,7 @@ export type SubjectResultUncheckedUpdateManyWithoutAcademicSessionInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SubjectResultCreateManyTermInput = {
@@ -1564,6 +1937,7 @@ export type SubjectResultCreateManyTermInput = {
   studentId: string
   academicSessionId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1575,11 +1949,13 @@ export type SubjectResultCreateManyTermInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
 }
 
 export type SubjectResultUpdateWithoutTermInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1592,10 +1968,12 @@ export type SubjectResultUpdateWithoutTermInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
 }
 
 export type SubjectResultUncheckedUpdateWithoutTermInput = {
@@ -1605,6 +1983,7 @@ export type SubjectResultUncheckedUpdateWithoutTermInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1616,7 +1995,9 @@ export type SubjectResultUncheckedUpdateWithoutTermInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
 export type SubjectResultUncheckedUpdateManyWithoutTermInput = {
@@ -1626,6 +2007,7 @@ export type SubjectResultUncheckedUpdateManyWithoutTermInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1637,6 +2019,7 @@ export type SubjectResultUncheckedUpdateManyWithoutTermInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SubjectResultCreateManyStudentInput = {
@@ -1646,6 +2029,7 @@ export type SubjectResultCreateManyStudentInput = {
   academicSessionId: string
   termId: string
   classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1657,11 +2041,13 @@ export type SubjectResultCreateManyStudentInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  gradingConfigurationId?: string | null
 }
 
 export type SubjectResultUpdateWithoutStudentInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1674,10 +2060,12 @@ export type SubjectResultUpdateWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
 }
 
 export type SubjectResultUncheckedUpdateWithoutStudentInput = {
@@ -1687,6 +2075,7 @@ export type SubjectResultUncheckedUpdateWithoutStudentInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1698,7 +2087,9 @@ export type SubjectResultUncheckedUpdateWithoutStudentInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
 export type SubjectResultUncheckedUpdateManyWithoutStudentInput = {
@@ -1708,6 +2099,7 @@ export type SubjectResultUncheckedUpdateManyWithoutStudentInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1719,6 +2111,7 @@ export type SubjectResultUncheckedUpdateManyWithoutStudentInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SubjectResultCreateManyClassSubjectInput = {
@@ -1728,6 +2121,100 @@ export type SubjectResultCreateManyClassSubjectInput = {
   studentId: string
   academicSessionId: string
   termId: string
+  position?: number | null
+  assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade: string
+  remark: string
+  status?: $Enums.SubjectResultStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gradingConfigurationId?: string | null
+}
+
+export type SubjectResultUpdateWithoutClassSubjectInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSubjectResultStatusFieldUpdateOperationsInput | $Enums.SubjectResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
+  term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
+  gradingConfiguration?: Prisma.GradingConfigurationUpdateOneWithoutSubjectResultsNestedInput
+}
+
+export type SubjectResultUncheckedUpdateWithoutClassSubjectInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSubjectResultStatusFieldUpdateOperationsInput | $Enums.SubjectResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
+}
+
+export type SubjectResultUncheckedUpdateManyWithoutClassSubjectInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  examContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  finalPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grade?: Prisma.StringFieldUpdateOperationsInput | string
+  remark?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSubjectResultStatusFieldUpdateOperationsInput | $Enums.SubjectResultStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingConfigurationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SubjectResultCreateManyGradingConfigurationInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  academicSessionId: string
+  termId: string
+  classSubjectId: string
+  position?: number | null
   assessmentPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution: runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1741,9 +2228,10 @@ export type SubjectResultCreateManyClassSubjectInput = {
   updatedAt?: Date | string
 }
 
-export type SubjectResultUpdateWithoutClassSubjectInput = {
+export type SubjectResultUpdateWithoutGradingConfigurationInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1756,19 +2244,23 @@ export type SubjectResultUpdateWithoutClassSubjectInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUpdateManyWithoutSubjectResultNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutSubjectResultsNestedInput
+  classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutSubjectResultsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectResultsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutSubjectResultsNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutSubjectResultsNestedInput
 }
 
-export type SubjectResultUncheckedUpdateWithoutClassSubjectInput = {
+export type SubjectResultUncheckedUpdateWithoutGradingConfigurationInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1781,15 +2273,18 @@ export type SubjectResultUncheckedUpdateWithoutClassSubjectInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amendments?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutSubjectResultNestedInput
+  publicationBatchItems?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutSubjectResultNestedInput
 }
 
-export type SubjectResultUncheckedUpdateManyWithoutClassSubjectInput = {
+export type SubjectResultUncheckedUpdateManyWithoutGradingConfigurationInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.StringFieldUpdateOperationsInput | string
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   assessmentPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   assessmentContribution?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   examPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1810,10 +2305,12 @@ export type SubjectResultUncheckedUpdateManyWithoutClassSubjectInput = {
 
 export type SubjectResultCountOutputType = {
   amendments: number
+  publicationBatchItems: number
 }
 
 export type SubjectResultCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   amendments?: boolean | SubjectResultCountOutputTypeCountAmendmentsArgs
+  publicationBatchItems?: boolean | SubjectResultCountOutputTypeCountPublicationBatchItemsArgs
 }
 
 /**
@@ -1833,6 +2330,13 @@ export type SubjectResultCountOutputTypeCountAmendmentsArgs<ExtArgs extends runt
   where?: Prisma.ResultAmendmentWhereInput
 }
 
+/**
+ * SubjectResultCountOutputType without action
+ */
+export type SubjectResultCountOutputTypeCountPublicationBatchItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultPublicationBatchItemWhereInput
+}
+
 
 export type SubjectResultSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -1842,6 +2346,7 @@ export type SubjectResultSelect<ExtArgs extends runtime.Types.Extensions.Interna
   academicSessionId?: boolean
   termId?: boolean
   classSubjectId?: boolean
+  position?: boolean
   assessmentPercentage?: boolean
   assessmentContribution?: boolean
   examPercentage?: boolean
@@ -1853,12 +2358,15 @@ export type SubjectResultSelect<ExtArgs extends runtime.Types.Extensions.Interna
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingConfigurationId?: boolean
   amendments?: boolean | Prisma.SubjectResult$amendmentsArgs<ExtArgs>
+  publicationBatchItems?: boolean | Prisma.SubjectResult$publicationBatchItemsArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>
   _count?: boolean | Prisma.SubjectResultCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subjectResult"]>
 
@@ -1870,6 +2378,7 @@ export type SubjectResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   academicSessionId?: boolean
   termId?: boolean
   classSubjectId?: boolean
+  position?: boolean
   assessmentPercentage?: boolean
   assessmentContribution?: boolean
   examPercentage?: boolean
@@ -1881,11 +2390,13 @@ export type SubjectResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingConfigurationId?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>
 }, ExtArgs["result"]["subjectResult"]>
 
 export type SubjectResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1896,6 +2407,7 @@ export type SubjectResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   academicSessionId?: boolean
   termId?: boolean
   classSubjectId?: boolean
+  position?: boolean
   assessmentPercentage?: boolean
   assessmentContribution?: boolean
   examPercentage?: boolean
@@ -1907,11 +2419,13 @@ export type SubjectResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingConfigurationId?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>
 }, ExtArgs["result"]["subjectResult"]>
 
 export type SubjectResultSelectScalar = {
@@ -1922,6 +2436,7 @@ export type SubjectResultSelectScalar = {
   academicSessionId?: boolean
   termId?: boolean
   classSubjectId?: boolean
+  position?: boolean
   assessmentPercentage?: boolean
   assessmentContribution?: boolean
   examPercentage?: boolean
@@ -1933,16 +2448,19 @@ export type SubjectResultSelectScalar = {
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  gradingConfigurationId?: boolean
 }
 
-export type SubjectResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "studentId" | "academicSessionId" | "termId" | "classSubjectId" | "assessmentPercentage" | "assessmentContribution" | "examPercentage" | "examContribution" | "finalPercentage" | "grade" | "remark" | "status" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["subjectResult"]>
+export type SubjectResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "studentId" | "academicSessionId" | "termId" | "classSubjectId" | "position" | "assessmentPercentage" | "assessmentContribution" | "examPercentage" | "examContribution" | "finalPercentage" | "grade" | "remark" | "status" | "publishedAt" | "createdAt" | "updatedAt" | "gradingConfigurationId", ExtArgs["result"]["subjectResult"]>
 export type SubjectResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   amendments?: boolean | Prisma.SubjectResult$amendmentsArgs<ExtArgs>
+  publicationBatchItems?: boolean | Prisma.SubjectResult$publicationBatchItemsArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>
   _count?: boolean | Prisma.SubjectResultCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SubjectResultIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1951,6 +2469,7 @@ export type SubjectResultIncludeCreateManyAndReturn<ExtArgs extends runtime.Type
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>
 }
 export type SubjectResultIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
@@ -1958,17 +2477,20 @@ export type SubjectResultIncludeUpdateManyAndReturn<ExtArgs extends runtime.Type
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
+  gradingConfiguration?: boolean | Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>
 }
 
 export type $SubjectResultPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SubjectResult"
   objects: {
     amendments: Prisma.$ResultAmendmentPayload<ExtArgs>[]
+    publicationBatchItems: Prisma.$ResultPublicationBatchItemPayload<ExtArgs>[]
     academicSession: Prisma.$AcademicSessionPayload<ExtArgs>
     classSubject: Prisma.$ClassSubjectPayload<ExtArgs>
     school: Prisma.$SchoolPayload<ExtArgs>
     student: Prisma.$StudentPayload<ExtArgs>
     term: Prisma.$TermPayload<ExtArgs>
+    gradingConfiguration: Prisma.$GradingConfigurationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1978,6 +2500,7 @@ export type $SubjectResultPayload<ExtArgs extends runtime.Types.Extensions.Inter
     academicSessionId: string
     termId: string
     classSubjectId: string
+    position: number | null
     assessmentPercentage: runtime.Decimal
     assessmentContribution: runtime.Decimal
     examPercentage: runtime.Decimal
@@ -1989,6 +2512,7 @@ export type $SubjectResultPayload<ExtArgs extends runtime.Types.Extensions.Inter
     publishedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    gradingConfigurationId: string | null
   }, ExtArgs["result"]["subjectResult"]>
   composites: {}
 }
@@ -2384,11 +2908,13 @@ readonly fields: SubjectResultFieldRefs;
 export interface Prisma__SubjectResultClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   amendments<T extends Prisma.SubjectResult$amendmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectResult$amendmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultAmendmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  publicationBatchItems<T extends Prisma.SubjectResult$publicationBatchItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectResult$publicationBatchItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academicSession<T extends Prisma.AcademicSessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSessionDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicSessionClient<runtime.Types.Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   classSubject<T extends Prisma.ClassSubjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClassSubjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ClassSubjectClient<runtime.Types.Result.GetResult<Prisma.$ClassSubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   term<T extends Prisma.TermDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermDefaultArgs<ExtArgs>>): Prisma.Prisma__TermClient<runtime.Types.Result.GetResult<Prisma.$TermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  gradingConfiguration<T extends Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectResult$gradingConfigurationArgs<ExtArgs>>): Prisma.Prisma__GradingConfigurationClient<runtime.Types.Result.GetResult<Prisma.$GradingConfigurationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2425,6 +2951,7 @@ export interface SubjectResultFieldRefs {
   readonly academicSessionId: Prisma.FieldRef<"SubjectResult", 'String'>
   readonly termId: Prisma.FieldRef<"SubjectResult", 'String'>
   readonly classSubjectId: Prisma.FieldRef<"SubjectResult", 'String'>
+  readonly position: Prisma.FieldRef<"SubjectResult", 'Int'>
   readonly assessmentPercentage: Prisma.FieldRef<"SubjectResult", 'Decimal'>
   readonly assessmentContribution: Prisma.FieldRef<"SubjectResult", 'Decimal'>
   readonly examPercentage: Prisma.FieldRef<"SubjectResult", 'Decimal'>
@@ -2436,6 +2963,7 @@ export interface SubjectResultFieldRefs {
   readonly publishedAt: Prisma.FieldRef<"SubjectResult", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"SubjectResult", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SubjectResult", 'DateTime'>
+  readonly gradingConfigurationId: Prisma.FieldRef<"SubjectResult", 'String'>
 }
     
 
@@ -2858,6 +3386,49 @@ export type SubjectResult$amendmentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ResultAmendmentScalarFieldEnum | Prisma.ResultAmendmentScalarFieldEnum[]
+}
+
+/**
+ * SubjectResult.publicationBatchItems
+ */
+export type SubjectResult$publicationBatchItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultPublicationBatchItem
+   */
+  select?: Prisma.ResultPublicationBatchItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultPublicationBatchItem
+   */
+  omit?: Prisma.ResultPublicationBatchItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultPublicationBatchItemInclude<ExtArgs> | null
+  where?: Prisma.ResultPublicationBatchItemWhereInput
+  orderBy?: Prisma.ResultPublicationBatchItemOrderByWithRelationInput | Prisma.ResultPublicationBatchItemOrderByWithRelationInput[]
+  cursor?: Prisma.ResultPublicationBatchItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultPublicationBatchItemScalarFieldEnum | Prisma.ResultPublicationBatchItemScalarFieldEnum[]
+}
+
+/**
+ * SubjectResult.gradingConfiguration
+ */
+export type SubjectResult$gradingConfigurationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradingConfiguration
+   */
+  select?: Prisma.GradingConfigurationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradingConfiguration
+   */
+  omit?: Prisma.GradingConfigurationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradingConfigurationInclude<ExtArgs> | null
+  where?: Prisma.GradingConfigurationWhereInput
 }
 
 /**

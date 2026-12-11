@@ -1,0 +1,871 @@
+import { prisma } from "../../database/prisma.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import { assertTeacherCanManageClassSubject } from "../exams/exam-access-policy.repository.js";
+import type { AcademicContext } from "../academic/academic-context/academic-context.types.js";
+import type {
+  ListPublicationBatchesQuery,
+  SubmitSubjectResultsInput,
+  SubmitTermResultsInput,
+} from "./result-publication.schema.js";
+import type {
+  PublicationBatchListResult,
+  PublicationBatchSummary,
+  VerifiedAcademicScope,
+} from "./result-publication.types.js";
+
+type Tx = Prisma.TransactionClient;
+
+const batchInclude = {
+  academicSession: { select: { id: true, name: true } },
+  term: { select: { id: true, name: true } },
+  academicClass: { select: { id: true, name: true } },
+  classSubject: {
+    select: {
+      id: true,
+      subject: { select: { name: true, code: true } },
+    },
+  },
+  items: {
+    orderBy: { createdAt: "asc" as const },
+    select: {
+      id: true,
+      subjectResultId: true,
+      termResultId: true,
+      snapshot: true,
+      subjectResult: {
+        select: {
+          student: { select: { id: true, admissionNumber: true, firstName: true, middleName: true, lastName: true } },
+          finalPercentage: true,
+          grade: true,
+          remark: true,
+          position: true,
+        },
+      },
+      termResult: {
+        select: {
+          student: { select: { id: true, admissionNumber: true, firstName: true, middleName: true, lastName: true } },
+          totalScore: true,
+          averageScore: true,
+          totalSubjects: true,
+          passedSubjects: true,
+          failedSubjects: true,
+          grade: true,
+          remark: true,
+          position: true,
+        },
+      },
+    },
+  },
+  events: {
+    orderBy: { createdAt: "asc" as const },
+    select: {
+      id: true,
+      action: true,
+      note: true,
+      actorUserId: true,
+      createdAt: true,
+    },
+  },
+} satisfies Prisma.ResultPublicationBatchInclude;
+
+const batchReviewInclude = {
+  ...batchInclude,
+  items: {
+    orderBy: { createdAt: "asc" as const },
+    select: {
+      id: true,
+      subjectResultId: true,
+      termResultId: true,
+      snapshot: true,
+      subjectResult: {
+        select: {
+          id: true,
+          studentId: true,
+          assessmentPercentage: true,
+          assessmentContribution: true,
+          examPercentage: true,
+          examContribution: true,
+          finalPercentage: true,
+          grade: true,
+          remark: true,
+          position: true,
+          gradingConfigurationId: true,
+          updatedAt: true,
+          status: true,
+          isDeleted: true,
+        },
+      },
+      termResult: {
+        select: {
+          id: true,
+          studentId: true,
+          totalScore: true,
+          averageScore: true,
+          totalSubjects: true,
+          passedSubjects: true,
+          failedSubjects: true,
+          grade: true,
+          remark: true,
+          position: true,
+          gradingConfigurationId: true,
+          updatedAt: true,
+          status: true,
+          isDeleted: true,
+        },
+      },
+    },
+  },
+} satisfies Prisma.ResultPublicationBatchInclude;
+
+type PublicationBatch = Prisma.ResultPublicationBatchGetPayload<{
+  include: typeof batchInclude;
+}>;
+type ReviewBatch = Prisma.ResultPublicationBatchGetPayload<{
+  include: typeof batchReviewInclude;
+}>;
+
+export class ResultPublicationRepositoryError extends Error {
+  constructor(message: string, public readonly statusCode = 400) {
+    super(message);
+    this.name = "ResultPublicationRepositoryError";
+  }
+}
+
+function toSubjectSnapshot(result: {
+  id: string;
+  studentId: string;
+  assessmentPercentage: Prisma.Decimal;
+  assessmentContribution: Prisma.Decimal;
+  examPercentage: Prisma.Decimal;
+  examContribution: Prisma.Decimal;
+  finalPercentage: Prisma.Decimal;
+  grade: string;
+  remark: string;
+  position: number | null;
+  gradingConfigurationId: string | null;
+  updatedAt: Date;
+}): Prisma.InputJsonObject {
+  return {
+    type: "SUBJECT",
+    id: result.id,
+    studentId: result.studentId,
+    assessmentPercentage: result.assessmentPercentage.toString(),
+    assessmentContribution: result.assessmentContribution.toString(),
+    examPercentage: result.examPercentage.toString(),
+    examContribution: result.examContribution.toString(),
+    finalPercentage: result.finalPercentage.toString(),
+    grade: result.grade,
+    remark: result.remark,
+    position: result.position,
+    gradingConfigurationId: result.gradingConfigurationId,
+    updatedAt: result.updatedAt.toISOString(),
+  };
+}
+
+function toTermSnapshot(result: {
+  id: string;
+  studentId: string;
+  totalScore: Prisma.Decimal;
+  averageScore: Prisma.Decimal;
+  totalSubjects: number;
+  passedSubjects: number;
+  failedSubjects: number;
+  grade: string;
+  remark: string;
+  position: number | null;
+  gradingConfigurationId: string | null;
+  updatedAt: Date;
+}): Prisma.InputJsonObject {
+  return {
+    type: "TERM",
+    id: result.id,
+    studentId: result.studentId,
+    totalScore: result.totalScore.toString(),
+    averageScore: result.averageScore.toString(),
+    totalSubjects: result.totalSubjects,
+    passedSubjects: result.passedSubjects,
+    failedSubjects: result.failedSubjects,
+    grade: result.grade,
+    remark: result.remark,
+    position: result.position,
+    gradingConfigurationId: result.gradingConfigurationId,
+    updatedAt: result.updatedAt.toISOString(),
+  };
+}
+
+function assertSubjectSnapshotMatches(item: Pick<ReviewBatch["items"][number], "snapshot" | "subjectResult">): void {
+  const result = item.subjectResult;
+  if (!result || result.isDeleted || result.status !== "DRAFT") {
+    throw new ResultPublicationRepositoryError(
+      "A subject result in this batch is no longer an available draft. Refresh the batch and review it again.",
+      409,
+    );
+  }
+  const current = toSubjectSnapshot(result);
+  if (!jsonSnapshotsEqual(current, item.snapshot)) {
+    throw new ResultPublicationRepositoryError(
+      "A subject result changed after it was submitted. The batch cannot be approved or published until it is submitted for review again.",
+      409,
+    );
+  }
+}
+
+function assertTermSnapshotMatches(item: Pick<ReviewBatch["items"][number], "snapshot" | "termResult">): void {
+  const result = item.termResult;
+  if (!result || result.isDeleted || result.status !== "DRAFT") {
+    throw new ResultPublicationRepositoryError(
+      "A term result in this batch is no longer an available draft. Refresh the batch and review it again.",
+      409,
+    );
+  }
+  const current = toTermSnapshot(result);
+  if (!jsonSnapshotsEqual(current, item.snapshot)) {
+    throw new ResultPublicationRepositoryError(
+      "A term result changed after it was submitted. The batch cannot be approved or published until it is submitted for review again.",
+      409,
+    );
+  }
+}
+
+function jsonSnapshotsEqual(current: Prisma.InputJsonObject, stored: Prisma.JsonValue): boolean {
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) return false;
+  const currentKeys = Object.keys(current).sort();
+  const storedRecord = stored as Record<string, Prisma.JsonValue>;
+  const storedKeys = Object.keys(storedRecord).sort();
+  if (currentKeys.length !== storedKeys.length) return false;
+  return currentKeys.every((key, index) => {
+    if (key !== storedKeys[index]) return false;
+    return current[key] === storedRecord[key];
+  });
+}
+
+async function lockAcademicPeriod(tx: Tx, scope: VerifiedAcademicScope, context: AcademicContext) {
+  const session = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+    SELECT "id" FROM "AcademicSession"
+    WHERE "id" = ${context.academicSessionId}
+      AND "schoolId" = ${scope.schoolId}
+      AND "isDeleted" = false AND "isActive" = true
+    FOR UPDATE
+  `);
+  if (!session[0]) {
+    throw new ResultPublicationRepositoryError("The academic session is no longer writable.", 409);
+  }
+
+  const term = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+    SELECT "id" FROM "Term"
+    WHERE "id" = ${context.termId!}
+      AND "academicSessionId" = ${context.academicSessionId}
+      AND "isDeleted" = false AND "isActive" = true
+    FOR UPDATE
+  `);
+  if (!term[0]) {
+    throw new ResultPublicationRepositoryError("The academic term is no longer writable.", 409);
+  }
+}
+
+async function listPeriodEnrollments(
+  tx: Tx,
+  scope: VerifiedAcademicScope,
+  context: AcademicContext,
+  classId: string,
+  programId?: string | null,
+) {
+  const enrollments = await tx.enrollment.findMany({
+    where: {
+      classId,
+      academicSessionId: context.academicSessionId,
+      isDeleted: false,
+      ...(programId !== undefined ? { programId } : {}),
+      OR: [{ termId: context.termId }, { termId: null }],
+      student: { schoolId: scope.schoolId, isDeleted: false },
+    },
+    select: { id: true, termId: true, studentId: true },
+    orderBy: [{ studentId: "asc" }, { termId: "desc" }],
+  });
+
+  const byStudent = new Map<string, (typeof enrollments)[number]>();
+  for (const enrollment of enrollments) {
+    const previous = byStudent.get(enrollment.studentId);
+    if (!previous || (previous.termId === null && enrollment.termId === context.termId)) {
+      byStudent.set(enrollment.studentId, enrollment);
+    }
+  }
+  return [...byStudent.values()];
+}
+
+async function assertGradingConfigurationInScope(
+  tx: Tx,
+  scope: VerifiedAcademicScope,
+  context: AcademicContext,
+  gradingConfigurationId: string,
+): Promise<void> {
+  const configuration = await tx.gradingConfiguration.findFirst({
+    where: {
+      id: gradingConfigurationId,
+      schoolId: scope.schoolId,
+      academicSessionId: context.academicSessionId,
+      isDeleted: false,
+      status: { in: ["ACTIVE", "ARCHIVED"] },
+      OR: [{ termId: context.termId }, { termId: null }],
+    },
+    select: { id: true },
+  });
+  if (!configuration) {
+    throw new ResultPublicationRepositoryError(
+      "The grading configuration recorded on these results is no longer available for this academic period. Resolve the configuration history before publication.",
+      409,
+    );
+  }
+}
+
+async function assertNoOpenBatchForItems(
+  tx: Tx,
+  scope: VerifiedAcademicScope,
+  resultIds: string[],
+  resultType: "SUBJECT" | "TERM",
+): Promise<void> {
+  if (!resultIds.length) return;
+  const existing = await tx.resultPublicationBatchItem.findFirst({
+    where: {
+      ...(resultType === "SUBJECT"
+        ? { subjectResultId: { in: resultIds } }
+        : { termResultId: { in: resultIds } }),
+      batch: {
+        is: {
+          schoolId: scope.schoolId,
+          status: { in: ["SUBMITTED", "APPROVED"] },
+        },
+      },
+    },
+    select: { id: true },
+  });
+  if (existing) {
+    throw new ResultPublicationRepositoryError(
+      "One or more results already belong to a publication batch awaiting review or publication.",
+      409,
+    );
+  }
+}
+
+async function submitSubjectBatchInTransaction(
+  tx: Tx,
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  context: AcademicContext,
+  input: SubmitSubjectResultsInput,
+) {
+  await lockAcademicPeriod(tx, scope, context);
+
+  const classSubject = await tx.classSubject.findFirst({
+    where: {
+      id: input.classSubjectId,
+      schoolId: scope.schoolId,
+      isDeleted: false,
+      isActive: true,
+      class: { is: { schoolId: scope.schoolId, isDeleted: false, isActive: true } },
+      subject: { is: { schoolId: scope.schoolId, isDeleted: false, isActive: true } },
+    },
+    select: {
+      id: true,
+      classId: true,
+      programId: true,
+      class: { select: { id: true, name: true } },
+    },
+  });
+  if (!classSubject) {
+    throw new ResultPublicationRepositoryError("The class subject is not active or was not found.", 404);
+  }
+
+  await assertTeacherCanManageClassSubject(
+    tx,
+    scope.schoolId,
+    actorUserId,
+    classSubject.classId,
+    context.academicSessionId,
+    classSubject.id,
+  );
+
+  const enrollments = await listPeriodEnrollments(
+    tx,
+    scope,
+    context,
+    classSubject.classId,
+    classSubject.programId,
+  );
+  if (!enrollments.length) {
+    throw new ResultPublicationRepositoryError("There are no enrolled students in this class subject for the selected term.", 409);
+  }
+  const studentIds = enrollments.map((entry) => entry.studentId);
+
+  const results = await tx.subjectResult.findMany({
+    where: {
+      schoolId: scope.schoolId,
+      academicSessionId: context.academicSessionId,
+      termId: context.termId!,
+      classSubjectId: classSubject.id,
+      studentId: { in: studentIds },
+      isDeleted: false,
+    },
+    orderBy: [{ position: "asc" }, { studentId: "asc" }],
+  });
+
+  if (results.length !== studentIds.length) {
+    const resultStudentIds = new Set(results.map((result) => result.studentId));
+    const missingCount = studentIds.filter((id) => !resultStudentIds.has(id)).length;
+    throw new ResultPublicationRepositoryError(
+      `${missingCount} enrolled student(s) do not have a calculated subject result. Complete result entry and calculation before submitting for approval.`,
+      409,
+    );
+  }
+  if (results.some((result) => result.status !== "DRAFT")) {
+    throw new ResultPublicationRepositoryError("Only draft subject results can be submitted for approval.", 409);
+  }
+  if (results.some((result) => !result.gradingConfigurationId)) {
+    throw new ResultPublicationRepositoryError("Every subject result must reference the grading configuration used to calculate it.", 409);
+  }
+  const configurationIds = new Set(results.map((result) => result.gradingConfigurationId));
+  if (configurationIds.size !== 1) {
+    throw new ResultPublicationRepositoryError("The subject results use different grading configurations. Reconcile them before publication.", 409);
+  }
+  await assertGradingConfigurationInScope(tx, scope, context, [...configurationIds][0]!);
+
+  await assertNoOpenBatchForItems(tx, scope, results.map((result) => result.id), "SUBJECT");
+
+  const pendingAmendment = await tx.resultAmendment.findFirst({
+    where: {
+      schoolId: scope.schoolId,
+      status: "PENDING",
+      isDeleted: false,
+      subjectResultId: { in: results.map((result) => result.id) },
+    },
+    select: { id: true },
+  });
+  if (pendingAmendment) {
+    throw new ResultPublicationRepositoryError("A subject result has a pending amendment. Resolve it before publication.", 409);
+  }
+
+  const batch = await tx.resultPublicationBatch.create({
+    data: {
+      schoolId: scope.schoolId,
+      academicSessionId: context.academicSessionId,
+      termId: context.termId!,
+      scope: "SUBJECT",
+      classId: classSubject.classId,
+      classSubjectId: classSubject.id,
+      gradingConfigurationId: [...configurationIds][0]!,
+      status: "SUBMITTED",
+      submittedById: actorUserId,
+      submissionNote: input.note?.trim() || null,
+      submittedAt: new Date(),
+      items: {
+        create: results.map((result) => ({
+          schoolId: scope.schoolId,
+          subjectResultId: result.id,
+          snapshot: toSubjectSnapshot(result),
+        })),
+      },
+      events: {
+        create: {
+          schoolId: scope.schoolId,
+          actorUserId,
+          action: "SUBMITTED",
+          note: input.note?.trim() || null,
+          details: { scope: "SUBJECT", itemCount: results.length },
+        },
+      },
+    },
+    include: batchInclude,
+  });
+
+  return toBatchSummary(batch);
+}
+
+async function submitTermBatchInTransaction(
+  tx: Tx,
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  context: AcademicContext,
+  input: SubmitTermResultsInput,
+) {
+  await lockAcademicPeriod(tx, scope, context);
+
+  const academicClass = await tx.academicClass.findFirst({
+    where: {
+      id: input.classId,
+      schoolId: scope.schoolId,
+      isDeleted: false,
+      isActive: true,
+    },
+    select: { id: true, name: true },
+  });
+  if (!academicClass) {
+    throw new ResultPublicationRepositoryError("The selected class is not active or was not found.", 404);
+  }
+
+  const enrollments = await listPeriodEnrollments(tx, scope, context, academicClass.id);
+  if (!enrollments.length) {
+    throw new ResultPublicationRepositoryError("There are no enrolled students in this class for the selected term.", 409);
+  }
+  const studentIds = enrollments.map((entry) => entry.studentId);
+
+  const results = await tx.termResult.findMany({
+    where: {
+      schoolId: scope.schoolId,
+      academicSessionId: context.academicSessionId,
+      termId: context.termId!,
+      classId: academicClass.id,
+      studentId: { in: studentIds },
+      isDeleted: false,
+    },
+    orderBy: [{ position: "asc" }, { studentId: "asc" }],
+  });
+
+  if (results.length !== studentIds.length) {
+    const resultStudentIds = new Set(results.map((result) => result.studentId));
+    const missingCount = studentIds.filter((id) => !resultStudentIds.has(id)).length;
+    throw new ResultPublicationRepositoryError(
+      `${missingCount} enrolled student(s) do not have a complete term result. Complete subject results and term calculation before submission.`,
+      409,
+    );
+  }
+  if (results.some((result) => result.status !== "DRAFT")) {
+    throw new ResultPublicationRepositoryError("Only draft term results can be submitted for approval.", 409);
+  }
+  if (results.some((result) => !result.gradingConfigurationId)) {
+    throw new ResultPublicationRepositoryError("Every term result must reference the grading configuration used to calculate it.", 409);
+  }
+  const configurationIds = new Set(results.map((result) => result.gradingConfigurationId));
+  if (configurationIds.size !== 1) {
+    throw new ResultPublicationRepositoryError("The term results use different grading configurations. Recalculate or reconcile them before publication.", 409);
+  }
+  await assertGradingConfigurationInScope(tx, scope, context, [...configurationIds][0]!);
+
+  await assertNoOpenBatchForItems(tx, scope, results.map((result) => result.id), "TERM");
+  const pendingAmendment = await tx.resultAmendment.findFirst({
+    where: {
+      schoolId: scope.schoolId,
+      status: "PENDING",
+      isDeleted: false,
+      termResultId: { in: results.map((result) => result.id) },
+    },
+    select: { id: true },
+  });
+  if (pendingAmendment) {
+    throw new ResultPublicationRepositoryError("A term result has a pending amendment. Resolve it before publication.", 409);
+  }
+
+  const batch = await tx.resultPublicationBatch.create({
+    data: {
+      schoolId: scope.schoolId,
+      academicSessionId: context.academicSessionId,
+      termId: context.termId!,
+      scope: "TERM",
+      classId: academicClass.id,
+      classSubjectId: null,
+      gradingConfigurationId: [...configurationIds][0]!,
+      status: "SUBMITTED",
+      submittedById: actorUserId,
+      submissionNote: input.note?.trim() || null,
+      submittedAt: new Date(),
+      items: {
+        create: results.map((result) => ({
+          schoolId: scope.schoolId,
+          termResultId: result.id,
+          snapshot: toTermSnapshot(result),
+        })),
+      },
+      events: {
+        create: {
+          schoolId: scope.schoolId,
+          actorUserId,
+          action: "SUBMITTED",
+          note: input.note?.trim() || null,
+          details: { scope: "TERM", itemCount: results.length },
+        },
+      },
+    },
+    include: batchInclude,
+  });
+
+  return toBatchSummary(batch);
+}
+
+function toBatchSummary(batch: PublicationBatch): PublicationBatchSummary {
+  return {
+    id: batch.id,
+    scope: batch.scope,
+    status: batch.status,
+    academicSession: batch.academicSession,
+    term: batch.term,
+    class: batch.academicClass,
+    classSubject: batch.classSubject
+      ? {
+          id: batch.classSubject.id,
+          subjectName: batch.classSubject.subject.name,
+          subjectCode: batch.classSubject.subject.code,
+        }
+      : null,
+    itemCount: batch.items.length,
+    submittedById: batch.submittedById,
+    reviewedById: batch.reviewedById,
+    publishedById: batch.publishedById,
+    submittedAt: batch.submittedAt,
+    reviewedAt: batch.reviewedAt,
+    publishedAt: batch.publishedAt,
+    submissionNote: batch.submissionNote,
+    reviewNote: batch.reviewNote,
+    publicationNote: batch.publicationNote,
+  };
+}
+
+async function lockBatch(tx: Tx, scope: VerifiedAcademicScope, batchId: string) {
+  const { schoolId } = scope;
+  const rows = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+    SELECT "id" FROM "ResultPublicationBatch"
+    WHERE "id" = ${batchId} AND "schoolId" = ${schoolId}
+    FOR UPDATE
+  `);
+  if (!rows[0]) {
+    throw new ResultPublicationRepositoryError("Publication batch not found.", 404);
+  }
+  const batch = await tx.resultPublicationBatch.findFirst({
+    where: {
+      id: batchId,
+      schoolId,
+      isDeleted: false,
+      ...(scope.campusId
+        ? { academicSession: { is: { OR: [{ campusId: scope.campusId }, { campusId: null }] } } }
+        : {}),
+    },
+    include: batchReviewInclude,
+  });
+  if (!batch) {
+    throw new ResultPublicationRepositoryError("Publication batch not found.", 404);
+  }
+  return batch;
+}
+
+function assertBatchItemsUnchanged(batch: ReviewBatch): void {
+  if (!batch.items.length) {
+    throw new ResultPublicationRepositoryError("The publication batch contains no results.", 409);
+  }
+  for (const item of batch.items) {
+    if (batch.scope === "SUBJECT") {
+      if (!item.subjectResultId || item.termResultId) {
+        throw new ResultPublicationRepositoryError("The publication batch contains an invalid subject-result item.", 409);
+      }
+      assertSubjectSnapshotMatches(item);
+    } else {
+      if (!item.termResultId || item.subjectResultId) {
+        throw new ResultPublicationRepositoryError("The publication batch contains an invalid term-result item.", 409);
+      }
+      assertTermSnapshotMatches(item);
+    }
+  }
+}
+
+async function updateBatchState(
+  tx: Tx,
+  batch: ReviewBatch,
+  actorUserId: string,
+  action: "APPROVED" | "REJECTED" | "PUBLISHED",
+  note: string | null,
+) {
+  const now = new Date();
+  if (action === "APPROVED") {
+    if (batch.status !== "SUBMITTED") {
+      throw new ResultPublicationRepositoryError("Only submitted batches can be approved.", 409);
+    }
+    if (batch.submittedById === actorUserId) {
+      throw new ResultPublicationRepositoryError("The person who submitted a result batch cannot approve their own submission.", 403);
+    }
+    assertBatchItemsUnchanged(batch);
+    await tx.resultPublicationBatch.update({
+      where: { id: batch.id },
+      data: { status: "APPROVED", reviewedById: actorUserId, reviewedAt: now, reviewNote: note },
+    });
+  } else if (action === "REJECTED") {
+    if (batch.status !== "SUBMITTED") {
+      throw new ResultPublicationRepositoryError("Only submitted batches can be rejected.", 409);
+    }
+    if (batch.submittedById === actorUserId) {
+      throw new ResultPublicationRepositoryError("The person who submitted a result batch cannot reject their own submission.", 403);
+    }
+    assertBatchItemsUnchanged(batch);
+    await tx.resultPublicationBatch.update({
+      where: { id: batch.id },
+      data: { status: "REJECTED", reviewedById: actorUserId, reviewedAt: now, reviewNote: note },
+    });
+  } else {
+    if (batch.status !== "APPROVED") {
+      throw new ResultPublicationRepositoryError("Only approved batches can be published.", 409);
+    }
+    if (batch.submittedById === actorUserId) {
+      throw new ResultPublicationRepositoryError("The person who submitted a result batch cannot publish their own submission.", 403);
+    }
+    assertBatchItemsUnchanged(batch);
+
+    const subjectIds = batch.items.flatMap((item) => item.subjectResultId ? [item.subjectResultId] : []);
+    const termIds = batch.items.flatMap((item) => item.termResultId ? [item.termResultId] : []);
+    const publishedAt = now;
+
+    if (batch.scope === "SUBJECT") {
+      const result = await tx.subjectResult.updateMany({
+        where: {
+          id: { in: subjectIds },
+          schoolId: batch.schoolId,
+          status: "DRAFT",
+          isDeleted: false,
+        },
+        data: { status: "PUBLISHED", publishedAt },
+      });
+      if (result.count !== subjectIds.length) {
+        throw new ResultPublicationRepositoryError("Not all subject results could be published. No partial publication was committed.", 409);
+      }
+    } else {
+      const result = await tx.termResult.updateMany({
+        where: {
+          id: { in: termIds },
+          schoolId: batch.schoolId,
+          status: "DRAFT",
+          isDeleted: false,
+        },
+        data: { status: "PUBLISHED", publishedAt },
+      });
+      if (result.count !== termIds.length) {
+        throw new ResultPublicationRepositoryError("Not all term results could be published. No partial publication was committed.", 409);
+      }
+    }
+
+    await tx.resultPublicationBatch.update({
+      where: { id: batch.id },
+      data: {
+        status: "PUBLISHED",
+        publishedById: actorUserId,
+        publishedAt,
+        publicationNote: note,
+      },
+    });
+  }
+
+  await tx.resultPublicationEvent.create({
+    data: {
+      schoolId: batch.schoolId,
+      batchId: batch.id,
+      actorUserId,
+      action,
+      note,
+      details: { scope: batch.scope, itemCount: batch.items.length },
+    },
+  });
+
+  return tx.resultPublicationBatch.findFirstOrThrow({
+    where: { id: batch.id, schoolId: batch.schoolId },
+    include: batchInclude,
+  });
+}
+
+export async function submitSubjectPublicationBatch(
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  context: AcademicContext,
+  input: SubmitSubjectResultsInput,
+) {
+  return prisma.$transaction(
+    (tx) => submitSubjectBatchInTransaction(tx, scope, actorUserId, context, input),
+    { isolationLevel: "Serializable", timeout: 30_000 },
+  );
+}
+
+export async function submitTermPublicationBatch(
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  context: AcademicContext,
+  input: SubmitTermResultsInput,
+) {
+  return prisma.$transaction(
+    (tx) => submitTermBatchInTransaction(tx, scope, actorUserId, context, input),
+    { isolationLevel: "Serializable", timeout: 30_000 },
+  );
+}
+
+export async function approvePublicationBatch(scope: VerifiedAcademicScope, actorUserId: string, batchId: string, note?: string) {
+  return prisma.$transaction(async (tx) => {
+    const batch = await lockBatch(tx, scope, batchId);
+    const updated = await updateBatchState(tx, batch, actorUserId, "APPROVED", note?.trim() || null);
+    return toBatchSummary(updated as PublicationBatch);
+  }, { isolationLevel: "Serializable", timeout: 30_000 });
+}
+
+export async function rejectPublicationBatch(scope: VerifiedAcademicScope, actorUserId: string, batchId: string, reason: string) {
+  return prisma.$transaction(async (tx) => {
+    const batch = await lockBatch(tx, scope, batchId);
+    const updated = await updateBatchState(tx, batch, actorUserId, "REJECTED", reason.trim());
+    return toBatchSummary(updated as PublicationBatch);
+  }, { isolationLevel: "Serializable", timeout: 30_000 });
+}
+
+export async function publishPublicationBatch(scope: VerifiedAcademicScope, actorUserId: string, batchId: string, note?: string) {
+  return prisma.$transaction(async (tx) => {
+    const batch = await lockBatch(tx, scope, batchId);
+    const updated = await updateBatchState(tx, batch, actorUserId, "PUBLISHED", note?.trim() || null);
+    return toBatchSummary(updated as PublicationBatch);
+  }, { isolationLevel: "Serializable", timeout: 30_000 });
+}
+
+export async function getPublicationBatch(scope: VerifiedAcademicScope, batchId: string) {
+  const batch = await prisma.resultPublicationBatch.findFirst({
+    where: {
+      id: batchId,
+      schoolId: scope.schoolId,
+      isDeleted: false,
+      ...(scope.campusId
+        ? { academicSession: { is: { OR: [{ campusId: scope.campusId }, { campusId: null }] } } }
+        : {}),
+    },
+    include: batchInclude,
+  });
+  if (!batch) throw new ResultPublicationRepositoryError("Publication batch not found.", 404);
+  return {
+    ...toBatchSummary(batch),
+    events: batch.events,
+    resultSnapshots: batch.items,
+  };
+}
+
+export async function listPublicationBatches(
+  scope: VerifiedAcademicScope,
+  query: ListPublicationBatchesQuery,
+): Promise<PublicationBatchListResult> {
+  const where: Prisma.ResultPublicationBatchWhereInput = {
+    schoolId: scope.schoolId,
+    isDeleted: false,
+    ...(scope.campusId
+      ? { academicSession: { is: { OR: [{ campusId: scope.campusId }, { campusId: null }] } } }
+      : {}),
+    ...(query.academicSessionId ? { academicSessionId: query.academicSessionId } : {}),
+    ...(query.termId ? { termId: query.termId } : {}),
+    ...(query.scope ? { scope: query.scope } : {}),
+    ...(query.status ? { status: query.status } : {}),
+  };
+  const skip = (query.page - 1) * query.pageSize;
+  const [rows, totalItems] = await Promise.all([
+    prisma.resultPublicationBatch.findMany({
+      where,
+      include: batchInclude,
+      orderBy: [{ submittedAt: "desc" }, { createdAt: "desc" }],
+      skip,
+      take: query.pageSize,
+    }),
+    prisma.resultPublicationBatch.count({ where }),
+  ]);
+  return {
+    items: rows.map(toBatchSummary),
+    pagination: {
+      page: query.page,
+      pageSize: query.pageSize,
+      totalItems,
+      totalPages: Math.ceil(totalItems / query.pageSize),
+    },
+  };
+}
