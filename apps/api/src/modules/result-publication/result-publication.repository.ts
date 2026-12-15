@@ -1,7 +1,9 @@
+import { randomUUID } from "node:crypto";
 import { prisma } from "../../database/prisma.js";
 import { Prisma } from "../../generated/prisma/client.js";
+import { AcademicContext } from "../academics/academic-context/academic-context.types.js";
 import { assertTeacherCanManageClassSubject } from "../exams/exam-access-policy.repository.js";
-import type { AcademicContext } from "../academic/academic-context/academic-context.types.js";
+
 import type {
   ListPublicationBatchesQuery,
   SubmitSubjectResultsInput,
@@ -457,27 +459,40 @@ async function submitSubjectBatchInTransaction(
       submittedById: actorUserId,
       submissionNote: input.note?.trim() || null,
       submittedAt: new Date(),
-      items: {
-        create: results.map((result) => ({
-          schoolId: scope.schoolId,
-          subjectResultId: result.id,
-          snapshot: toSubjectSnapshot(result),
-        })),
-      },
       events: {
         create: {
-          schoolId: scope.schoolId,
-          actorUserId,
+          // ResultPublicationEvent has its own required School relation;
+          // the parent batch relation only supplies batchId, not schoolId.
+          school: { connect: { id: scope.schoolId } },
+          actor: { connect: { id: actorUserId } },
           action: "SUBMITTED",
           note: input.note?.trim() || null,
           details: { scope: "SUBJECT", itemCount: results.length },
         },
       },
     },
-    include: batchInclude,
   });
 
-  return toBatchSummary(batch);
+  await tx.resultPublicationBatchItem.createMany({
+    data: results.map((result) => ({
+      id: randomUUID(),
+      schoolId: scope.schoolId,
+      batchId: batch.id,
+      subjectResultId: result.id,
+      termResultId: null,
+      snapshot: toSubjectSnapshot(result),
+    })),
+  });
+
+  const completeBatch = await tx.resultPublicationBatch.findFirst({
+    where: { id: batch.id, schoolId: scope.schoolId },
+    include: batchInclude,
+  });
+  if (!completeBatch) {
+    throw new ResultPublicationRepositoryError("The submitted subject publication batch could not be reloaded.", 500);
+  }
+
+  return toBatchSummary(completeBatch);
 }
 
 async function submitTermBatchInTransaction(
@@ -567,27 +582,40 @@ async function submitTermBatchInTransaction(
       submittedById: actorUserId,
       submissionNote: input.note?.trim() || null,
       submittedAt: new Date(),
-      items: {
-        create: results.map((result) => ({
-          schoolId: scope.schoolId,
-          termResultId: result.id,
-          snapshot: toTermSnapshot(result),
-        })),
-      },
       events: {
         create: {
-          schoolId: scope.schoolId,
-          actorUserId,
+          // ResultPublicationEvent has its own required School relation;
+          // the parent batch relation only supplies batchId, not schoolId.
+          school: { connect: { id: scope.schoolId } },
+          actor: { connect: { id: actorUserId } },
           action: "SUBMITTED",
           note: input.note?.trim() || null,
           details: { scope: "TERM", itemCount: results.length },
         },
       },
     },
-    include: batchInclude,
   });
 
-  return toBatchSummary(batch);
+  await tx.resultPublicationBatchItem.createMany({
+    data: results.map((result) => ({
+      id: randomUUID(),
+      schoolId: scope.schoolId,
+      batchId: batch.id,
+      subjectResultId: null,
+      termResultId: result.id,
+      snapshot: toTermSnapshot(result),
+    })),
+  });
+
+  const completeBatch = await tx.resultPublicationBatch.findFirst({
+    where: { id: batch.id, schoolId: scope.schoolId },
+    include: batchInclude,
+  });
+  if (!completeBatch) {
+    throw new ResultPublicationRepositoryError("The submitted term publication batch could not be reloaded.", 500);
+  }
+
+  return toBatchSummary(completeBatch);
 }
 
 function toBatchSummary(batch: PublicationBatch): PublicationBatchSummary {
@@ -664,6 +692,50 @@ function assertBatchItemsUnchanged(batch: ReviewBatch): void {
   }
 }
 
+/**
+ * Returns the elevated school role that is allowed to complete the publication
+ * workflow on a batch submitted by the same user. The role is read from the
+ * user's active school membership inside the current transaction; it is never
+ * trusted from request data or a client-supplied role claim.
+ */
+async function getSelfPublicationOverrideRole(
+  tx: Tx,
+  schoolId: string,
+  actorUserId: string,
+): Promise<"SCHOOL_OWNER" | "SCHOOL_ADMIN" | null> {
+  const membership = await tx.schoolMembership.findFirst({
+    where: {
+      schoolId,
+      userId: actorUserId,
+      status: "ACTIVE",
+      isDeleted: false,
+    },
+    select: {
+      roles: {
+        select: {
+          role: {
+            select: {
+              code: true,
+              isActive: true,
+              isDeleted: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  const activeRoleCodes = new Set(
+    (membership?.roles ?? [])
+      .filter(({ role }) => role.isActive && !role.isDeleted)
+      .map(({ role }) => role.code),
+  );
+
+  if (activeRoleCodes.has("SCHOOL_OWNER")) return "SCHOOL_OWNER";
+  if (activeRoleCodes.has("SCHOOL_ADMIN")) return "SCHOOL_ADMIN";
+  return null;
+}
+
 async function updateBatchState(
   tx: Tx,
   batch: ReviewBatch,
@@ -672,12 +744,32 @@ async function updateBatchState(
   note: string | null,
 ) {
   const now = new Date();
+  let makerCheckerOverrideRole: "SCHOOL_OWNER" | "SCHOOL_ADMIN" | null = null;
+
+  // Ordinary staff must not review or publish their own submission. An active
+  // School Owner or School Admin may do so because these roles are explicitly
+  // authorised to perform the complete school-level results workflow.
+  if (batch.submittedById === actorUserId) {
+    makerCheckerOverrideRole = await getSelfPublicationOverrideRole(
+      tx,
+      batch.schoolId,
+      actorUserId,
+    );
+
+    if (!makerCheckerOverrideRole) {
+      const message =
+        action === "APPROVED"
+          ? "The person who submitted a result batch cannot approve their own submission."
+          : action === "REJECTED"
+            ? "The person who submitted a result batch cannot reject their own submission."
+            : "The person who submitted a result batch cannot publish their own submission.";
+      throw new ResultPublicationRepositoryError(message, 403);
+    }
+  }
+
   if (action === "APPROVED") {
     if (batch.status !== "SUBMITTED") {
       throw new ResultPublicationRepositoryError("Only submitted batches can be approved.", 409);
-    }
-    if (batch.submittedById === actorUserId) {
-      throw new ResultPublicationRepositoryError("The person who submitted a result batch cannot approve their own submission.", 403);
     }
     assertBatchItemsUnchanged(batch);
     await tx.resultPublicationBatch.update({
@@ -688,9 +780,6 @@ async function updateBatchState(
     if (batch.status !== "SUBMITTED") {
       throw new ResultPublicationRepositoryError("Only submitted batches can be rejected.", 409);
     }
-    if (batch.submittedById === actorUserId) {
-      throw new ResultPublicationRepositoryError("The person who submitted a result batch cannot reject their own submission.", 403);
-    }
     assertBatchItemsUnchanged(batch);
     await tx.resultPublicationBatch.update({
       where: { id: batch.id },
@@ -699,9 +788,6 @@ async function updateBatchState(
   } else {
     if (batch.status !== "APPROVED") {
       throw new ResultPublicationRepositoryError("Only approved batches can be published.", 409);
-    }
-    if (batch.submittedById === actorUserId) {
-      throw new ResultPublicationRepositoryError("The person who submitted a result batch cannot publish their own submission.", 403);
     }
     assertBatchItemsUnchanged(batch);
 
@@ -755,7 +841,14 @@ async function updateBatchState(
       actorUserId,
       action,
       note,
-      details: { scope: batch.scope, itemCount: batch.items.length },
+      details: {
+        scope: batch.scope,
+        itemCount: batch.items.length,
+        makerCheckerOverride: makerCheckerOverrideRole !== null,
+        ...(makerCheckerOverrideRole
+          ? { makerCheckerOverrideRole }
+          : {}),
+      },
     },
   });
 

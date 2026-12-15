@@ -1,4 +1,9 @@
-export type ExamQuestionTypeValue = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "SHORT_ANSWER" | "ESSAY";
+export type ExamQuestionTypeValue =
+  | "MULTIPLE_CHOICE"
+  | "TRUE_FALSE"
+  | "SHORT_ANSWER"
+  | "ESSAY";
+
 export type ExamQuestionOptionValue = "A" | "B" | "C" | "D" | "E";
 export type QuestionImageFormat = "jpg" | "jpeg" | "png" | "webp" | "gif";
 

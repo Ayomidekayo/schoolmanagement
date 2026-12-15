@@ -1,7 +1,6 @@
 /**
- * Merge these changes into invitation.repository.ts.
- * Keep your existing unrelated repository functions (for example staff directory
- * pagination) intact. These functions target the SchoolRole-based schema.
+ * Invitation repository for the SchoolRole-based schema.
+ * Includes both secure URL-token and one-time activation-code lookups.
  */
 
 import type { Prisma } from '../../generated/prisma/client.js'
@@ -47,6 +46,7 @@ export async function findExistingPendingInvitation(
 export async function createInvitation(input: {
   email: string
   tokenHash: string
+  activationCodeHash: string
   schoolId: string
   invitedById: string
   roleId: string
@@ -61,6 +61,7 @@ export async function createInvitation(input: {
     data: {
       email: input.email,
       tokenHash: input.tokenHash,
+      activationCodeHash: input.activationCodeHash,
       schoolId: input.schoolId,
       invitedById: input.invitedById,
       roleId: input.roleId,
@@ -126,6 +127,21 @@ export async function findInvitationByTokenHash(tokenHash: string) {
   })
 }
 
+export async function findInvitationByActivationCodeHash(
+  activationCodeHash: string,
+) {
+  return prisma.invitation.findUnique({
+    where: { activationCodeHash },
+    include: {
+      school: true,
+      role: true,
+      staff: true,
+      student: true,
+      parent: true,
+    },
+  })
+}
+
 
 /**
  * Replace the existing acceptInvitation implementation with this transaction.
@@ -180,6 +196,7 @@ export async function acceptInvitation(
       data: {
         status: 'ACCEPTED',
         acceptedAt: new Date(),
+        activationCodeHash: null,
       },
     })
     if (claimed.count !== 1) {
@@ -280,11 +297,73 @@ export async function acceptInvitation(
   })
 }
 
-export async function listSchoolInvitations(schoolId: string) {
+export async function listSchoolInvitations(
+  schoolId: string,
+  filters?: {
+    type?: CreateInvitationInput['type']
+    classId?: string
+    sectionId?: string
+  },
+) {
   return prisma.invitation.findMany({
     where: {
       schoolId,
       isDeleted: false,
+      ...(filters?.type ? { type: filters.type } : {}),
+      ...(filters?.classId && filters.sectionId
+        ? {
+            student: {
+              is: {
+                schoolId,
+                isDeleted: false,
+                enrollments: {
+                  some: {
+                    classId: filters.classId,
+                    sectionId: filters.sectionId,
+                    status: 'ACTIVE',
+                    isDeleted: false,
+                    academicSession: {
+                      is: {
+                        schoolId,
+                        isDeleted: false,
+                        isCurrent: true,
+                        isActive: true,
+                      },
+                    },
+                    class: {
+                      is: {
+                        schoolId,
+                        isDeleted: false,
+                        isActive: true,
+                        id: filters.classId,
+                      },
+                    },
+                    section: {
+                      is: {
+                        classId: filters.classId,
+                        id: filters.sectionId,
+                        isDeleted: false,
+                        isActive: true,
+                      },
+                    },
+                    OR: [
+                      { termId: null },
+                      {
+                        term: {
+                          is: {
+                            isDeleted: false,
+                            isCurrent: true,
+                            isActive: true,
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          }
+        : {}),
     },
     include: {
       role: {
@@ -335,7 +414,6 @@ export async function listSchoolInvitations(schoolId: string) {
     },
   })
 }
-
 
 
 
@@ -395,3 +473,162 @@ export async function cancelInvitation(
   })
 }
 
+
+export async function reissueInvitationActivationCodes(
+  schoolId: string,
+  replacements: Array<{ id: string; activationCodeHash: string }>,
+) {
+  const invitationIds = replacements.map((item) => item.id)
+  if (
+    invitationIds.length === 0 ||
+    new Set(invitationIds).size !== invitationIds.length
+  ) {
+    throw new Error('Select one or more unique invitations')
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const now = new Date()
+    const invitations = await tx.invitation.findMany({
+      where: {
+        schoolId,
+        id: { in: invitationIds },
+        isDeleted: false,
+      },
+      include: {
+        school: true,
+        role: true,
+        staff: true,
+        student: true,
+        parent: true,
+      },
+    })
+
+    if (invitations.length !== invitationIds.length) {
+      throw new Error('One or more selected invitations could not be found')
+    }
+
+    const byId = new Map(invitations.map((invitation) => [invitation.id, invitation]))
+    const orderedInvitations = invitationIds.map((id) => byId.get(id)!)
+
+    for (const invitation of orderedInvitations) {
+      if (invitation.status !== 'PENDING' || invitation.expiresAt <= now) {
+        throw new Error('Only pending, unexpired invitations can be prepared for printing')
+      }
+      if (invitation.school.isDeleted || invitation.school.status !== 'ACTIVE') {
+        throw new Error('The school is not currently active')
+      }
+      if (
+        invitation.role.schoolId !== schoolId ||
+        !invitation.role.isActive ||
+        invitation.role.isDeleted
+      ) {
+        throw new Error('An invited school role is no longer available')
+      }
+
+      const linkedRecord = invitation.staff ?? invitation.student ?? invitation.parent
+      if (
+        !linkedRecord ||
+        linkedRecord.schoolId !== schoolId ||
+        linkedRecord.isDeleted ||
+        linkedRecord.userId
+      ) {
+        throw new Error('A linked school record is no longer available for invitation activation')
+      }
+    }
+
+    const replacementById = new Map(
+      replacements.map((item) => [item.id, item.activationCodeHash]),
+    )
+
+    // Conditional writes prevent a code being rotated after another request
+    // has accepted, cancelled or expired the invitation.
+    for (const invitation of orderedInvitations) {
+      const update = await tx.invitation.updateMany({
+        where: {
+          id: invitation.id,
+          schoolId,
+          status: 'PENDING',
+          isDeleted: false,
+          expiresAt: { gt: now },
+          // Prevent concurrent reissue operations from returning a code that
+          // is immediately replaced by another request.
+          activationCodeHash: invitation.activationCodeHash,
+        },
+        data: {
+          activationCodeHash: replacementById.get(invitation.id)!,
+        },
+      })
+
+      if (update.count !== 1) {
+        throw new Error('An invitation changed while its print copy was being prepared. Refresh and try again.')
+      }
+    }
+
+    return orderedInvitations
+  })
+}
+
+/**
+ * List school roles that can be assigned to non-teaching staff invitations.
+ * Protected/system roles are deliberately excluded from this lookup.
+ */
+export async function findActiveStaffInvitationRoles(
+  schoolId: string,
+  search = '',
+) {
+  const normalizedSearch = search.trim()
+
+  return prisma.schoolRole.findMany({
+    where: {
+      schoolId,
+      isActive: true,
+      isDeleted: false,
+      isProtected: false,
+      ...(normalizedSearch
+        ? {
+            OR: [
+              { name: { contains: normalizedSearch, mode: 'insensitive' } },
+              { code: { contains: normalizedSearch, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
+    },
+    select: {
+      id: true,
+      code: true,
+      name: true,
+    },
+    orderBy: { name: 'asc' },
+    take: 50,
+  })
+}
+
+/**
+ * Return limited diagnostic metadata for recent invitations sent to an email.
+ * The activation-code hash is never returned or logged; only its presence is
+ * exposed so the service can help diagnose a failed code lookup.
+ */
+export async function findActivationCodeDiagnosticsByEmail(email: string) {
+  const normalizedEmail = email.trim().toLowerCase()
+
+  const candidates = await prisma.invitation.findMany({
+    where: {
+      email: { equals: normalizedEmail, mode: 'insensitive' },
+      isDeleted: false,
+    },
+    select: {
+      id: true,
+      status: true,
+      expiresAt: true,
+      activationCodeHash: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 5,
+  })
+
+  return candidates.map(({ activationCodeHash, ...candidate }) => ({
+    ...candidate,
+    hasActivationCodeHash: Boolean(activationCodeHash),
+  }))
+}

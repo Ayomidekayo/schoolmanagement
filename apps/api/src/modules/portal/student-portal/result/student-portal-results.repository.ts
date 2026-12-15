@@ -1,4 +1,5 @@
-import { prisma } from "../../../database/prisma.js";
+import { prisma } from "../../../../database/prisma.js";
+
 
 
 /**

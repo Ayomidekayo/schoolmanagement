@@ -5,103 +5,15 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
-import {
-  activateGradingConfiguration,
-  archiveGradingConfiguration,
-  createGradingConfiguration,
-  getApplicableGradingConfiguration,
-  getGradingConfigurationById,
-  getGradingConfigurations,
-  updateGradingConfiguration,
-} from "../api/grading-configurations.api";
 
 import type {
   ApplicableGradingConfigurationParams,
   CreateGradingConfigurationInput,
-  GradingConfiguration,
+
   GradingConfigurationFilters,
   UpdateGradingConfigurationInput,
 } from "../types/grading-configurations.types";
-
-/*
- * ============================================================
- * QUERY KEYS
- * ============================================================
- */
-
-export const gradingConfigurationKeys = {
-  all: ["grading-configurations"] as const,
-
-  lists: () =>
-    [...gradingConfigurationKeys.all, "list"] as const,
-
-  list: (filters: GradingConfigurationFilters) =>
-    [...gradingConfigurationKeys.lists(), filters] as const,
-
-  details: () =>
-    [...gradingConfigurationKeys.all, "detail"] as const,
-
-  detail: (configurationId: string) =>
-    [
-      ...gradingConfigurationKeys.details(),
-      configurationId,
-    ] as const,
-
-  applicables: () =>
-    [...gradingConfigurationKeys.all, "applicable"] as const,
-
-  applicable: (
-    params: ApplicableGradingConfigurationParams,
-  ) =>
-    [
-      ...gradingConfigurationKeys.applicables(),
-      params,
-    ] as const,
-};
-
-/*
- * ============================================================
- * CACHE INVALIDATION
- * ============================================================
- */
-
-async function invalidateGradingConfigurationQueries(
-  configurationId?: string,
-) {
-  const queryClient = useQueryClient;
-
-  // This function is not a React hook.
-  // Cache invalidation is performed by the caller.
-  void queryClient;
-  void configurationId;
-}
-
-
-
-
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
-
-import {
-  activateGradingConfiguration,
-  archiveGradingConfiguration,
-  createGradingConfiguration,
-  getApplicableGradingConfiguration,
-  getGradingConfigurationById,
-  getGradingConfigurations,
-  updateGradingConfiguration,
-} from "../api/grading-configurations.api";
-
-import type {
-  ApplicableGradingConfigurationParams,
-  CreateGradingConfigurationInput,
-  GradingConfiguration,
-  GradingConfigurationFilters,
-  UpdateGradingConfigurationInput,
-} from "../types/grading-configurations.types";
+import { activateGradingConfiguration, archiveGradingConfiguration, createGradingConfiguration, getApplicableGradingConfiguration, getGradingConfigurationById, getGradingConfigurations, updateGradingConfiguration } from "../api/grading-configuration.api";
 
 /*
  * ============================================================

@@ -16,12 +16,20 @@ import type {
 const configurationInclude = {
   components: {
     where: { isDeleted: false },
-    orderBy: [{ sequence: "asc" }, { createdAt: "asc" }],
+    orderBy: [
+      { sequence: "asc" },
+      { createdAt: "asc" },
+    ],
   },
+
   gradeBands: {
     where: { isDeleted: false },
-    orderBy: [{ sequence: "asc" }, { minimumScore: "asc" }],
+    orderBy: [
+      { sequence: "asc" },
+      { minimumScore: "asc" },
+    ],
   },
+
   academicSession: {
     select: {
       id: true,
@@ -32,9 +40,16 @@ const configurationInclude = {
       endDate: true,
       isCurrent: true,
       isActive: true,
-      campus: { select: { id: true, name: true, isActive: true } },
+      campus: {
+        select: {
+          id: true,
+          name: true,
+          isActive: true,
+        },
+      },
     },
   },
+
   term: {
     select: {
       id: true,
@@ -359,11 +374,17 @@ export async function getGradingConfiguration(
     },
     include: configurationInclude,
   });
+
   if (!configuration) {
-    throw new GradingConfigurationError("Grading configuration not found.", 404);
+    throw new GradingConfigurationError(
+      "Grading configuration not found.",
+      404,
+    );
   }
+
   return configuration;
 }
+
 
 export async function createGradingConfiguration(
   scope: VerifiedAcademicScope,

@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
-import * as service from "./student-portal.results.service.js";
 import { StudentPortalResultsError } from "./student-portal.results.service.js";
+import * as service from "./student-portal.results.service.js";
 
 function handleKnownError(error: unknown, res: Response, next: NextFunction) {
   if (error instanceof StudentPortalResultsError) {

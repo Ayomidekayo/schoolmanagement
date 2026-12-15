@@ -439,6 +439,7 @@ export const InvitationScalarFieldEnum = {
   studentSchoolId: 'studentSchoolId',
   parentId: 'parentId',
   parentSchoolId: 'parentSchoolId',
+  activationCodeHash: 'activationCodeHash',
   status: 'status',
   expiresAt: 'expiresAt',
   acceptedAt: 'acceptedAt',
@@ -1042,9 +1043,17 @@ export const ExamSubjectScalarFieldEnum = {
   classSubjectId: 'classSubjectId',
   totalMarks: 'totalMarks',
   passMark: 'passMark',
+  durationMinutes: 'durationMinutes',
+  scheduledStartAt: 'scheduledStartAt',
+  scheduledEndAt: 'scheduledEndAt',
+  publicationStatus: 'publicationStatus',
+  publishedAt: 'publishedAt',
+  withdrawnAt: 'withdrawnAt',
+  withdrawalReason: 'withdrawalReason',
   shuffleQuestions: 'shuffleQuestions',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  sectionId: 'sectionId',
   gradingComponentId: 'gradingComponentId'
 } as const
 
@@ -1289,6 +1298,9 @@ export const ResultAmendmentScalarFieldEnum = {
   newValue: 'newValue',
   status: 'status',
   approvedAt: 'approvedAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

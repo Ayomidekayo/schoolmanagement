@@ -11,11 +11,13 @@ import {
 import { useAuth } from "../features/auth/useAuth";
 import { filterNavigation } from "../components/navigation/navigation.utils";
 import { getNavigationForRoles } from "../components/navigation/navigation.resolver";
+
 import type {
   NavigationGroup,
   NavigationItem,
   Portal,
 } from "../components/navigation/navigation.types";
+import { navigationGroups } from "../components/navigation/navigation";
 
 /**
  * Keep the bottom navigation focused on the four most frequently used
@@ -74,15 +76,35 @@ export default function Sidebar() {
   const location = useLocation();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
-  const navigationConfig = getNavigationForRoles(roles);
+  // School management roles (including custom SchoolRole codes such as
+  // ACADEMIC_ADMIN) must use the school's permission-driven navigation.
+  // Student, parent, teacher and generic staff portals keep their own menus.
+  const hasSchoolManagementRole = roles.some(
+    (role) => !["TEACHER", "STUDENT", "PARENT", "STAFF"].includes(role),
+  );
+  const isSchoolManagementWorkspace =
+    Boolean(school) && hasSchoolManagementRole;
+
+  const navigationPortal: Portal = isSchoolManagementWorkspace
+    ? "SCHOOL"
+    : portal;
+
+  const navigationConfig = isSchoolManagementWorkspace
+    ? navigationGroups.map((group) => ({
+        ...group,
+        // Copy readonly config items into mutable menu data before filtering.
+        items: group.items.map((item) => ({ ...item })),
+      }))
+    : getNavigationForRoles(roles);
+
   const navigation = filterNavigation(navigationConfig, {
     roles,
     permissions,
   });
 
   const mobilePrimaryItems = useMemo(
-    () => getMobilePrimaryItems(navigation, portal),
-    [navigation, portal],
+    () => getMobilePrimaryItems(navigation, navigationPortal),
+    [navigation, navigationPortal],
   );
 
   const mobilePrimaryPaths = useMemo(

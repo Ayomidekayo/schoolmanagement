@@ -32,6 +32,11 @@ const staffSelect = {
  * Search active, non-deleted staff profiles that are eligible for invitation.
  * A linked SchoolOS account or missing email makes a profile ineligible.
  */
+/**
+ * Replace only the existing findStaffForLookup() function in staff.repository.ts.
+ * The selected SchoolRole is assigned to the invited person's account later;
+ * this lookup selects existing Staff records by their real StaffType.
+ */
 export async function findStaffForLookup(
   schoolId: string,
   query: StaffLookupQuery,
@@ -47,6 +52,13 @@ export async function findStaffForLookup(
       userId: null,
       email: { not: null },
       ...(staffType ? { staffType } : {}),
+      invitations: {
+        none: {
+          status: "PENDING",
+          isDeleted: false,
+          expiresAt: { gt: new Date() },
+        },
+      },
       ...(search
         ? {
             OR: [
@@ -76,6 +88,7 @@ export async function findStaffForLookup(
     take: limit,
   });
 }
+
 
 /** Create a staff profile owned by the supplied school. */
 export async function createStaff(

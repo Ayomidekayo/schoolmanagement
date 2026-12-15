@@ -2,7 +2,8 @@ import { Router } from "express";
 
 import * as controller from "./student-portal.controller.js";
 import { authenticate } from "../../../middleware/auth.middleware.js";
-import { getMyStudentResultsController } from "./student-portal.results.controller.js";
+import { getMyStudentResultsController } from "./result/student-portal.results.controller.js";
+import { getMyStudentTimetableController } from "./student-portal.controller.js";
 
 const router = Router();
 
@@ -15,5 +16,6 @@ router.get("/dashboard", controller.getMyStudentDashboardController);
 router.get("/enrollments", controller.listMyStudentEnrollmentsController);
 router.get("/attendance", controller.getMyStudentAttendanceController);
 router.get("/timetable", controller.getMyStudentTimetableController);
+router.get("/timetable", getMyStudentTimetableController);
 router.get("/results", getMyStudentResultsController);
 export default router;

@@ -33,4 +33,5 @@ router.post(
   activateGradingConfigurationController,
 )
 
+
 export default router

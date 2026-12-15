@@ -15,11 +15,13 @@ export type StudentQuestion = {
   options: StudentQuestionOption[];
 };
 
+/** A saved answer includes the server version required for the next PATCH. */
 export type StudentAnswer = {
   questionId: string;
   selectedOption: "A" | "B" | "C" | "D" | "E" | null;
   answerText: string | null;
   updatedAt: string;
+  version: number;
 };
 
 export type StudentAttempt = {
@@ -57,8 +59,14 @@ export type StudentExamListItem = {
   termName: string | null;
   totalMarks: number;
   questionCount: number;
+  /** Effective paper opening time (subject override or parent fallback). */
   startDate: string | null;
+  /** Effective paper closing time (subject override or parent fallback). */
   endDate: string | null;
+  /** Effective paper schedule returned by the student-exams endpoint. */
+  scheduledStartAt: string | null;
+  scheduledEndAt: string | null;
+  /** Effective subject duration, falling back to the examination default. */
   durationMinutes: number | null;
   attempt: {
     id: string;
@@ -70,9 +78,19 @@ export type StudentExamListItem = {
   availabilityMessage: string | null;
 };
 
+/**
+ * PATCH request body. expectedVersion is 0 for the first save of a question,
+ * then the version returned by the previous successful save.
+ */
 export type StudentAnswerInput = {
   selectedOption?: "A" | "B" | "C" | "D" | "E" | null;
   answerText?: string | null;
+  expectedVersion: number;
+};
+
+export type SavedStudentAnswerResponse = {
+  answer: StudentAnswer;
+  savedAt: string;
 };
 
 export type ApiResponse<T> = {

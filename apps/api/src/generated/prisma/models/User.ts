@@ -246,6 +246,7 @@ export type UserWhereInput = {
   profilePhotoKey?: Prisma.StringNullableFilter<"User"> | string | null
   profilePhotoUrl?: Prisma.StringNullableFilter<"User"> | string | null
   emailVerificationSentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentListRelationFilter
   aiRequestLogs?: Prisma.AIRequestLogListRelationFilter
   attendanceCorrections?: Prisma.AttendanceCorrectionListRelationFilter
   attendanceRecordsMarked?: Prisma.AttendanceRecordListRelationFilter
@@ -282,6 +283,7 @@ export type UserOrderByWithRelationInput = {
   profilePhotoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   profilePhotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerificationSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentOrderByRelationAggregateInput
   aiRequestLogs?: Prisma.AIRequestLogOrderByRelationAggregateInput
   attendanceCorrections?: Prisma.AttendanceCorrectionOrderByRelationAggregateInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordOrderByRelationAggregateInput
@@ -321,6 +323,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   profilePhotoKey?: Prisma.StringNullableFilter<"User"> | string | null
   profilePhotoUrl?: Prisma.StringNullableFilter<"User"> | string | null
   emailVerificationSentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentListRelationFilter
   aiRequestLogs?: Prisma.AIRequestLogListRelationFilter
   attendanceCorrections?: Prisma.AttendanceCorrectionListRelationFilter
   attendanceRecordsMarked?: Prisma.AttendanceRecordListRelationFilter
@@ -395,6 +398,7 @@ export type UserCreateInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -431,6 +435,7 @@ export type UserUncheckedCreateInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -467,6 +472,7 @@ export type UserUpdateInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -503,6 +509,7 @@ export type UserUncheckedUpdateInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -803,6 +810,12 @@ export type UserUpdateOneWithoutExamsCreatedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExamsCreatedInput, Prisma.UserUpdateWithoutExamsCreatedInput>, Prisma.UserUncheckedUpdateWithoutExamsCreatedInput>
 }
 
+export type UserCreateNestedOneWithoutResultAmendmentsReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsReviewedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultAmendmentsReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserCreateNestedOneWithoutResultAmendmentsApprovedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsApprovedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsApprovedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultAmendmentsApprovedInput
@@ -813,6 +826,16 @@ export type UserCreateNestedOneWithoutResultAmendmentsRequestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsRequestedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsRequestedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultAmendmentsRequestedInput
   connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutResultAmendmentsReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsReviewedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResultAmendmentsReviewedInput
+  upsert?: Prisma.UserUpsertWithoutResultAmendmentsReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResultAmendmentsReviewedInput, Prisma.UserUpdateWithoutResultAmendmentsReviewedInput>, Prisma.UserUncheckedUpdateWithoutResultAmendmentsReviewedInput>
 }
 
 export type UserUpdateOneWithoutResultAmendmentsApprovedNestedInput = {
@@ -953,6 +976,7 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -988,6 +1012,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1039,6 +1064,7 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -1074,6 +1100,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -1109,6 +1136,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -1144,6 +1172,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1195,6 +1224,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -1230,6 +1260,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -1265,6 +1296,7 @@ export type UserCreateWithoutPlatformRolesInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -1300,6 +1332,7 @@ export type UserUncheckedCreateWithoutPlatformRolesInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1351,6 +1384,7 @@ export type UserUpdateWithoutPlatformRolesInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -1386,6 +1420,7 @@ export type UserUncheckedUpdateWithoutPlatformRolesInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -1421,6 +1456,7 @@ export type UserCreateWithoutMembershipsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -1456,6 +1492,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1507,6 +1544,7 @@ export type UserUpdateWithoutMembershipsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -1542,6 +1580,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -1577,6 +1616,7 @@ export type UserCreateWithoutInvitationsSentInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -1612,6 +1652,7 @@ export type UserUncheckedCreateWithoutInvitationsSentInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1663,6 +1704,7 @@ export type UserUpdateWithoutInvitationsSentInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -1698,6 +1740,7 @@ export type UserUncheckedUpdateWithoutInvitationsSentInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -1733,6 +1776,7 @@ export type UserCreateWithoutStudentsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -1768,6 +1812,7 @@ export type UserUncheckedCreateWithoutStudentsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1819,6 +1864,7 @@ export type UserUpdateWithoutStudentsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -1854,6 +1900,7 @@ export type UserUncheckedUpdateWithoutStudentsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -1889,6 +1936,7 @@ export type UserCreateWithoutParentsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -1924,6 +1972,7 @@ export type UserUncheckedCreateWithoutParentsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -1975,6 +2024,7 @@ export type UserUpdateWithoutParentsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -2010,6 +2060,7 @@ export type UserUncheckedUpdateWithoutParentsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2045,6 +2096,7 @@ export type UserCreateWithoutStaffInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -2080,6 +2132,7 @@ export type UserUncheckedCreateWithoutStaffInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -2131,6 +2184,7 @@ export type UserUpdateWithoutStaffInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -2166,6 +2220,7 @@ export type UserUncheckedUpdateWithoutStaffInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2201,6 +2256,7 @@ export type UserCreateWithoutAttendanceSessionsMarkedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -2236,6 +2292,7 @@ export type UserUncheckedCreateWithoutAttendanceSessionsMarkedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -2287,6 +2344,7 @@ export type UserUpdateWithoutAttendanceSessionsMarkedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -2322,6 +2380,7 @@ export type UserUncheckedUpdateWithoutAttendanceSessionsMarkedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2357,6 +2416,7 @@ export type UserCreateWithoutAttendanceRecordsMarkedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
@@ -2392,6 +2452,7 @@ export type UserUncheckedCreateWithoutAttendanceRecordsMarkedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
@@ -2443,6 +2504,7 @@ export type UserUpdateWithoutAttendanceRecordsMarkedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
@@ -2478,6 +2540,7 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsMarkedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2513,6 +2576,7 @@ export type UserCreateWithoutExamsCreatedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -2548,6 +2612,7 @@ export type UserUncheckedCreateWithoutExamsCreatedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -2599,6 +2664,7 @@ export type UserUpdateWithoutExamsCreatedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -2634,6 +2700,7 @@ export type UserUncheckedUpdateWithoutExamsCreatedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2655,6 +2722,83 @@ export type UserUncheckedUpdateWithoutExamsCreatedInput = {
   resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
+export type UserCreateWithoutResultAmendmentsReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutResultAmendmentsReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  phone?: string | null
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePhotoKey?: string | null
+  profilePhotoUrl?: string | null
+  emailVerificationSentAt?: Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedCreateNestedManyWithoutUserInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutApprovedByInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.SchoolMembershipUncheckedCreateNestedManyWithoutUserInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutUserInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutUserInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutEnteredByInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutSubmittedByInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutReviewedByInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutPublishedByInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutResultAmendmentsReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsReviewedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsReviewedInput>
+}
+
 export type UserCreateWithoutResultAmendmentsApprovedInput = {
   id?: string
   email: string
@@ -2669,6 +2813,7 @@ export type UserCreateWithoutResultAmendmentsApprovedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -2704,6 +2849,7 @@ export type UserUncheckedCreateWithoutResultAmendmentsApprovedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -2744,6 +2890,7 @@ export type UserCreateWithoutResultAmendmentsRequestedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -2779,6 +2926,7 @@ export type UserUncheckedCreateWithoutResultAmendmentsRequestedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -2803,6 +2951,89 @@ export type UserUncheckedCreateWithoutResultAmendmentsRequestedInput = {
 export type UserCreateOrConnectWithoutResultAmendmentsRequestedInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsRequestedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsRequestedInput>
+}
+
+export type UserUpsertWithoutResultAmendmentsReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResultAmendmentsReviewedInput, Prisma.UserUncheckedUpdateWithoutResultAmendmentsReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResultAmendmentsReviewedInput, Prisma.UserUncheckedCreateWithoutResultAmendmentsReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResultAmendmentsReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResultAmendmentsReviewedInput, Prisma.UserUncheckedUpdateWithoutResultAmendmentsReviewedInput>
+}
+
+export type UserUpdateWithoutResultAmendmentsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResultAmendmentsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
+  attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
+  attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
+  attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  platformRoles?: Prisma.PlatformUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  resultAmendmentsApproved?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutApprovedByNestedInput
+  resultAmendmentsRequested?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.SchoolMembershipUncheckedUpdateManyWithoutUserNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutUserNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutUserNestedInput
+  subjectComponentScoresEntered?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutEnteredByNestedInput
+  resultPublicationBatchesSubmitted?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByNestedInput
+  resultPublicationBatchesReviewed?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  resultPublicationBatchesPublished?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByNestedInput
+  resultPublicationEvents?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutResultAmendmentsApprovedInput = {
@@ -2830,6 +3061,7 @@ export type UserUpdateWithoutResultAmendmentsApprovedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -2865,6 +3097,7 @@ export type UserUncheckedUpdateWithoutResultAmendmentsApprovedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2911,6 +3144,7 @@ export type UserUpdateWithoutResultAmendmentsRequestedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -2946,6 +3180,7 @@ export type UserUncheckedUpdateWithoutResultAmendmentsRequestedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -2981,6 +3216,7 @@ export type UserCreateWithoutAttendanceCorrectionsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
@@ -3016,6 +3252,7 @@ export type UserUncheckedCreateWithoutAttendanceCorrectionsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
@@ -3067,6 +3304,7 @@ export type UserUpdateWithoutAttendanceCorrectionsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
@@ -3102,6 +3340,7 @@ export type UserUncheckedUpdateWithoutAttendanceCorrectionsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -3137,6 +3376,7 @@ export type UserCreateWithoutAiRequestLogsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionCreateNestedManyWithoutMarkedByInput
@@ -3172,6 +3412,7 @@ export type UserUncheckedCreateWithoutAiRequestLogsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutMarkedByInput
@@ -3223,6 +3464,7 @@ export type UserUpdateWithoutAiRequestLogsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUpdateManyWithoutMarkedByNestedInput
@@ -3258,6 +3500,7 @@ export type UserUncheckedUpdateWithoutAiRequestLogsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
   attendanceSessionsMarked?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -3293,6 +3536,7 @@ export type UserCreateWithoutSubjectComponentScoresEnteredInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -3328,6 +3572,7 @@ export type UserUncheckedCreateWithoutSubjectComponentScoresEnteredInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -3379,6 +3624,7 @@ export type UserUpdateWithoutSubjectComponentScoresEnteredInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -3414,6 +3660,7 @@ export type UserUncheckedUpdateWithoutSubjectComponentScoresEnteredInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -3449,6 +3696,7 @@ export type UserCreateWithoutResultPublicationBatchesSubmittedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -3484,6 +3732,7 @@ export type UserUncheckedCreateWithoutResultPublicationBatchesSubmittedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -3524,6 +3773,7 @@ export type UserCreateWithoutResultPublicationBatchesReviewedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -3559,6 +3809,7 @@ export type UserUncheckedCreateWithoutResultPublicationBatchesReviewedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -3599,6 +3850,7 @@ export type UserCreateWithoutResultPublicationBatchesPublishedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -3634,6 +3886,7 @@ export type UserUncheckedCreateWithoutResultPublicationBatchesPublishedInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -3685,6 +3938,7 @@ export type UserUpdateWithoutResultPublicationBatchesSubmittedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -3720,6 +3974,7 @@ export type UserUncheckedUpdateWithoutResultPublicationBatchesSubmittedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -3766,6 +4021,7 @@ export type UserUpdateWithoutResultPublicationBatchesReviewedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -3801,6 +4057,7 @@ export type UserUncheckedUpdateWithoutResultPublicationBatchesReviewedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -3847,6 +4104,7 @@ export type UserUpdateWithoutResultPublicationBatchesPublishedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -3882,6 +4140,7 @@ export type UserUncheckedUpdateWithoutResultPublicationBatchesPublishedInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -3917,6 +4176,7 @@ export type UserCreateWithoutResultPublicationEventsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordCreateNestedManyWithoutMarkedByInput
@@ -3952,6 +4212,7 @@ export type UserUncheckedCreateWithoutResultPublicationEventsInput = {
   profilePhotoKey?: string | null
   profilePhotoUrl?: string | null
   emailVerificationSentAt?: Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedCreateNestedManyWithoutUserInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedCreateNestedManyWithoutChangedByInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutMarkedByInput
@@ -4003,6 +4264,7 @@ export type UserUpdateWithoutResultPublicationEventsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUpdateManyWithoutMarkedByNestedInput
@@ -4038,6 +4300,7 @@ export type UserUncheckedUpdateWithoutResultPublicationEventsInput = {
   profilePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultAmendmentsReviewed?: Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput
   aiRequestLogs?: Prisma.AIRequestLogUncheckedUpdateManyWithoutUserNestedInput
   attendanceCorrections?: Prisma.AttendanceCorrectionUncheckedUpdateManyWithoutChangedByNestedInput
   attendanceRecordsMarked?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -4065,6 +4328,7 @@ export type UserUncheckedUpdateWithoutResultPublicationEventsInput = {
  */
 
 export type UserCountOutputType = {
+  resultAmendmentsReviewed: number
   aiRequestLogs: number
   attendanceCorrections: number
   attendanceRecordsMarked: number
@@ -4088,6 +4352,7 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  resultAmendmentsReviewed?: boolean | UserCountOutputTypeCountResultAmendmentsReviewedArgs
   aiRequestLogs?: boolean | UserCountOutputTypeCountAiRequestLogsArgs
   attendanceCorrections?: boolean | UserCountOutputTypeCountAttendanceCorrectionsArgs
   attendanceRecordsMarked?: boolean | UserCountOutputTypeCountAttendanceRecordsMarkedArgs
@@ -4118,6 +4383,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResultAmendmentsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResultAmendmentWhereInput
 }
 
 /**
@@ -4275,6 +4547,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   profilePhotoKey?: boolean
   profilePhotoUrl?: boolean
   emailVerificationSentAt?: boolean
+  resultAmendmentsReviewed?: boolean | Prisma.User$resultAmendmentsReviewedArgs<ExtArgs>
   aiRequestLogs?: boolean | Prisma.User$aiRequestLogsArgs<ExtArgs>
   attendanceCorrections?: boolean | Prisma.User$attendanceCorrectionsArgs<ExtArgs>
   attendanceRecordsMarked?: boolean | Prisma.User$attendanceRecordsMarkedArgs<ExtArgs>
@@ -4348,6 +4621,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "firstName" | "lastName" | "phone" | "status" | "emailVerifiedAt" | "createdAt" | "updatedAt" | "profilePhotoKey" | "profilePhotoUrl" | "emailVerificationSentAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  resultAmendmentsReviewed?: boolean | Prisma.User$resultAmendmentsReviewedArgs<ExtArgs>
   aiRequestLogs?: boolean | Prisma.User$aiRequestLogsArgs<ExtArgs>
   attendanceCorrections?: boolean | Prisma.User$attendanceCorrectionsArgs<ExtArgs>
   attendanceRecordsMarked?: boolean | Prisma.User$attendanceRecordsMarkedArgs<ExtArgs>
@@ -4376,6 +4650,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    resultAmendmentsReviewed: Prisma.$ResultAmendmentPayload<ExtArgs>[]
     aiRequestLogs: Prisma.$AIRequestLogPayload<ExtArgs>[]
     attendanceCorrections: Prisma.$AttendanceCorrectionPayload<ExtArgs>[]
     attendanceRecordsMarked: Prisma.$AttendanceRecordPayload<ExtArgs>[]
@@ -4805,6 +5080,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  resultAmendmentsReviewed<T extends Prisma.User$resultAmendmentsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resultAmendmentsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultAmendmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiRequestLogs<T extends Prisma.User$aiRequestLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiRequestLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIRequestLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceCorrections<T extends Prisma.User$attendanceCorrectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceRecordsMarked<T extends Prisma.User$attendanceRecordsMarkedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceRecordsMarkedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5257,6 +5533,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.resultAmendmentsReviewed
+ */
+export type User$resultAmendmentsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResultAmendment
+   */
+  select?: Prisma.ResultAmendmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResultAmendment
+   */
+  omit?: Prisma.ResultAmendmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResultAmendmentInclude<ExtArgs> | null
+  where?: Prisma.ResultAmendmentWhereInput
+  orderBy?: Prisma.ResultAmendmentOrderByWithRelationInput | Prisma.ResultAmendmentOrderByWithRelationInput[]
+  cursor?: Prisma.ResultAmendmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResultAmendmentScalarFieldEnum | Prisma.ResultAmendmentScalarFieldEnum[]
 }
 
 /**

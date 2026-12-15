@@ -1,6 +1,7 @@
 import { api } from "../../../lib/api";
 import type {
   ApiResponse,
+  SavedStudentAnswerResponse,
   StudentAnswerInput,
   StudentAttempt,
   StudentExamListItem,
@@ -9,7 +10,10 @@ import type {
 const root = "/student-exams";
 
 export async function getStudentExams() {
-  const response = await api<ApiResponse<{ student: { id: string; admissionNumber: string; firstName: string; lastName: string }; items: StudentExamListItem[] }>>(root);
+  const response = await api<ApiResponse<{
+    student: { id: string; admissionNumber: string; firstName: string; lastName: string };
+    items: StudentExamListItem[];
+  }>>(root);
   return response.data;
 }
 
@@ -32,8 +36,8 @@ export async function saveStudentAnswer(
   attemptId: string,
   questionId: string,
   input: StudentAnswerInput,
-) {
-  const response = await api<ApiResponse<{ answer: { questionId: string; selectedOption: "A" | "B" | "C" | "D" | "E" | null; answerText: string | null; updatedAt: string }; savedAt: string }>>(
+): Promise<SavedStudentAnswerResponse> {
+  const response = await api<ApiResponse<SavedStudentAnswerResponse>>(
     `${root}/attempts/${encodeURIComponent(attemptId)}/answers/${encodeURIComponent(questionId)}`,
     { method: "PATCH", body: input },
   );

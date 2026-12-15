@@ -499,19 +499,19 @@ model Invitation {
 
   type InvitationType
 
-  staffId         String?
-  staffSchoolId   String?
-  studentId       String?
-  studentSchoolId String?
-  parentId        String?
-  parentSchoolId  String?
-
-  status     InvitationStatus @default(PENDING)
-  expiresAt  DateTime
-  acceptedAt DateTime?
-  createdAt  DateTime         @default(now())
-  updatedAt  DateTime         @updatedAt
-  metadata   Json?
+  staffId            String?
+  staffSchoolId      String?
+  studentId          String?
+  studentSchoolId    String?
+  parentId           String?
+  parentSchoolId     String?
+  activationCodeHash String?          @unique
+  status             InvitationStatus @default(PENDING)
+  expiresAt          DateTime
+  acceptedAt         DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  metadata           Json?
 
   invitedBy User       @relation("InvitationSender", fields: [invitedById], references: [id], onDelete: Restrict)
   role      SchoolRole @relation("InvitationSchoolRole", fields: [roleId, schoolId], references: [id, schoolId], onDelete: Restrict)
@@ -958,6 +958,7 @@ model Section {
   termResults           TermResult[]
   exams                 Exam[]
   termReportCardDetails TermReportCardDetails[]
+  examSubjects          ExamSubject[]
 
   @@unique([classId, code])
   @@index([classId])
@@ -1414,27 +1415,42 @@ model ExamPublicationEvent {
 }
 
 model ExamSubject {
-  isDeleted          Boolean           @default(false)
-  id                 String            @id @default(uuid())
+  isDeleted          Boolean               @default(false)
+  id                 String                @id @default(uuid())
   examId             String
   classSubjectId     String
-  totalMarks         Decimal           @db.Decimal(6, 2)
-  passMark           Decimal           @db.Decimal(6, 2)
+  totalMarks         Decimal               @db.Decimal(6, 2)
+  passMark           Decimal               @db.Decimal(6, 2)
+  // A subject can override the parent examination's default duration.
+  durationMinutes    Int?
+  // Optional fixed availability window for this individual subject paper.
+  // Null values inherit the parent Exam startDate/endDate.
+  scheduledStartAt   DateTime?
+  scheduledEndAt     DateTime?
+  // Publication is tracked per paper so subjects can be released independently.
+  publicationStatus  ExamPublicationStatus @default(UNPUBLISHED)
+  publishedAt        DateTime?
+  withdrawnAt        DateTime?
+  withdrawalReason   String?
   // Optional per-paper question permutation for each student attempt.
-  shuffleQuestions   Boolean           @default(false)
-  createdAt          DateTime          @default(now())
-  updatedAt          DateTime          @updatedAt
+  shuffleQuestions   Boolean               @default(false)
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
   attempts           ExamAttempt[]
   questions          ExamQuestion[]
+  sectionId          String?
+  section            Section?              @relation(fields: [sectionId], references: [id], onDelete: Restrict)
   gradingComponentId String?
-  gradingComponent   GradingComponent? @relation(fields: [gradingComponentId], references: [id], onDelete: SetNull)
-  classSubject       ClassSubject      @relation(fields: [classSubjectId], references: [id], onDelete: Cascade)
-  exam               Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
+  gradingComponent   GradingComponent?     @relation(fields: [gradingComponentId], references: [id], onDelete: SetNull)
+  classSubject       ClassSubject          @relation(fields: [classSubjectId], references: [id], onDelete: Cascade)
+  exam               Exam                  @relation(fields: [examId], references: [id], onDelete: Cascade)
   resultItems        ResultItem[]
 
-  @@unique([examId, classSubjectId])
+  @@index([sectionId])
+  @@index([examId, classSubjectId, sectionId, isDeleted])
   @@index([gradingComponentId])
   @@index([classSubjectId])
+  @@index([scheduledStartAt, scheduledEndAt])
 }
 
 model ExamQuestion {

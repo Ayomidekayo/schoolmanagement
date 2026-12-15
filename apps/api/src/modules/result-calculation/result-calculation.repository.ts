@@ -33,6 +33,45 @@ type Configuration = Prisma.GradingConfigurationGetPayload<{
   include: typeof calculationConfigurationInclude;
 }>;
 
+/**
+ * Persist calculated positions in batches instead of issuing one Prisma update
+ * per student. A single CASE-based UPDATE substantially reduces the number of
+ * queries executed while the Serializable calculation transaction is open.
+ *
+ * The table name is restricted to these two internal constants; all row values
+ * are parameterized through Prisma.sql. Batches are kept small to avoid
+ * unnecessarily large SQL statements for large cohorts.
+ */
+async function updateResultPositions(
+  tx: Tx,
+  table: "SubjectResult" | "TermResult",
+  positions: Array<{ id: string; position: number }>,
+): Promise<void> {
+  if (positions.length === 0) return;
+
+  const tableIdentifier = table === "SubjectResult"
+    ? Prisma.raw('"SubjectResult"')
+    : Prisma.raw('"TermResult"');
+  const batchSize = 500;
+
+  for (let offset = 0; offset < positions.length; offset += batchSize) {
+    const batch = positions.slice(offset, offset + batchSize);
+    const cases = batch.map(({ id, position }) =>
+      Prisma.sql`WHEN "id" = ${id} THEN ${position}`,
+    );
+    const ids = batch.map(({ id }) => Prisma.sql`${id}`);
+
+    await tx.$executeRaw(Prisma.sql`
+      UPDATE ${tableIdentifier}
+      SET "position" = CASE
+        ${Prisma.join(cases, " ")}
+        ELSE "position"
+      END
+      WHERE "id" IN (${Prisma.join(ids)})
+    `);
+  }
+}
+
 export class ResultCalculationRepositoryError extends Error {
   constructor(message: string, public readonly statusCode = 400) {
     super(message);
@@ -555,10 +594,14 @@ async function calculateSubjectResultsInTransaction(
   })));
   const positionByResult = new Map(ranked.map((result) => [result.id, result.position]));
 
-  await Promise.all(draftResults.map((result) => tx.subjectResult.update({
-    where: { id: result.id },
-    data: { position: positionByResult.get(result.id)! },
-  })));
+  await updateResultPositions(
+    tx,
+    "SubjectResult",
+    draftResults.map((result) => ({
+      id: result.id,
+      position: positionByResult.get(result.id)!,
+    })),
+  );
 
   const rows: CalculatedSubjectRow[] = draftResults
     .map((result) => {
@@ -604,7 +647,7 @@ export async function calculateSubjectResultsRepository(
 ): Promise<SubjectCalculationResult> {
   return prisma.$transaction(
     (tx) => calculateSubjectResultsInTransaction(tx, scope, actorUserId, context, input),
-    { isolationLevel: "Serializable", timeout: 30_000 },
+    { isolationLevel: "Serializable", timeout: 60_000 },
   );
 }
 
@@ -952,10 +995,14 @@ async function calculateTermResultsInTransaction(
       score: item.averageScore,
     })));
     const positionById = new Map(ranked.map((item) => [item.id, item.position]));
-    await Promise.all(group.map((item) => tx.termResult.update({
-      where: { id: item.totalResultId },
-      data: { position: positionById.get(item.totalResultId)! },
-    })));
+    await updateResultPositions(
+      tx,
+      "TermResult",
+      group.map((item) => ({
+        id: item.totalResultId,
+        position: positionById.get(item.totalResultId)!,
+      })),
+    );
 
     for (const item of group) {
       results.push({
@@ -1005,6 +1052,6 @@ export async function calculateTermResultsRepository(
 ): Promise<TermCalculationResult> {
   return prisma.$transaction(
     (tx) => calculateTermResultsInTransaction(tx, scope, actorUserId, context, input),
-    { isolationLevel: "Serializable", timeout: 30_000 },
+    { isolationLevel: "Serializable", timeout: 60_000 },
   );
 }

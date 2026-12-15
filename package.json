@@ -22,6 +22,7 @@
     "prisma:seed:academic-templates": "tsx prisma/academic-template.seed",
     "prisma:seed:rbac": "tsx prisma/schoolos-rbac-seed.ts",
     "prisma:seed": "npm run prisma:seed:academic-templates",
+   "prisma:seed:results": "tsx prisma/seed-result-entry.ts",
     "prisma:seed:all": "npm run prisma:seed:academic-templates && npm run prisma:seed:rbac"
   },
   "type": "module"

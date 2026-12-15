@@ -1,5 +1,4 @@
 import * as repository from "./student-portal-results.repository.js";
-
 export class StudentPortalResultsError extends Error {
   constructor(message: string, public readonly statusCode = 400) {
     super(message);

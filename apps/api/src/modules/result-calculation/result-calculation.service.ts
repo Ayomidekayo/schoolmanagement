@@ -1,8 +1,5 @@
-import {
-  AcademicContextError,
-  assertAcademicContextWritable,
-  resolveAcademicContext,
-} from "../academic/academic-context/academic-context.service.js";
+
+import { AcademicContextError, assertAcademicContextWritable, resolveAcademicContext } from "../academics/academic-context/academic-context.service.js";
 import {
   calculateSubjectResultsRepository,
   calculateTermResultsRepository,

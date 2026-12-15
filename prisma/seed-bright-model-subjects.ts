@@ -242,23 +242,42 @@ async function main(): Promise<void> {
     for (const pair of plannedPairs) {
       const subjectId = subjectIds.get(pair.subjectCode);
       if (!subjectId) throw new Error(`Subject ${pair.subjectCode} was not provisioned.`);
-      await tx.classSubject.upsert({
-        where: { classId_subjectId: { classId: pair.classId, subjectId } },
-        update: {
-          schoolId: school.id,
-          isCompulsory: true,
-          isActive: true,
-          isDeleted: false,
-          // Deliberately preserve any existing teacherId, teacherSchoolId and programId.
-        },
-        create: {
-          schoolId: school.id,
-          classId: pair.classId,
-          subjectId,
-          isCompulsory: true,
-          isActive: true,
-        },
-      });
+   const existingClassSubject = await tx.classSubject.findFirst({
+  where: {
+    schoolId: school.id,
+    classId: pair.classId,
+    subjectId,
+    programId: null,
+  },
+  select: {
+    id: true,
+  },
+});
+
+if (existingClassSubject) {
+  await tx.classSubject.update({
+    where: {
+      id: existingClassSubject.id,
+    },
+    data: {
+      isCompulsory: true,
+      isActive: true,
+      isDeleted: false,
+      // Preserve existing teacher and programme assignments.
+    },
+  });
+} else {
+  await tx.classSubject.create({
+    data: {
+      schoolId: school.id,
+      classId: pair.classId,
+      subjectId,
+      programId: null,
+      isCompulsory: true,
+      isActive: true,
+    },
+  });
+}
     }
   }, {
     // Neon round-trips for 25 Subject upserts and 156 ClassSubject upserts

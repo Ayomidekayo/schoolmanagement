@@ -159,7 +159,15 @@ export default function AcceptInvitationPage() {
     useState<InvitationDetails | null>(null);
 
   const [loading, setLoading] =
-    useState(true);
+    useState(Boolean(token));
+
+  const [invitedEmail, setInvitedEmail] = useState(
+    searchParams.get("email") ?? "",
+  );
+
+  const [activationCode, setActivationCode] = useState("");
+
+  const [verifyingCode, setVerifyingCode] = useState(false);
 
   const [accepting, setAccepting] =
     useState(false);
@@ -185,11 +193,9 @@ export default function AcceptInvitationPage() {
 
   useEffect(() => {
     if (!token) {
-      setError(
-        "This invitation link is missing its token.",
-      );
-
       setLoading(false);
+      setInvitation(null);
+      setError("");
       return;
     }
 
@@ -239,6 +245,52 @@ export default function AcceptInvitationPage() {
 
   /*
    * -------------------------------------------------------
+   * VERIFY EMAIL + ACTIVATION CODE
+   * -------------------------------------------------------
+   */
+
+  async function handleVerifyCode(
+    event: FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+
+    const email = invitedEmail.trim().toLowerCase();
+    const code = activationCode.trim().toUpperCase();
+
+    if (!email || !code) {
+      setError("Enter the email address and activation code from your invitation.");
+      return;
+    }
+
+    try {
+      setVerifyingCode(true);
+      setError("");
+
+      const response = await api<VerifyInvitationResponse>(
+        "/invitations/verify-code",
+        {
+          method: "POST",
+          auth: false,
+          body: { email, code },
+        },
+      );
+
+      setInvitedEmail(email);
+      setActivationCode(code);
+      setInvitation(response.data);
+    } catch (verificationError) {
+      setError(
+        verificationError instanceof Error
+          ? verificationError.message
+          : "The email address or activation code is invalid or has expired.",
+      );
+    } finally {
+      setVerifyingCode(false);
+    }
+  }
+
+  /*
+   * -------------------------------------------------------
    * ACCEPT INVITATION
    * -------------------------------------------------------
    */
@@ -248,8 +300,8 @@ export default function AcceptInvitationPage() {
   ) {
     event.preventDefault();
 
-    if (!token) {
-      setError("Invalid invitation link.");
+    if (!token && (!invitedEmail.trim() || !activationCode.trim())) {
+      setError("Verify your invitation using your email address and activation code first.");
       return;
     }
 
@@ -270,14 +322,17 @@ export default function AcceptInvitationPage() {
       setError("");
 
       const response = await api<AcceptInvitationResponse>(
-        "/invitations/accept",
+        token ? "/invitations/accept" : "/invitations/accept-code",
         {
           method: "POST",
           auth: false,
-          body: {
-            token,
-            password,
-          },
+          body: token
+            ? { token, password }
+            : {
+                email: invitedEmail.trim().toLowerCase(),
+                code: activationCode.trim().toUpperCase(),
+                password,
+              },
         },
       );
 
@@ -345,7 +400,7 @@ export default function AcceptInvitationPage() {
    * -------------------------------------------------------
    */
 
-  if (error && !invitation) {
+  if (token && error && !invitation) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-12">
         <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-900/5">
@@ -388,7 +443,76 @@ export default function AcceptInvitationPage() {
   }
 
   if (!invitation) {
-    return null;
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
+        <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
+          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4 7 8 6 8-6" />
+            </svg>
+          </div>
+
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">SchoolOS account activation</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-950">Activate your account</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            Enter the email address the school used to invite you and the one-time activation code sent to that email. We will verify the invitation before taking you to password setup.
+          </p>
+
+          {error && (
+            <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleVerifyCode} className="mt-6 space-y-5">
+            <div>
+              <label htmlFor="invitation-email" className="mb-2 block text-sm font-semibold text-slate-800">Invited email address</label>
+              <input
+                id="invitation-email"
+                type="email"
+                value={invitedEmail}
+                onChange={(event) => setInvitedEmail(event.target.value)}
+                autoComplete="email"
+                required
+                placeholder="name@example.com"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="invitation-code" className="mb-2 block text-sm font-semibold text-slate-800">Invitation activation code</label>
+              <input
+                id="invitation-code"
+                type="text"
+                value={activationCode}
+                onChange={(event) => setActivationCode(event.target.value.toUpperCase())}
+                autoComplete="one-time-code"
+                autoCapitalize="characters"
+                spellCheck={false}
+                required
+                maxLength={19}
+                placeholder="ABCD-EFGH-JKLM-NPQR"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 font-mono text-base font-bold tracking-wider text-slate-900 uppercase outline-none transition placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+              />
+              <p className="mt-2 text-xs leading-5 text-slate-500">The code is case-insensitive. You may enter it with or without hyphens.</p>
+            </div>
+
+            <button
+              type="submit"
+              disabled={verifyingCode}
+              className="flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {verifyingCode ? "Verifying invitation..." : "Verify invitation"}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-sm text-slate-500">
+            Already have an account? <Link to="/login" className="font-semibold text-slate-900 underline underline-offset-4">Sign in</Link>
+          </p>
+        </section>
+      </main>
+    );
   }
 
   /*

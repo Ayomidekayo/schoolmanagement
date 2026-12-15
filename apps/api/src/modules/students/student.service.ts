@@ -274,12 +274,66 @@ export async function activateStudent(
 // LOOKUP STUDENTS
 // ============================================================
 
+// ============================================================
+// LOOKUP STUDENTS FOR INVITATIONS
+// ============================================================
+
 export async function lookupStudents(
   schoolId: string,
   query: StudentLookupQuery,
 ) {
-  return studentRepository.findStudentsForLookup(
+  // 1. Resolve the school's active academic context.
+  const academicContext = await resolveAcademicContext({
     schoolId,
-    query,
+
+    ...(query.academicSessionId
+      ? { academicSessionId: query.academicSessionId }
+      : {}),
+
+    ...(query.termId
+      ? { termId: query.termId }
+      : {}),
+
+    requireTerm: true,
+  });
+
+  // 2. Require a valid term.
+  const currentTerm = requireAcademicTerm(academicContext);
+
+  // 3. Retrieve eligible students from existing enrolments.
+  const result = await studentRepository.findStudentsForLookup(
+    schoolId,
+    {
+      ...query,
+      academicSessionId: academicContext.academicSessionId,
+      termId: currentTerm.id,
+    },
   );
+
+  // 4. Return recipients and their invitation eligibility information.
+  return {
+    items: result.students.map((student) => {
+      const { invitations, ...studentDetails } = student;
+
+      return {
+        ...studentDetails,
+        pendingInvitation: invitations[0] ?? null,
+      };
+    }),
+
+    academicContext: {
+      academicSessionId: academicContext.academicSessionId,
+      academicSessionName: academicContext.academicSessionName,
+      termId: currentTerm.id,
+      termName: currentTerm.name,
+      campusId: academicContext.campusId,
+    },
+
+    pagination: {
+      page: result.page,
+      limit: result.limit,
+      total: result.total,
+      totalPages: result.totalPages,
+    },
+  };
 }

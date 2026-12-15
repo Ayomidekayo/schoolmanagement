@@ -21,6 +21,7 @@ import {
 import type { GradingConfigurationStatus } from "../types/grading-configurations.types";
 import AcademicContextSelector from "../../../academic-context/components/AcademicContextSelector";
 import { useAcademicContext } from "../../../academic-context/AcademicContextProvider";
+import { useGradingConfigurations } from "../hook/grading-configurations.hooks";
 
 
 
@@ -681,18 +682,23 @@ export default function GradingConfigurationsPage() {
                                   className="text-[var(--color-text-subtle)]"
                                 />
 
-                                <span className="text-xs font-medium text-[var(--color-text)]">
-                                  {configuration.components.length}
-                                </span>
+                               <span className="text-xs font-medium text-[var(--color-text)]">
+  {Array.isArray(configuration.components)
+    ? configuration.components.length
+    : "—"}
+</span>
 
-                                <span className="text-[10px] text-[var(--color-text-muted)]">
-                                  components
-                                </span>
+<span className="text-[10px] text-[var(--color-text-muted)]">
+  components
+</span>
+
                               </div>
 
-                              <p className="mt-1 text-[10px] text-[var(--color-text-muted)]">
-                                {configuration.gradeBands.length} grade bands
-                              </p>
+                             <p className="mt-1 text-[10px] text-[var(--color-text-muted)]">
+  {Array.isArray(configuration.gradeBands)
+    ? `${configuration.gradeBands.length} grade bands`
+    : "— grade bands"}
+</p>
                             </td>
 
                             <td className="px-5 py-4">

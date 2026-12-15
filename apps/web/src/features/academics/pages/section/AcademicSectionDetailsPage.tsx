@@ -5,9 +5,11 @@ import {
   CalendarCheck,
   CalendarDays,
   ClipboardCheck,
+  ClipboardList,
   Edit3,
   GraduationCap,
   Layers3,
+  MailPlus,
   Users,
   UserRound,
 } from "lucide-react";
@@ -466,6 +468,18 @@ export function AcademicSectionDetailsPage() {
         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:gap-4 sm:p-5 xl:grid-cols-3">
 
           <OperationCard
+            icon={MailPlus}
+            title="Student Invitations"
+            description={`Review, prepare and print account invitations for students in ${section.class.name} · ${section.name}. You can also create new invitations from that workspace.`}
+            onClick={() =>
+              navigate(
+                `/invitations?type=STUDENT&classId=${encodeURIComponent(section.class.id)}&sectionId=${encodeURIComponent(section.id)}&sectionLabel=${encodeURIComponent(`${section.class.name} · ${section.name}`)}`,
+                { state: { returnTo: `/classes/sections/${section.id}` } },
+              )
+            }
+          />
+
+          <OperationCard
             icon={Users}
             title="Students"
             description="View and manage students currently enrolled in this section."
@@ -506,6 +520,18 @@ export function AcademicSectionDetailsPage() {
               navigate(`/classes/${section.class.id}/teachers`, {
                 state: { returnTo: `/classes/sections/${section.id}` },
               })
+            }
+          />
+
+          <OperationCard
+            icon={ClipboardList}
+            title="Examinations"
+            description={`View all examinations for ${section.class.name}, including class-wide and section-specific examinations.`}
+            onClick={() =>
+              navigate(
+                `/academic/examinations?classId=${encodeURIComponent(section.class.id)}`,
+                { state: { returnTo: `/classes/sections/${section.id}` } },
+              )
             }
           />
 

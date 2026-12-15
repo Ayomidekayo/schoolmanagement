@@ -36,6 +36,9 @@ export type ResultAmendmentMinAggregateOutputType = {
   reason: string | null
   status: $Enums.ResultAmendmentStatus | null
   approvedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +55,9 @@ export type ResultAmendmentMaxAggregateOutputType = {
   reason: string | null
   status: $Enums.ResultAmendmentStatus | null
   approvedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -70,6 +76,9 @@ export type ResultAmendmentCountAggregateOutputType = {
   newValue: number
   status: number
   approvedAt: number
+  reviewedById: number
+  reviewedAt: number
+  reviewNote: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -88,6 +97,9 @@ export type ResultAmendmentMinAggregateInputType = {
   reason?: true
   status?: true
   approvedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -104,6 +116,9 @@ export type ResultAmendmentMaxAggregateInputType = {
   reason?: true
   status?: true
   approvedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -122,6 +137,9 @@ export type ResultAmendmentCountAggregateInputType = {
   newValue?: true
   status?: true
   approvedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -213,6 +231,9 @@ export type ResultAmendmentGroupByOutputType = {
   newValue: runtime.JsonValue
   status: $Enums.ResultAmendmentStatus
   approvedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
   createdAt: Date
   updatedAt: Date
   _count: ResultAmendmentCountAggregateOutputType | null
@@ -252,8 +273,12 @@ export type ResultAmendmentWhereInput = {
   newValue?: Prisma.JsonFilter<"ResultAmendment">
   status?: Prisma.EnumResultAmendmentStatusFilter<"ResultAmendment"> | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"ResultAmendment"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"ResultAmendment"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"ResultAmendment"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"ResultAmendment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ResultAmendment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResultAmendment"> | Date | string
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   requestedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -276,8 +301,12 @@ export type ResultAmendmentOrderByWithRelationInput = {
   newValue?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  reviewedBy?: Prisma.UserOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
   requestedBy?: Prisma.UserOrderByWithRelationInput
   school?: Prisma.SchoolOrderByWithRelationInput
@@ -303,8 +332,12 @@ export type ResultAmendmentWhereUniqueInput = Prisma.AtLeast<{
   newValue?: Prisma.JsonFilter<"ResultAmendment">
   status?: Prisma.EnumResultAmendmentStatusFilter<"ResultAmendment"> | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"ResultAmendment"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"ResultAmendment"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"ResultAmendment"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"ResultAmendment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ResultAmendment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResultAmendment"> | Date | string
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   requestedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -327,6 +360,9 @@ export type ResultAmendmentOrderByWithAggregationInput = {
   newValue?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ResultAmendmentCountOrderByAggregateInput
@@ -351,6 +387,9 @@ export type ResultAmendmentScalarWhereWithAggregatesInput = {
   newValue?: Prisma.JsonWithAggregatesFilter<"ResultAmendment">
   status?: Prisma.EnumResultAmendmentStatusWithAggregatesFilter<"ResultAmendment"> | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ResultAmendment"> | Date | string | null
+  reviewedById?: Prisma.StringNullableWithAggregatesFilter<"ResultAmendment"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ResultAmendment"> | Date | string | null
+  reviewNote?: Prisma.StringNullableWithAggregatesFilter<"ResultAmendment"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ResultAmendment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ResultAmendment"> | Date | string
 }
@@ -363,8 +402,11 @@ export type ResultAmendmentCreateInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
   requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
   school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
@@ -387,6 +429,9 @@ export type ResultAmendmentUncheckedCreateInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -399,8 +444,11 @@ export type ResultAmendmentUpdateInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -423,6 +471,9 @@ export type ResultAmendmentUncheckedUpdateInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -441,6 +492,9 @@ export type ResultAmendmentCreateManyInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -453,6 +507,8 @@ export type ResultAmendmentUpdateManyMutationInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -471,6 +527,9 @@ export type ResultAmendmentUncheckedUpdateManyInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -499,6 +558,9 @@ export type ResultAmendmentCountOrderByAggregateInput = {
   newValue?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -515,6 +577,9 @@ export type ResultAmendmentMaxOrderByAggregateInput = {
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -531,6 +596,9 @@ export type ResultAmendmentMinOrderByAggregateInput = {
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -577,6 +645,13 @@ export type ResultAmendmentUncheckedUpdateManyWithoutSchoolNestedInput = {
   deleteMany?: Prisma.ResultAmendmentScalarWhereInput | Prisma.ResultAmendmentScalarWhereInput[]
 }
 
+export type ResultAmendmentCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput> | Prisma.ResultAmendmentCreateWithoutReviewedByInput[] | Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.ResultAmendmentCreateManyReviewedByInputEnvelope
+  connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+}
+
 export type ResultAmendmentCreateNestedManyWithoutApprovedByInput = {
   create?: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutApprovedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutApprovedByInput> | Prisma.ResultAmendmentCreateWithoutApprovedByInput[] | Prisma.ResultAmendmentUncheckedCreateWithoutApprovedByInput[]
   connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutApprovedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutApprovedByInput[]
@@ -588,6 +663,13 @@ export type ResultAmendmentCreateNestedManyWithoutRequestedByInput = {
   create?: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutRequestedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutRequestedByInput> | Prisma.ResultAmendmentCreateWithoutRequestedByInput[] | Prisma.ResultAmendmentUncheckedCreateWithoutRequestedByInput[]
   connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutRequestedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutRequestedByInput[]
   createMany?: Prisma.ResultAmendmentCreateManyRequestedByInputEnvelope
+  connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+}
+
+export type ResultAmendmentUncheckedCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput> | Prisma.ResultAmendmentCreateWithoutReviewedByInput[] | Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.ResultAmendmentCreateManyReviewedByInputEnvelope
   connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
 }
 
@@ -603,6 +685,20 @@ export type ResultAmendmentUncheckedCreateNestedManyWithoutRequestedByInput = {
   connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutRequestedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutRequestedByInput[]
   createMany?: Prisma.ResultAmendmentCreateManyRequestedByInputEnvelope
   connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+}
+
+export type ResultAmendmentUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput> | Prisma.ResultAmendmentCreateWithoutReviewedByInput[] | Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.ResultAmendmentUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.ResultAmendmentUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.ResultAmendmentCreateManyReviewedByInputEnvelope
+  set?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  disconnect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  delete?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  update?: Prisma.ResultAmendmentUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.ResultAmendmentUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.ResultAmendmentUpdateManyWithWhereWithoutReviewedByInput | Prisma.ResultAmendmentUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.ResultAmendmentScalarWhereInput | Prisma.ResultAmendmentScalarWhereInput[]
 }
 
 export type ResultAmendmentUpdateManyWithoutApprovedByNestedInput = {
@@ -630,6 +726,20 @@ export type ResultAmendmentUpdateManyWithoutRequestedByNestedInput = {
   connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
   update?: Prisma.ResultAmendmentUpdateWithWhereUniqueWithoutRequestedByInput | Prisma.ResultAmendmentUpdateWithWhereUniqueWithoutRequestedByInput[]
   updateMany?: Prisma.ResultAmendmentUpdateManyWithWhereWithoutRequestedByInput | Prisma.ResultAmendmentUpdateManyWithWhereWithoutRequestedByInput[]
+  deleteMany?: Prisma.ResultAmendmentScalarWhereInput | Prisma.ResultAmendmentScalarWhereInput[]
+}
+
+export type ResultAmendmentUncheckedUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput> | Prisma.ResultAmendmentCreateWithoutReviewedByInput[] | Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput | Prisma.ResultAmendmentCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.ResultAmendmentUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.ResultAmendmentUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.ResultAmendmentCreateManyReviewedByInputEnvelope
+  set?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  disconnect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  delete?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  connect?: Prisma.ResultAmendmentWhereUniqueInput | Prisma.ResultAmendmentWhereUniqueInput[]
+  update?: Prisma.ResultAmendmentUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.ResultAmendmentUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.ResultAmendmentUpdateManyWithWhereWithoutReviewedByInput | Prisma.ResultAmendmentUpdateManyWithWhereWithoutReviewedByInput[]
   deleteMany?: Prisma.ResultAmendmentScalarWhereInput | Prisma.ResultAmendmentScalarWhereInput[]
 }
 
@@ -799,8 +909,11 @@ export type ResultAmendmentCreateWithoutSchoolInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
   requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
   student: Prisma.StudentCreateNestedOneWithoutResultAmendmentsInput
@@ -821,6 +934,9 @@ export type ResultAmendmentUncheckedCreateWithoutSchoolInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -868,8 +984,61 @@ export type ResultAmendmentScalarWhereInput = {
   newValue?: Prisma.JsonFilter<"ResultAmendment">
   status?: Prisma.EnumResultAmendmentStatusFilter<"ResultAmendment"> | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"ResultAmendment"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"ResultAmendment"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"ResultAmendment"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"ResultAmendment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ResultAmendment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResultAmendment"> | Date | string
+}
+
+export type ResultAmendmentCreateWithoutReviewedByInput = {
+  isDeleted?: boolean
+  id?: string
+  reason: string
+  oldValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.ResultAmendmentStatus
+  approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
+  requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
+  school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
+  student: Prisma.StudentCreateNestedOneWithoutResultAmendmentsInput
+  subjectResult?: Prisma.SubjectResultCreateNestedOneWithoutAmendmentsInput
+  termResult?: Prisma.TermResultCreateNestedOneWithoutAmendmentsInput
+}
+
+export type ResultAmendmentUncheckedCreateWithoutReviewedByInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  subjectResultId?: string | null
+  termResultId?: string | null
+  requestedById: string
+  approvedById?: string | null
+  reason: string
+  oldValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.ResultAmendmentStatus
+  approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ResultAmendmentCreateOrConnectWithoutReviewedByInput = {
+  where: Prisma.ResultAmendmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput>
+}
+
+export type ResultAmendmentCreateManyReviewedByInputEnvelope = {
+  data: Prisma.ResultAmendmentCreateManyReviewedByInput | Prisma.ResultAmendmentCreateManyReviewedByInput[]
+  skipDuplicates?: boolean
 }
 
 export type ResultAmendmentCreateWithoutApprovedByInput = {
@@ -880,8 +1049,11 @@ export type ResultAmendmentCreateWithoutApprovedByInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
   school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
   student: Prisma.StudentCreateNestedOneWithoutResultAmendmentsInput
@@ -902,6 +1074,9 @@ export type ResultAmendmentUncheckedCreateWithoutApprovedByInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -924,8 +1099,11 @@ export type ResultAmendmentCreateWithoutRequestedByInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
   school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
   student: Prisma.StudentCreateNestedOneWithoutResultAmendmentsInput
@@ -946,6 +1124,9 @@ export type ResultAmendmentUncheckedCreateWithoutRequestedByInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -958,6 +1139,22 @@ export type ResultAmendmentCreateOrConnectWithoutRequestedByInput = {
 export type ResultAmendmentCreateManyRequestedByInputEnvelope = {
   data: Prisma.ResultAmendmentCreateManyRequestedByInput | Prisma.ResultAmendmentCreateManyRequestedByInput[]
   skipDuplicates?: boolean
+}
+
+export type ResultAmendmentUpsertWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.ResultAmendmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.ResultAmendmentUpdateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedUpdateWithoutReviewedByInput>
+  create: Prisma.XOR<Prisma.ResultAmendmentCreateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedCreateWithoutReviewedByInput>
+}
+
+export type ResultAmendmentUpdateWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.ResultAmendmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.ResultAmendmentUpdateWithoutReviewedByInput, Prisma.ResultAmendmentUncheckedUpdateWithoutReviewedByInput>
+}
+
+export type ResultAmendmentUpdateManyWithWhereWithoutReviewedByInput = {
+  where: Prisma.ResultAmendmentScalarWhereInput
+  data: Prisma.XOR<Prisma.ResultAmendmentUpdateManyMutationInput, Prisma.ResultAmendmentUncheckedUpdateManyWithoutReviewedByInput>
 }
 
 export type ResultAmendmentUpsertWithWhereUniqueWithoutApprovedByInput = {
@@ -1000,8 +1197,11 @@ export type ResultAmendmentCreateWithoutStudentInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
   requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
   school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
@@ -1022,6 +1222,9 @@ export type ResultAmendmentUncheckedCreateWithoutStudentInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1060,8 +1263,11 @@ export type ResultAmendmentCreateWithoutSubjectResultInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
   requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
   school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
@@ -1082,6 +1288,9 @@ export type ResultAmendmentUncheckedCreateWithoutSubjectResultInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1120,8 +1329,11 @@ export type ResultAmendmentCreateWithoutTermResultInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsReviewedInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutResultAmendmentsApprovedInput
   requestedBy: Prisma.UserCreateNestedOneWithoutResultAmendmentsRequestedInput
   school: Prisma.SchoolCreateNestedOneWithoutResultAmendmentsInput
@@ -1142,6 +1354,9 @@ export type ResultAmendmentUncheckedCreateWithoutTermResultInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1185,6 +1400,9 @@ export type ResultAmendmentCreateManySchoolInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1197,8 +1415,11 @@ export type ResultAmendmentUpdateWithoutSchoolInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -1219,6 +1440,9 @@ export type ResultAmendmentUncheckedUpdateWithoutSchoolInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1236,8 +1460,31 @@ export type ResultAmendmentUncheckedUpdateManyWithoutSchoolInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ResultAmendmentCreateManyReviewedByInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  studentId: string
+  subjectResultId?: string | null
+  termResultId?: string | null
+  requestedById: string
+  approvedById?: string | null
+  reason: string
+  oldValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.ResultAmendmentStatus
+  approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ResultAmendmentCreateManyApprovedByInput = {
@@ -1253,6 +1500,9 @@ export type ResultAmendmentCreateManyApprovedByInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1270,8 +1520,71 @@ export type ResultAmendmentCreateManyRequestedByInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+}
+
+export type ResultAmendmentUpdateWithoutReviewedByInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  oldValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
+  requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutResultAmendmentsNestedInput
+  subjectResult?: Prisma.SubjectResultUpdateOneWithoutAmendmentsNestedInput
+  termResult?: Prisma.TermResultUpdateOneWithoutAmendmentsNestedInput
+}
+
+export type ResultAmendmentUncheckedUpdateWithoutReviewedByInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  subjectResultId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termResultId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  oldValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ResultAmendmentUncheckedUpdateManyWithoutReviewedByInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  subjectResultId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termResultId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  oldValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ResultAmendmentUpdateWithoutApprovedByInput = {
@@ -1282,8 +1595,11 @@ export type ResultAmendmentUpdateWithoutApprovedByInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -1304,6 +1620,9 @@ export type ResultAmendmentUncheckedUpdateWithoutApprovedByInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1321,6 +1640,9 @@ export type ResultAmendmentUncheckedUpdateManyWithoutApprovedByInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1333,8 +1655,11 @@ export type ResultAmendmentUpdateWithoutRequestedByInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -1355,6 +1680,9 @@ export type ResultAmendmentUncheckedUpdateWithoutRequestedByInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1372,6 +1700,9 @@ export type ResultAmendmentUncheckedUpdateManyWithoutRequestedByInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1389,6 +1720,9 @@ export type ResultAmendmentCreateManyStudentInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1401,8 +1735,11 @@ export type ResultAmendmentUpdateWithoutStudentInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -1423,6 +1760,9 @@ export type ResultAmendmentUncheckedUpdateWithoutStudentInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1440,6 +1780,9 @@ export type ResultAmendmentUncheckedUpdateManyWithoutStudentInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1457,6 +1800,9 @@ export type ResultAmendmentCreateManySubjectResultInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1469,8 +1815,11 @@ export type ResultAmendmentUpdateWithoutSubjectResultInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -1491,6 +1840,9 @@ export type ResultAmendmentUncheckedUpdateWithoutSubjectResultInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1508,6 +1860,9 @@ export type ResultAmendmentUncheckedUpdateManyWithoutSubjectResultInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1525,6 +1880,9 @@ export type ResultAmendmentCreateManyTermResultInput = {
   newValue: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.ResultAmendmentStatus
   approvedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1537,8 +1895,11 @@ export type ResultAmendmentUpdateWithoutTermResultInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsReviewedNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutResultAmendmentsApprovedNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutResultAmendmentsRequestedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultAmendmentsNestedInput
@@ -1559,6 +1920,9 @@ export type ResultAmendmentUncheckedUpdateWithoutTermResultInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1576,6 +1940,9 @@ export type ResultAmendmentUncheckedUpdateManyWithoutTermResultInput = {
   newValue?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumResultAmendmentStatusFieldUpdateOperationsInput | $Enums.ResultAmendmentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1596,8 +1963,12 @@ export type ResultAmendmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   newValue?: boolean
   status?: boolean
   approvedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reviewedBy?: boolean | Prisma.ResultAmendment$reviewedByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ResultAmendment$approvedByArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1620,8 +1991,12 @@ export type ResultAmendmentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   newValue?: boolean
   status?: boolean
   approvedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reviewedBy?: boolean | Prisma.ResultAmendment$reviewedByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ResultAmendment$approvedByArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1644,8 +2019,12 @@ export type ResultAmendmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   newValue?: boolean
   status?: boolean
   approvedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reviewedBy?: boolean | Prisma.ResultAmendment$reviewedByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ResultAmendment$approvedByArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1668,12 +2047,16 @@ export type ResultAmendmentSelectScalar = {
   newValue?: boolean
   status?: boolean
   approvedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ResultAmendmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "studentId" | "subjectResultId" | "termResultId" | "requestedById" | "approvedById" | "reason" | "oldValue" | "newValue" | "status" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["resultAmendment"]>
+export type ResultAmendmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "studentId" | "subjectResultId" | "termResultId" | "requestedById" | "approvedById" | "reason" | "oldValue" | "newValue" | "status" | "approvedAt" | "reviewedById" | "reviewedAt" | "reviewNote" | "createdAt" | "updatedAt", ExtArgs["result"]["resultAmendment"]>
 export type ResultAmendmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviewedBy?: boolean | Prisma.ResultAmendment$reviewedByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ResultAmendment$approvedByArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1682,6 +2065,7 @@ export type ResultAmendmentInclude<ExtArgs extends runtime.Types.Extensions.Inte
   termResult?: boolean | Prisma.ResultAmendment$termResultArgs<ExtArgs>
 }
 export type ResultAmendmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviewedBy?: boolean | Prisma.ResultAmendment$reviewedByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ResultAmendment$approvedByArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1690,6 +2074,7 @@ export type ResultAmendmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Ty
   termResult?: boolean | Prisma.ResultAmendment$termResultArgs<ExtArgs>
 }
 export type ResultAmendmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviewedBy?: boolean | Prisma.ResultAmendment$reviewedByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ResultAmendment$approvedByArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1701,6 +2086,7 @@ export type ResultAmendmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $ResultAmendmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ResultAmendment"
   objects: {
+    reviewedBy: Prisma.$UserPayload<ExtArgs> | null
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
     requestedBy: Prisma.$UserPayload<ExtArgs>
     school: Prisma.$SchoolPayload<ExtArgs>
@@ -1722,6 +2108,9 @@ export type $ResultAmendmentPayload<ExtArgs extends runtime.Types.Extensions.Int
     newValue: runtime.JsonValue
     status: $Enums.ResultAmendmentStatus
     approvedAt: Date | null
+    reviewedById: string | null
+    reviewedAt: Date | null
+    reviewNote: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["resultAmendment"]>
@@ -2118,6 +2507,7 @@ readonly fields: ResultAmendmentFieldRefs;
  */
 export interface Prisma__ResultAmendmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  reviewedBy<T extends Prisma.ResultAmendment$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResultAmendment$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.ResultAmendment$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResultAmendment$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   requestedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -2166,6 +2556,9 @@ export interface ResultAmendmentFieldRefs {
   readonly newValue: Prisma.FieldRef<"ResultAmendment", 'Json'>
   readonly status: Prisma.FieldRef<"ResultAmendment", 'ResultAmendmentStatus'>
   readonly approvedAt: Prisma.FieldRef<"ResultAmendment", 'DateTime'>
+  readonly reviewedById: Prisma.FieldRef<"ResultAmendment", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"ResultAmendment", 'DateTime'>
+  readonly reviewNote: Prisma.FieldRef<"ResultAmendment", 'String'>
   readonly createdAt: Prisma.FieldRef<"ResultAmendment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ResultAmendment", 'DateTime'>
 }
@@ -2566,6 +2959,25 @@ export type ResultAmendmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many ResultAmendments to delete.
    */
   limit?: number
+}
+
+/**
+ * ResultAmendment.reviewedBy
+ */
+export type ResultAmendment$reviewedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

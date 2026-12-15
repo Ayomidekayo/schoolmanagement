@@ -39,6 +39,7 @@ export type InvitationMinAggregateOutputType = {
   studentSchoolId: string | null
   parentId: string | null
   parentSchoolId: string | null
+  activationCodeHash: string | null
   status: $Enums.InvitationStatus | null
   expiresAt: Date | null
   acceptedAt: Date | null
@@ -61,6 +62,7 @@ export type InvitationMaxAggregateOutputType = {
   studentSchoolId: string | null
   parentId: string | null
   parentSchoolId: string | null
+  activationCodeHash: string | null
   status: $Enums.InvitationStatus | null
   expiresAt: Date | null
   acceptedAt: Date | null
@@ -83,6 +85,7 @@ export type InvitationCountAggregateOutputType = {
   studentSchoolId: number
   parentId: number
   parentSchoolId: number
+  activationCodeHash: number
   status: number
   expiresAt: number
   acceptedAt: number
@@ -108,6 +111,7 @@ export type InvitationMinAggregateInputType = {
   studentSchoolId?: true
   parentId?: true
   parentSchoolId?: true
+  activationCodeHash?: true
   status?: true
   expiresAt?: true
   acceptedAt?: true
@@ -130,6 +134,7 @@ export type InvitationMaxAggregateInputType = {
   studentSchoolId?: true
   parentId?: true
   parentSchoolId?: true
+  activationCodeHash?: true
   status?: true
   expiresAt?: true
   acceptedAt?: true
@@ -152,6 +157,7 @@ export type InvitationCountAggregateInputType = {
   studentSchoolId?: true
   parentId?: true
   parentSchoolId?: true
+  activationCodeHash?: true
   status?: true
   expiresAt?: true
   acceptedAt?: true
@@ -248,6 +254,7 @@ export type InvitationGroupByOutputType = {
   studentSchoolId: string | null
   parentId: string | null
   parentSchoolId: string | null
+  activationCodeHash: string | null
   status: $Enums.InvitationStatus
   expiresAt: Date
   acceptedAt: Date | null
@@ -292,6 +299,7 @@ export type InvitationWhereInput = {
   studentSchoolId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   parentId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   parentSchoolId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  activationCodeHash?: Prisma.StringNullableFilter<"Invitation"> | string | null
   status?: Prisma.EnumInvitationStatusFilter<"Invitation"> | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
@@ -321,6 +329,7 @@ export type InvitationOrderByWithRelationInput = {
   studentSchoolId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentSchoolId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activationCodeHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -338,6 +347,7 @@ export type InvitationOrderByWithRelationInput = {
 export type InvitationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   tokenHash?: string
+  activationCodeHash?: string
   AND?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
   OR?: Prisma.InvitationWhereInput[]
   NOT?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
@@ -365,7 +375,7 @@ export type InvitationWhereUniqueInput = Prisma.AtLeast<{
   staff?: Prisma.XOR<Prisma.StaffNullableScalarRelationFilter, Prisma.StaffWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   parent?: Prisma.XOR<Prisma.ParentNullableScalarRelationFilter, Prisma.ParentWhereInput> | null
-}, "id" | "tokenHash">
+}, "id" | "tokenHash" | "activationCodeHash">
 
 export type InvitationOrderByWithAggregationInput = {
   isDeleted?: Prisma.SortOrder
@@ -382,6 +392,7 @@ export type InvitationOrderByWithAggregationInput = {
   studentSchoolId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentSchoolId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activationCodeHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -411,6 +422,7 @@ export type InvitationScalarWhereWithAggregatesInput = {
   studentSchoolId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   parentId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   parentSchoolId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
+  activationCodeHash?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   status?: Prisma.EnumInvitationStatusWithAggregatesFilter<"Invitation"> | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invitation"> | Date | string | null
@@ -425,6 +437,7 @@ export type InvitationCreateInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -454,6 +467,7 @@ export type InvitationUncheckedCreateInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -468,6 +482,7 @@ export type InvitationUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -497,6 +512,7 @@ export type InvitationUncheckedUpdateInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -520,6 +536,7 @@ export type InvitationCreateManyInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -534,6 +551,7 @@ export type InvitationUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -557,6 +575,7 @@ export type InvitationUncheckedUpdateManyInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -590,6 +609,7 @@ export type InvitationCountOrderByAggregateInput = {
   studentSchoolId?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
   parentSchoolId?: Prisma.SortOrder
+  activationCodeHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
@@ -613,6 +633,7 @@ export type InvitationMaxOrderByAggregateInput = {
   studentSchoolId?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
   parentSchoolId?: Prisma.SortOrder
+  activationCodeHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
@@ -635,6 +656,7 @@ export type InvitationMinOrderByAggregateInput = {
   studentSchoolId?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
   parentSchoolId?: Prisma.SortOrder
+  activationCodeHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
@@ -908,6 +930,7 @@ export type InvitationCreateWithoutSchoolInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -935,6 +958,7 @@ export type InvitationUncheckedCreateWithoutSchoolInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -987,6 +1011,7 @@ export type InvitationScalarWhereInput = {
   studentSchoolId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   parentId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   parentSchoolId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  activationCodeHash?: Prisma.StringNullableFilter<"Invitation"> | string | null
   status?: Prisma.EnumInvitationStatusFilter<"Invitation"> | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
@@ -1001,6 +1026,7 @@ export type InvitationCreateWithoutInvitedByInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1028,6 +1054,7 @@ export type InvitationUncheckedCreateWithoutInvitedByInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1068,6 +1095,7 @@ export type InvitationCreateWithoutRoleInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1094,6 +1122,7 @@ export type InvitationUncheckedCreateWithoutRoleInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1134,6 +1163,7 @@ export type InvitationCreateWithoutStudentInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1160,6 +1190,7 @@ export type InvitationUncheckedCreateWithoutStudentInput = {
   staffSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1200,6 +1231,7 @@ export type InvitationCreateWithoutParentInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1226,6 +1258,7 @@ export type InvitationUncheckedCreateWithoutParentInput = {
   staffSchoolId?: string | null
   studentId?: string | null
   studentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1266,6 +1299,7 @@ export type InvitationCreateWithoutStaffInput = {
   email: string
   tokenHash: string
   type: $Enums.InvitationType
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1292,6 +1326,7 @@ export type InvitationUncheckedCreateWithoutStaffInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1340,6 +1375,7 @@ export type InvitationCreateManySchoolInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1354,6 +1390,7 @@ export type InvitationUpdateWithoutSchoolInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1381,6 +1418,7 @@ export type InvitationUncheckedUpdateWithoutSchoolInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1403,6 +1441,7 @@ export type InvitationUncheckedUpdateManyWithoutSchoolInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1425,6 +1464,7 @@ export type InvitationCreateManyInvitedByInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1439,6 +1479,7 @@ export type InvitationUpdateWithoutInvitedByInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1466,6 +1507,7 @@ export type InvitationUncheckedUpdateWithoutInvitedByInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1488,6 +1530,7 @@ export type InvitationUncheckedUpdateManyWithoutInvitedByInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1509,6 +1552,7 @@ export type InvitationCreateManyRoleInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1523,6 +1567,7 @@ export type InvitationUpdateWithoutRoleInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1549,6 +1594,7 @@ export type InvitationUncheckedUpdateWithoutRoleInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1570,6 +1616,7 @@ export type InvitationUncheckedUpdateManyWithoutRoleInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1591,6 +1638,7 @@ export type InvitationCreateManyStudentInput = {
   staffSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1605,6 +1653,7 @@ export type InvitationUpdateWithoutStudentInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1631,6 +1680,7 @@ export type InvitationUncheckedUpdateWithoutStudentInput = {
   staffSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1652,6 +1702,7 @@ export type InvitationUncheckedUpdateManyWithoutStudentInput = {
   staffSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1673,6 +1724,7 @@ export type InvitationCreateManyParentInput = {
   staffSchoolId?: string | null
   studentId?: string | null
   studentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1687,6 +1739,7 @@ export type InvitationUpdateWithoutParentInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1713,6 +1766,7 @@ export type InvitationUncheckedUpdateWithoutParentInput = {
   staffSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1734,6 +1788,7 @@ export type InvitationUncheckedUpdateManyWithoutParentInput = {
   staffSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1755,6 +1810,7 @@ export type InvitationCreateManyStaffInput = {
   studentSchoolId?: string | null
   parentId?: string | null
   parentSchoolId?: string | null
+  activationCodeHash?: string | null
   status?: $Enums.InvitationStatus
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -1769,6 +1825,7 @@ export type InvitationUpdateWithoutStaffInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInvitationTypeFieldUpdateOperationsInput | $Enums.InvitationType
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1795,6 +1852,7 @@ export type InvitationUncheckedUpdateWithoutStaffInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1816,6 +1874,7 @@ export type InvitationUncheckedUpdateManyWithoutStaffInput = {
   studentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationCodeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvitationStatusFieldUpdateOperationsInput | $Enums.InvitationStatus
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1841,6 +1900,7 @@ export type InvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   studentSchoolId?: boolean
   parentId?: boolean
   parentSchoolId?: boolean
+  activationCodeHash?: boolean
   status?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
@@ -1870,6 +1930,7 @@ export type InvitationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   studentSchoolId?: boolean
   parentId?: boolean
   parentSchoolId?: boolean
+  activationCodeHash?: boolean
   status?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
@@ -1899,6 +1960,7 @@ export type InvitationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   studentSchoolId?: boolean
   parentId?: boolean
   parentSchoolId?: boolean
+  activationCodeHash?: boolean
   status?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
@@ -1928,6 +1990,7 @@ export type InvitationSelectScalar = {
   studentSchoolId?: boolean
   parentId?: boolean
   parentSchoolId?: boolean
+  activationCodeHash?: boolean
   status?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
@@ -1936,7 +1999,7 @@ export type InvitationSelectScalar = {
   metadata?: boolean
 }
 
-export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "email" | "tokenHash" | "schoolId" | "invitedById" | "roleId" | "type" | "staffId" | "staffSchoolId" | "studentId" | "studentSchoolId" | "parentId" | "parentSchoolId" | "status" | "expiresAt" | "acceptedAt" | "createdAt" | "updatedAt" | "metadata", ExtArgs["result"]["invitation"]>
+export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "email" | "tokenHash" | "schoolId" | "invitedById" | "roleId" | "type" | "staffId" | "staffSchoolId" | "studentId" | "studentSchoolId" | "parentId" | "parentSchoolId" | "activationCodeHash" | "status" | "expiresAt" | "acceptedAt" | "createdAt" | "updatedAt" | "metadata", ExtArgs["result"]["invitation"]>
 export type InvitationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invitedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.SchoolRoleDefaultArgs<ExtArgs>
@@ -1987,6 +2050,7 @@ export type $InvitationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     studentSchoolId: string | null
     parentId: string | null
     parentSchoolId: string | null
+    activationCodeHash: string | null
     status: $Enums.InvitationStatus
     expiresAt: Date
     acceptedAt: Date | null
@@ -2436,6 +2500,7 @@ export interface InvitationFieldRefs {
   readonly studentSchoolId: Prisma.FieldRef<"Invitation", 'String'>
   readonly parentId: Prisma.FieldRef<"Invitation", 'String'>
   readonly parentSchoolId: Prisma.FieldRef<"Invitation", 'String'>
+  readonly activationCodeHash: Prisma.FieldRef<"Invitation", 'String'>
   readonly status: Prisma.FieldRef<"Invitation", 'InvitationStatus'>
   readonly expiresAt: Prisma.FieldRef<"Invitation", 'DateTime'>
   readonly acceptedAt: Prisma.FieldRef<"Invitation", 'DateTime'>

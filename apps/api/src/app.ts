@@ -56,9 +56,17 @@ import profileRoutes from "./modules/users/profile.routes.js";
 import roleRoutes from "./modules/role/role.routes.js";
 import teachingAssignmentRoutes from "./modules/teachers/teaching-assignment/teaching-assignment.router.js";
 import teacherRoutes from "./modules/teachers/teacher.routes.js";
-
+import examPublicationRoutes from "./modules/exam-publication/exam-publication.routes.js";
 
 import  studentPortalRoutes  from  "./modules/portal/student-portal/student-portal.routes.js";
+import { createGradingConfigurationsRouter } from "./modules/grading-configurations/grading-configurations.routes.js";
+import { requirePermission } from "./middleware/rbac.middleware.js";
+import { authenticate } from "./middleware/auth.middleware.js";
+import { resolveVerifiedGradingScope } from "./modules/grading-configurations/grading-configurations.controller.js";
+import { createResultEntryRouter } from "./modules/result-entry/result-entry.routes.js";
+import { createResultCalculationRouter } from "./modules/result-calculation/result-calculation.routes.js";
+import { createResultPublicationRouter } from "./modules/result-publication/result-publication.routes.js";
+
 // ─────────────────────────────────────────────
 // EXPRESS APPLICATION
 // ─────────────────────────────────────────────
@@ -301,12 +309,45 @@ app.use(
 );
 
 app.use("/api/v1/results", resultRoutes);
-
+app.use(
+  "/api/v1/results/entry",
+  authenticate,
+  createResultEntryRouter(
+    requirePermission("SCHOOL.RESULTS.VIEW"),
+    requirePermission("SCHOOL.RESULTS.ENTER"),
+    resolveVerifiedGradingScope,
+  ),
+);
 app.use(
   "/api/v1/grading-configurations",
-  gradingRoutes,
+  authenticate,
+  createGradingConfigurationsRouter(
+    requirePermission("SCHOOL.ACADEMICS.VIEW"),
+    requirePermission("SCHOOL.ACADEMICS.MANAGE"),
+    resolveVerifiedGradingScope,
+  ),
 );
 
+app.use(
+  "/api/v1/results/calculations",
+  authenticate,
+  createResultCalculationRouter(
+    requirePermission("SCHOOL.RESULTS.EDIT_DRAFT"),
+    resolveVerifiedGradingScope,
+  ),
+);
+
+app.use(
+  "/api/v1/results/publication",
+  authenticate,
+  createResultPublicationRouter(
+    requirePermission("SCHOOL.RESULTS.VIEW"),
+    requirePermission("SCHOOL.RESULTS.EDIT_DRAFT"),
+    requirePermission("SCHOOL.RESULTS.APPROVE"),
+    requirePermission("SCHOOL.RESULTS.PUBLISH"),
+    resolveVerifiedGradingScope,
+  ),
+);
 // ─────────────────────────────────────────────
 // ATTENDANCE
 // ─────────────────────────────────────────────
@@ -338,7 +379,10 @@ app.use(
 // EXPORT APPLICATION
 // ─────────────────────────────────────────────
 
-
+app.use(
+  "/api/v1/exam-publication",
+  examPublicationRoutes,
+);
 //student portal 
 
 app.use(

@@ -11,7 +11,11 @@ import {
   updateExam,
   updateExamSubject,
 } from "../api/exams.api";
-import type { AssignExamSubjectInput, CreateExamInput } from "../types/exams.types";
+import type {
+  AssignExamSubjectInput,
+  CreateExamInput,
+  UpdateExamSubjectInput,
+} from "../types/exams.types";
 
 export const examKeys = {
   all: ["exams"] as const,
@@ -34,7 +38,7 @@ export function useExamOptions(classId?: string) {
 
 export function useExams(
   filters: Record<string, string | number | undefined>,
-  options?: { enabled?: boolean }
+  options?: { enabled?: boolean },
 ) {
   return useQuery({
     queryKey: examKeys.list(filters),
@@ -105,7 +109,13 @@ export function useAssignExamSubject(examId: string) {
 export function useUpdateExamSubject(examId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ examSubjectId, input }: { examSubjectId: string; input: Partial<Pick<AssignExamSubjectInput, "totalMarks" | "passMark">> }) => updateExamSubject(examId, examSubjectId, input),
+    mutationFn: ({
+      examSubjectId,
+      input,
+    }: {
+      examSubjectId: string;
+      input: UpdateExamSubjectInput;
+    }) => updateExamSubject(examId, examSubjectId, input),
     onSuccess: async (response) => {
       client.setQueryData(examKeys.detail(examId), response.data);
       await client.invalidateQueries({ queryKey: examKeys.all });

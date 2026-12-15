@@ -386,6 +386,16 @@ export default function LoginPage() {
                 <p className="mt-5 text-center text-xs leading-5 text-[#83909C]">
                   Your school&apos;s own branding and permissions are applied after your account is verified.
                 </p>
+
+                <div className="mt-5 border-t border-[#E8ECEF] pt-5 text-center">
+                  <p className="text-sm text-[#718092]">New to SchoolOS?</p>
+                  <Link
+                    to="/accept-invitation"
+                    className="mt-1 inline-flex items-center justify-center text-sm font-bold text-[var(--public-navy)] underline decoration-[var(--public-gold)] decoration-2 underline-offset-4 transition hover:text-[var(--public-navy-deep)]"
+                  >
+                    Activate account / I have an invitation code
+                  </Link>
+                </div>
               </form>
 
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-[#718092]">

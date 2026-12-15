@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { prisma } from "../../database/prisma.js";
 import { Prisma } from "../../generated/prisma/client.js";
 import { assertAcademicContextWritable, resolveAcademicContext } from "../academics/academic-context/academic-context.service.js";
@@ -69,6 +70,108 @@ function round2(value: number): number {
 
 function decimal(value: number): Prisma.Decimal {
   return new Prisma.Decimal(value.toFixed(2));
+}
+
+type SubjectComponentScoreWrite = {
+  schoolId: string;
+  studentId: string;
+  academicSessionId: string;
+  termId: string;
+  classSubjectId: string;
+  gradingComponentId: string;
+  componentName: string;
+  score: string;
+  maximumMarks: string;
+  weight: string;
+  percentage: string;
+  contribution: string;
+  source: "MANUAL" | "AUTOMATIC";
+  enteredById: string;
+  sourceReferences: Prisma.InputJsonValue | null;
+  syncedAt: Date | null;
+};
+
+// PostgreSQL allows at most 65,535 bind parameters per statement. Keeping
+// batches at 250 rows leaves ample room for the 17 bound values per score.
+const SUBJECT_COMPONENT_SCORE_BATCH_SIZE = 250;
+
+async function bulkUpsertSubjectComponentScores(
+  tx: Tx,
+  entries: readonly SubjectComponentScoreWrite[],
+): Promise<void> {
+  if (entries.length === 0) return;
+
+  for (let offset = 0; offset < entries.length; offset += SUBJECT_COMPONENT_SCORE_BATCH_SIZE) {
+    const batch = entries.slice(offset, offset + SUBJECT_COMPONENT_SCORE_BATCH_SIZE);
+    const valueRows = batch.map((entry) => Prisma.sql`(
+      ${randomUUID()},
+      ${entry.schoolId},
+      ${entry.studentId},
+      ${entry.academicSessionId},
+      ${entry.termId},
+      ${entry.classSubjectId},
+      ${entry.gradingComponentId},
+      ${entry.componentName},
+      ${entry.score}::numeric,
+      ${entry.maximumMarks}::numeric,
+      ${entry.weight}::numeric,
+      ${entry.percentage}::numeric,
+      ${entry.contribution}::numeric,
+      ${entry.source}::"ResultScoreSource",
+      ${entry.enteredById},
+      ${entry.sourceReferences === null ? null : JSON.stringify(entry.sourceReferences)}::jsonb,
+      ${entry.syncedAt},
+      false,
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP
+    )`);
+
+    await tx.$executeRaw(Prisma.sql`
+      INSERT INTO "SubjectComponentScore" (
+        "id",
+        "schoolId",
+        "studentId",
+        "academicSessionId",
+        "termId",
+        "classSubjectId",
+        "gradingComponentId",
+        "componentName",
+        "score",
+        "maximumMarks",
+        "weight",
+        "percentage",
+        "contribution",
+        "source",
+        "enteredById",
+        "sourceReferences",
+        "syncedAt",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      )
+      VALUES ${Prisma.join(valueRows, ",")}
+      ON CONFLICT (
+        "studentId",
+        "academicSessionId",
+        "termId",
+        "classSubjectId",
+        "gradingComponentId"
+      )
+      DO UPDATE SET
+        "componentName" = EXCLUDED."componentName",
+        "score" = EXCLUDED."score",
+        "maximumMarks" = EXCLUDED."maximumMarks",
+        "weight" = EXCLUDED."weight",
+        "percentage" = EXCLUDED."percentage",
+        "contribution" = EXCLUDED."contribution",
+        "source" = EXCLUDED."source",
+        "enteredById" = EXCLUDED."enteredById",
+        "sourceReferences" = EXCLUDED."sourceReferences",
+        "syncedAt" = EXCLUDED."syncedAt",
+        "isDeleted" = false,
+        "updatedAt" = CURRENT_TIMESTAMP
+    `);
+  }
 }
 
 function normalizeConfiguration(configuration: ConfigurationLike) {
@@ -844,31 +947,28 @@ export async function saveResultEntrySheetRepository(
       submittedStudentIds,
     );
 
+    // A single entry-sheet save may contain thousands of cells. Keep the
+    // last submitted operation for each student/component pair, then apply
+    // clears in grouped updateMany calls and scores in batched SQL upserts.
+    const operationsByStudentComponent = new Map<
+      string,
+      {
+        studentId: string;
+        gradingComponentId: string;
+        write: SubjectComponentScoreWrite | null;
+      }
+    >();
+
     for (const row of input.rows) {
       for (const item of row.components) {
         const component = componentById.get(item.gradingComponentId)!;
-        const where = {
-          studentId_academicSessionId_termId_classSubjectId_gradingComponentId: {
-            studentId: row.studentId,
-            academicSessionId: sessionId,
-            termId,
-            classSubjectId: base.classSubject.id,
-            gradingComponentId: component.id,
-          },
-        };
+        const operationKey = `${row.studentId}:${component.id}`;
 
         if (item.score === null) {
-          await tx.subjectComponentScore.updateMany({
-            where: {
-              studentId: row.studentId,
-              academicSessionId: sessionId,
-              termId,
-              classSubjectId: base.classSubject.id,
-              gradingComponentId: component.id,
-              isDeleted: false,
-              source: "MANUAL",
-            },
-            data: { isDeleted: true },
+          operationsByStudentComponent.set(operationKey, {
+            studentId: row.studentId,
+            gradingComponentId: component.id,
+            write: null,
           });
           continue;
         }
@@ -878,9 +978,10 @@ export async function saveResultEntrySheetRepository(
         const percentage = round2((item.score / maximumMarks) * 100);
         const contribution = round2((percentage * weight) / 100);
 
-        await tx.subjectComponentScore.upsert({
-          where,
-          create: {
+        operationsByStudentComponent.set(operationKey, {
+          studentId: row.studentId,
+          gradingComponentId: component.id,
+          write: {
             schoolId: scope.schoolId,
             studentId: row.studentId,
             academicSessionId: sessionId,
@@ -888,34 +989,94 @@ export async function saveResultEntrySheetRepository(
             classSubjectId: base.classSubject.id,
             gradingComponentId: component.id,
             componentName: component.name,
-            score: decimal(item.score),
-            maximumMarks: decimal(maximumMarks),
-            weight: decimal(weight),
-            percentage: decimal(percentage),
-            contribution: decimal(contribution),
+            score: decimal(item.score).toString(),
+            maximumMarks: decimal(maximumMarks).toString(),
+            weight: decimal(weight).toString(),
+            percentage: decimal(percentage).toString(),
+            contribution: decimal(contribution).toString(),
             source: "MANUAL",
             enteredById: actorUserId,
-            sourceReferences: Prisma.DbNull,
+            sourceReferences: null,
             syncedAt: null,
-            isDeleted: false,
-          },
-          update: {
-            componentName: component.name,
-            score: decimal(item.score),
-            maximumMarks: decimal(maximumMarks),
-            weight: decimal(weight),
-            percentage: decimal(percentage),
-            contribution: decimal(contribution),
-            source: "MANUAL",
-            enteredById: actorUserId,
-            sourceReferences: Prisma.DbNull,
-            syncedAt: null,
-            isDeleted: false,
           },
         });
       }
     }
-  }, { isolationLevel: "RepeatableRead" });
+
+    const scoreWrites: SubjectComponentScoreWrite[] = [];
+    const clearsByComponent = new Map<string, string[]>();
+
+    for (const operation of operationsByStudentComponent.values()) {
+      if (operation.write) {
+        scoreWrites.push(operation.write);
+      } else {
+        const studentIds = clearsByComponent.get(operation.gradingComponentId) ?? [];
+        studentIds.push(operation.studentId);
+        clearsByComponent.set(operation.gradingComponentId, studentIds);
+      }
+    }
+
+    for (const [gradingComponentId, studentIds] of clearsByComponent) {
+      await tx.subjectComponentScore.updateMany({
+        where: {
+          schoolId: scope.schoolId,
+          academicSessionId: sessionId,
+          termId,
+          classSubjectId: base.classSubject.id,
+          gradingComponentId,
+          studentId: { in: studentIds },
+          isDeleted: false,
+          source: "MANUAL",
+        },
+        data: { isDeleted: true },
+      });
+    }
+
+    try {
+      await bulkUpsertSubjectComponentScores(tx, scoreWrites);
+    } catch (error: unknown) {
+      const prismaError =
+        typeof error === "object" && error !== null
+          ? (error as {
+              code?: unknown;
+              meta?: unknown;
+              clientVersion?: unknown;
+              name?: unknown;
+            })
+          : null;
+
+      console.error("[RESULT_ENTRY_SCORE_BULK_UPSERT_FAILED]", {
+        operation: "subjectComponentScore.bulkUpsert",
+        errorName:
+          error instanceof Error
+            ? error.name
+            : typeof prismaError?.name === "string"
+              ? prismaError.name
+              : "UnknownError",
+        message: error instanceof Error ? error.message : String(error),
+        prismaCode: typeof prismaError?.code === "string" ? prismaError.code : null,
+        prismaMeta: prismaError?.meta ?? null,
+        prismaClientVersion:
+          typeof prismaError?.clientVersion === "string" ? prismaError.clientVersion : null,
+        stack: error instanceof Error ? error.stack : null,
+        context: {
+          schoolId: scope.schoolId,
+          actorUserId,
+          academicSessionId: sessionId,
+          termId,
+          classSubjectId: base.classSubject.id,
+          scoreCount: scoreWrites.length,
+          batchSize: SUBJECT_COMPONENT_SCORE_BATCH_SIZE,
+          transactionIsolationLevel: "RepeatableRead",
+        },
+      });
+      throw error;
+    }
+  }, {
+    isolationLevel: "RepeatableRead",
+    maxWait: 10_000,
+    timeout: 60_000,
+  });
 
   return getResultEntrySheetRepository(scope, {
     classSubjectId: input.classSubjectId,
@@ -1224,6 +1385,7 @@ export async function synchronizeAutomaticScoresRepository(
     let synchronizedScores = 0;
     const synchronizedComponents: string[] = [];
     const incompleteStudentsByComponent: AutomaticSyncResult["incompleteStudentsByComponent"] = [];
+    const automaticScoreWrites: SubjectComponentScoreWrite[] = [];
 
     for (const component of automaticComponents) {
       const source = component.type === "ASSESSMENT"
@@ -1259,52 +1421,29 @@ export async function synchronizeAutomaticScoresRepository(
 
       for (const [studentId, entry] of source.scores) {
         const values = entry.calculated;
-        await tx.subjectComponentScore.upsert({
-          where: {
-            studentId_academicSessionId_termId_classSubjectId_gradingComponentId: {
-              studentId,
-              academicSessionId: sessionId,
-              termId,
-              classSubjectId,
-              gradingComponentId: component.id,
-            },
-          },
-          create: {
-            schoolId: scope.schoolId,
-            studentId,
-            academicSessionId: sessionId,
-            termId,
-            classSubjectId,
-            gradingComponentId: component.id,
-            componentName: component.name,
-            score: decimal(values.score),
-            maximumMarks: decimal(values.maximumMarks),
-            weight: decimal(values.weight),
-            percentage: decimal(values.percentage),
-            contribution: decimal(values.contribution),
-            source: "AUTOMATIC",
-            enteredById: actorUserId,
-            sourceReferences: entry.references as unknown as Prisma.InputJsonValue,
-            syncedAt: new Date(),
-            isDeleted: false,
-          },
-          update: {
-            componentName: component.name,
-            score: decimal(values.score),
-            maximumMarks: decimal(values.maximumMarks),
-            weight: decimal(values.weight),
-            percentage: decimal(values.percentage),
-            contribution: decimal(values.contribution),
-            source: "AUTOMATIC",
-            enteredById: actorUserId,
-            sourceReferences: entry.references as unknown as Prisma.InputJsonValue,
-            syncedAt: new Date(),
-            isDeleted: false,
-          },
+        automaticScoreWrites.push({
+          schoolId: scope.schoolId,
+          studentId,
+          academicSessionId: sessionId,
+          termId,
+          classSubjectId,
+          gradingComponentId: component.id,
+          componentName: component.name,
+          score: decimal(values.score).toString(),
+          maximumMarks: decimal(values.maximumMarks).toString(),
+          weight: decimal(values.weight).toString(),
+          percentage: decimal(values.percentage).toString(),
+          contribution: decimal(values.contribution).toString(),
+          source: "AUTOMATIC",
+          enteredById: actorUserId,
+          sourceReferences: entry.references as unknown as Prisma.InputJsonValue,
+          syncedAt: new Date(),
         });
         synchronizedScores += 1;
       }
     }
+
+    await bulkUpsertSubjectComponentScores(tx, automaticScoreWrites);
 
     return {
       configurationId: config.id,
@@ -1313,7 +1452,11 @@ export async function synchronizeAutomaticScoresRepository(
       synchronizedScores,
       incompleteStudentsByComponent,
     } satisfies AutomaticSyncResult;
-  }, { isolationLevel: "RepeatableRead" });
+  }, {
+    isolationLevel: "RepeatableRead",
+    maxWait: 10_000,
+    timeout: 60_000,
+  });
 
   return syncResult;
 }

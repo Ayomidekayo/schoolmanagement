@@ -5,7 +5,8 @@ import {
   lookupRoles,
   lookupStaff,
   lookupStudents,
-} from "./invitations.lookup.api";
+  type StudentLookupFilters,
+} from "./invitations.api";
 
 export function useTeacherLookup(search: string, enabled = true) {
   return useQuery({
@@ -25,10 +26,14 @@ export function useStaffLookup(search: string, enabled = true) {
   });
 }
 
-export function useStudentLookup(search: string, enabled = true) {
+export function useStudentLookup(
+  search: string,
+  enabled = true,
+  filters: StudentLookupFilters = {},
+) {
   return useQuery({
-    queryKey: ["invitation-student-lookup", search],
-    queryFn: () => lookupStudents(search),
+    queryKey: ["invitation-student-lookup", search, filters],
+    queryFn: () => lookupStudents(search, filters),
     enabled,
     staleTime: 30_000,
   });

@@ -511,78 +511,268 @@ export async function activate(
 // STUDENT LOOKUP
 // ============================================================
 
+
+
+
+type StudentLookupAcademicQuery = StudentLookupQuery & {
+  academicSessionId: string;
+  termId: string;
+};
+
+// ============================================================
+// STUDENT LOOKUP FOR INVITATIONS
+// ============================================================
+
 export async function findStudentsForLookup(
   schoolId: string,
-  query: StudentLookupQuery,
+  query: StudentLookupAcademicQuery,
 ) {
-  const { search, limit } = query;
+  const {
+    search,
+    academicSessionId,
+    termId,
+    levelId,
+    classId,
+    sectionId,
+    programId,
+    page,
+    limit,
+  } = query;
 
-  return prisma.student.findMany({
-    where: {
-      schoolId,
-      isDeleted: false,
+  if (!academicSessionId || !termId) {
+    throw new Error(
+      "Academic session and term must be resolved before looking up students",
+    );
+  }
 
-      // Only students who have not activated
-      // their SchoolOS account.
-      userId: null,
+  const now = new Date();
 
-      // Current invitation lookup requires email.
-      email: {
-        not: null,
+  // Every returned student must have an active enrolment
+  // in the selected academic period.
+  const enrollmentWhere = {
+    isDeleted: false,
+    status: "ACTIVE" as const,
+
+    academicSessionId,
+    termId,
+
+    academicSession: {
+      is: {
+        schoolId,
+        isDeleted: false,
       },
-
-      ...(search
-        ? {
-            OR: [
-              {
-                firstName: {
-                  contains: search,
-                  mode: "insensitive" as const,
-                },
-              },
-              {
-                lastName: {
-                  contains: search,
-                  mode: "insensitive" as const,
-                },
-              },
-              {
-                email: {
-                  contains: search,
-                  mode: "insensitive" as const,
-                },
-              },
-              {
-                admissionNumber: {
-                  contains: search,
-                  mode: "insensitive" as const,
-                },
-              },
-            ],
-          }
-        : {}),
     },
 
-    select: {
-      id: true,
-      admissionNumber: true,
-      firstName: true,
-      middleName: true,
-      lastName: true,
-      email: true,
-      phone: true,
-      status: true,
+    term: {
+      is: {
+        id: termId,
+        academicSessionId,
+        isDeleted: false,
+        isActive: true,
+      },
     },
 
-    orderBy: [
-      {
-        firstName: "asc",
-      },
-      {
-        lastName: "asc",
-      },
-    ],
+    class: {
+      is: {
+        schoolId,
+        isDeleted: false,
+        isActive: true,
 
-    take: limit,
-  });
+        ...(classId ? { id: classId } : {}),
+        ...(levelId ? { levelId } : {}),
+
+        level: {
+          is: {
+            schoolId,
+            isDeleted: false,
+            isActive: true,
+          },
+        },
+      },
+    },
+
+    section: {
+      is: {
+        isDeleted: false,
+        isActive: true,
+
+        ...(classId ? { classId } : {}),
+        ...(sectionId ? { id: sectionId } : {}),
+      },
+    },
+
+    ...(programId
+      ? {
+          program: {
+            is: {
+              id: programId,
+              schoolId,
+              isDeleted: false,
+              isActive: true,
+            },
+          },
+        }
+      : {}),
+  };
+
+  const where = {
+    schoolId,
+    isDeleted: false,
+    status: "ACTIVE" as const,
+    userId: null,
+
+    email: {
+      not: null,
+    },
+
+    enrollments: {
+      some: enrollmentWhere,
+    },
+
+    ...(search
+      ? {
+          OR: [
+            {
+              firstName: {
+                contains: search,
+                mode: "insensitive" as const,
+              },
+            },
+            {
+              middleName: {
+                contains: search,
+                mode: "insensitive" as const,
+              },
+            },
+            {
+              lastName: {
+                contains: search,
+                mode: "insensitive" as const,
+              },
+            },
+            {
+              admissionNumber: {
+                contains: search,
+                mode: "insensitive" as const,
+              },
+            },
+            {
+              email: {
+                contains: search,
+                mode: "insensitive" as const,
+              },
+            },
+          ],
+        }
+      : {}),
+  };
+
+  const skip = (page - 1) * limit;
+
+  const [students, total] = await prisma.$transaction([
+    prisma.student.findMany({
+      where,
+      skip,
+      take: limit,
+
+      orderBy: [
+        { firstName: "asc" },
+        { lastName: "asc" },
+        { admissionNumber: "asc" },
+      ],
+
+      select: {
+        id: true,
+        admissionNumber: true,
+        firstName: true,
+        middleName: true,
+        lastName: true,
+        email: true,
+        phone: true,
+        status: true,
+
+        // The selected academic placement.
+        enrollments: {
+          where: enrollmentWhere,
+          take: 1,
+          orderBy: {
+            enrolledAt: "desc",
+          },
+          select: {
+            id: true,
+            academicSessionId: true,
+            termId: true,
+            classId: true,
+            sectionId: true,
+            programId: true,
+
+            class: {
+              select: {
+                id: true,
+                name: true,
+                code: true,
+                level: {
+                  select: {
+                    id: true,
+                    name: true,
+                    code: true,
+                  },
+                },
+              },
+            },
+
+            section: {
+              select: {
+                id: true,
+                name: true,
+                code: true,
+              },
+            },
+
+            program: {
+              select: {
+                id: true,
+                name: true,
+                code: true,
+              },
+            },
+          },
+        },
+
+        // Expose only safe pending-invitation information.
+        // Never expose invitation token hashes.
+        invitations: {
+          where: {
+            schoolId,
+            status: "PENDING",
+            isDeleted: false,
+            expiresAt: {
+              gt: now,
+            },
+          },
+          select: {
+            id: true,
+            status: true,
+            expiresAt: true,
+          },
+          take: 1,
+          orderBy: {
+            createdAt: "desc",
+          },
+        },
+      },
+    }),
+
+    prisma.student.count({
+      where,
+    }),
+  ]);
+
+  return {
+    students,
+    total,
+    page,
+    limit,
+    totalPages: Math.ceil(total / limit),
+  };
 }

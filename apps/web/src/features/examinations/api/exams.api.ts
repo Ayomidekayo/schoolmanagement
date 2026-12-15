@@ -6,6 +6,7 @@ import type {
   ExamDetail,
   ExamListResult,
   ExamOptions,
+  UpdateExamSubjectInput,
 } from "../types/exams.types";
 
 const BASE = "/exams";
@@ -44,10 +45,10 @@ export function assignExamSubject(examId: string, input: AssignExamSubjectInput)
   return api<ExamApiResponse<ExamDetail>>(`${BASE}/${encodeURIComponent(examId)}/subjects`, { method: "POST", body: input });
 }
 
-export function updateExamSubject(examId: string, examSubjectId: string, input: Partial<Pick<AssignExamSubjectInput, "totalMarks" | "passMark">>) {
+export function updateExamSubject(examId: string, examSubjectId: string, input: UpdateExamSubjectInput) {
   return api<ExamApiResponse<ExamDetail>>(`${BASE}/${encodeURIComponent(examId)}/subjects/${encodeURIComponent(examSubjectId)}`, { method: "PATCH", body: input });
 }
 
 export function deleteExamSubject(examId: string, examSubjectId: string) {
-  return api<ExamApiResponse<ExamDetail>>(`${BASE}/${encodeURIComponent(examId)}/subjects/${encodeURIComponent(examSubjectId)}`, { method: "DELETE" });
+  return api<ExamApiResponse<{ id: string; isDeleted: boolean }>>(`${BASE}/${encodeURIComponent(examId)}/subjects/${encodeURIComponent(examSubjectId)}`, { method: "DELETE" });
 }

@@ -29,11 +29,13 @@ export type AggregateExamSubject = {
 export type ExamSubjectAvgAggregateOutputType = {
   totalMarks: runtime.Decimal | null
   passMark: runtime.Decimal | null
+  durationMinutes: number | null
 }
 
 export type ExamSubjectSumAggregateOutputType = {
   totalMarks: runtime.Decimal | null
   passMark: runtime.Decimal | null
+  durationMinutes: number | null
 }
 
 export type ExamSubjectMinAggregateOutputType = {
@@ -43,9 +45,17 @@ export type ExamSubjectMinAggregateOutputType = {
   classSubjectId: string | null
   totalMarks: runtime.Decimal | null
   passMark: runtime.Decimal | null
+  durationMinutes: number | null
+  scheduledStartAt: Date | null
+  scheduledEndAt: Date | null
+  publicationStatus: $Enums.ExamPublicationStatus | null
+  publishedAt: Date | null
+  withdrawnAt: Date | null
+  withdrawalReason: string | null
   shuffleQuestions: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  sectionId: string | null
   gradingComponentId: string | null
 }
 
@@ -56,9 +66,17 @@ export type ExamSubjectMaxAggregateOutputType = {
   classSubjectId: string | null
   totalMarks: runtime.Decimal | null
   passMark: runtime.Decimal | null
+  durationMinutes: number | null
+  scheduledStartAt: Date | null
+  scheduledEndAt: Date | null
+  publicationStatus: $Enums.ExamPublicationStatus | null
+  publishedAt: Date | null
+  withdrawnAt: Date | null
+  withdrawalReason: string | null
   shuffleQuestions: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  sectionId: string | null
   gradingComponentId: string | null
 }
 
@@ -69,9 +87,17 @@ export type ExamSubjectCountAggregateOutputType = {
   classSubjectId: number
   totalMarks: number
   passMark: number
+  durationMinutes: number
+  scheduledStartAt: number
+  scheduledEndAt: number
+  publicationStatus: number
+  publishedAt: number
+  withdrawnAt: number
+  withdrawalReason: number
   shuffleQuestions: number
   createdAt: number
   updatedAt: number
+  sectionId: number
   gradingComponentId: number
   _all: number
 }
@@ -80,11 +106,13 @@ export type ExamSubjectCountAggregateOutputType = {
 export type ExamSubjectAvgAggregateInputType = {
   totalMarks?: true
   passMark?: true
+  durationMinutes?: true
 }
 
 export type ExamSubjectSumAggregateInputType = {
   totalMarks?: true
   passMark?: true
+  durationMinutes?: true
 }
 
 export type ExamSubjectMinAggregateInputType = {
@@ -94,9 +122,17 @@ export type ExamSubjectMinAggregateInputType = {
   classSubjectId?: true
   totalMarks?: true
   passMark?: true
+  durationMinutes?: true
+  scheduledStartAt?: true
+  scheduledEndAt?: true
+  publicationStatus?: true
+  publishedAt?: true
+  withdrawnAt?: true
+  withdrawalReason?: true
   shuffleQuestions?: true
   createdAt?: true
   updatedAt?: true
+  sectionId?: true
   gradingComponentId?: true
 }
 
@@ -107,9 +143,17 @@ export type ExamSubjectMaxAggregateInputType = {
   classSubjectId?: true
   totalMarks?: true
   passMark?: true
+  durationMinutes?: true
+  scheduledStartAt?: true
+  scheduledEndAt?: true
+  publicationStatus?: true
+  publishedAt?: true
+  withdrawnAt?: true
+  withdrawalReason?: true
   shuffleQuestions?: true
   createdAt?: true
   updatedAt?: true
+  sectionId?: true
   gradingComponentId?: true
 }
 
@@ -120,9 +164,17 @@ export type ExamSubjectCountAggregateInputType = {
   classSubjectId?: true
   totalMarks?: true
   passMark?: true
+  durationMinutes?: true
+  scheduledStartAt?: true
+  scheduledEndAt?: true
+  publicationStatus?: true
+  publishedAt?: true
+  withdrawnAt?: true
+  withdrawalReason?: true
   shuffleQuestions?: true
   createdAt?: true
   updatedAt?: true
+  sectionId?: true
   gradingComponentId?: true
   _all?: true
 }
@@ -220,9 +272,17 @@ export type ExamSubjectGroupByOutputType = {
   classSubjectId: string
   totalMarks: runtime.Decimal
   passMark: runtime.Decimal
+  durationMinutes: number | null
+  scheduledStartAt: Date | null
+  scheduledEndAt: Date | null
+  publicationStatus: $Enums.ExamPublicationStatus
+  publishedAt: Date | null
+  withdrawnAt: Date | null
+  withdrawalReason: string | null
   shuffleQuestions: boolean
   createdAt: Date
   updatedAt: Date
+  sectionId: string | null
   gradingComponentId: string | null
   _count: ExamSubjectCountAggregateOutputType | null
   _avg: ExamSubjectAvgAggregateOutputType | null
@@ -256,12 +316,21 @@ export type ExamSubjectWhereInput = {
   classSubjectId?: Prisma.StringFilter<"ExamSubject"> | string
   totalMarks?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntNullableFilter<"ExamSubject"> | number | null
+  scheduledStartAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  scheduledEndAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFilter<"ExamSubject"> | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  withdrawnAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  withdrawalReason?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
   shuffleQuestions?: Prisma.BoolFilter<"ExamSubject"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
+  sectionId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
   gradingComponentId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
   attempts?: Prisma.ExamAttemptListRelationFilter
   questions?: Prisma.ExamQuestionListRelationFilter
+  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
   gradingComponent?: Prisma.XOR<Prisma.GradingComponentNullableScalarRelationFilter, Prisma.GradingComponentWhereInput> | null
   classSubject?: Prisma.XOR<Prisma.ClassSubjectScalarRelationFilter, Prisma.ClassSubjectWhereInput>
   exam?: Prisma.XOR<Prisma.ExamScalarRelationFilter, Prisma.ExamWhereInput>
@@ -275,12 +344,21 @@ export type ExamSubjectOrderByWithRelationInput = {
   classSubjectId?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicationStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  withdrawnAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  withdrawalReason?: Prisma.SortOrderInput | Prisma.SortOrder
   shuffleQuestions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   gradingComponentId?: Prisma.SortOrderInput | Prisma.SortOrder
   attempts?: Prisma.ExamAttemptOrderByRelationAggregateInput
   questions?: Prisma.ExamQuestionOrderByRelationAggregateInput
+  section?: Prisma.SectionOrderByWithRelationInput
   gradingComponent?: Prisma.GradingComponentOrderByWithRelationInput
   classSubject?: Prisma.ClassSubjectOrderByWithRelationInput
   exam?: Prisma.ExamOrderByWithRelationInput
@@ -289,7 +367,6 @@ export type ExamSubjectOrderByWithRelationInput = {
 
 export type ExamSubjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  examId_classSubjectId?: Prisma.ExamSubjectExamIdClassSubjectIdCompoundUniqueInput
   AND?: Prisma.ExamSubjectWhereInput | Prisma.ExamSubjectWhereInput[]
   OR?: Prisma.ExamSubjectWhereInput[]
   NOT?: Prisma.ExamSubjectWhereInput | Prisma.ExamSubjectWhereInput[]
@@ -298,17 +375,26 @@ export type ExamSubjectWhereUniqueInput = Prisma.AtLeast<{
   classSubjectId?: Prisma.StringFilter<"ExamSubject"> | string
   totalMarks?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntNullableFilter<"ExamSubject"> | number | null
+  scheduledStartAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  scheduledEndAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFilter<"ExamSubject"> | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  withdrawnAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  withdrawalReason?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
   shuffleQuestions?: Prisma.BoolFilter<"ExamSubject"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
+  sectionId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
   gradingComponentId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
   attempts?: Prisma.ExamAttemptListRelationFilter
   questions?: Prisma.ExamQuestionListRelationFilter
+  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
   gradingComponent?: Prisma.XOR<Prisma.GradingComponentNullableScalarRelationFilter, Prisma.GradingComponentWhereInput> | null
   classSubject?: Prisma.XOR<Prisma.ClassSubjectScalarRelationFilter, Prisma.ClassSubjectWhereInput>
   exam?: Prisma.XOR<Prisma.ExamScalarRelationFilter, Prisma.ExamWhereInput>
   resultItems?: Prisma.ResultItemListRelationFilter
-}, "id" | "examId_classSubjectId">
+}, "id">
 
 export type ExamSubjectOrderByWithAggregationInput = {
   isDeleted?: Prisma.SortOrder
@@ -317,9 +403,17 @@ export type ExamSubjectOrderByWithAggregationInput = {
   classSubjectId?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicationStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  withdrawnAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  withdrawalReason?: Prisma.SortOrderInput | Prisma.SortOrder
   shuffleQuestions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   gradingComponentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ExamSubjectCountOrderByAggregateInput
   _avg?: Prisma.ExamSubjectAvgOrderByAggregateInput
@@ -338,9 +432,17 @@ export type ExamSubjectScalarWhereWithAggregatesInput = {
   classSubjectId?: Prisma.StringWithAggregatesFilter<"ExamSubject"> | string
   totalMarks?: Prisma.DecimalWithAggregatesFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalWithAggregatesFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntNullableWithAggregatesFilter<"ExamSubject"> | number | null
+  scheduledStartAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamSubject"> | Date | string | null
+  scheduledEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamSubject"> | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusWithAggregatesFilter<"ExamSubject"> | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamSubject"> | Date | string | null
+  withdrawnAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamSubject"> | Date | string | null
+  withdrawalReason?: Prisma.StringNullableWithAggregatesFilter<"ExamSubject"> | string | null
   shuffleQuestions?: Prisma.BoolWithAggregatesFilter<"ExamSubject"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ExamSubject"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ExamSubject"> | Date | string
+  sectionId?: Prisma.StringNullableWithAggregatesFilter<"ExamSubject"> | string | null
   gradingComponentId?: Prisma.StringNullableWithAggregatesFilter<"ExamSubject"> | string | null
 }
 
@@ -349,11 +451,19 @@ export type ExamSubjectCreateInput = {
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
   exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
@@ -367,9 +477,17 @@ export type ExamSubjectUncheckedCreateInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
   attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -381,11 +499,19 @@ export type ExamSubjectUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
   exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
@@ -399,9 +525,17 @@ export type ExamSubjectUncheckedUpdateInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -415,9 +549,17 @@ export type ExamSubjectCreateManyInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
 }
 
@@ -426,6 +568,13 @@ export type ExamSubjectUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -438,9 +587,17 @@ export type ExamSubjectUncheckedUpdateManyInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -454,11 +611,6 @@ export type ExamSubjectOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ExamSubjectExamIdClassSubjectIdCompoundUniqueInput = {
-  examId: string
-  classSubjectId: string
-}
-
 export type ExamSubjectCountOrderByAggregateInput = {
   isDeleted?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -466,15 +618,24 @@ export type ExamSubjectCountOrderByAggregateInput = {
   classSubjectId?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
+  scheduledStartAt?: Prisma.SortOrder
+  scheduledEndAt?: Prisma.SortOrder
+  publicationStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  withdrawnAt?: Prisma.SortOrder
+  withdrawalReason?: Prisma.SortOrder
   shuffleQuestions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
   gradingComponentId?: Prisma.SortOrder
 }
 
 export type ExamSubjectAvgOrderByAggregateInput = {
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
 }
 
 export type ExamSubjectMaxOrderByAggregateInput = {
@@ -484,9 +645,17 @@ export type ExamSubjectMaxOrderByAggregateInput = {
   classSubjectId?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
+  scheduledStartAt?: Prisma.SortOrder
+  scheduledEndAt?: Prisma.SortOrder
+  publicationStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  withdrawnAt?: Prisma.SortOrder
+  withdrawalReason?: Prisma.SortOrder
   shuffleQuestions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
   gradingComponentId?: Prisma.SortOrder
 }
 
@@ -497,20 +666,71 @@ export type ExamSubjectMinOrderByAggregateInput = {
   classSubjectId?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
+  scheduledStartAt?: Prisma.SortOrder
+  scheduledEndAt?: Prisma.SortOrder
+  publicationStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  withdrawnAt?: Prisma.SortOrder
+  withdrawalReason?: Prisma.SortOrder
   shuffleQuestions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
   gradingComponentId?: Prisma.SortOrder
 }
 
 export type ExamSubjectSumOrderByAggregateInput = {
   totalMarks?: Prisma.SortOrder
   passMark?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
 }
 
 export type ExamSubjectScalarRelationFilter = {
   is?: Prisma.ExamSubjectWhereInput
   isNot?: Prisma.ExamSubjectWhereInput
+}
+
+export type ExamSubjectCreateNestedManyWithoutSectionInput = {
+  create?: Prisma.XOR<Prisma.ExamSubjectCreateWithoutSectionInput, Prisma.ExamSubjectUncheckedCreateWithoutSectionInput> | Prisma.ExamSubjectCreateWithoutSectionInput[] | Prisma.ExamSubjectUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ExamSubjectCreateOrConnectWithoutSectionInput | Prisma.ExamSubjectCreateOrConnectWithoutSectionInput[]
+  createMany?: Prisma.ExamSubjectCreateManySectionInputEnvelope
+  connect?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+}
+
+export type ExamSubjectUncheckedCreateNestedManyWithoutSectionInput = {
+  create?: Prisma.XOR<Prisma.ExamSubjectCreateWithoutSectionInput, Prisma.ExamSubjectUncheckedCreateWithoutSectionInput> | Prisma.ExamSubjectCreateWithoutSectionInput[] | Prisma.ExamSubjectUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ExamSubjectCreateOrConnectWithoutSectionInput | Prisma.ExamSubjectCreateOrConnectWithoutSectionInput[]
+  createMany?: Prisma.ExamSubjectCreateManySectionInputEnvelope
+  connect?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+}
+
+export type ExamSubjectUpdateManyWithoutSectionNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamSubjectCreateWithoutSectionInput, Prisma.ExamSubjectUncheckedCreateWithoutSectionInput> | Prisma.ExamSubjectCreateWithoutSectionInput[] | Prisma.ExamSubjectUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ExamSubjectCreateOrConnectWithoutSectionInput | Prisma.ExamSubjectCreateOrConnectWithoutSectionInput[]
+  upsert?: Prisma.ExamSubjectUpsertWithWhereUniqueWithoutSectionInput | Prisma.ExamSubjectUpsertWithWhereUniqueWithoutSectionInput[]
+  createMany?: Prisma.ExamSubjectCreateManySectionInputEnvelope
+  set?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  disconnect?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  delete?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  connect?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  update?: Prisma.ExamSubjectUpdateWithWhereUniqueWithoutSectionInput | Prisma.ExamSubjectUpdateWithWhereUniqueWithoutSectionInput[]
+  updateMany?: Prisma.ExamSubjectUpdateManyWithWhereWithoutSectionInput | Prisma.ExamSubjectUpdateManyWithWhereWithoutSectionInput[]
+  deleteMany?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
+}
+
+export type ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamSubjectCreateWithoutSectionInput, Prisma.ExamSubjectUncheckedCreateWithoutSectionInput> | Prisma.ExamSubjectCreateWithoutSectionInput[] | Prisma.ExamSubjectUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ExamSubjectCreateOrConnectWithoutSectionInput | Prisma.ExamSubjectCreateOrConnectWithoutSectionInput[]
+  upsert?: Prisma.ExamSubjectUpsertWithWhereUniqueWithoutSectionInput | Prisma.ExamSubjectUpsertWithWhereUniqueWithoutSectionInput[]
+  createMany?: Prisma.ExamSubjectCreateManySectionInputEnvelope
+  set?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  disconnect?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  delete?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  connect?: Prisma.ExamSubjectWhereUniqueInput | Prisma.ExamSubjectWhereUniqueInput[]
+  update?: Prisma.ExamSubjectUpdateWithWhereUniqueWithoutSectionInput | Prisma.ExamSubjectUpdateWithWhereUniqueWithoutSectionInput[]
+  updateMany?: Prisma.ExamSubjectUpdateManyWithWhereWithoutSectionInput | Prisma.ExamSubjectUpdateManyWithWhereWithoutSectionInput[]
+  deleteMany?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
 }
 
 export type ExamSubjectCreateNestedManyWithoutClassSubjectInput = {
@@ -689,16 +909,120 @@ export type ExamSubjectUncheckedUpdateManyWithoutGradingComponentNestedInput = {
   deleteMany?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
 }
 
-export type ExamSubjectCreateWithoutClassSubjectInput = {
+export type ExamSubjectCreateWithoutSectionInput = {
   isDeleted?: boolean
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
+  classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
+  exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
+  resultItems?: Prisma.ResultItemCreateNestedManyWithoutExamSubjectInput
+}
+
+export type ExamSubjectUncheckedCreateWithoutSectionInput = {
+  isDeleted?: boolean
+  id?: string
+  examId: string
+  classSubjectId: string
+  totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
+  shuffleQuestions?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gradingComponentId?: string | null
+  attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
+  questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
+  resultItems?: Prisma.ResultItemUncheckedCreateNestedManyWithoutExamSubjectInput
+}
+
+export type ExamSubjectCreateOrConnectWithoutSectionInput = {
+  where: Prisma.ExamSubjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExamSubjectCreateWithoutSectionInput, Prisma.ExamSubjectUncheckedCreateWithoutSectionInput>
+}
+
+export type ExamSubjectCreateManySectionInputEnvelope = {
+  data: Prisma.ExamSubjectCreateManySectionInput | Prisma.ExamSubjectCreateManySectionInput[]
+  skipDuplicates?: boolean
+}
+
+export type ExamSubjectUpsertWithWhereUniqueWithoutSectionInput = {
+  where: Prisma.ExamSubjectWhereUniqueInput
+  update: Prisma.XOR<Prisma.ExamSubjectUpdateWithoutSectionInput, Prisma.ExamSubjectUncheckedUpdateWithoutSectionInput>
+  create: Prisma.XOR<Prisma.ExamSubjectCreateWithoutSectionInput, Prisma.ExamSubjectUncheckedCreateWithoutSectionInput>
+}
+
+export type ExamSubjectUpdateWithWhereUniqueWithoutSectionInput = {
+  where: Prisma.ExamSubjectWhereUniqueInput
+  data: Prisma.XOR<Prisma.ExamSubjectUpdateWithoutSectionInput, Prisma.ExamSubjectUncheckedUpdateWithoutSectionInput>
+}
+
+export type ExamSubjectUpdateManyWithWhereWithoutSectionInput = {
+  where: Prisma.ExamSubjectScalarWhereInput
+  data: Prisma.XOR<Prisma.ExamSubjectUpdateManyMutationInput, Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionInput>
+}
+
+export type ExamSubjectScalarWhereInput = {
+  AND?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
+  OR?: Prisma.ExamSubjectScalarWhereInput[]
+  NOT?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
+  isDeleted?: Prisma.BoolFilter<"ExamSubject"> | boolean
+  id?: Prisma.StringFilter<"ExamSubject"> | string
+  examId?: Prisma.StringFilter<"ExamSubject"> | string
+  classSubjectId?: Prisma.StringFilter<"ExamSubject"> | string
+  totalMarks?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntNullableFilter<"ExamSubject"> | number | null
+  scheduledStartAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  scheduledEndAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFilter<"ExamSubject"> | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  withdrawnAt?: Prisma.DateTimeNullableFilter<"ExamSubject"> | Date | string | null
+  withdrawalReason?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
+  shuffleQuestions?: Prisma.BoolFilter<"ExamSubject"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
+  sectionId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
+  gradingComponentId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
+}
+
+export type ExamSubjectCreateWithoutClassSubjectInput = {
+  isDeleted?: boolean
+  id?: string
+  totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
+  shuffleQuestions?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
+  questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
   exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
   resultItems?: Prisma.ResultItemCreateNestedManyWithoutExamSubjectInput
@@ -710,9 +1034,17 @@ export type ExamSubjectUncheckedCreateWithoutClassSubjectInput = {
   examId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
   attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -745,32 +1077,24 @@ export type ExamSubjectUpdateManyWithWhereWithoutClassSubjectInput = {
   data: Prisma.XOR<Prisma.ExamSubjectUpdateManyMutationInput, Prisma.ExamSubjectUncheckedUpdateManyWithoutClassSubjectInput>
 }
 
-export type ExamSubjectScalarWhereInput = {
-  AND?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
-  OR?: Prisma.ExamSubjectScalarWhereInput[]
-  NOT?: Prisma.ExamSubjectScalarWhereInput | Prisma.ExamSubjectScalarWhereInput[]
-  isDeleted?: Prisma.BoolFilter<"ExamSubject"> | boolean
-  id?: Prisma.StringFilter<"ExamSubject"> | string
-  examId?: Prisma.StringFilter<"ExamSubject"> | string
-  classSubjectId?: Prisma.StringFilter<"ExamSubject"> | string
-  totalMarks?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  passMark?: Prisma.DecimalFilter<"ExamSubject"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  shuffleQuestions?: Prisma.BoolFilter<"ExamSubject"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ExamSubject"> | Date | string
-  gradingComponentId?: Prisma.StringNullableFilter<"ExamSubject"> | string | null
-}
-
 export type ExamSubjectCreateWithoutExamInput = {
   isDeleted?: boolean
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
   resultItems?: Prisma.ResultItemCreateNestedManyWithoutExamSubjectInput
@@ -782,9 +1106,17 @@ export type ExamSubjectUncheckedCreateWithoutExamInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
   attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -822,10 +1154,18 @@ export type ExamSubjectCreateWithoutQuestionsInput = {
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
   exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
@@ -839,9 +1179,17 @@ export type ExamSubjectUncheckedCreateWithoutQuestionsInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
   attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
   resultItems?: Prisma.ResultItemUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -868,10 +1216,18 @@ export type ExamSubjectUpdateWithoutQuestionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
   exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
@@ -885,9 +1241,17 @@ export type ExamSubjectUncheckedUpdateWithoutQuestionsInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
   resultItems?: Prisma.ResultItemUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -898,10 +1262,18 @@ export type ExamSubjectCreateWithoutAttemptsInput = {
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
   exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
@@ -915,9 +1287,17 @@ export type ExamSubjectUncheckedCreateWithoutAttemptsInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
   questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
   resultItems?: Prisma.ResultItemUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -944,10 +1324,18 @@ export type ExamSubjectUpdateWithoutAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
   exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
@@ -961,9 +1349,17 @@ export type ExamSubjectUncheckedUpdateWithoutAttemptsInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
   resultItems?: Prisma.ResultItemUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -974,11 +1370,19 @@ export type ExamSubjectCreateWithoutResultItemsInput = {
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   gradingComponent?: Prisma.GradingComponentCreateNestedOneWithoutExamSubjectsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
   exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
@@ -991,9 +1395,17 @@ export type ExamSubjectUncheckedCreateWithoutResultItemsInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
   attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -1020,11 +1432,19 @@ export type ExamSubjectUpdateWithoutResultItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
   exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
@@ -1037,9 +1457,17 @@ export type ExamSubjectUncheckedUpdateWithoutResultItemsInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -1050,11 +1478,19 @@ export type ExamSubjectCreateWithoutGradingComponentInput = {
   id?: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionCreateNestedManyWithoutExamSubjectInput
+  section?: Prisma.SectionCreateNestedOneWithoutExamSubjectsInput
   classSubject: Prisma.ClassSubjectCreateNestedOneWithoutExamSubjectsInput
   exam: Prisma.ExamCreateNestedOneWithoutExamSubjectsInput
   resultItems?: Prisma.ResultItemCreateNestedManyWithoutExamSubjectInput
@@ -1067,9 +1503,17 @@ export type ExamSubjectUncheckedCreateWithoutGradingComponentInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamSubjectInput
   questions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamSubjectInput
   resultItems?: Prisma.ResultItemUncheckedCreateNestedManyWithoutExamSubjectInput
@@ -1101,15 +1545,109 @@ export type ExamSubjectUpdateManyWithWhereWithoutGradingComponentInput = {
   data: Prisma.XOR<Prisma.ExamSubjectUpdateManyMutationInput, Prisma.ExamSubjectUncheckedUpdateManyWithoutGradingComponentInput>
 }
 
+export type ExamSubjectCreateManySectionInput = {
+  isDeleted?: boolean
+  id?: string
+  examId: string
+  classSubjectId: string
+  totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
+  shuffleQuestions?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gradingComponentId?: string | null
+}
+
+export type ExamSubjectUpdateWithoutSectionInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
+  questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
+  classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
+  exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
+  resultItems?: Prisma.ResultItemUpdateManyWithoutExamSubjectNestedInput
+}
+
+export type ExamSubjectUncheckedUpdateWithoutSectionInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  examId?: Prisma.StringFieldUpdateOperationsInput | string
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
+  questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
+  resultItems?: Prisma.ResultItemUncheckedUpdateManyWithoutExamSubjectNestedInput
+}
+
+export type ExamSubjectUncheckedUpdateManyWithoutSectionInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  examId?: Prisma.StringFieldUpdateOperationsInput | string
+  classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type ExamSubjectCreateManyClassSubjectInput = {
   isDeleted?: boolean
   id?: string
   examId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
 }
 
@@ -1118,11 +1656,19 @@ export type ExamSubjectUpdateWithoutClassSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
   exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
   resultItems?: Prisma.ResultItemUpdateManyWithoutExamSubjectNestedInput
@@ -1134,9 +1680,17 @@ export type ExamSubjectUncheckedUpdateWithoutClassSubjectInput = {
   examId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -1149,9 +1703,17 @@ export type ExamSubjectUncheckedUpdateManyWithoutClassSubjectInput = {
   examId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -1161,9 +1723,17 @@ export type ExamSubjectCreateManyExamInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
   gradingComponentId?: string | null
 }
 
@@ -1172,11 +1742,19 @@ export type ExamSubjectUpdateWithoutExamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   gradingComponent?: Prisma.GradingComponentUpdateOneWithoutExamSubjectsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
   resultItems?: Prisma.ResultItemUpdateManyWithoutExamSubjectNestedInput
@@ -1188,9 +1766,17 @@ export type ExamSubjectUncheckedUpdateWithoutExamInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -1203,9 +1789,17 @@ export type ExamSubjectUncheckedUpdateManyWithoutExamInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gradingComponentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -1216,9 +1810,17 @@ export type ExamSubjectCreateManyGradingComponentInput = {
   classSubjectId: string
   totalMarks: runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number | null
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  publicationStatus?: $Enums.ExamPublicationStatus
+  publishedAt?: Date | string | null
+  withdrawnAt?: Date | string | null
+  withdrawalReason?: string | null
   shuffleQuestions?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: string | null
 }
 
 export type ExamSubjectUpdateWithoutGradingComponentInput = {
@@ -1226,11 +1828,19 @@ export type ExamSubjectUpdateWithoutGradingComponentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ExamAttemptUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUpdateManyWithoutExamSubjectNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExamSubjectsNestedInput
   classSubject?: Prisma.ClassSubjectUpdateOneRequiredWithoutExamSubjectsNestedInput
   exam?: Prisma.ExamUpdateOneRequiredWithoutExamSubjectsNestedInput
   resultItems?: Prisma.ResultItemUpdateManyWithoutExamSubjectNestedInput
@@ -1243,9 +1853,17 @@ export type ExamSubjectUncheckedUpdateWithoutGradingComponentInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamSubjectNestedInput
   questions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamSubjectNestedInput
   resultItems?: Prisma.ResultItemUncheckedUpdateManyWithoutExamSubjectNestedInput
@@ -1258,9 +1876,17 @@ export type ExamSubjectUncheckedUpdateManyWithoutGradingComponentInput = {
   classSubjectId?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   passMark?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publicationStatus?: Prisma.EnumExamPublicationStatusFieldUpdateOperationsInput | $Enums.ExamPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shuffleQuestions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1319,12 +1945,21 @@ export type ExamSubjectSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   classSubjectId?: boolean
   totalMarks?: boolean
   passMark?: boolean
+  durationMinutes?: boolean
+  scheduledStartAt?: boolean
+  scheduledEndAt?: boolean
+  publicationStatus?: boolean
+  publishedAt?: boolean
+  withdrawnAt?: boolean
+  withdrawalReason?: boolean
   shuffleQuestions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
   gradingComponentId?: boolean
   attempts?: boolean | Prisma.ExamSubject$attemptsArgs<ExtArgs>
   questions?: boolean | Prisma.ExamSubject$questionsArgs<ExtArgs>
+  section?: boolean | Prisma.ExamSubject$sectionArgs<ExtArgs>
   gradingComponent?: boolean | Prisma.ExamSubject$gradingComponentArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
@@ -1339,10 +1974,19 @@ export type ExamSubjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   classSubjectId?: boolean
   totalMarks?: boolean
   passMark?: boolean
+  durationMinutes?: boolean
+  scheduledStartAt?: boolean
+  scheduledEndAt?: boolean
+  publicationStatus?: boolean
+  publishedAt?: boolean
+  withdrawnAt?: boolean
+  withdrawalReason?: boolean
   shuffleQuestions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
   gradingComponentId?: boolean
+  section?: boolean | Prisma.ExamSubject$sectionArgs<ExtArgs>
   gradingComponent?: boolean | Prisma.ExamSubject$gradingComponentArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
@@ -1355,10 +1999,19 @@ export type ExamSubjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   classSubjectId?: boolean
   totalMarks?: boolean
   passMark?: boolean
+  durationMinutes?: boolean
+  scheduledStartAt?: boolean
+  scheduledEndAt?: boolean
+  publicationStatus?: boolean
+  publishedAt?: boolean
+  withdrawnAt?: boolean
+  withdrawalReason?: boolean
   shuffleQuestions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
   gradingComponentId?: boolean
+  section?: boolean | Prisma.ExamSubject$sectionArgs<ExtArgs>
   gradingComponent?: boolean | Prisma.ExamSubject$gradingComponentArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
@@ -1371,16 +2024,25 @@ export type ExamSubjectSelectScalar = {
   classSubjectId?: boolean
   totalMarks?: boolean
   passMark?: boolean
+  durationMinutes?: boolean
+  scheduledStartAt?: boolean
+  scheduledEndAt?: boolean
+  publicationStatus?: boolean
+  publishedAt?: boolean
+  withdrawnAt?: boolean
+  withdrawalReason?: boolean
   shuffleQuestions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
   gradingComponentId?: boolean
 }
 
-export type ExamSubjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "examId" | "classSubjectId" | "totalMarks" | "passMark" | "shuffleQuestions" | "createdAt" | "updatedAt" | "gradingComponentId", ExtArgs["result"]["examSubject"]>
+export type ExamSubjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "examId" | "classSubjectId" | "totalMarks" | "passMark" | "durationMinutes" | "scheduledStartAt" | "scheduledEndAt" | "publicationStatus" | "publishedAt" | "withdrawnAt" | "withdrawalReason" | "shuffleQuestions" | "createdAt" | "updatedAt" | "sectionId" | "gradingComponentId", ExtArgs["result"]["examSubject"]>
 export type ExamSubjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempts?: boolean | Prisma.ExamSubject$attemptsArgs<ExtArgs>
   questions?: boolean | Prisma.ExamSubject$questionsArgs<ExtArgs>
+  section?: boolean | Prisma.ExamSubject$sectionArgs<ExtArgs>
   gradingComponent?: boolean | Prisma.ExamSubject$gradingComponentArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
@@ -1388,11 +2050,13 @@ export type ExamSubjectInclude<ExtArgs extends runtime.Types.Extensions.Internal
   _count?: boolean | Prisma.ExamSubjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExamSubjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  section?: boolean | Prisma.ExamSubject$sectionArgs<ExtArgs>
   gradingComponent?: boolean | Prisma.ExamSubject$gradingComponentArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
 }
 export type ExamSubjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  section?: boolean | Prisma.ExamSubject$sectionArgs<ExtArgs>
   gradingComponent?: boolean | Prisma.ExamSubject$gradingComponentArgs<ExtArgs>
   classSubject?: boolean | Prisma.ClassSubjectDefaultArgs<ExtArgs>
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
@@ -1403,6 +2067,7 @@ export type $ExamSubjectPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     attempts: Prisma.$ExamAttemptPayload<ExtArgs>[]
     questions: Prisma.$ExamQuestionPayload<ExtArgs>[]
+    section: Prisma.$SectionPayload<ExtArgs> | null
     gradingComponent: Prisma.$GradingComponentPayload<ExtArgs> | null
     classSubject: Prisma.$ClassSubjectPayload<ExtArgs>
     exam: Prisma.$ExamPayload<ExtArgs>
@@ -1415,9 +2080,17 @@ export type $ExamSubjectPayload<ExtArgs extends runtime.Types.Extensions.Interna
     classSubjectId: string
     totalMarks: runtime.Decimal
     passMark: runtime.Decimal
+    durationMinutes: number | null
+    scheduledStartAt: Date | null
+    scheduledEndAt: Date | null
+    publicationStatus: $Enums.ExamPublicationStatus
+    publishedAt: Date | null
+    withdrawnAt: Date | null
+    withdrawalReason: string | null
     shuffleQuestions: boolean
     createdAt: Date
     updatedAt: Date
+    sectionId: string | null
     gradingComponentId: string | null
   }, ExtArgs["result"]["examSubject"]>
   composites: {}
@@ -1815,6 +2488,7 @@ export interface Prisma__ExamSubjectClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attempts<T extends Prisma.ExamSubject$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamSubject$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   questions<T extends Prisma.ExamSubject$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamSubject$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  section<T extends Prisma.ExamSubject$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamSubject$sectionArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   gradingComponent<T extends Prisma.ExamSubject$gradingComponentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamSubject$gradingComponentArgs<ExtArgs>>): Prisma.Prisma__GradingComponentClient<runtime.Types.Result.GetResult<Prisma.$GradingComponentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   classSubject<T extends Prisma.ClassSubjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClassSubjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ClassSubjectClient<runtime.Types.Result.GetResult<Prisma.$ClassSubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   exam<T extends Prisma.ExamDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamDefaultArgs<ExtArgs>>): Prisma.Prisma__ExamClient<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -1854,9 +2528,17 @@ export interface ExamSubjectFieldRefs {
   readonly classSubjectId: Prisma.FieldRef<"ExamSubject", 'String'>
   readonly totalMarks: Prisma.FieldRef<"ExamSubject", 'Decimal'>
   readonly passMark: Prisma.FieldRef<"ExamSubject", 'Decimal'>
+  readonly durationMinutes: Prisma.FieldRef<"ExamSubject", 'Int'>
+  readonly scheduledStartAt: Prisma.FieldRef<"ExamSubject", 'DateTime'>
+  readonly scheduledEndAt: Prisma.FieldRef<"ExamSubject", 'DateTime'>
+  readonly publicationStatus: Prisma.FieldRef<"ExamSubject", 'ExamPublicationStatus'>
+  readonly publishedAt: Prisma.FieldRef<"ExamSubject", 'DateTime'>
+  readonly withdrawnAt: Prisma.FieldRef<"ExamSubject", 'DateTime'>
+  readonly withdrawalReason: Prisma.FieldRef<"ExamSubject", 'String'>
   readonly shuffleQuestions: Prisma.FieldRef<"ExamSubject", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ExamSubject", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ExamSubject", 'DateTime'>
+  readonly sectionId: Prisma.FieldRef<"ExamSubject", 'String'>
   readonly gradingComponentId: Prisma.FieldRef<"ExamSubject", 'String'>
 }
     
@@ -2304,6 +2986,25 @@ export type ExamSubject$questionsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ExamQuestionScalarFieldEnum | Prisma.ExamQuestionScalarFieldEnum[]
+}
+
+/**
+ * ExamSubject.section
+ */
+export type ExamSubject$sectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Section
+   */
+  select?: Prisma.SectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Section
+   */
+  omit?: Prisma.SectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SectionInclude<ExtArgs> | null
+  where?: Prisma.SectionWhereInput
 }
 
 /**

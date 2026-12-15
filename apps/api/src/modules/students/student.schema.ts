@@ -202,16 +202,54 @@ export const studentListQuerySchema = z
 // STUDENT LOOKUP QUERY
 // ============================================================
 
-export const studentLookupQuerySchema = z.object({
-  search: z.string().trim().max(100).optional(),
+// ============================================================
+// STUDENT LOOKUP QUERY
+// ============================================================
 
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(50)
-    .default(20),
-});
+export const studentLookupQuerySchema = z
+  .object({
+    search: z.string().trim().max(100).optional(),
+
+    // Academic period
+    academicSessionId: z.string().uuid().optional(),
+    termId: z.string().uuid().optional(),
+
+    // Academic structure
+    levelId: z.string().uuid().optional(),
+    classId: z.string().uuid().optional(),
+    sectionId: z.string().uuid().optional(),
+    programId: z.string().uuid().optional(),
+
+    // Pagination
+    page: z.coerce.number().int().min(1).default(1),
+
+    limit: z.coerce.number().int().min(1).max(50).default(20),
+  })
+  .superRefine((data, ctx) => {
+    if (data.termId && !data.academicSessionId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["academicSessionId"],
+        message: "Academic session ID is required when selecting a term",
+      });
+    }
+
+    if (data.sectionId && !data.classId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["classId"],
+        message: "Class ID is required when filtering students by section",
+      });
+    }
+
+    if (data.programId && !data.classId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["classId"],
+        message: "Class ID is required when filtering students by programme",
+      });
+    }
+  });
 
 // ============================================================
 // TYPES
