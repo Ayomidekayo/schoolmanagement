@@ -28,7 +28,8 @@ const termResultInclude = {
       lastName: true,
       dateOfBirth: true,
       gender: true,
-      profilePhotoUrl: true,
+    profilePhotoUrl: true,
+profilePhotoKey: true,
     },
   },
   academicSession: { select: { id: true, name: true } },
@@ -93,7 +94,12 @@ const schoolSelect = {
 type SchoolRecord = Prisma.SchoolGetPayload<{ select: typeof schoolSelect }>;
 
 export class ReportCardsRepositoryError extends Error {
-  constructor(message: string, public readonly statusCode = 400) {
+  constructor(
+    message: string,
+    public readonly statusCode = 400,
+    public readonly code?: string,
+    public readonly details?: Record<string, unknown>,
+  ) {
     super(message);
     this.name = "ReportCardsRepositoryError";
   }
@@ -143,11 +149,14 @@ function toDetails(record: {
   };
   return {
     status: record.status,
-    teacherRemark: record.status === "FINALIZED" ? record.teacherRemark : null,
-    principalRemark: record.status === "FINALIZED" ? record.principalRemark : null,
-    affectiveRatings: record.status === "FINALIZED" ? toRatings(record.affectiveRatings) : null,
-    psychomotorRatings: record.status === "FINALIZED" ? toRatings(record.psychomotorRatings) : null,
-    nextTermBegins: record.status === "FINALIZED" ? record.nextTermBegins : null,
+    // This endpoint is the staff-facing preview. Show saved draft remarks and
+    // ratings so teachers can review the complete card before student release.
+    // Student-facing endpoints must continue to require published TermResults.
+    teacherRemark: record.teacherRemark,
+    principalRemark: record.principalRemark,
+    affectiveRatings: toRatings(record.affectiveRatings),
+    psychomotorRatings: toRatings(record.psychomotorRatings),
+    nextTermBegins: record.nextTermBegins,
     finalizedAt: record.finalizedAt,
   };
 }
@@ -257,6 +266,173 @@ function mapSchool(school: SchoolRecord): StudentReportCard["school"] {
   };
 }
 
+/**
+ * Validate the subject rows required by a report card and return a structured
+ * diagnostic naming the exact blockers. Published term results require every
+ * recorded subject result to be PUBLISHED. Staff previews of approved draft
+ * term results require every recorded subject result to be calculated, but may
+ * still display draft subject rows.
+ */
+async function assertReportCardSubjectsComplete(
+  db: Db,
+  scope: VerifiedAcademicScope,
+  context: AcademicContext,
+  termResult: TermResultRecord,
+  enrollmentProgramId: string | null,
+): Promise<void> {
+  const termIsPublished = termResult.status === "PUBLISHED";
+
+  const classSubjects = await db.classSubject.findMany({
+    where: {
+      schoolId: scope.schoolId,
+      classId: termResult.classId,
+      isDeleted: false,
+      subject: {
+        is: {
+          schoolId: scope.schoolId,
+          isDeleted: false,
+        },
+      },
+      ...(enrollmentProgramId
+        ? { OR: [{ programId: null }, { programId: enrollmentProgramId }] }
+        : { programId: null }),
+    },
+    select: {
+      id: true,
+      isCompulsory: true,
+      subject: { select: { id: true, name: true, code: true } },
+    },
+    orderBy: [{ subject: { name: "asc" } }, { id: "asc" }],
+  });
+
+  const classSubjectIds = classSubjects.map((item) => item.id);
+  const allSubjectResults = classSubjectIds.length
+    ? await db.subjectResult.findMany({
+        where: {
+          schoolId: scope.schoolId,
+          studentId: termResult.studentId,
+          academicSessionId: context.academicSessionId,
+          termId: context.termId!,
+          classSubjectId: { in: classSubjectIds },
+          isDeleted: false,
+        },
+        select: { id: true, classSubjectId: true, status: true },
+      })
+    : [];
+
+  const resultByClassSubjectId = new Map(
+    allSubjectResults.map((result) => [result.classSubjectId, result]),
+  );
+  const subjectDiagnostics = classSubjects.map((classSubject) => {
+    const result = resultByClassSubjectId.get(classSubject.id);
+    return {
+      classSubjectId: classSubject.id,
+      subjectId: classSubject.subject.id,
+      subjectName: classSubject.subject.name,
+      subjectCode: classSubject.subject.code,
+      isCompulsory: classSubject.isCompulsory,
+      resultFound: Boolean(result),
+      resultStatus: result?.status ?? null,
+    };
+  });
+
+  const publishedSubjectResults = allSubjectResults.filter(
+    (result) => result.status === "PUBLISHED",
+  ).length;
+  const blockingSubjects = subjectDiagnostics.filter((subject) =>
+    termIsPublished
+      ? !subject.resultFound || subject.resultStatus !== "PUBLISHED"
+      : !subject.resultFound,
+  );
+  const availableSubjectCount = termIsPublished
+    ? publishedSubjectResults
+    : allSubjectResults.length;
+
+  if (availableSubjectCount >= termResult.totalSubjects) return;
+
+  const studentName = [
+    termResult.student.firstName,
+    termResult.student.middleName,
+    termResult.student.lastName,
+  ].filter(Boolean).join(" ");
+  const missingCalculationCount = blockingSubjects.filter(
+    (subject) => !subject.resultFound,
+  ).length;
+  const diagnosticCode = termIsPublished
+    ? "SUBJECT_RESULTS_NOT_PUBLISHED"
+    : "SUBJECT_RESULTS_INCOMPLETE";
+  const details = {
+    reason: diagnosticCode,
+    student: {
+      admissionNumber: termResult.student.admissionNumber,
+      name: studentName,
+    },
+    academicPeriod: {
+      academicSessionId: context.academicSessionId,
+      academicSessionName: termResult.academicSession.name,
+      termId: context.termId,
+      termName: termResult.term.name,
+    },
+    enrolment: {
+      class: termResult.academicClass,
+      section: termResult.section,
+      program: termResult.program,
+    },
+    subjectProgress: {
+      assignedSubjects: classSubjects.length,
+      recordedSubjects: termResult.totalSubjects,
+      calculatedSubjectResults: allSubjectResults.length,
+      publishedSubjectResults,
+      compulsorySubjects: classSubjects.filter((item) => item.isCompulsory).length,
+      blockingSubjects,
+      unpublishedSubjects: termIsPublished ? blockingSubjects : [],
+      missingCalculatedSubjects: termIsPublished ? [] : blockingSubjects,
+      subjects: subjectDiagnostics,
+      missingCompulsorySubjects: subjectDiagnostics
+        .filter((subject) => subject.isCompulsory && !subject.resultFound)
+        .map((subject) => ({
+          classSubjectId: subject.classSubjectId,
+          subjectId: subject.subjectId,
+          subjectName: subject.subjectName,
+          subjectCode: subject.subjectCode,
+        })),
+    },
+    nextActions: [
+      ...(missingCalculationCount > 0
+        ? [
+            "Open Result Entry for the subjects marked No calculated result, complete their component scores, and calculate those subject results.",
+          ]
+        : []),
+      ...(termIsPublished && blockingSubjects.some((subject) => subject.resultFound)
+        ? [
+            "Open Results → Result Publication and locate the listed calculated subject results that are still in DRAFT or another non-published state.",
+            "Submit the relevant subject publication batch, approve it, and publish it.",
+          ]
+        : []),
+      ...(termIsPublished
+        ? [
+            "Run the report-card preview again after every blocking subject has a PUBLISHED result.",
+          ]
+        : [
+            "Recalculate the overall term result after all required subject results have been calculated.",
+          ]),
+    ],
+  };
+
+  console.warn("[REPORT_CARDS][SUBJECT_PUBLICATION_DIAGNOSTIC]", details);
+
+  const errorMessage = termIsPublished
+    ? `This report card is not available yet. ${publishedSubjectResults} of ${termResult.totalSubjects} required subject results have been published. Publish the subject results listed below before generating or downloading the report card.`
+    : `This teacher preview is incomplete. ${allSubjectResults.length} of ${termResult.totalSubjects} required subject results have been calculated. Complete the subjects listed below before reviewing the report card.`;
+
+  throw new ReportCardsRepositoryError(
+    errorMessage,
+    409,
+    diagnosticCode,
+    details,
+  );
+}
+
 async function loadEnrollmentProgram(
   db: Db,
   schoolId: string,
@@ -291,34 +467,443 @@ async function loadEnrollmentProgram(
   return sessionWide?.programId ?? null;
 }
 
+async function hasApprovedTermPublicationBatch(
+  db: Pick<Db, "resultPublicationBatchItem">,
+  scope: VerifiedAcademicScope,
+  context: AcademicContext,
+  termResult: { id: string; classId: string },
+): Promise<boolean> {
+  const approvedItem = await db.resultPublicationBatchItem.findFirst({
+    where: {
+      schoolId: scope.schoolId,
+      termResultId: termResult.id,
+      batch: {
+        is: {
+          schoolId: scope.schoolId,
+          academicSessionId: context.academicSessionId,
+          termId: context.termId!,
+          classId: termResult.classId,
+          scope: "TERM",
+          status: "APPROVED",
+          isDeleted: false,
+          ...(scope.campusId
+            ? {
+                academicSession: {
+                  is: {
+                    OR: [
+                      { campusId: scope.campusId },
+                      { campusId: null },
+                    ],
+                  },
+                },
+              }
+            : {}),
+        },
+      },
+    },
+    select: { id: true },
+  });
+
+  return Boolean(approvedItem);
+}
+
+async function diagnoseMissingTermResult(
+  db: Db,
+  scope: VerifiedAcademicScope,
+  context: AcademicContext,
+  studentId: string,
+) {
+  const campusSessionFilter = scope.campusId
+    ? {
+        academicSession: {
+          is: {
+            OR: [{ campusId: scope.campusId }, { campusId: null }],
+          },
+        },
+      }
+    : {};
+
+  const student = await db.student.findFirst({
+    where: {
+      id: studentId,
+      schoolId: scope.schoolId,
+      isDeleted: false,
+    },
+    select: {
+      id: true,
+      admissionNumber: true,
+      firstName: true,
+      middleName: true,
+      lastName: true,
+    },
+  });
+
+  if (!student) {
+    const details = {
+      reason: "STUDENT_NOT_FOUND_IN_SCHOOL",
+      studentId,
+      academicSessionId: context.academicSessionId,
+      termId: context.termId,
+      campusId: scope.campusId ?? null,
+      nextActions: [
+        "Confirm that the selected student belongs to the authenticated school.",
+        "Refresh the student list after confirming the school and academic context.",
+      ],
+    };
+
+    console.warn("[REPORT_CARDS][TERM_RESULT_DIAGNOSTIC]", details);
+    return {
+      code: "STUDENT_NOT_FOUND_IN_SCHOOL",
+      statusCode: 404,
+      message: "The selected student could not be found in this school.",
+      details,
+    };
+  }
+
+  // Prefer the term-specific enrolment. Fall back to the session-wide
+  // enrolment only when no term-specific placement exists, matching the
+  // calculation and report-card enrolment rules.
+  const enrollments = await db.enrollment.findMany({
+    where: {
+      studentId,
+      academicSessionId: context.academicSessionId,
+      isDeleted: false,
+      OR: [{ termId: context.termId }, { termId: null }],
+      student: {
+        is: {
+          schoolId: scope.schoolId,
+          isDeleted: false,
+        },
+      },
+      ...campusSessionFilter,
+    },
+    select: {
+      id: true,
+      termId: true,
+      classId: true,
+      sectionId: true,
+      programId: true,
+      class: { select: { id: true, name: true, code: true } },
+      section: { select: { id: true, name: true, code: true } },
+      program: { select: { id: true, name: true, code: true } },
+    },
+    orderBy: [{ termId: "desc" }],
+  });
+
+  const enrollment =
+    enrollments.find((item) => item.termId === context.termId) ??
+    enrollments.find((item) => item.termId === null) ??
+    null;
+
+  const studentLabel = [
+    student.firstName,
+    student.middleName,
+    student.lastName,
+  ].filter(Boolean).join(" ");
+
+  if (!enrollment) {
+    const details = {
+      reason: "NO_ENROLMENT_FOR_SELECTED_PERIOD",
+      student: {
+        id: student.id,
+        admissionNumber: student.admissionNumber,
+        name: studentLabel,
+      },
+      academicPeriod: {
+        academicSessionId: context.academicSessionId,
+        termId: context.termId,
+        campusId: scope.campusId ?? null,
+      },
+      enrolment: null,
+      subjectProgress: null,
+      nextActions: [
+        "Open Student Enrolment and confirm that this student is enrolled in a class and section for the selected academic session.",
+        "Confirm that the enrolment is either attached to the selected term or is a session-wide enrolment.",
+        "After correcting the enrolment, return to Calculations & Rankings and calculate the class term results.",
+      ],
+    };
+
+    console.warn("[REPORT_CARDS][TERM_RESULT_DIAGNOSTIC]", details);
+    return {
+      code: "NO_ENROLMENT_FOR_SELECTED_PERIOD",
+      statusCode: 409,
+      message:
+        "This student has no enrolment for the selected academic session and term. Check the student's class and section enrolment before calculating overall term results.",
+      details,
+    };
+  }
+
+  const classSubjects = await db.classSubject.findMany({
+    where: {
+      schoolId: scope.schoolId,
+      classId: enrollment.classId,
+      isDeleted: false,
+      isActive: true,
+      subject: {
+        is: {
+          schoolId: scope.schoolId,
+          isDeleted: false,
+          isActive: true,
+        },
+      },
+      ...(enrollment.programId
+        ? { OR: [{ programId: null }, { programId: enrollment.programId }] }
+        : { programId: null }),
+    },
+    select: {
+      id: true,
+      programId: true,
+      isCompulsory: true,
+      subject: {
+        select: {
+          id: true,
+          name: true,
+          code: true,
+        },
+      },
+    },
+    orderBy: [{ subject: { name: "asc" } }, { id: "asc" }],
+  });
+
+  const classSubjectIds = classSubjects.map((item) => item.id);
+  const subjectResults = classSubjectIds.length
+    ? await db.subjectResult.findMany({
+        where: {
+          schoolId: scope.schoolId,
+          studentId,
+          academicSessionId: context.academicSessionId,
+          termId: context.termId!,
+          classSubjectId: { in: classSubjectIds },
+          isDeleted: false,
+        },
+        select: {
+          id: true,
+          classSubjectId: true,
+          status: true,
+        },
+      })
+    : [];
+
+  const resultByClassSubject = new Map(
+    subjectResults.map((item) => [item.classSubjectId, item]),
+  );
+
+  const subjects = classSubjects.map((classSubject) => {
+    const result = resultByClassSubject.get(classSubject.id);
+    return {
+      classSubjectId: classSubject.id,
+      subjectId: classSubject.subject.id,
+      subjectName: classSubject.subject.name,
+      subjectCode: classSubject.subject.code,
+      isCompulsory: classSubject.isCompulsory,
+      resultFound: Boolean(result),
+      resultStatus: result?.status ?? null,
+      subjectResultId: result?.id ?? null,
+    };
+  });
+
+  const missingCompulsorySubjects = subjects
+    .filter((item) => item.isCompulsory && !item.resultFound)
+    .map((item) => ({
+      classSubjectId: item.classSubjectId,
+      subjectId: item.subjectId,
+      subjectName: item.subjectName,
+      subjectCode: item.subjectCode,
+    }));
+
+  const deletedTermResult = await db.termResult.findFirst({
+    where: {
+      schoolId: scope.schoolId,
+      studentId,
+      academicSessionId: context.academicSessionId,
+      termId: context.termId!,
+      isDeleted: true,
+      student: { is: { schoolId: scope.schoolId, isDeleted: false } },
+      ...campusSessionFilter,
+    },
+    select: { id: true, status: true, updatedAt: true },
+  });
+
+  let reason:
+    | "NO_ACTIVE_CLASS_SUBJECTS"
+    | "MISSING_COMPULSORY_SUBJECT_RESULTS"
+    | "NO_SUBJECT_RESULTS"
+    | "OVERALL_TERM_CALCULATION_NOT_RUN";
+
+  if (classSubjects.length === 0) {
+    reason = "NO_ACTIVE_CLASS_SUBJECTS";
+  } else if (missingCompulsorySubjects.length > 0) {
+    reason = "MISSING_COMPULSORY_SUBJECT_RESULTS";
+  } else if (subjectResults.length === 0) {
+    reason = "NO_SUBJECT_RESULTS";
+  } else {
+    reason = "OVERALL_TERM_CALCULATION_NOT_RUN";
+  }
+
+  const nextActions =
+    reason === "NO_ACTIVE_CLASS_SUBJECTS"
+      ? [
+          "Open Class Subjects and assign active subjects to this class and the student's programme.",
+          "Confirm that the compulsory subject assignments are active and not deleted.",
+          "Return to Result Entry, complete and calculate the subject results, then calculate the overall class term results.",
+        ]
+      : reason === "MISSING_COMPULSORY_SUBJECT_RESULTS"
+        ? [
+            "Open Result Entry and select the class, section and each missing compulsory subject listed in this diagnostic.",
+            "Complete the required component scores and calculate each missing subject result.",
+            "After all compulsory subjects have calculated results, open Calculations & Rankings and calculate Overall Term Results for the class.",
+          ]
+        : reason === "NO_SUBJECT_RESULTS"
+          ? [
+              "Open Result Entry and confirm that scores were saved for this student in the selected session and term.",
+              "Calculate the subject results for the student's assigned class subjects.",
+              "Then calculate Overall Term Results for the class.",
+            ]
+          : [
+              "The student's compulsory subject results exist, but no overall TermResult row was created.",
+              "Open Calculations & Rankings, select Overall Term Results, choose the student's class and the same academic session and term, and run the calculation.",
+              "Review the calculation response for incomplete students before submitting the TERM publication batch.",
+            ];
+
+  const details = {
+    reason,
+    student: {
+      id: student.id,
+      admissionNumber: student.admissionNumber,
+      name: studentLabel,
+    },
+    academicPeriod: {
+      academicSessionId: context.academicSessionId,
+      academicSessionName: context.academicSessionName,
+      termId: context.termId,
+      termName: context.termName,
+      campusId: scope.campusId ?? null,
+    },
+    enrolment: {
+      id: enrollment.id,
+      scope: enrollment.termId === context.termId ? "TERM" : "SESSION",
+      class: enrollment.class,
+      section: enrollment.section,
+      program: enrollment.program,
+    },
+    subjectProgress: {
+      assignedSubjects: classSubjects.length,
+      compulsorySubjects: classSubjects.filter((item) => item.isCompulsory).length,
+      calculatedSubjectResults: subjectResults.length,
+      missingCompulsorySubjects,
+      subjects,
+    },
+    deletedTermResult: deletedTermResult
+      ? {
+          id: deletedTermResult.id,
+          status: deletedTermResult.status,
+          updatedAt: deletedTermResult.updatedAt.toISOString(),
+        }
+      : null,
+    nextActions,
+  };
+
+  console.warn("[REPORT_CARDS][TERM_RESULT_DIAGNOSTIC]", details);
+
+  const message =
+    reason === "NO_ACTIVE_CLASS_SUBJECTS"
+      ? "No active subjects are assigned to this student's class and programme. Assign the class subjects before calculating the overall term result."
+      : reason === "MISSING_COMPULSORY_SUBJECT_RESULTS"
+        ? `The overall term result has not been calculated because ${missingCompulsorySubjects.length} compulsory subject calculation(s) are missing for this student. Check the diagnostic details for the exact subjects.`
+        : reason === "NO_SUBJECT_RESULTS"
+          ? "No subject results exist for this student in the selected academic session and term. Complete Result Entry and calculate the subject results first."
+          : "The student's subject results exist, but the overall term calculation has not created a TermResult for this student. Run Overall Term Results calculation for the student's class.";
+
+  return {
+    code: reason,
+    statusCode: 409,
+    message,
+    details,
+  };
+}
+
 async function loadStudentReportCardRecord(
   db: Db,
   scope: VerifiedAcademicScope,
   context: AcademicContext,
   studentId: string,
 ): Promise<TermResultRecord> {
-  const termResult = await db.termResult.findFirst({
-    where: {
-      schoolId: scope.schoolId,
-      studentId,
-      academicSessionId: context.academicSessionId,
-      termId: context.termId!,
-      status: "PUBLISHED",
-      isDeleted: false,
-      student: { is: { schoolId: scope.schoolId, isDeleted: false } },
-      ...(scope.campusId
-        ? { academicSession: { is: { OR: [{ campusId: scope.campusId }, { campusId: null }] } } }
-        : {}),
-    },
+  // Keep school, period, student and campus isolation identical for both
+  // published reports and staff-only previews.
+  const baseWhere = {
+    schoolId: scope.schoolId,
+    studentId,
+    academicSessionId: context.academicSessionId,
+    termId: context.termId!,
+    isDeleted: false,
+    student: { is: { schoolId: scope.schoolId, isDeleted: false } },
+    ...(scope.campusId
+      ? {
+          academicSession: {
+            is: {
+              OR: [{ campusId: scope.campusId }, { campusId: null }],
+            },
+          },
+        }
+      : {}),
+  } satisfies Prisma.TermResultWhereInput;
+
+  // A published result is returned normally. This remains the only state that
+  // should be exposed by student/guardian-facing result APIs.
+  const publishedTermResult = await db.termResult.findFirst({
+    where: { ...baseWhere, status: "PUBLISHED" },
     include: termResultInclude,
   });
-  if (!termResult) {
+
+  if (publishedTermResult) {
+    return publishedTermResult;
+  }
+
+  // Before publication, teachers may preview a calculated term result only
+  // after its TERM publication batch has been approved. Approval does not
+  // change TermResult.status, so students still cannot access this preview.
+  const draftTermResult = await db.termResult.findFirst({
+    where: { ...baseWhere, status: "DRAFT" },
+    include: termResultInclude,
+  });
+
+  if (!draftTermResult) {
+    const diagnostic = await diagnoseMissingTermResult(db, scope, context, studentId);
     throw new ReportCardsRepositoryError(
-      "No published term result exists for this student in the selected academic period.",
-      404,
+      diagnostic.message,
+      diagnostic.statusCode,
+      diagnostic.code,
+      diagnostic.details,
     );
   }
-  return termResult;
+
+  const approved = await hasApprovedTermPublicationBatch(
+    db,
+    scope,
+    context,
+    { id: draftTermResult.id, classId: draftTermResult.classId },
+  );
+
+  if (!approved) {
+    throw new ReportCardsRepositoryError(
+      "The student's term result has been calculated but is not yet approved. Submit the TERM results for approval. Teachers can review the report card after approval; students will only see it after publication.",
+      409,
+      "TERM_PUBLICATION_PENDING_APPROVAL",
+      {
+        studentId,
+        academicSessionId: context.academicSessionId,
+        termId: context.termId,
+        termResultId: draftTermResult.id,
+        nextActions: [
+          "Submit the TERM publication batch for the student's class.",
+          "Have a different authorized reviewer approve the batch.",
+          "Return to this report card after approval. Students will not see it until the TERM batch is published.",
+        ],
+      },
+    );
+  }
+
+  return draftTermResult;
 }
 
 async function loadSubjectsForStudents(
@@ -335,7 +920,12 @@ async function loadSubjectsForStudents(
       studentId: { in: studentIds },
       academicSessionId: context.academicSessionId,
       termId: context.termId!,
-      status: "PUBLISHED",
+      // Teacher previews may contain draft subject results after the TERM
+      // batch is approved. Published TERM results still expose only published
+      // subject rows to student-facing report-card views.
+      status: termResults.some((item) => item.status === "DRAFT")
+        ? { in: ["DRAFT", "PUBLISHED"] }
+        : "PUBLISHED",
       isDeleted: false,
       classSubject: {
         is: {
@@ -484,6 +1074,17 @@ export async function getStudentReportCardRepository(
     loadEnrollmentProgram(prisma, scope.schoolId, studentId, context, termResult.classId),
     loadSubjectsForStudents(prisma, scope, context, [termResult]),
   ]);
+
+  // Fail with a structured, subject-by-subject explanation rather than the
+  // former generic "published subject results available" count.
+  await assertReportCardSubjectsComplete(
+    prisma,
+    scope,
+    context,
+    termResult,
+    enrollmentProgramId,
+  );
+
   const [componentScores, attendanceMap, detailsMap] = await Promise.all([
     loadComponentScores(prisma, scope, context, subjectResults),
     loadAttendanceForStudents(prisma, scope, context, [termResult]),
@@ -586,6 +1187,19 @@ export async function getClassReportCardsRepository(
     if (input.programId && effectiveProgram !== input.programId) continue;
     effectiveProgramByStudent.set(termResult.studentId, effectiveProgram);
   }
+  // Apply the same subject-publication diagnostics to class-wide report exports.
+  // This prevents bulk PDF/XLSX generation from returning only a generic count error.
+  for (const termResult of termResults) {
+    if (!effectiveProgramByStudent.has(termResult.studentId)) continue;
+    await assertReportCardSubjectsComplete(
+      prisma,
+      scope,
+      context,
+      termResult,
+      effectiveProgramByStudent.get(termResult.studentId) ?? null,
+    );
+  }
+
   const fallbackProgramIds = [...new Set(
     [...effectiveProgramByStudent.entries()]
       .filter(([studentId, programId]) => {
@@ -649,13 +1263,27 @@ export async function saveReportCardDetailsRepository(
         termId: context.termId!,
         isDeleted: false,
       },
-      select: { id: true, classId: true, sectionId: true },
+      select: { id: true, classId: true, sectionId: true, status: true },
     });
     if (!termResult) {
       throw new ReportCardsRepositoryError(
         "Calculate the student's term result before adding report-card remarks or ratings.",
         409,
       );
+    }
+    if (termResult.status === "DRAFT") {
+      const approved = await hasApprovedTermPublicationBatch(
+        tx,
+        scope,
+        context,
+        { id: termResult.id, classId: termResult.classId },
+      );
+      if (!approved) {
+        throw new ReportCardsRepositoryError(
+          "The TERM result must be approved before teachers can prepare its report-card details.",
+          409,
+        );
+      }
     }
 
     const existing = await tx.termReportCardDetails.findFirst({
@@ -738,11 +1366,26 @@ export async function finalizeReportCardDetailsRepository(
       },
       select: { id: true, status: true, classId: true, totalSubjects: true, programId: true },
     });
-    if (!termResult || termResult.status !== "PUBLISHED") {
+    if (!termResult) {
       throw new ReportCardsRepositoryError(
-        "The overall term result must be published before report-card details can be finalized.",
+        "Calculate the student's term result before finalizing report-card details.",
         409,
       );
+    }
+
+    if (termResult.status === "DRAFT") {
+      const approved = await hasApprovedTermPublicationBatch(
+        tx,
+        scope,
+        context,
+        { id: termResult.id, classId: termResult.classId },
+      );
+      if (!approved) {
+        throw new ReportCardsRepositoryError(
+          "The TERM result must be approved before its report-card details can be finalized.",
+          409,
+        );
+      }
     }
 
     let programmeId = termResult.programId;

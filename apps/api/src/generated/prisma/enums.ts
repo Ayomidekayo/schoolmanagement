@@ -480,3 +480,162 @@ export const ReportCardDetailsStatus = {
 } as const
 
 export type ReportCardDetailsStatus = (typeof ReportCardDetailsStatus)[keyof typeof ReportCardDetailsStatus]
+
+
+export const FeeBillingFrequency = {
+  ONE_TIME: 'ONE_TIME',
+  PER_TERM: 'PER_TERM',
+  PER_SESSION: 'PER_SESSION',
+  MONTHLY: 'MONTHLY',
+  ANNUAL: 'ANNUAL',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type FeeBillingFrequency = (typeof FeeBillingFrequency)[keyof typeof FeeBillingFrequency]
+
+
+export const FeeBillingParty = {
+  STUDENT: 'STUDENT',
+  PARENT: 'PARENT'
+} as const
+
+export type FeeBillingParty = (typeof FeeBillingParty)[keyof typeof FeeBillingParty]
+
+
+export const FeeStructureStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type FeeStructureStatus = (typeof FeeStructureStatus)[keyof typeof FeeStructureStatus]
+
+
+export const FeeStructureTargetType = {
+  LEVEL: 'LEVEL',
+  CLASS: 'CLASS',
+  SECTION: 'SECTION',
+  PROGRAM: 'PROGRAM'
+} as const
+
+export type FeeStructureTargetType = (typeof FeeStructureTargetType)[keyof typeof FeeStructureTargetType]
+
+
+export const StudentFeeOverrideType = {
+  SET_AMOUNT: 'SET_AMOUNT',
+  WAIVE: 'WAIVE'
+} as const
+
+export type StudentFeeOverrideType = (typeof StudentFeeOverrideType)[keyof typeof StudentFeeOverrideType]
+
+
+export const StudentFeeOverrideStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  ACTIVE: 'ACTIVE',
+  REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type StudentFeeOverrideStatus = (typeof StudentFeeOverrideStatus)[keyof typeof StudentFeeOverrideStatus]
+
+
+export const FeeConcessionType = {
+  SCHOLARSHIP: 'SCHOLARSHIP',
+  BURSARY: 'BURSARY',
+  SIBLING_DISCOUNT: 'SIBLING_DISCOUNT',
+  STAFF_CHILD_DISCOUNT: 'STAFF_CHILD_DISCOUNT',
+  SPONSORSHIP: 'SPONSORSHIP',
+  GENERAL_DISCOUNT: 'GENERAL_DISCOUNT',
+  FEE_WAIVER: 'FEE_WAIVER'
+} as const
+
+export type FeeConcessionType = (typeof FeeConcessionType)[keyof typeof FeeConcessionType]
+
+
+export const FeeConcessionValueType = {
+  FIXED_AMOUNT: 'FIXED_AMOUNT',
+  PERCENTAGE: 'PERCENTAGE',
+  FULL_WAIVER: 'FULL_WAIVER'
+} as const
+
+export type FeeConcessionValueType = (typeof FeeConcessionValueType)[keyof typeof FeeConcessionValueType]
+
+
+export const FeeConcessionStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  ACTIVE: 'ACTIVE',
+  REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type FeeConcessionStatus = (typeof FeeConcessionStatus)[keyof typeof FeeConcessionStatus]
+
+
+export const FeeCouponDiscountType = {
+  FIXED_AMOUNT: 'FIXED_AMOUNT',
+  PERCENTAGE: 'PERCENTAGE'
+} as const
+
+export type FeeCouponDiscountType = (typeof FeeCouponDiscountType)[keyof typeof FeeCouponDiscountType]
+
+
+export const FeeCouponStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type FeeCouponStatus = (typeof FeeCouponStatus)[keyof typeof FeeCouponStatus]
+
+
+export const InvoiceAccountType = {
+  STUDENT: 'STUDENT',
+  PARENT: 'PARENT'
+} as const
+
+export type InvoiceAccountType = (typeof InvoiceAccountType)[keyof typeof InvoiceAccountType]
+
+
+export const InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  OVERDUE: 'OVERDUE',
+  VOID: 'VOID'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const InvoiceAdjustmentType = {
+  DISCOUNT: 'DISCOUNT',
+  WAIVER: 'WAIVER',
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT',
+  WRITE_OFF: 'WRITE_OFF'
+} as const
+
+export type InvoiceAdjustmentType = (typeof InvoiceAdjustmentType)[keyof typeof InvoiceAdjustmentType]
+
+
+export const InvoiceAdjustmentStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  VOID: 'VOID'
+} as const
+
+export type InvoiceAdjustmentStatus = (typeof InvoiceAdjustmentStatus)[keyof typeof InvoiceAdjustmentStatus]
+
+
+export const FeeCouponRedemptionStatus = {
+  APPLIED: 'APPLIED',
+  REVERSED: 'REVERSED'
+} as const
+
+export type FeeCouponRedemptionStatus = (typeof FeeCouponRedemptionStatus)[keyof typeof FeeCouponRedemptionStatus]

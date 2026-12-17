@@ -446,3 +446,63 @@ export type ResultPublicationEvent = Prisma.ResultPublicationEventModel
  * 
  */
 export type TermReportCardDetails = Prisma.TermReportCardDetailsModel
+/**
+ * Model FeeCategory
+ * 
+ */
+export type FeeCategory = Prisma.FeeCategoryModel
+/**
+ * Model FeeItem
+ * 
+ */
+export type FeeItem = Prisma.FeeItemModel
+/**
+ * Model FeeStructure
+ * 
+ */
+export type FeeStructure = Prisma.FeeStructureModel
+/**
+ * Model FeeStructureTarget
+ * 
+ */
+export type FeeStructureTarget = Prisma.FeeStructureTargetModel
+/**
+ * Model FeeStructureLine
+ * 
+ */
+export type FeeStructureLine = Prisma.FeeStructureLineModel
+/**
+ * Model StudentFeeOverride
+ * 
+ */
+export type StudentFeeOverride = Prisma.StudentFeeOverrideModel
+/**
+ * Model FeeConcession
+ * 
+ */
+export type FeeConcession = Prisma.FeeConcessionModel
+/**
+ * Model FeeCoupon
+ * 
+ */
+export type FeeCoupon = Prisma.FeeCouponModel
+/**
+ * Model FeeCouponRedemption
+ * 
+ */
+export type FeeCouponRedemption = Prisma.FeeCouponRedemptionModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model InvoiceLine
+ * 
+ */
+export type InvoiceLine = Prisma.InvoiceLineModel
+/**
+ * Model InvoiceAdjustment
+ * 
+ */
+export type InvoiceAdjustment = Prisma.InvoiceAdjustmentModel

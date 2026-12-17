@@ -5,6 +5,7 @@ import type {
   ConfigurationListFilters,
   CreateGradingConfigurationInput,
   UpdateGradingConfigurationInput,
+  RepairActiveGradingConfigurationPassFailInput,
   VerifiedAcademicScope,
 } from "./grading-configurations.types.js";
 
@@ -130,9 +131,36 @@ function validateComponents(components: Definition["components"]): void {
   }
 }
 
-function validateGradeBands(gradeBands: Definition["gradeBands"]): void {
+type GradeBandValidationInput = Array<
+  Omit<Definition["gradeBands"][number], "isPassing"> & {
+    isPassing?: boolean | null;
+  }
+>;
+
+function validateGradeBands(gradeBands: GradeBandValidationInput): void {
   if (gradeBands.length < 2) {
     throw new GradingConfigurationError("At least two grade bands are required.");
+  }
+
+  const bandsWithoutPassFail = gradeBands.filter(
+    (band) => band.isPassing === null || band.isPassing === undefined,
+  );
+  if (bandsWithoutPassFail.length > 0) {
+    const labels = bandsWithoutPassFail.map((band) => band.grade || `sequence ${band.sequence}`);
+    throw new GradingConfigurationError(
+      `Pass/fail status is missing for ${labels.join(", ")}. Mark every grade band as Passing or Failing.`,
+    );
+  }
+
+  if (!gradeBands.some((band) => band.isPassing === true)) {
+    throw new GradingConfigurationError(
+      "At least one grade band must be marked as passing.",
+    );
+  }
+  if (!gradeBands.some((band) => band.isPassing === false)) {
+    throw new GradingConfigurationError(
+      "At least one grade band must be marked as failing.",
+    );
   }
 
   const sorted = [...gradeBands].sort((a, b) => a.minimumScore - b.minimumScore);
@@ -175,7 +203,13 @@ function validateGradeBands(gradeBands: Definition["gradeBands"]): void {
   }
 }
 
-function validateDefinition(definition: Definition): void {
+type DefinitionValidationInput = {
+  components: Definition["components"];
+  // Allows historical database rows to be checked while still rejecting NULL.
+  gradeBands: GradeBandValidationInput;
+};
+
+function validateDefinition(definition: DefinitionValidationInput): void {
   validateComponents(definition.components);
   validateGradeBands(definition.gradeBands);
 }
@@ -196,6 +230,7 @@ function mapGradeBandInput(gradeBands: Definition["gradeBands"]) {
     maximumScore: band.maximumScore,
     grade: band.grade.trim(),
     remark: band.remark.trim(),
+    isPassing: band.isPassing,
     sequence: band.sequence,
   }));
 }
@@ -321,6 +356,7 @@ function assertReadyToActivate(configuration: GradingConfigurationRecord): void 
       maximumScore: Number(band.maximumScore),
       grade: band.grade,
       remark: band.remark,
+      isPassing: band.isPassing,
       sequence: band.sequence,
     })),
   });
@@ -475,6 +511,318 @@ export async function updateGradingConfiguration(
   }, { isolationLevel: "ReadCommitted" });
 }
 
+/**
+ * One-time repair of missing pass/fail metadata on an ACTIVE configuration.
+ * This deliberately cannot change existing non-null classifications or any
+ * score boundaries, grade labels, remarks, components or configuration status.
+ * It is blocked after subject or term results for the target term are published.
+ */
+export async function repairActiveGradingConfigurationPassFail(
+  scope: VerifiedAcademicScope,
+  configurationId: string,
+  input: RepairActiveGradingConfigurationPassFailInput,
+  actorUserId: string,
+): Promise<GradingConfigurationRecord> {
+  return prisma.$transaction(async (tx) => {
+    await lockConfigurationRow(tx, scope.schoolId, configurationId);
+
+    const current = await tx.gradingConfiguration.findFirst({
+      where: {
+        id: configurationId,
+        schoolId: scope.schoolId,
+        isDeleted: false,
+        ...campusSessionWhere(scope.campusId),
+      },
+      select: {
+        id: true,
+        name: true,
+        status: true,
+        academicSessionId: true,
+        termId: true,
+      },
+    });
+    if (!current) {
+      throw new GradingConfigurationError("Grading configuration not found.", 404);
+    }
+    if (current.status !== "ACTIVE") {
+      throw new GradingConfigurationError(
+        "This repair endpoint is only for an ACTIVE configuration. Edit DRAFT configurations through the normal update workflow.",
+        409,
+      );
+    }
+    if (current.termId && current.termId !== input.termId) {
+      throw new GradingConfigurationError(
+        "The selected term does not match this term-specific grading configuration.",
+        409,
+      );
+    }
+
+    await lockWritableAcademicPeriod(
+      tx,
+      scope,
+      current.academicSessionId,
+      input.termId,
+      "UPDATE",
+    );
+
+    // Confirm that this is the configuration actually used for the selected term:
+    // term-specific policy first, then the session-wide fallback.
+    const termSpecificConfiguration = await tx.gradingConfiguration.findFirst({
+      where: {
+        schoolId: scope.schoolId,
+        academicSessionId: current.academicSessionId,
+        termId: input.termId,
+        status: "ACTIVE",
+        isDeleted: false,
+        ...campusSessionWhere(scope.campusId),
+      },
+      select: { id: true },
+    });
+    const applicableConfiguration = termSpecificConfiguration ?? await tx.gradingConfiguration.findFirst({
+      where: {
+        schoolId: scope.schoolId,
+        academicSessionId: current.academicSessionId,
+        termId: null,
+        status: "ACTIVE",
+        isDeleted: false,
+        ...campusSessionWhere(scope.campusId),
+      },
+      select: { id: true },
+    });
+    if (applicableConfiguration?.id !== configurationId) {
+      throw new GradingConfigurationError(
+        "This configuration is not the active grading policy applicable to the selected term. Refresh the applicable configuration and try again.",
+        409,
+      );
+    }
+
+    const targetClass = await tx.academicClass.findFirst({
+      where: {
+        id: input.classId,
+        schoolId: scope.schoolId,
+        isDeleted: false,
+        isActive: true,
+      },
+      select: { id: true, name: true },
+    });
+    if (!targetClass) {
+      throw new GradingConfigurationError(
+        "The selected class is not active or does not belong to this school.",
+        404,
+      );
+    }
+
+    const classSubjects = await tx.classSubject.findMany({
+      where: {
+        schoolId: scope.schoolId,
+        classId: targetClass.id,
+        isDeleted: false,
+        isActive: true,
+      },
+      select: { id: true },
+    });
+    if (classSubjects.length === 0) {
+      throw new GradingConfigurationError(
+        "The selected class has no active subject assignments.",
+        409,
+      );
+    }
+    const classSubjectIds = classSubjects.map((item) => item.id);
+
+    const existingBands = await tx.gradeBand.findMany({
+      where: { configurationId, isDeleted: false },
+      select: {
+        id: true,
+        grade: true,
+        minimumScore: true,
+        maximumScore: true,
+        isPassing: true,
+        sequence: true,
+      },
+      orderBy: [{ sequence: "asc" }, { minimumScore: "asc" }],
+    });
+
+    const submittedIds = input.gradeBands.map((band) => band.gradeBandId);
+    const existingIds = existingBands.map((band) => band.id);
+    if (
+      submittedIds.length !== existingIds.length ||
+      existingIds.some((id) => !submittedIds.includes(id))
+    ) {
+      throw new GradingConfigurationError(
+        "Submit every current grade band exactly once. The repair operation cannot add, remove or replace grade bands.",
+        400,
+      );
+    }
+
+    const statusByBandId = new Map(
+      input.gradeBands.map((band) => [band.gradeBandId, band.isPassing] as const),
+    );
+    const attemptedReclassification = existingBands.filter(
+      (band) => band.isPassing !== null && statusByBandId.get(band.id) !== band.isPassing,
+    );
+    if (attemptedReclassification.length > 0) {
+      throw new GradingConfigurationError(
+        `This repair can only fill missing pass/fail values. Existing classifications cannot be changed: ${attemptedReclassification.map((band) => band.grade).join(", ")}.`,
+        409,
+      );
+    }
+
+    const effectiveBands = existingBands.map((band) => ({
+      ...band,
+      isPassing: band.isPassing ?? statusByBandId.get(band.id)!,
+    }));
+    if (!effectiveBands.some((band) => band.isPassing)) {
+      throw new GradingConfigurationError("At least one grade band must be marked as Passing.");
+    }
+    if (!effectiveBands.some((band) => !band.isPassing)) {
+      throw new GradingConfigurationError("At least one grade band must be marked as Failing.");
+    }
+
+    const [publishedSubjectResult, publishedTermResult, activePublicationBatch] = await Promise.all([
+      tx.subjectResult.findFirst({
+        where: {
+          schoolId: scope.schoolId,
+          academicSessionId: current.academicSessionId,
+          termId: input.termId,
+          classSubjectId: { in: classSubjectIds },
+          gradingConfigurationId: configurationId,
+          status: "PUBLISHED",
+          isDeleted: false,
+        },
+        select: { id: true },
+      }),
+      tx.termResult.findFirst({
+        where: {
+          schoolId: scope.schoolId,
+          academicSessionId: current.academicSessionId,
+          termId: input.termId,
+          classId: targetClass.id,
+          gradingConfigurationId: configurationId,
+          status: "PUBLISHED",
+          isDeleted: false,
+        },
+        select: { id: true },
+      }),
+      tx.resultPublicationBatch.findFirst({
+        where: {
+          schoolId: scope.schoolId,
+          academicSessionId: current.academicSessionId,
+          termId: input.termId,
+          classId: targetClass.id,
+          gradingConfigurationId: configurationId,
+          status: { in: ["SUBMITTED", "APPROVED", "PUBLISHED"] },
+          isDeleted: false,
+        },
+        select: { id: true, status: true },
+      }),
+    ]);
+    if (publishedSubjectResult || publishedTermResult) {
+      throw new GradingConfigurationError(
+        "Pass/fail metadata cannot be repaired after subject or term results for this academic term have been published. Use the formal result-amendment workflow instead.",
+        409,
+      );
+    }
+    if (activePublicationBatch) {
+      throw new GradingConfigurationError(
+        `A ${activePublicationBatch.status.toLocaleLowerCase()} result-publication batch already exists for this class and term. Complete or reject that batch before repairing grading metadata.`,
+        409,
+      );
+    }
+
+    // The term calculator requires all subject results in this period to point
+    // to the currently applicable configuration. Do not silently remap them.
+    const mislinkedSubjectResult = await tx.subjectResult.findFirst({
+      where: {
+        schoolId: scope.schoolId,
+        academicSessionId: current.academicSessionId,
+        termId: input.termId,
+        classSubjectId: { in: classSubjectIds },
+        isDeleted: false,
+        OR: [
+          { gradingConfigurationId: null },
+          { gradingConfigurationId: { not: configurationId } },
+        ],
+      },
+      select: { id: true },
+    });
+    if (mislinkedSubjectResult) {
+      throw new GradingConfigurationError(
+        "At least one subject result in this term is linked to a different or missing grading configuration. Resolve that mapping before repairing pass/fail metadata.",
+        409,
+      );
+    }
+
+    const mislinkedTermResult = await tx.termResult.findFirst({
+      where: {
+        schoolId: scope.schoolId,
+        academicSessionId: current.academicSessionId,
+        termId: input.termId,
+        classId: targetClass.id,
+        isDeleted: false,
+        OR: [
+          { gradingConfigurationId: null },
+          { gradingConfigurationId: { not: configurationId } },
+        ],
+      },
+      select: { id: true },
+    });
+    if (mislinkedTermResult) {
+      throw new GradingConfigurationError(
+        "At least one existing term result is linked to a different or missing grading configuration. Resolve that mapping before repairing pass/fail metadata.",
+        409,
+      );
+    }
+
+    let updatedCount = 0;
+    for (const band of existingBands) {
+      if (band.isPassing !== null) continue;
+      const result = await tx.gradeBand.updateMany({
+        where: {
+          id: band.id,
+          configurationId,
+          isDeleted: false,
+          isPassing: null,
+        },
+        data: { isPassing: statusByBandId.get(band.id)! },
+      });
+      updatedCount += result.count;
+    }
+
+    const repaired = await tx.gradingConfiguration.findFirst({
+      where: {
+        id: configurationId,
+        schoolId: scope.schoolId,
+        isDeleted: false,
+      },
+      include: configurationInclude,
+    });
+    if (!repaired) {
+      throw new GradingConfigurationError("Grading configuration not found after repair.", 404);
+    }
+
+    console.info("[GRADING_CONFIG][PASS_FAIL_METADATA_REPAIR]", {
+      actorUserId,
+      schoolId: scope.schoolId,
+      configurationId,
+      configurationName: current.name,
+      academicSessionId: current.academicSessionId,
+      termId: input.termId,
+      classId: targetClass.id,
+      className: targetClass.name,
+      gradeBandsUpdated: updatedCount,
+      gradeBands: repaired.gradeBands.map((band) => ({
+        id: band.id,
+        grade: band.grade,
+        minimumScore: Number(band.minimumScore),
+        maximumScore: Number(band.maximumScore),
+        isPassing: band.isPassing,
+      })),
+    });
+
+    return repaired;
+  }, { isolationLevel: "Serializable", timeout: 30_000 });
+}
+
 export async function activateGradingConfiguration(
   scope: VerifiedAcademicScope,
   configurationId: string,
@@ -535,6 +883,119 @@ export async function activateGradingConfiguration(
       include: configurationInclude,
     });
   }, { isolationLevel: "ReadCommitted" });
+}
+
+/**
+ * Return an ACTIVE configuration to DRAFT only when it has never been used.
+ *
+ * We deliberately include soft-deleted rows in the usage checks. They are
+ * retained for audit/history and must not be treated as if the configuration
+ * had never been used.
+ */
+export async function revertActiveGradingConfigurationToDraft(
+  scope: VerifiedAcademicScope,
+  configurationId: string,
+): Promise<GradingConfigurationRecord> {
+  return prisma.$transaction(async (tx) => {
+    // Serialize lifecycle changes for this configuration and academic session.
+    await lockConfigurationRow(tx, scope.schoolId, configurationId);
+
+    const current = await tx.gradingConfiguration.findFirst({
+      where: {
+        id: configurationId,
+        schoolId: scope.schoolId,
+        isDeleted: false,
+        ...campusSessionWhere(scope.campusId),
+      },
+      select: {
+        id: true,
+        name: true,
+        academicSessionId: true,
+        termId: true,
+        status: true,
+      },
+    });
+
+    if (!current) {
+      throw new GradingConfigurationError("Grading configuration not found.", 404);
+    }
+
+    if (current.status !== "ACTIVE") {
+      throw new GradingConfigurationError(
+        "Only an active grading configuration can be returned to Draft. Archived configurations cannot be reactivated.",
+        409,
+      );
+    }
+
+    // Keep the existing academic-period write rules. Historical/inactive
+    // sessions and terms remain read-only.
+    await lockWritableAcademicPeriod(
+      tx,
+      scope,
+      current.academicSessionId,
+      current.termId,
+      "UPDATE",
+    );
+
+    // A configuration is considered used if a result or publication record
+    // references it. Do not filter isDeleted: true rows; they are still part
+    // of the historical record and can carry published result snapshots.
+    const [subjectResult, termResult, publicationBatch, usedComponent] =
+      await Promise.all([
+        tx.subjectResult.findFirst({
+          where: {
+            schoolId: scope.schoolId,
+            gradingConfigurationId: configurationId,
+          },
+          select: { id: true },
+        }),
+        tx.termResult.findFirst({
+          where: {
+            schoolId: scope.schoolId,
+            gradingConfigurationId: configurationId,
+          },
+          select: { id: true },
+        }),
+        tx.resultPublicationBatch.findFirst({
+          where: {
+            schoolId: scope.schoolId,
+            gradingConfigurationId: configurationId,
+          },
+          select: { id: true, status: true },
+        }),
+        tx.gradingComponent.findFirst({
+          where: {
+            configurationId,
+            OR: [
+              { assessments: { some: {} } },
+              { examSubjects: { some: {} } },
+              { resultScores: { some: {} } },
+            ],
+          },
+          select: { id: true, name: true },
+        }),
+      ]);
+
+    if (subjectResult || termResult || publicationBatch) {
+      throw new GradingConfigurationError(
+        "This grading configuration is already linked to saved subject results, term results or a result-publication batch. It cannot be returned to Draft. Archive it and create a new draft configuration for changes.",
+        409,
+      );
+    }
+
+    if (usedComponent) {
+      throw new GradingConfigurationError(
+        `The grading component "${usedComponent.name}" is already linked to an assessment, exam paper or saved component score. This configuration cannot be returned to Draft. Archive it and create a new draft configuration for changes.`,
+        409,
+      );
+    }
+
+    return tx.gradingConfiguration.update({
+      where: { id: configurationId },
+      data: { status: "DRAFT" },
+      include: configurationInclude,
+    });
+  }, { isolationLevel: "Serializable", timeout: 30_000 });
 }
 
 export async function archiveGradingConfiguration(

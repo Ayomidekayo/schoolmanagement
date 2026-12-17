@@ -131,7 +131,19 @@ export const ModelName = {
   ResultPublicationBatch: 'ResultPublicationBatch',
   ResultPublicationBatchItem: 'ResultPublicationBatchItem',
   ResultPublicationEvent: 'ResultPublicationEvent',
-  TermReportCardDetails: 'TermReportCardDetails'
+  TermReportCardDetails: 'TermReportCardDetails',
+  FeeCategory: 'FeeCategory',
+  FeeItem: 'FeeItem',
+  FeeStructure: 'FeeStructure',
+  FeeStructureTarget: 'FeeStructureTarget',
+  FeeStructureLine: 'FeeStructureLine',
+  StudentFeeOverride: 'StudentFeeOverride',
+  FeeConcession: 'FeeConcession',
+  FeeCoupon: 'FeeCoupon',
+  FeeCouponRedemption: 'FeeCouponRedemption',
+  Invoice: 'Invoice',
+  InvoiceLine: 'InvoiceLine',
+  InvoiceAdjustment: 'InvoiceAdjustment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1569,6 +1581,294 @@ export const TermReportCardDetailsScalarFieldEnum = {
 } as const
 
 export type TermReportCardDetailsScalarFieldEnum = (typeof TermReportCardDetailsScalarFieldEnum)[keyof typeof TermReportCardDetailsScalarFieldEnum]
+
+
+export const FeeCategoryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeCategoryScalarFieldEnum = (typeof FeeCategoryScalarFieldEnum)[keyof typeof FeeCategoryScalarFieldEnum]
+
+
+export const FeeItemScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  categoryId: 'categoryId',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  defaultAmount: 'defaultAmount',
+  currencyCode: 'currencyCode',
+  billingFrequency: 'billingFrequency',
+  billingParty: 'billingParty',
+  isMandatory: 'isMandatory',
+  isRefundable: 'isRefundable',
+  allowDiscount: 'allowDiscount',
+  isActive: 'isActive',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeItemScalarFieldEnum = (typeof FeeItemScalarFieldEnum)[keyof typeof FeeItemScalarFieldEnum]
+
+
+export const FeeStructureScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  campusId: 'campusId',
+  campusSchoolId: 'campusSchoolId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  termAcademicSessionId: 'termAcademicSessionId',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  currencyCode: 'currencyCode',
+  status: 'status',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  publishedAt: 'publishedAt',
+  archivedAt: 'archivedAt',
+  createdByMembershipId: 'createdByMembershipId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeStructureScalarFieldEnum = (typeof FeeStructureScalarFieldEnum)[keyof typeof FeeStructureScalarFieldEnum]
+
+
+export const FeeStructureTargetScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  feeStructureId: 'feeStructureId',
+  targetType: 'targetType',
+  levelId: 'levelId',
+  levelSchoolId: 'levelSchoolId',
+  classId: 'classId',
+  classSchoolId: 'classSchoolId',
+  sectionId: 'sectionId',
+  sectionRelationClassId: 'sectionRelationClassId',
+  sectionAcademicClassId: 'sectionAcademicClassId',
+  sectionAcademicClassSchoolId: 'sectionAcademicClassSchoolId',
+  programId: 'programId',
+  programSchoolId: 'programSchoolId',
+  createdAt: 'createdAt'
+} as const
+
+export type FeeStructureTargetScalarFieldEnum = (typeof FeeStructureTargetScalarFieldEnum)[keyof typeof FeeStructureTargetScalarFieldEnum]
+
+
+export const FeeStructureLineScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  feeStructureId: 'feeStructureId',
+  feeItemId: 'feeItemId',
+  amount: 'amount',
+  quantity: 'quantity',
+  isMandatory: 'isMandatory',
+  dueDateOffsetDays: 'dueDateOffsetDays',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeStructureLineScalarFieldEnum = (typeof FeeStructureLineScalarFieldEnum)[keyof typeof FeeStructureLineScalarFieldEnum]
+
+
+export const StudentFeeOverrideScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  feeItemId: 'feeItemId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  termAcademicSessionId: 'termAcademicSessionId',
+  overrideType: 'overrideType',
+  overrideAmount: 'overrideAmount',
+  reason: 'reason',
+  status: 'status',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  createdByMembershipId: 'createdByMembershipId',
+  approvedByMembershipId: 'approvedByMembershipId',
+  approvedBySchoolId: 'approvedBySchoolId',
+  approvedAt: 'approvedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentFeeOverrideScalarFieldEnum = (typeof StudentFeeOverrideScalarFieldEnum)[keyof typeof StudentFeeOverrideScalarFieldEnum]
+
+
+export const FeeConcessionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  termAcademicSessionId: 'termAcademicSessionId',
+  feeItemId: 'feeItemId',
+  feeItemSchoolId: 'feeItemSchoolId',
+  categoryId: 'categoryId',
+  categorySchoolId: 'categorySchoolId',
+  concessionType: 'concessionType',
+  valueType: 'valueType',
+  value: 'value',
+  maximumAmount: 'maximumAmount',
+  sponsorName: 'sponsorName',
+  reason: 'reason',
+  status: 'status',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  createdByMembershipId: 'createdByMembershipId',
+  approvedByMembershipId: 'approvedByMembershipId',
+  approvedBySchoolId: 'approvedBySchoolId',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeConcessionScalarFieldEnum = (typeof FeeConcessionScalarFieldEnum)[keyof typeof FeeConcessionScalarFieldEnum]
+
+
+export const FeeCouponScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  currencyCode: 'currencyCode',
+  minimumInvoiceAmount: 'minimumInvoiceAmount',
+  maximumDiscountAmount: 'maximumDiscountAmount',
+  maximumRedemptions: 'maximumRedemptions',
+  maximumRedemptionsPerStudent: 'maximumRedemptionsPerStudent',
+  isStackable: 'isStackable',
+  status: 'status',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeCouponScalarFieldEnum = (typeof FeeCouponScalarFieldEnum)[keyof typeof FeeCouponScalarFieldEnum]
+
+
+export const FeeCouponRedemptionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  couponId: 'couponId',
+  invoiceId: 'invoiceId',
+  discountAmount: 'discountAmount',
+  status: 'status',
+  redeemedAt: 'redeemedAt',
+  reversedAt: 'reversedAt',
+  reversalReason: 'reversalReason'
+} as const
+
+export type FeeCouponRedemptionScalarFieldEnum = (typeof FeeCouponRedemptionScalarFieldEnum)[keyof typeof FeeCouponRedemptionScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  invoiceNumber: 'invoiceNumber',
+  accountType: 'accountType',
+  studentId: 'studentId',
+  studentSchoolId: 'studentSchoolId',
+  parentAccountId: 'parentAccountId',
+  parentAccountSchoolId: 'parentAccountSchoolId',
+  payerParentId: 'payerParentId',
+  payerParentSchoolId: 'payerParentSchoolId',
+  campusId: 'campusId',
+  campusSchoolId: 'campusSchoolId',
+  feeStructureId: 'feeStructureId',
+  feeStructureSchoolId: 'feeStructureSchoolId',
+  academicSessionId: 'academicSessionId',
+  termId: 'termId',
+  termAcademicSessionId: 'termAcademicSessionId',
+  studentNameSnapshot: 'studentNameSnapshot',
+  admissionNoSnapshot: 'admissionNoSnapshot',
+  parentNameSnapshot: 'parentNameSnapshot',
+  levelLabelSnapshot: 'levelLabelSnapshot',
+  classNameSnapshot: 'classNameSnapshot',
+  sectionNameSnapshot: 'sectionNameSnapshot',
+  currencyCode: 'currencyCode',
+  status: 'status',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  subtotal: 'subtotal',
+  discountTotal: 'discountTotal',
+  totalAmount: 'totalAmount',
+  notes: 'notes',
+  issuedAt: 'issuedAt',
+  voidedAt: 'voidedAt',
+  voidReason: 'voidReason',
+  createdByMembershipId: 'createdByMembershipId',
+  issuedByMembershipId: 'issuedByMembershipId',
+  issuedBySchoolId: 'issuedBySchoolId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceLineScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  invoiceId: 'invoiceId',
+  feeItemId: 'feeItemId',
+  feeItemSchoolId: 'feeItemSchoolId',
+  sourceFeeStructureLineId: 'sourceFeeStructureLineId',
+  sourceFeeStructureLineSchoolId: 'sourceFeeStructureLineSchoolId',
+  feeCodeSnapshot: 'feeCodeSnapshot',
+  descriptionSnapshot: 'descriptionSnapshot',
+  categoryNameSnapshot: 'categoryNameSnapshot',
+  quantity: 'quantity',
+  unitAmount: 'unitAmount',
+  grossAmount: 'grossAmount',
+  discountAmount: 'discountAmount',
+  totalAmount: 'totalAmount',
+  isMandatory: 'isMandatory',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceLineScalarFieldEnum = (typeof InvoiceLineScalarFieldEnum)[keyof typeof InvoiceLineScalarFieldEnum]
+
+
+export const InvoiceAdjustmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  invoiceId: 'invoiceId',
+  type: 'type',
+  status: 'status',
+  amount: 'amount',
+  reason: 'reason',
+  notes: 'notes',
+  createdByMembershipId: 'createdByMembershipId',
+  approvedByMembershipId: 'approvedByMembershipId',
+  approvedBySchoolId: 'approvedBySchoolId',
+  approvedAt: 'approvedAt',
+  rejectedAt: 'rejectedAt',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceAdjustmentScalarFieldEnum = (typeof InvoiceAdjustmentScalarFieldEnum)[keyof typeof InvoiceAdjustmentScalarFieldEnum]
 
 
 export const SortOrder = {

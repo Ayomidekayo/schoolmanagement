@@ -25,8 +25,34 @@ const BASE_URL = "/grading-configurations";
 type ComponentInput =
   CreateGradingConfigurationInput["components"][number];
 
+/**
+ * Pass/fail metadata is required by the API contract. The optional
+ * declaration here keeps this helper compatible with older frontend
+ * request interfaces while still validating the runtime value strictly.
+ * Update the shared frontend request types to make isPassing required.
+ */
 type GradeBandInput =
-  CreateGradingConfigurationInput["gradeBands"][number];
+  CreateGradingConfigurationInput["gradeBands"][number] & {
+    isPassing?: boolean | null;
+  };
+
+type NormalizedGradeBandInput = Omit<GradeBandInput, "isPassing"> & {
+  isPassing: boolean;
+};
+
+type CreatePayloadWithPassFail = Omit<
+  CreateGradingConfigurationInput,
+  "gradeBands"
+> & {
+  gradeBands: NormalizedGradeBandInput[];
+};
+
+type UpdatePayloadWithPassFail = Omit<
+  UpdateGradingConfigurationInput,
+  "gradeBands"
+> & {
+  gradeBands?: NormalizedGradeBandInput[];
+};
 
 /* ============================================================
    RESPONSE HELPER
@@ -176,7 +202,7 @@ function normalizeComponents(
 
 function normalizeGradeBands(
   gradeBands: GradeBandInput[],
-): GradeBandInput[] {
+): NormalizedGradeBandInput[] {
   if (
     !Array.isArray(gradeBands) ||
     gradeBands.length < 2 ||
@@ -193,7 +219,7 @@ function normalizeGradeBands(
 
   const labels = new Set<string>();
 
-  return orderedBands.map((band, index) => {
+  const normalizedBands = orderedBands.map((band, index) => {
     const minimumScore = Number(band.minimumScore);
     const maximumScore = Number(band.maximumScore);
     const grade = band.grade.trim();
@@ -217,6 +243,14 @@ function normalizeGradeBands(
       );
     }
 
+    // Do not infer a school's pass/fail policy from grade letters or remarks.
+    // Explicitly require a boolean, preserving false as a valid value.
+    if (typeof band.isPassing !== "boolean") {
+      throw new Error(
+        `Grade ${grade || index + 1} must be explicitly marked as Passing or Failing.`,
+      );
+    }
+
     const normalizedLabel = grade.toLocaleLowerCase();
 
     if (labels.has(normalizedLabel)) {
@@ -230,9 +264,24 @@ function normalizeGradeBands(
       maximumScore,
       grade,
       remark,
+      isPassing: band.isPassing,
       sequence: index + 1,
     };
   });
+
+  if (!normalizedBands.some((band) => band.isPassing === true)) {
+    throw new Error(
+      "At least one grade band must be marked as Passing.",
+    );
+  }
+
+  if (!normalizedBands.some((band) => band.isPassing === false)) {
+    throw new Error(
+      "At least one grade band must be marked as Failing.",
+    );
+  }
+
+  return normalizedBands;
 }
 
 /* ============================================================
@@ -241,7 +290,7 @@ function normalizeGradeBands(
 
 function buildCreatePayload(
   input: CreateGradingConfigurationInput,
-): CreateGradingConfigurationInput {
+): CreatePayloadWithPassFail {
   return {
     academicSessionId: input.academicSessionId,
 
@@ -265,8 +314,8 @@ function buildCreatePayload(
 
 function buildUpdatePayload(
   input: UpdateGradingConfigurationInput,
-): UpdateGradingConfigurationInput {
-  const payload: UpdateGradingConfigurationInput = {};
+): UpdatePayloadWithPassFail {
+  const payload: UpdatePayloadWithPassFail = {};
 
   if (input.name !== undefined) {
     payload.name = input.name.trim();
@@ -395,6 +444,15 @@ export async function createGradingConfiguration(
 ): Promise<GradingConfiguration> {
   const payload = buildCreatePayload(input);
 
+  console.info("[GRADING_CONFIG][API][CREATE_NORMALIZED_GRADE_BANDS]", payload.gradeBands);
+  console.table(payload.gradeBands.map((band, index) => ({
+    index,
+    grade: band.grade,
+    hasIsPassing: Object.prototype.hasOwnProperty.call(band, "isPassing"),
+    isPassing: band.isPassing,
+    isPassingType: typeof band.isPassing,
+  })));
+
   const response = await api<
     ApiResponse<GradingConfiguration>
   >(BASE_URL, {
@@ -424,6 +482,17 @@ export async function updateGradingConfiguration(
   }
 
   const payload = buildUpdatePayload(input);
+
+  if (payload.gradeBands) {
+    console.info("[GRADING_CONFIG][API][UPDATE_NORMALIZED_GRADE_BANDS]", payload.gradeBands);
+    console.table(payload.gradeBands.map((band, index) => ({
+      index,
+      grade: band.grade,
+      hasIsPassing: Object.prototype.hasOwnProperty.call(band, "isPassing"),
+      isPassing: band.isPassing,
+      isPassingType: typeof band.isPassing,
+    })));
+  }
 
   const response = await api<
     ApiResponse<GradingConfiguration>
@@ -467,6 +536,29 @@ export async function activateGradingConfiguration(
   return unwrapResponse(
     response,
     "Unable to activate grading configuration.",
+  );
+}
+
+/* ============================================================
+   RETURN ACTIVE CONFIGURATION TO DRAFT
+   POST /:configurationId/revert-to-draft
+============================================================ */
+
+export async function revertActiveGradingConfigurationToDraft(
+  configurationId: string,
+): Promise<GradingConfiguration> {
+  if (!configurationId) {
+    throw new Error("Grading configuration ID is required.");
+  }
+
+  const response = await api<ApiResponse<GradingConfiguration>>(
+    `${BASE_URL}/${encodeURIComponent(configurationId)}/revert-to-draft`,
+    { method: "POST" },
+  );
+
+  return unwrapResponse(
+    response,
+    "Unable to return grading configuration to Draft.",
   );
 }
 

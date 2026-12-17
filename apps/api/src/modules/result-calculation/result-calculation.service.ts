@@ -1,14 +1,24 @@
-
-import { AcademicContextError, assertAcademicContextWritable, resolveAcademicContext } from "../academics/academic-context/academic-context.service.js";
+import {
+  AcademicContextError,
+  assertAcademicContextWritable,
+  resolveAcademicContext,
+} from "../academics/academic-context/academic-context.service.js";
 import {
   calculateSubjectResultsRepository,
   calculateTermResultsRepository,
+  migrateClassGradingConfigurationRepository,
+  previewClassGradingConfigurationMigrationRepository,
   ResultCalculationRepositoryError,
 } from "./result-calculation.repository.js";
 import type {
   CalculateSubjectResultsInput,
   CalculateTermResultsInput,
+  ClassGradingConfigurationMigrationInput,
 } from "./result-calculation.schema.js";
+import type {
+  GradingConfigurationMigrationPreview,
+  GradingConfigurationMigrationResult,
+} from "./result-calculation.repository.js";
 import type {
   SubjectCalculationResult,
   TermCalculationResult,
@@ -41,8 +51,6 @@ async function resolveWritableTerm(
     requireTerm: true,
   });
 
-  // Calculation writes are only allowed in active periods. Historical academic
-  // records remain retrievable but are not recalculated by these endpoints.
   assertAcademicContextWritable(context, { requireTerm: true });
   if (!context.termId || !context.term) {
     throw new AcademicContextError("An academic term is required for result calculation.", 409);
@@ -71,6 +79,38 @@ export async function calculateTermResults(
   try {
     const context = await resolveWritableTerm(scope, input);
     return await calculateTermResultsRepository(scope, actorUserId, context, input);
+  } catch (error) {
+    translateRepositoryError(error);
+  }
+}
+
+/**
+ * Read-only planning pass. It does not change score records or result rows.
+ */
+export async function previewClassGradingConfigurationMigration(
+  scope: VerifiedAcademicScope,
+  input: ClassGradingConfigurationMigrationInput,
+): Promise<GradingConfigurationMigrationPreview> {
+  try {
+    const context = await resolveWritableTerm(scope, input);
+    return await previewClassGradingConfigurationMigrationRepository(scope, context, input);
+  } catch (error) {
+    translateRepositoryError(error);
+  }
+}
+
+/**
+ * Execute only a previously previewable, class/term-scoped migration.
+ * The repository rebuilds the plan inside a serializable transaction.
+ */
+export async function migrateClassGradingConfiguration(
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  input: ClassGradingConfigurationMigrationInput,
+): Promise<GradingConfigurationMigrationResult> {
+  try {
+    const context = await resolveWritableTerm(scope, input);
+    return await migrateClassGradingConfigurationRepository(scope, actorUserId, context, input);
   } catch (error) {
     translateRepositoryError(error);
   }

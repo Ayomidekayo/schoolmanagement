@@ -26,6 +26,7 @@ export interface ReportCardStudent {
   dateOfBirth: Date | null;
   gender: string | null;
   profilePhotoUrl: string | null;
+profilePhotoKey: string| null,
 }
 
 export interface ReportCardSubjectComponent {

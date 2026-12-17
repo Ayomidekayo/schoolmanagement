@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
+  Archive,
   ArrowLeft,
   CalendarDays,
   CheckCircle2,
@@ -15,6 +16,7 @@ import {
   Save,
   ShieldCheck,
   Trash2,
+  Undo2,
 } from "lucide-react";
 
 
@@ -24,7 +26,12 @@ import type {
   UpdateGradingConfigurationInput,
 } from "../types/grading-configurations.types";
 import { useGradingConfiguration } from "../hook/grading-configurations.hooks";
-import { activateGradingConfiguration, updateGradingConfiguration } from "../api/grading-configuration.api";
+import {
+  activateGradingConfiguration,
+  archiveGradingConfiguration,
+  revertActiveGradingConfigurationToDraft,
+  updateGradingConfiguration,
+} from "../api/grading-configuration.api";
 
 type ComponentType = "ASSESSMENT" | "EXAM";
 
@@ -42,7 +49,22 @@ interface GradeBandDraft {
   maximumScore: string;
   grade: string;
   remark: string;
+  isPassing: boolean | null;
 }
+
+type GradeBandRequest = {
+  minimumScore: number;
+  maximumScore: number;
+  grade: string;
+  remark: string;
+  isPassing: boolean;
+  sequence: number;
+};
+
+type UpdateGradingConfigurationWithPassFail = Omit<
+  UpdateGradingConfigurationInput,
+  "gradeBands"
+> & { gradeBands: GradeBandRequest[] };
 
 const inputClassName =
   "h-11 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm text-[var(--color-text)] outline-none transition placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/10 disabled:cursor-not-allowed disabled:opacity-60";
@@ -216,9 +238,14 @@ export default function GradingConfigurationDetailsPage() {
   const [isDirty, setIsDirty] = useState(false);
   const [showActivationConfirm, setShowActivationConfirm] =
     useState(false);
+  const [showArchiveConfirm, setShowArchiveConfirm] =
+    useState(false);
+  const [showRevertToDraftConfirm, setShowRevertToDraftConfirm] =
+    useState(false);
 
   const [saveError, setSaveError] = useState("");
   const [activationError, setActivationError] = useState("");
+  const [statusError, setStatusError] = useState("");
   const [validationAttempted, setValidationAttempted] =
     useState(false);
 
@@ -249,6 +276,18 @@ export default function GradingConfigurationDetailsPage() {
   ? configuration.gradeBands
   : [];
 
+console.info(
+  "[GRADING_CONFIG][FORM][LOADED_FROM_API]",
+  apiGradeBands.map((band, index) => ({
+    index,
+    id: band.id,
+    grade: band.grade,
+    hasIsPassing: Object.prototype.hasOwnProperty.call(band, "isPassing"),
+    isPassing: (band as typeof band & { isPassing?: boolean | null }).isPassing,
+    isPassingType: typeof (band as typeof band & { isPassing?: boolean | null }).isPassing,
+  })),
+);
+
 setGradeBands(
   [...apiGradeBands]
     .sort((a, b) => a.minimumScore - b.minimumScore)
@@ -258,6 +297,7 @@ setGradeBands(
       maximumScore: Number(band.maximumScore).toFixed(2),
       grade: band.grade,
       remark: band.remark,
+      isPassing: (band as typeof band & { isPassing?: boolean | null }).isPassing ?? null,
     })),
 );
 
@@ -390,6 +430,16 @@ setGradeBands(
       errors.push("Every grade band must have a remark.");
     }
 
+    if (orderedGradeBands.some((band) => band.isPassing === null)) {
+      errors.push("Choose Passing or Failing for every grade band.");
+    }
+    if (!orderedGradeBands.some((band) => band.isPassing === true)) {
+      errors.push("At least one grade band must be marked as Passing.");
+    }
+    if (!orderedGradeBands.some((band) => band.isPassing === false)) {
+      errors.push("At least one grade band must be marked as Failing.");
+    }
+
     if (orderedGradeBands.length > 0) {
       const firstMinimum = toCents(
         orderedGradeBands[0].minimumScore,
@@ -445,8 +495,23 @@ setGradeBands(
   ]);
 
   const updateMutation = useMutation({
-    mutationFn: (payload: UpdateGradingConfigurationInput) =>
-      updateGradingConfiguration(configurationId, payload),
+    mutationFn: (payload: UpdateGradingConfigurationInput) => {
+      const diagnosticPayload = payload as UpdateGradingConfigurationWithPassFail;
+      console.info(
+        "[GRADING_CONFIG][MUTATION][PAYLOAD_TO_API_HELPER]",
+        JSON.parse(JSON.stringify(diagnosticPayload)),
+      );
+      console.table(
+        diagnosticPayload.gradeBands.map((band, index) => ({
+          index,
+          grade: band.grade,
+          hasIsPassing: Object.prototype.hasOwnProperty.call(band, "isPassing"),
+          isPassing: band.isPassing,
+          isPassingType: typeof band.isPassing,
+        })),
+      );
+      return updateGradingConfiguration(configurationId, payload);
+    },
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -468,6 +533,38 @@ setGradeBands(
 
       await configurationQuery.refetch();
       setShowActivationConfirm(false);
+      setStatusError("");
+    },
+  });
+
+  const archiveMutation = useMutation({
+    mutationFn: () =>
+      archiveGradingConfiguration(configurationId),
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["grading-configurations"],
+      });
+
+      await configurationQuery.refetch();
+      setShowArchiveConfirm(false);
+      setStatusError("");
+    },
+  });
+
+  const revertToDraftMutation = useMutation({
+    mutationFn: () =>
+      revertActiveGradingConfigurationToDraft(configurationId),
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["grading-configurations"],
+      });
+
+      await configurationQuery.refetch();
+      setShowRevertToDraftConfirm(false);
+      setStatusError("");
+      setIsDirty(false);
     },
   });
 
@@ -493,10 +590,10 @@ setGradeBands(
     markDirty();
   }
 
-  function updateGradeBand(
+  function updateGradeBand<K extends keyof GradeBandDraft>(
     id: string,
-    field: keyof GradeBandDraft,
-    value: string,
+    field: K,
+    value: GradeBandDraft[K],
   ) {
     setGradeBands((current) =>
       current.map((band) =>
@@ -509,70 +606,53 @@ setGradeBands(
     markDirty();
   }
 
-function addGradeBand() {
-  const sorted = [...orderedGradeBands];
+  function addGradeBand() {
+    const sorted = [...orderedGradeBands];
 
-  if (sorted.length >= 30) {
-    setSaveError("A maximum of 30 grade bands is allowed.");
-    return;
-  }
+    if (sorted.length >= 30 || sorted.length === 0) {
+      return;
+    }
 
-  // Allow an empty draft to receive its first grade band.
-  if (sorted.length === 0) {
+    const last = sorted[sorted.length - 1];
+    const lastMinimum = toCents(last.minimumScore);
+    const lastMaximum = toCents(last.maximumScore);
+
+    if (
+      !Number.isFinite(lastMinimum) ||
+      !Number.isFinite(lastMaximum) ||
+      lastMaximum - lastMinimum < 2
+    ) {
+      setSaveError(
+        "There is not enough space in the final grade range to add another band. Adjust the range first.",
+      );
+      return;
+    }
+
+    const splitPoint =
+      lastMinimum + Math.floor((lastMaximum - lastMinimum) / 2);
+
+    const updatedLast: GradeBandDraft = {
+      ...last,
+      maximumScore: (splitPoint / 100).toFixed(2),
+    };
+
+    const newBand: GradeBandDraft = {
+      id: `new-grade-band-${Date.now()}`,
+      minimumScore: ((splitPoint + 1) / 100).toFixed(2),
+      maximumScore: (lastMaximum / 100).toFixed(2),
+      grade: "",
+      remark: "",
+      isPassing: null,
+    };
+
     setGradeBands([
-      {
-        id: `new-grade-band-${Date.now()}`,
-        minimumScore: "0.00",
-        maximumScore: "100.00",
-        grade: "",
-        remark: "",
-      },
+      ...sorted.slice(0, -1),
+      updatedLast,
+      newBand,
     ]);
 
     markDirty();
-    return;
   }
-
-  const last = sorted[sorted.length - 1];
-
-  const lastMinimum = toCents(last.minimumScore);
-  const lastMaximum = toCents(last.maximumScore);
-
-  if (
-    !Number.isFinite(lastMinimum) ||
-    !Number.isFinite(lastMaximum) ||
-    lastMaximum - lastMinimum < 2
-  ) {
-    setSaveError(
-      "There is not enough space in the final grade range to add another band. Adjust the range first.",
-    );
-    return;
-  }
-
-  const splitPoint =
-    lastMinimum + Math.floor((lastMaximum - lastMinimum) / 2);
-
-  const updatedLast: GradeBandDraft = {
-    ...last,
-    maximumScore: (splitPoint / 100).toFixed(2),
-  };
-
-  const newBand: GradeBandDraft = {
-    id: `new-grade-band-${Date.now()}`,
-    minimumScore: ((splitPoint + 1) / 100).toFixed(2),
-    maximumScore: (lastMaximum / 100).toFixed(2),
-    grade: "",
-    remark: "",
-  };
-
-  setGradeBands([
-    ...sorted.slice(0, -1),
-    updatedLast,
-    newBand,
-  ]);
-
-  markDirty();
-}
 
   function removeGradeBand(id: string) {
     const sorted = [...orderedGradeBands];
@@ -618,7 +698,7 @@ function addGradeBand() {
       return;
     }
 
-    const payload: UpdateGradingConfigurationInput = {
+    const payload: UpdateGradingConfigurationWithPassFail = {
       name: name.trim(),
       entryMode,
 
@@ -637,12 +717,28 @@ function addGradeBand() {
         maximumScore: Number(band.maximumScore),
         grade: band.grade.trim(),
         remark: band.remark.trim(),
+        isPassing: band.isPassing as boolean,
         sequence: index + 1,
       })),
     };
 
+    // TEMPORARY DIAGNOSTICS: this must show an explicit true/false for every band.
+    console.info(
+      "[GRADING_CONFIG][FORM][FINAL_REQUEST_PAYLOAD]",
+      JSON.parse(JSON.stringify(payload)),
+    );
+    console.table(
+      payload.gradeBands.map((band, index) => ({
+        index,
+        grade: band.grade,
+        hasIsPassing: Object.prototype.hasOwnProperty.call(band, "isPassing"),
+        isPassing: band.isPassing,
+        isPassingType: typeof band.isPassing,
+      })),
+    );
+
     try {
-      await updateMutation.mutateAsync(payload);
+      await updateMutation.mutateAsync(payload as unknown as UpdateGradingConfigurationInput);
       setIsDirty(false);
       setValidationAttempted(false);
     } catch (error) {
@@ -686,6 +782,120 @@ function addGradeBand() {
       await activateMutation.mutateAsync();
     } catch (error) {
       setActivationError(getErrorMessage(error));
+    }
+  }
+
+  function handleStatusChange(nextStatus: GradingConfigurationStatus) {
+    if (!configuration || nextStatus === configuration.status) return;
+
+    setStatusError("");
+    setActivationError("");
+
+    if (isDirty) {
+      setStatusError(
+        "Save or discard your unsaved changes before changing the configuration status.",
+      );
+      return;
+    }
+
+    if (nextStatus === "DRAFT") {
+      if (configuration.status !== "ACTIVE") {
+        setStatusError("Only an active configuration can be returned to Draft. Archived configurations cannot be reactivated.");
+        return;
+      }
+
+      if (!academicPeriodIsWritable) {
+        setStatusError("The academic session or term is inactive. This configuration is read-only.");
+        return;
+      }
+
+      setShowRevertToDraftConfirm(true);
+      return;
+    }
+
+    if (nextStatus === "ACTIVE") {
+      if (configuration.status !== "DRAFT") {
+        setStatusError(
+          "Only a draft configuration can be activated. Use the Draft option to request a guarded rollback of an active configuration.",
+        );
+        return;
+      }
+
+      if (!academicPeriodIsWritable) {
+        setStatusError(
+          "The academic session or term is inactive. This configuration cannot be activated.",
+        );
+        return;
+      }
+
+      if (validationErrors.length > 0) {
+        setValidationAttempted(true);
+        setStatusError(
+          "Resolve all grading validation issues before activating this configuration.",
+        );
+        return;
+      }
+
+      setShowActivationConfirm(true);
+      return;
+    }
+
+    if (nextStatus === "ARCHIVED") {
+      if (!academicPeriodIsWritable) {
+        setStatusError(
+          "This academic session or term is inactive. The configuration status cannot be changed for a read-only academic period.",
+        );
+        return;
+      }
+
+      setShowArchiveConfirm(true);
+      return;
+    }
+
+    setStatusError(
+      "Archived configurations are terminal. Create a new draft configuration instead.",
+    );
+  }
+
+  async function handleArchive() {
+    if (!configuration || configuration.status === "ARCHIVED") return;
+
+    if (isDirty) {
+      setStatusError(
+        "Save or discard your unsaved changes before archiving this configuration.",
+      );
+      setShowArchiveConfirm(false);
+      return;
+    }
+
+    setStatusError("");
+    try {
+      await archiveMutation.mutateAsync();
+    } catch (error) {
+      setStatusError(getErrorMessage(error));
+    }
+  }
+
+  async function handleRevertToDraft() {
+    if (!configuration || configuration.status !== "ACTIVE") return;
+
+    if (isDirty) {
+      setStatusError("Save or discard your unsaved changes before returning this configuration to Draft.");
+      setShowRevertToDraftConfirm(false);
+      return;
+    }
+
+    if (!academicPeriodIsWritable) {
+      setStatusError("The academic session or term is inactive. This configuration is read-only.");
+      setShowRevertToDraftConfirm(false);
+      return;
+    }
+
+    setStatusError("");
+    try {
+      await revertToDraftMutation.mutateAsync();
+    } catch (error) {
+      setStatusError(getErrorMessage(error));
     }
   }
 
@@ -735,12 +945,6 @@ function addGradeBand() {
     );
   }
 
-  const canActivate =
-    canEdit &&
-    !isDirty &&
-    validationErrors.length === 0 &&
-    !activateMutation.isPending;
-
   return (
     <div className="mx-auto w-full max-w-[1250px] space-y-7 pb-10">
       {/* HEADER */}
@@ -771,7 +975,54 @@ function addGradeBand() {
             </p>
           </div>
 
-          <StatusBadge status={configuration.status} />
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge status={configuration.status} />
+              <label htmlFor="grading-configuration-status" className="sr-only">
+                Change grading configuration status
+              </label>
+              <select
+                id="grading-configuration-status"
+                value={configuration.status}
+                onChange={(event) =>
+                  handleStatusChange(event.target.value as GradingConfigurationStatus)
+                }
+                disabled={
+                  activateMutation.isPending ||
+                  archiveMutation.isPending ||
+                  revertToDraftMutation.isPending ||
+                  configuration.status === "ARCHIVED" ||
+                  !academicPeriodIsWritable
+                }
+                className={`${inputClassName} h-10 min-w-[150px] cursor-pointer text-xs font-semibold`}
+                aria-label="Change grading configuration status"
+              >
+                {(configuration.status === "DRAFT" || configuration.status === "ACTIVE") && (
+                  <option value="DRAFT">Draft</option>
+                )}
+                {(configuration.status === "DRAFT" || configuration.status === "ACTIVE") && (
+                  <option value="ACTIVE">Active</option>
+                )}
+                {configuration.status !== "ARCHIVED" && (
+                  <option value="ARCHIVED" disabled={!academicPeriodIsWritable}>
+                    Archived
+                  </option>
+                )}
+                {configuration.status === "ARCHIVED" && (
+                  <option value="ARCHIVED">Archived</option>
+                )}
+              </select>
+            </div>
+            <p className="max-w-xs text-right text-[10px] leading-4 text-[var(--color-text-muted)]">
+              {configuration.status === "ARCHIVED"
+                ? "Archived configurations are retained as read-only history."
+                : !academicPeriodIsWritable
+                  ? "This academic period is inactive, so its configuration status is read-only."
+                  : configuration.status === "DRAFT"
+                    ? "Move this draft to Active or Archive it."
+                    : "An active policy can return to Draft only when no assessments, exams, scores or results have used it."}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -851,6 +1102,10 @@ function addGradeBand() {
           </p>
         </div>
       </section>
+
+      {statusError && (
+        <Notice variant="error">{statusError}</Notice>
+      )}
 
       {/* LIFECYCLE NOTICES */}
       {configuration.status === "ACTIVE" && (
@@ -1047,7 +1302,7 @@ function addGradeBand() {
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <SectionHeading
               title="Grading Scale"
-              description="Edit the score ranges, grade labels and remarks used to interpret final percentages."
+              description="Edit each score range and explicitly classify it as Passing or Failing. This determines passed and failed subject totals."
             />
 
             {canEdit && (
@@ -1069,11 +1324,17 @@ function addGradeBand() {
             activation.
           </Notice>
 
+          {!canEdit && orderedGradeBands.some((band) => band.isPassing === null) && (
+            <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-xs leading-5 text-amber-700 dark:text-amber-300">
+              This active configuration contains grade bands without a pass/fail definition. It is read-only in the normal editor. Use the restricted pass/fail metadata repair endpoint for this exact term after the school approves the classifications. The repair only fills NULL values, keeps existing classifications and grade boundaries unchanged, and is blocked after subject or term results are published. Do not infer pass/fail from grade labels.
+            </div>
+          )}
+
           <div className="mt-5 space-y-3">
             {orderedGradeBands.map((band, index) => (
               <div
                 key={band.id}
-                className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--color-border)] p-3 sm:grid-cols-2 lg:grid-cols-[0.6fr_1fr_1fr_1.25fr_auto] lg:items-end"
+                className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--color-border)] p-3 sm:grid-cols-2 lg:grid-cols-[0.55fr_0.85fr_0.85fr_1.15fr_0.9fr_auto] lg:items-end"
               >
                 <div className="flex items-center gap-2 lg:pb-3">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--color-surface-muted)] text-xs font-bold text-[var(--color-text-muted)]">
@@ -1173,6 +1434,32 @@ function addGradeBand() {
                   </div>
                 </div>
 
+                <div>
+                  <label
+                    htmlFor={`grade-pass-status-${band.id}`}
+                    className={labelClassName}
+                  >
+                    Pass/fail status
+                  </label>
+                  <select
+                    id={`grade-pass-status-${band.id}`}
+                    value={band.isPassing === null ? "" : band.isPassing ? "PASS" : "FAIL"}
+                    onChange={(event) =>
+                      updateGradeBand(
+                        band.id,
+                        "isPassing",
+                        event.target.value === "" ? null : event.target.value === "PASS",
+                      )
+                    }
+                    disabled={!canEdit}
+                    className={inputClassName}
+                  >
+                    <option value="">Choose status</option>
+                    <option value="PASS">Passing</option>
+                    <option value="FAIL">Failing</option>
+                  </select>
+                </div>
+
                 <div className="flex justify-end lg:pb-1">
                   {canEdit && (
                     <button
@@ -1225,8 +1512,8 @@ function addGradeBand() {
 
               <p className="mt-1 max-w-xl text-[11px] leading-5 text-[var(--color-text-muted)]">
                 {canEdit
-                  ? "Save your changes before activating. Once activated, this configuration becomes immutable."
-                  : "This configuration is currently read-only."}
+                  ? "Save your changes here, then use the status selector above to activate or archive this configuration."
+                  : "This configuration is read-only. Use the status selector to archive it, or request a return to Draft if it has not been used by assessments or results."}
               </p>
             </div>
 
@@ -1258,34 +1545,6 @@ function addGradeBand() {
                     Save changes
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setValidationAttempted(true);
-                      setActivationError("");
-
-                      if (isDirty) {
-                        setActivationError(
-                          "Save your changes before activating this configuration.",
-                        );
-                        return;
-                      }
-
-                      if (validationErrors.length > 0) {
-                        setActivationError(
-                          "Resolve all validation issues before activation.",
-                        );
-                        return;
-                      }
-
-                      setShowActivationConfirm(true);
-                    }}
-                    disabled={!canActivate}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-xs font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <ShieldCheck size={15} />
-                    Activate configuration
-                  </button>
                 </>
               )}
             </div>
@@ -1293,7 +1552,7 @@ function addGradeBand() {
 
           {isDraft && isDirty && (
             <p className="mt-3 text-[11px] font-medium text-amber-600">
-              You have unsaved changes. Save them before activating.
+              You have unsaved changes. Save or discard them before changing the status.
             </p>
           )}
         </section>
@@ -1362,6 +1621,146 @@ function addGradeBand() {
                   <>
                     <CheckCircle2 size={15} />
                     Confirm activation
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* RETURN TO DRAFT CONFIRMATION */}
+      {showRevertToDraftConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="revert-to-draft-title"
+            className="w-full max-w-md rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-2xl sm:p-6"
+          >
+            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400">
+              <Undo2 size={23} />
+            </div>
+
+            <h2
+              id="revert-to-draft-title"
+              className="mt-4 text-lg font-bold text-[var(--color-text)]"
+            >
+              Return this configuration to Draft?
+            </h2>
+
+            <p className="mt-2 text-xs leading-6 text-[var(--color-text-muted)]">
+              You are requesting to return <strong className="text-[var(--color-text)]">{configuration.name}</strong> to Draft. If approved, its grading rules will become editable again.
+            </p>
+
+            <Notice variant="warning">
+              This is permitted only when no assessments, exam papers, saved component scores, subject results, term results or publication batches are linked to this configuration. The server checks these records before changing the status. No result data is deleted.
+            </Notice>
+
+            {statusError && (
+              <div className="mt-4">
+                <Notice variant="error">{statusError}</Notice>
+              </div>
+            )}
+
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setShowRevertToDraftConfirm(false)}
+                disabled={revertToDraftMutation.isPending}
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--color-border)] px-4 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleRevertToDraft()}
+                disabled={revertToDraftMutation.isPending}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-60"
+              >
+                {revertToDraftMutation.isPending ? (
+                  <>
+                    <LoaderCircle size={15} className="animate-spin" />
+                    Checking and reverting...
+                  </>
+                ) : (
+                  <>
+                    <Undo2 size={15} />
+                    Confirm return to Draft
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ARCHIVE CONFIRMATION */}
+      {showArchiveConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="archive-configuration-title"
+            className="w-full max-w-md rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-2xl sm:p-6"
+          >
+            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-slate-500/10 text-slate-600 dark:text-slate-300">
+              <Archive size={23} />
+            </div>
+
+            <h2
+              id="archive-configuration-title"
+              className="mt-4 text-lg font-bold text-[var(--color-text)]"
+            >
+              Archive this configuration?
+            </h2>
+
+            <p className="mt-2 text-xs leading-6 text-[var(--color-text-muted)]">
+              You are about to archive{" "}
+              <strong className="text-[var(--color-text)]">
+                {configuration.name}
+              </strong>
+              . It will no longer be available as the active grading policy.
+            </p>
+
+            <Notice variant="warning">
+              Archiving is a one-way lifecycle action. The configuration and its
+              historical links remain available for reference, but it cannot be
+              reactivated. Create a new draft if you need a revised policy.
+            </Notice>
+
+            {statusError && (
+              <div className="mt-4">
+                <Notice variant="error">{statusError}</Notice>
+              </div>
+            )}
+
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setShowArchiveConfirm(false)}
+                disabled={archiveMutation.isPending}
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--color-border)] px-4 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleArchive()}
+                disabled={archiveMutation.isPending}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-slate-700 px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-60"
+              >
+                {archiveMutation.isPending ? (
+                  <>
+                    <LoaderCircle size={15} className="animate-spin" />
+                    Archiving...
+                  </>
+                ) : (
+                  <>
+                    <Archive size={15} />
+                    Confirm archive
                   </>
                 )}
               </button>

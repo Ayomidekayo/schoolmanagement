@@ -1,7 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { lookupParents, lookupRoles, lookupStaff, lookupStudents, type StudentLookupFilters } from "../api/invitations.api";
-
-
+import {
+  lookupParents,
+  lookupRoles,
+  lookupStaff,
+  lookupStudents,
+  type StudentLookupFilters,
+} from "../api/invitations.api";
 
 export function useTeacherLookup(search: string, enabled = true) {
   return useQuery({
@@ -46,9 +50,10 @@ export function useStaffLookup(search: string, enabled = true) {
       responses.forEach((response, index) => {
         const expectedType = NON_TEACHING_STAFF_TYPES[index];
         for (const person of response.data) {
-          // This guard is intentional: never display a TEACHER record in the
-          // Other staff category even if an API/cache response is incorrect.
-          if (person.staffType !== expectedType || person.staffType === "TEACHER") {
+          // Each response is checked against the exact category requested.
+          // The allowed categories above exclude TEACHER, so a second
+          // TEACHER comparison is both redundant and rejected by TypeScript.
+          if (person.staffType !== expectedType) {
             continue;
           }
           uniqueStaff.set(person.id, person);

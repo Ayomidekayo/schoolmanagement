@@ -40,9 +40,26 @@ export const calculateTermResultsSchema = z
   .strict()
   .superRefine(validateAcademicPeriod);
 
+/**
+ * Shared class/session/term scope for grading-configuration migration preview
+ * and execution. Both endpoints use the same validated academic period.
+ */
+export const classGradingConfigurationMigrationSchema = z
+  .object({
+    ...academicPeriodShape,
+    classId: idSchema,
+  })
+  .strict()
+  .superRefine(validateAcademicPeriod);
+
 export type CalculateSubjectResultsInput = z.infer<
   typeof calculateSubjectResultsSchema
 >;
+
 export type CalculateTermResultsInput = z.infer<
   typeof calculateTermResultsSchema
+>;
+
+export type ClassGradingConfigurationMigrationInput = z.infer<
+  typeof classGradingConfigurationMigrationSchema
 >;

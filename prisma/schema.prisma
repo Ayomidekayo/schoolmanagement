@@ -65,6 +65,17 @@ model School {
   resultPublicationBatches ResultPublicationBatch[]
   resultPublicationEvents  ResultPublicationEvent[]
   termReportCardDetails    TermReportCardDetails[]
+    financeFeeCategories          FeeCategory[]
+  financeFeeItems               FeeItem[]
+  financeFeeStructures          FeeStructure[]
+  financeFeeStructureTargets    FeeStructureTarget[]
+  financeStudentFeeOverrides    StudentFeeOverride[]
+  financeFeeConcessions         FeeConcession[]
+  financeFeeCoupons             FeeCoupon[]
+  financeInvoices               Invoice[]
+  financeInvoiceLines           InvoiceLine[]
+  financeInvoiceAdjustments     InvoiceAdjustment[]
+  financeCouponRedemptions      FeeCouponRedemption[]
 }
 
 model User {
@@ -170,7 +181,15 @@ model SchoolMembership {
   staffClassAssignmentsCreated   StaffClassAssignment[]         @relation("StaffClassAssignmentCreator")
   staffSubjectAssignmentsCreated StaffSubjectAssignment[]       @relation("StaffSubjectAssignmentCreator")
   examPublicationEvents          ExamPublicationEvent[]
-
+  feeStructuresCreated                 FeeStructure[]       @relation("FeeStructureCreatedBy")
+  studentFeeOverridesCreated            StudentFeeOverride[] @relation("StudentFeeOverrideCreatedBy")
+  studentFeeOverridesApproved           StudentFeeOverride[] @relation("StudentFeeOverrideApprovedBy")
+  feeConcessionsCreated                 FeeConcession[]      @relation("FeeConcessionCreatedBy")
+  feeConcessionsApproved                FeeConcession[]      @relation("FeeConcessionApprovedBy")
+  invoicesCreated                       Invoice[]            @relation("InvoiceCreatedBy")
+  invoicesIssued                        Invoice[]            @relation("InvoiceIssuedBy")
+  invoiceAdjustmentsCreated              InvoiceAdjustment[]  @relation("InvoiceAdjustmentCreatedBy")
+  invoiceAdjustmentsApproved             InvoiceAdjustment[]  @relation("InvoiceAdjustmentApprovedBy")
   @@unique([schoolId, userId])
   @@unique([id, schoolId])
   @@index([schoolId, status, isDeleted])
@@ -547,7 +566,7 @@ model Program {
   classSubjects  ClassSubject[]
   enrollments    Enrollment[]
   termResults    TermResult[]
-
+  feeStructureTargets FeeStructureTarget[]
   @@unique([id, schoolId])
   @@unique([schoolId, code])
   @@index([schoolId])
@@ -736,6 +755,8 @@ model Campus {
   academicSessions      AcademicSession[]
   membershipAssignments MembershipCampusAssignment[]
   school                School                       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+    feeStructures FeeStructure[]
+  invoices      Invoice[]
 
   @@unique([schoolId, code])
   @@unique([id, schoolId])
@@ -845,7 +866,10 @@ model AcademicSession {
   subjectComponentScores   SubjectComponentScore[]
   resultPublicationBatches ResultPublicationBatch[]
   termReportCardDetails    TermReportCardDetails[]
-
+   feeStructures          FeeStructure[]
+  studentFeeOverrides    StudentFeeOverride[]
+  feeConcessions         FeeConcession[]
+  invoices               Invoice[]
   @@unique([schoolId, name])
   @@unique([id, schoolId])
   @@index([schoolId])
@@ -876,7 +900,10 @@ model Term {
   subjectComponentScores   SubjectComponentScore[]
   resultPublicationBatches ResultPublicationBatch[]
   termReportCardDetails    TermReportCardDetails[]
-
+   feeStructures          FeeStructure[]
+  studentFeeOverrides    StudentFeeOverride[]
+  feeConcessions         FeeConcession[]
+  invoices               Invoice[]
   @@unique([id, academicSessionId])
   @@unique([academicSessionId, name])
   @@unique([academicSessionId, sequence])
@@ -896,6 +923,7 @@ model Level {
   classes       AcademicClass[]
   programLevels ProgramLevel[]
   school        School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+    feeStructureTargets FeeStructureTarget[]
 
   @@unique([id, schoolId])
   @@unique([schoolId, code])
@@ -933,7 +961,8 @@ model AcademicClass {
   programs                 ProgramClass[]
   resultPublicationBatches ResultPublicationBatch[]
   termReportCardDetails    TermReportCardDetails[]
-
+    feeStructureTargets            FeeStructureTarget[] @relation("FeeStructureTargetClass")
+  feeStructureSectionTargets     FeeStructureTarget[] @relation("FeeStructureTargetSectionClass")
   @@unique([schoolId, code])
   @@unique([id, schoolId])
   @@index([schoolId])
@@ -959,7 +988,9 @@ model Section {
   exams                 Exam[]
   termReportCardDetails TermReportCardDetails[]
   examSubjects          ExamSubject[]
-
+   feeStructureTargets FeeStructureTarget[]
+   
+     @@unique([id, classId])
   @@unique([classId, code])
   @@index([classId])
 }
@@ -998,6 +1029,9 @@ model Student {
   termResults            TermResult[]
   termReportCardDetails  TermReportCardDetails[]
   subjectComponentScores SubjectComponentScore[]
+    feeOverrides  StudentFeeOverride[]
+  feeConcessions FeeConcession[]
+  invoices      Invoice[]
 
   // One global User may have a school-specific student profile in multiple schools.
   @@unique([schoolId, userId])
@@ -1055,6 +1089,8 @@ model Parent {
   user        User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
   students    StudentParent[]
   invitations Invitation[]    @relation("InvitationParent")
+    invoicesAsAccount Invoice[] @relation("InvoiceParentAccount")
+  invoicesAsPayer   Invoice[] @relation("InvoiceParentPayer")
 
   // One global User may be a parent in more than one school.
   @@unique([schoolId, userId])
@@ -1452,6 +1488,9 @@ model ExamSubject {
   @@index([classSubjectId])
   @@index([scheduledStartAt, scheduledEndAt])
 }
+
+
+
 
 model ExamQuestion {
   isDeleted     Boolean         @default(false)
@@ -2488,4 +2527,554 @@ model TermReportCardDetails {
   @@index([schoolId, academicSessionId, termId, classId])
   @@index([studentId])
   @@index([status])
+}
+
+
+
+
+
+// ============================================================================
+// FINANCE & BURSARY — FOUNDATION (ADDITIVE PRISMA PATCH)
+//
+// Target: the uploaded multi-tenant School Management Prisma schema.
+// Scope: fee catalogue, fee structures/targets, individual overrides,
+//        concessions, coupon redemption, invoices and invoice adjustments.
+//
+// IMPORTANT:
+// 1. Do not replace the existing generator or datasource blocks.
+// 2. Merge the relation fields listed in the companion integration notes into
+//    the existing models before running `prisma format` / `prisma validate`.
+// 3. All money is Decimal. Never use JavaScript floating-point arithmetic.
+// 4. Application services must validate targetType/nullable-target consistency,
+//    term/session consistency, invoice account consistency, and school scope.
+// ============================================================================
+
+// ------------------------------ ENUMS ---------------------------------------
+
+enum FeeBillingFrequency {
+  ONE_TIME
+  PER_TERM
+  PER_SESSION
+  MONTHLY
+  ANNUAL
+  CUSTOM
+}
+
+enum FeeBillingParty {
+  STUDENT
+  PARENT
+}
+
+enum FeeStructureStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum FeeStructureTargetType {
+  LEVEL
+  CLASS
+  SECTION
+  PROGRAM
+}
+
+enum StudentFeeOverrideType {
+  SET_AMOUNT
+  WAIVE
+}
+
+enum StudentFeeOverrideStatus {
+  DRAFT
+  PENDING_APPROVAL
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum FeeConcessionType {
+  SCHOLARSHIP
+  BURSARY
+  SIBLING_DISCOUNT
+  STAFF_CHILD_DISCOUNT
+  SPONSORSHIP
+  GENERAL_DISCOUNT
+  FEE_WAIVER
+}
+
+enum FeeConcessionValueType {
+  FIXED_AMOUNT
+  PERCENTAGE
+  FULL_WAIVER
+}
+
+enum FeeConcessionStatus {
+  DRAFT
+  PENDING_APPROVAL
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum FeeCouponDiscountType {
+  FIXED_AMOUNT
+  PERCENTAGE
+}
+
+enum FeeCouponStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  EXPIRED
+}
+
+enum InvoiceAccountType {
+  STUDENT
+  PARENT
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  VOID
+}
+
+enum InvoiceAdjustmentType {
+  DISCOUNT
+  WAIVER
+  CREDIT
+  DEBIT
+  WRITE_OFF
+}
+
+enum InvoiceAdjustmentStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  VOID
+}
+
+enum FeeCouponRedemptionStatus {
+  APPLIED
+  REVERSED
+}
+
+// --------------------------- FEE CATALOGUE ----------------------------------
+
+model FeeCategory {
+  id          String   @id @default(uuid())
+  schoolId    String
+  name        String
+  code        String
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  school   School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  feeItems    FeeItem[]
+  concessions FeeConcession[]
+
+  @@unique([id, schoolId])
+  @@unique([schoolId, code])
+  @@index([schoolId, isActive, isDeleted, sortOrder])
+}
+
+model FeeItem {
+  id               String              @id @default(uuid())
+  schoolId         String
+  categoryId       String
+  name             String
+  code             String
+  description      String?
+  defaultAmount    Decimal             @default(0) @db.Decimal(18, 2)
+  currencyCode     String              @default("NGN")
+  billingFrequency FeeBillingFrequency @default(PER_TERM)
+  billingParty     FeeBillingParty     @default(STUDENT)
+  isMandatory      Boolean             @default(true)
+  isRefundable     Boolean             @default(false)
+  allowDiscount    Boolean             @default(true)
+  isActive         Boolean             @default(true)
+  isDeleted        Boolean             @default(false)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  school              School                  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  category            FeeCategory             @relation(fields: [categoryId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  structureLines      FeeStructureLine[]
+  studentOverrides    StudentFeeOverride[]
+  concessions         FeeConcession[]
+  invoiceLines        InvoiceLine[]
+
+  @@unique([id, schoolId])
+  @@unique([schoolId, code])
+  @@index([schoolId, categoryId, isActive, isDeleted])
+  @@index([schoolId, billingParty, billingFrequency])
+}
+
+// --------------------------- FEE STRUCTURES ---------------------------------
+
+model FeeStructure {
+  id                     String             @id @default(uuid())
+  schoolId               String
+  campusId               String?
+  campusSchoolId         String?
+  academicSessionId      String
+  termId                 String?
+  termAcademicSessionId  String?
+  name                   String
+  code                   String
+  description            String?
+  currencyCode           String             @default("NGN")
+  status                 FeeStructureStatus @default(DRAFT)
+  effectiveFrom          DateTime?
+  effectiveUntil         DateTime?
+  publishedAt            DateTime?
+  archivedAt             DateTime?
+  createdByMembershipId  String
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  school          School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  campus          Campus?          @relation(fields: [campusId, campusSchoolId], references: [id, schoolId], onDelete: Restrict)
+  academicSession AcademicSession  @relation(fields: [academicSessionId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  term            Term?            @relation(fields: [termId, termAcademicSessionId], references: [id, academicSessionId], onDelete: Restrict)
+  createdBy       SchoolMembership @relation("FeeStructureCreatedBy", fields: [createdByMembershipId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  targets         FeeStructureTarget[]
+  lines           FeeStructureLine[]
+  invoices        Invoice[]
+
+  @@unique([id, schoolId])
+  @@unique([schoolId, code])
+  @@index([schoolId, academicSessionId, termId, status])
+  @@index([schoolId, campusId, status])
+}
+
+// A structure with no target rows applies to the whole school (or to the
+// campus selected on FeeStructure). Otherwise, it applies to the listed
+// academic targets. For SECTION targets, the section and its parent class must
+// both be supplied; the service verifies that the two class IDs match.
+model FeeStructureTarget {
+  id                     String                 @id @default(uuid())
+  schoolId               String
+  feeStructureId         String
+  targetType             FeeStructureTargetType
+
+  levelId                String?
+  levelSchoolId          String?
+
+  classId                String?
+  classSchoolId          String?
+
+  sectionId              String?
+  sectionRelationClassId String?
+  sectionAcademicClassId String?
+  sectionAcademicClassSchoolId String?
+
+  programId              String?
+  programSchoolId        String?
+
+  createdAt              DateTime               @default(now())
+
+  school          School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  feeStructure    FeeStructure     @relation(fields: [feeStructureId, schoolId], references: [id, schoolId], onDelete: Cascade)
+  level           Level?           @relation(fields: [levelId, levelSchoolId], references: [id, schoolId], onDelete: Restrict)
+  academicClass   AcademicClass?   @relation("FeeStructureTargetClass", fields: [classId, classSchoolId], references: [id, schoolId], onDelete: Restrict)
+  sectionClass    AcademicClass?   @relation("FeeStructureTargetSectionClass", fields: [sectionAcademicClassId, sectionAcademicClassSchoolId], references: [id, schoolId], onDelete: Restrict)
+  section         Section?         @relation(fields: [sectionId, sectionRelationClassId], references: [id, classId], onDelete: Restrict)
+  program         Program?         @relation(fields: [programId, programSchoolId], references: [id, schoolId], onDelete: Restrict)
+
+  @@index([schoolId, feeStructureId, targetType])
+  @@index([schoolId, levelId])
+  @@index([schoolId, classId])
+  @@index([schoolId, sectionId])
+  @@index([schoolId, programId])
+}
+
+model FeeStructureLine {
+  id              String   @id @default(uuid())
+  schoolId        String
+  feeStructureId  String
+  feeItemId       String
+  amount          Decimal  @db.Decimal(18, 2)
+  quantity        Decimal  @default(1) @db.Decimal(12, 3)
+  isMandatory     Boolean?
+  dueDateOffsetDays Int?
+  description     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  feeStructure FeeStructure @relation(fields: [feeStructureId, schoolId], references: [id, schoolId], onDelete: Cascade)
+  feeItem      FeeItem      @relation(fields: [feeItemId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  invoiceLines InvoiceLine[]
+
+  @@unique([id, schoolId])
+  @@unique([feeStructureId, feeItemId])
+  @@index([schoolId, feeStructureId])
+  @@index([schoolId, feeItemId])
+}
+
+// --------------------- STUDENT-SPECIFIC PRICING ------------------------------
+
+// SET_AMOUNT replaces the matched standard fee amount. WAIVE makes the
+// matched fee amount zero. Discounts/scholarships belong in FeeConcession.
+model StudentFeeOverride {
+  id                       String                    @id @default(uuid())
+  schoolId                 String
+  studentId                String
+  feeItemId                String
+  academicSessionId        String
+  termId                   String?
+  termAcademicSessionId    String?
+  overrideType             StudentFeeOverrideType
+  overrideAmount           Decimal?                  @db.Decimal(18, 2)
+  reason                   String
+  status                   StudentFeeOverrideStatus  @default(DRAFT)
+  effectiveFrom            DateTime?
+  effectiveUntil           DateTime?
+  createdByMembershipId    String
+  approvedByMembershipId   String?
+  approvedBySchoolId       String?
+  approvedAt               DateTime?
+  revokedAt                DateTime?
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+
+  school          School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student         Student          @relation(fields: [studentId, schoolId], references: [id, schoolId], onDelete: Cascade)
+  feeItem         FeeItem          @relation(fields: [feeItemId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  academicSession AcademicSession  @relation(fields: [academicSessionId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  term            Term?            @relation(fields: [termId, termAcademicSessionId], references: [id, academicSessionId], onDelete: Restrict)
+  createdBy       SchoolMembership @relation("StudentFeeOverrideCreatedBy", fields: [createdByMembershipId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  approvedBy      SchoolMembership? @relation("StudentFeeOverrideApprovedBy", fields: [approvedByMembershipId, approvedBySchoolId], references: [id, schoolId], onDelete: SetNull)
+
+  @@index([schoolId, studentId, academicSessionId, termId, status])
+  @@index([schoolId, feeItemId, status])
+}
+
+model FeeConcession {
+  id                       String                   @id @default(uuid())
+  schoolId                 String
+  studentId                String
+  academicSessionId        String
+  termId                   String?
+  termAcademicSessionId    String?
+  feeItemId                String?
+  feeItemSchoolId          String?
+  categoryId               String?
+  categorySchoolId         String?
+  concessionType           FeeConcessionType
+  valueType                FeeConcessionValueType
+  value                    Decimal                  @default(0) @db.Decimal(18, 2)
+  maximumAmount            Decimal?                 @db.Decimal(18, 2)
+  sponsorName              String?
+  reason                   String
+  status                   FeeConcessionStatus      @default(DRAFT)
+  effectiveFrom            DateTime?
+  effectiveUntil           DateTime?
+  createdByMembershipId    String
+  approvedByMembershipId   String?
+  approvedBySchoolId       String?
+  approvedAt               DateTime?
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+
+  school          School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student         Student          @relation(fields: [studentId, schoolId], references: [id, schoolId], onDelete: Cascade)
+  academicSession AcademicSession  @relation(fields: [academicSessionId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  term            Term?            @relation(fields: [termId, termAcademicSessionId], references: [id, academicSessionId], onDelete: Restrict)
+  feeItem         FeeItem?         @relation(fields: [feeItemId, feeItemSchoolId], references: [id, schoolId], onDelete: Restrict)
+  category        FeeCategory?     @relation(fields: [categoryId, categorySchoolId], references: [id, schoolId], onDelete: Restrict)
+  createdBy       SchoolMembership @relation("FeeConcessionCreatedBy", fields: [createdByMembershipId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  approvedBy      SchoolMembership? @relation("FeeConcessionApprovedBy", fields: [approvedByMembershipId, approvedBySchoolId], references: [id, schoolId], onDelete: SetNull)
+
+  @@index([schoolId, studentId, academicSessionId, termId, status])
+  @@index([schoolId, feeItemId, status])
+  @@index([schoolId, categoryId, status])
+}
+
+// ------------------------------- COUPONS ------------------------------------
+
+model FeeCoupon {
+  id                         String                 @id @default(uuid())
+  schoolId                   String
+  code                       String
+  name                       String
+  description                String?
+  discountType               FeeCouponDiscountType
+  discountValue              Decimal                @db.Decimal(18, 2)
+  currencyCode               String                 @default("NGN")
+  minimumInvoiceAmount       Decimal?               @db.Decimal(18, 2)
+  maximumDiscountAmount      Decimal?               @db.Decimal(18, 2)
+  maximumRedemptions          Int?
+  maximumRedemptionsPerStudent Int?
+  isStackable                Boolean                @default(false)
+  status                     FeeCouponStatus        @default(DRAFT)
+  startsAt                   DateTime?
+  endsAt                     DateTime?
+  createdAt                  DateTime               @default(now())
+  updatedAt                  DateTime               @updatedAt
+
+  school      School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  redemptions FeeCouponRedemption[]
+
+  @@unique([id, schoolId])
+  @@unique([schoolId, code])
+  @@index([schoolId, status, startsAt, endsAt])
+}
+
+model FeeCouponRedemption {
+  id             String                       @id @default(uuid())
+  schoolId       String
+  couponId       String
+  invoiceId      String
+  discountAmount Decimal                      @db.Decimal(18, 2)
+  status         FeeCouponRedemptionStatus     @default(APPLIED)
+  redeemedAt     DateTime                     @default(now())
+  reversedAt     DateTime?
+  reversalReason String?
+
+  school  School    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  coupon  FeeCoupon @relation(fields: [couponId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  invoice Invoice   @relation(fields: [invoiceId, schoolId], references: [id, schoolId], onDelete: Restrict)
+
+  @@unique([couponId, invoiceId])
+  @@index([schoolId, couponId, status])
+  @@index([schoolId, invoiceId])
+}
+
+// ------------------------------ INVOICING -----------------------------------
+
+// STUDENT invoices require studentId and no parentAccountId.
+// PARENT invoices require parentAccountId and no studentId.
+// A student invoice may optionally name the linked parent who is responsible
+// for payment in payerParentId. Enforce these combinations in the service.
+model Invoice {
+  id                     String            @id @default(uuid())
+  schoolId               String
+  invoiceNumber          String
+  accountType            InvoiceAccountType
+  studentId              String?
+  studentSchoolId        String?
+  parentAccountId        String?
+  parentAccountSchoolId  String?
+  payerParentId          String?
+  payerParentSchoolId    String?
+  campusId               String?
+  campusSchoolId         String?
+  feeStructureId         String?
+  feeStructureSchoolId   String?
+  academicSessionId      String
+  termId                 String?
+  termAcademicSessionId  String?
+
+  studentNameSnapshot    String?
+  admissionNoSnapshot    String?
+  parentNameSnapshot     String?
+  levelLabelSnapshot     String?
+  classNameSnapshot      String?
+  sectionNameSnapshot    String?
+
+  currencyCode           String            @default("NGN")
+  status                 InvoiceStatus     @default(DRAFT)
+  issueDate              DateTime?
+  dueDate                DateTime?
+  subtotal               Decimal           @default(0) @db.Decimal(18, 2)
+  discountTotal          Decimal           @default(0) @db.Decimal(18, 2)
+  totalAmount            Decimal           @default(0) @db.Decimal(18, 2)
+  notes                  String?
+  issuedAt               DateTime?
+  voidedAt               DateTime?
+  voidReason             String?
+  createdByMembershipId  String
+  issuedByMembershipId   String?
+  issuedBySchoolId       String?
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+
+  school         School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student        Student?          @relation(fields: [studentId, studentSchoolId], references: [id, schoolId], onDelete: Restrict)
+  parentAccount  Parent?           @relation("InvoiceParentAccount", fields: [parentAccountId, parentAccountSchoolId], references: [id, schoolId], onDelete: Restrict)
+  payerParent    Parent?           @relation("InvoiceParentPayer", fields: [payerParentId, payerParentSchoolId], references: [id, schoolId], onDelete: Restrict)
+  campus         Campus?           @relation(fields: [campusId, campusSchoolId], references: [id, schoolId], onDelete: Restrict)
+  feeStructure   FeeStructure?     @relation(fields: [feeStructureId, feeStructureSchoolId], references: [id, schoolId], onDelete: Restrict)
+  academicSession AcademicSession  @relation(fields: [academicSessionId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  term           Term?             @relation(fields: [termId, termAcademicSessionId], references: [id, academicSessionId], onDelete: Restrict)
+  createdBy      SchoolMembership  @relation("InvoiceCreatedBy", fields: [createdByMembershipId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  issuedBy       SchoolMembership? @relation("InvoiceIssuedBy", fields: [issuedByMembershipId, issuedBySchoolId], references: [id, schoolId], onDelete: SetNull)
+  lines          InvoiceLine[]
+  adjustments    InvoiceAdjustment[]
+  couponRedemptions FeeCouponRedemption[]
+
+  @@unique([id, schoolId])
+  @@unique([schoolId, invoiceNumber])
+  @@index([schoolId, accountType, status, dueDate])
+  @@index([schoolId, studentId, academicSessionId, termId])
+  @@index([schoolId, parentAccountId, academicSessionId, termId])
+  @@index([schoolId, campusId, status])
+}
+
+// Invoice lines are immutable snapshots once the invoice is issued. Keep the
+// textual and monetary snapshots even if the original fee item is archived.
+model InvoiceLine {
+  id                           String   @id @default(uuid())
+  schoolId                     String
+  invoiceId                    String
+  feeItemId                    String?
+  feeItemSchoolId              String?
+  sourceFeeStructureLineId     String?
+  sourceFeeStructureLineSchoolId String?
+  feeCodeSnapshot              String?
+  descriptionSnapshot          String
+  categoryNameSnapshot         String?
+  quantity                     Decimal  @default(1) @db.Decimal(12, 3)
+  unitAmount                   Decimal  @db.Decimal(18, 2)
+  grossAmount                  Decimal  @db.Decimal(18, 2)
+  discountAmount               Decimal  @default(0) @db.Decimal(18, 2)
+  totalAmount                  Decimal  @db.Decimal(18, 2)
+  isMandatory                  Boolean  @default(true)
+  createdAt                    DateTime @default(now())
+
+  school              School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  invoice             Invoice           @relation(fields: [invoiceId, schoolId], references: [id, schoolId], onDelete: Cascade)
+  feeItem             FeeItem?          @relation(fields: [feeItemId, feeItemSchoolId], references: [id, schoolId], onDelete: Restrict)
+  sourceFeeStructureLine FeeStructureLine? @relation(fields: [sourceFeeStructureLineId, sourceFeeStructureLineSchoolId], references: [id, schoolId], onDelete: Restrict)
+
+  @@index([schoolId, invoiceId])
+  @@index([schoolId, feeItemId])
+}
+
+// Post-issue changes must be explicit and approved. Store positive amounts;
+// the adjustment type determines whether an amount increases or decreases
+// the amount payable. Do not edit an issued InvoiceLine to change its history.
+model InvoiceAdjustment {
+  id                       String                   @id @default(uuid())
+  schoolId                 String
+  invoiceId                String
+  type                     InvoiceAdjustmentType
+  status                   InvoiceAdjustmentStatus  @default(PENDING_APPROVAL)
+  amount                   Decimal                  @db.Decimal(18, 2)
+  reason                   String
+  notes                    String?
+  createdByMembershipId    String
+  approvedByMembershipId   String?
+  approvedBySchoolId       String?
+  approvedAt               DateTime?
+  rejectedAt               DateTime?
+  rejectionReason          String?
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+
+  school     School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  invoice    Invoice          @relation(fields: [invoiceId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  createdBy  SchoolMembership @relation("InvoiceAdjustmentCreatedBy", fields: [createdByMembershipId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  approvedBy SchoolMembership? @relation("InvoiceAdjustmentApprovedBy", fields: [approvedByMembershipId, approvedBySchoolId], references: [id, schoolId], onDelete: SetNull)
+
+  @@index([schoolId, invoiceId, status])
+  @@index([schoolId, type, createdAt])
 }

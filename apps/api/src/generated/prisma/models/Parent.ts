@@ -250,6 +250,8 @@ export type ParentWhereInput = {
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   students?: Prisma.StudentParentListRelationFilter
   invitations?: Prisma.InvitationListRelationFilter
+  invoicesAsAccount?: Prisma.InvoiceListRelationFilter
+  invoicesAsPayer?: Prisma.InvoiceListRelationFilter
 }
 
 export type ParentOrderByWithRelationInput = {
@@ -270,6 +272,8 @@ export type ParentOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   students?: Prisma.StudentParentOrderByRelationAggregateInput
   invitations?: Prisma.InvitationOrderByRelationAggregateInput
+  invoicesAsAccount?: Prisma.InvoiceOrderByRelationAggregateInput
+  invoicesAsPayer?: Prisma.InvoiceOrderByRelationAggregateInput
 }
 
 export type ParentWhereUniqueInput = Prisma.AtLeast<{
@@ -295,6 +299,8 @@ export type ParentWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   students?: Prisma.StudentParentListRelationFilter
   invitations?: Prisma.InvitationListRelationFilter
+  invoicesAsAccount?: Prisma.InvoiceListRelationFilter
+  invoicesAsPayer?: Prisma.InvoiceListRelationFilter
 }, "id" | "schoolId_userId" | "id_schoolId">
 
 export type ParentOrderByWithAggregationInput = {
@@ -351,6 +357,8 @@ export type ParentCreateInput = {
   user?: Prisma.UserCreateNestedOneWithoutParentsInput
   students?: Prisma.StudentParentCreateNestedManyWithoutParentInput
   invitations?: Prisma.InvitationCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentUncheckedCreateInput = {
@@ -369,6 +377,8 @@ export type ParentUncheckedCreateInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentParentUncheckedCreateNestedManyWithoutParentInput
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentUpdateInput = {
@@ -387,6 +397,8 @@ export type ParentUpdateInput = {
   user?: Prisma.UserUpdateOneWithoutParentsNestedInput
   students?: Prisma.StudentParentUpdateManyWithoutParentNestedInput
   invitations?: Prisma.InvitationUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateInput = {
@@ -405,6 +417,8 @@ export type ParentUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentParentUncheckedUpdateManyWithoutParentNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentCreateManyInput = {
@@ -645,6 +659,38 @@ export type ParentUpdateOneRequiredWithoutStudentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutStudentsInput, Prisma.ParentUpdateWithoutStudentsInput>, Prisma.ParentUncheckedUpdateWithoutStudentsInput>
 }
 
+export type ParentCreateNestedOneWithoutInvoicesAsAccountInput = {
+  create?: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsAccountInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsAccountInput>
+  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutInvoicesAsAccountInput
+  connect?: Prisma.ParentWhereUniqueInput
+}
+
+export type ParentCreateNestedOneWithoutInvoicesAsPayerInput = {
+  create?: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsPayerInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsPayerInput>
+  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutInvoicesAsPayerInput
+  connect?: Prisma.ParentWhereUniqueInput
+}
+
+export type ParentUpdateOneWithoutInvoicesAsAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsAccountInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsAccountInput>
+  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutInvoicesAsAccountInput
+  upsert?: Prisma.ParentUpsertWithoutInvoicesAsAccountInput
+  disconnect?: Prisma.ParentWhereInput | boolean
+  delete?: Prisma.ParentWhereInput | boolean
+  connect?: Prisma.ParentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutInvoicesAsAccountInput, Prisma.ParentUpdateWithoutInvoicesAsAccountInput>, Prisma.ParentUncheckedUpdateWithoutInvoicesAsAccountInput>
+}
+
+export type ParentUpdateOneWithoutInvoicesAsPayerNestedInput = {
+  create?: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsPayerInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsPayerInput>
+  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutInvoicesAsPayerInput
+  upsert?: Prisma.ParentUpsertWithoutInvoicesAsPayerInput
+  disconnect?: Prisma.ParentWhereInput | boolean
+  delete?: Prisma.ParentWhereInput | boolean
+  connect?: Prisma.ParentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutInvoicesAsPayerInput, Prisma.ParentUpdateWithoutInvoicesAsPayerInput>, Prisma.ParentUncheckedUpdateWithoutInvoicesAsPayerInput>
+}
+
 export type ParentCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -660,6 +706,8 @@ export type ParentCreateWithoutSchoolInput = {
   user?: Prisma.UserCreateNestedOneWithoutParentsInput
   students?: Prisma.StudentParentCreateNestedManyWithoutParentInput
   invitations?: Prisma.InvitationCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentUncheckedCreateWithoutSchoolInput = {
@@ -677,6 +725,8 @@ export type ParentUncheckedCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentParentUncheckedCreateNestedManyWithoutParentInput
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentCreateOrConnectWithoutSchoolInput = {
@@ -739,6 +789,8 @@ export type ParentCreateWithoutUserInput = {
   school: Prisma.SchoolCreateNestedOneWithoutParentsInput
   students?: Prisma.StudentParentCreateNestedManyWithoutParentInput
   invitations?: Prisma.InvitationCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentUncheckedCreateWithoutUserInput = {
@@ -756,6 +808,8 @@ export type ParentUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentParentUncheckedCreateNestedManyWithoutParentInput
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentCreateOrConnectWithoutUserInput = {
@@ -799,6 +853,8 @@ export type ParentCreateWithoutInvitationsInput = {
   school: Prisma.SchoolCreateNestedOneWithoutParentsInput
   user?: Prisma.UserCreateNestedOneWithoutParentsInput
   students?: Prisma.StudentParentCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentUncheckedCreateWithoutInvitationsInput = {
@@ -816,6 +872,8 @@ export type ParentUncheckedCreateWithoutInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   students?: Prisma.StudentParentUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentCreateOrConnectWithoutInvitationsInput = {
@@ -849,6 +907,8 @@ export type ParentUpdateWithoutInvitationsInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutParentsNestedInput
   user?: Prisma.UserUpdateOneWithoutParentsNestedInput
   students?: Prisma.StudentParentUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutInvitationsInput = {
@@ -866,6 +926,8 @@ export type ParentUncheckedUpdateWithoutInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentParentUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentCreateWithoutStudentsInput = {
@@ -883,6 +945,8 @@ export type ParentCreateWithoutStudentsInput = {
   school: Prisma.SchoolCreateNestedOneWithoutParentsInput
   user?: Prisma.UserCreateNestedOneWithoutParentsInput
   invitations?: Prisma.InvitationCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentUncheckedCreateWithoutStudentsInput = {
@@ -900,6 +964,8 @@ export type ParentUncheckedCreateWithoutStudentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedCreateNestedManyWithoutParentAccountInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPayerParentInput
 }
 
 export type ParentCreateOrConnectWithoutStudentsInput = {
@@ -933,6 +999,8 @@ export type ParentUpdateWithoutStudentsInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutParentsNestedInput
   user?: Prisma.UserUpdateOneWithoutParentsNestedInput
   invitations?: Prisma.InvitationUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutStudentsInput = {
@@ -950,6 +1018,192 @@ export type ParentUncheckedUpdateWithoutStudentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedUpdateManyWithoutPayerParentNestedInput
+}
+
+export type ParentCreateWithoutInvoicesAsAccountInput = {
+  isDeleted?: boolean
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone: string
+  address?: string | null
+  occupation?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutParentsInput
+  user?: Prisma.UserCreateNestedOneWithoutParentsInput
+  students?: Prisma.StudentParentCreateNestedManyWithoutParentInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutParentInput
+  invoicesAsPayer?: Prisma.InvoiceCreateNestedManyWithoutPayerParentInput
+}
+
+export type ParentUncheckedCreateWithoutInvoicesAsAccountInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  userId?: string | null
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone: string
+  address?: string | null
+  occupation?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentParentUncheckedCreateNestedManyWithoutParentInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPayerParentInput
+}
+
+export type ParentCreateOrConnectWithoutInvoicesAsAccountInput = {
+  where: Prisma.ParentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsAccountInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsAccountInput>
+}
+
+export type ParentCreateWithoutInvoicesAsPayerInput = {
+  isDeleted?: boolean
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone: string
+  address?: string | null
+  occupation?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutParentsInput
+  user?: Prisma.UserCreateNestedOneWithoutParentsInput
+  students?: Prisma.StudentParentCreateNestedManyWithoutParentInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceCreateNestedManyWithoutParentAccountInput
+}
+
+export type ParentUncheckedCreateWithoutInvoicesAsPayerInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  userId?: string | null
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone: string
+  address?: string | null
+  occupation?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentParentUncheckedCreateNestedManyWithoutParentInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutParentInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedCreateNestedManyWithoutParentAccountInput
+}
+
+export type ParentCreateOrConnectWithoutInvoicesAsPayerInput = {
+  where: Prisma.ParentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsPayerInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsPayerInput>
+}
+
+export type ParentUpsertWithoutInvoicesAsAccountInput = {
+  update: Prisma.XOR<Prisma.ParentUpdateWithoutInvoicesAsAccountInput, Prisma.ParentUncheckedUpdateWithoutInvoicesAsAccountInput>
+  create: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsAccountInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsAccountInput>
+  where?: Prisma.ParentWhereInput
+}
+
+export type ParentUpdateToOneWithWhereWithoutInvoicesAsAccountInput = {
+  where?: Prisma.ParentWhereInput
+  data: Prisma.XOR<Prisma.ParentUpdateWithoutInvoicesAsAccountInput, Prisma.ParentUncheckedUpdateWithoutInvoicesAsAccountInput>
+}
+
+export type ParentUpdateWithoutInvoicesAsAccountInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutParentsNestedInput
+  user?: Prisma.UserUpdateOneWithoutParentsNestedInput
+  students?: Prisma.StudentParentUpdateManyWithoutParentNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutParentNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUpdateManyWithoutPayerParentNestedInput
+}
+
+export type ParentUncheckedUpdateWithoutInvoicesAsAccountInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentParentUncheckedUpdateManyWithoutParentNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedUpdateManyWithoutPayerParentNestedInput
+}
+
+export type ParentUpsertWithoutInvoicesAsPayerInput = {
+  update: Prisma.XOR<Prisma.ParentUpdateWithoutInvoicesAsPayerInput, Prisma.ParentUncheckedUpdateWithoutInvoicesAsPayerInput>
+  create: Prisma.XOR<Prisma.ParentCreateWithoutInvoicesAsPayerInput, Prisma.ParentUncheckedCreateWithoutInvoicesAsPayerInput>
+  where?: Prisma.ParentWhereInput
+}
+
+export type ParentUpdateToOneWithWhereWithoutInvoicesAsPayerInput = {
+  where?: Prisma.ParentWhereInput
+  data: Prisma.XOR<Prisma.ParentUpdateWithoutInvoicesAsPayerInput, Prisma.ParentUncheckedUpdateWithoutInvoicesAsPayerInput>
+}
+
+export type ParentUpdateWithoutInvoicesAsPayerInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutParentsNestedInput
+  user?: Prisma.UserUpdateOneWithoutParentsNestedInput
+  students?: Prisma.StudentParentUpdateManyWithoutParentNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUpdateManyWithoutParentAccountNestedInput
+}
+
+export type ParentUncheckedUpdateWithoutInvoicesAsPayerInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentParentUncheckedUpdateManyWithoutParentNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedUpdateManyWithoutParentAccountNestedInput
 }
 
 export type ParentCreateManySchoolInput = {
@@ -982,6 +1236,8 @@ export type ParentUpdateWithoutSchoolInput = {
   user?: Prisma.UserUpdateOneWithoutParentsNestedInput
   students?: Prisma.StudentParentUpdateManyWithoutParentNestedInput
   invitations?: Prisma.InvitationUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutSchoolInput = {
@@ -999,6 +1255,8 @@ export type ParentUncheckedUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentParentUncheckedUpdateManyWithoutParentNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateManyWithoutSchoolInput = {
@@ -1046,6 +1304,8 @@ export type ParentUpdateWithoutUserInput = {
   school?: Prisma.SchoolUpdateOneRequiredWithoutParentsNestedInput
   students?: Prisma.StudentParentUpdateManyWithoutParentNestedInput
   invitations?: Prisma.InvitationUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutUserInput = {
@@ -1063,6 +1323,8 @@ export type ParentUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentParentUncheckedUpdateManyWithoutParentNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutParentNestedInput
+  invoicesAsAccount?: Prisma.InvoiceUncheckedUpdateManyWithoutParentAccountNestedInput
+  invoicesAsPayer?: Prisma.InvoiceUncheckedUpdateManyWithoutPayerParentNestedInput
 }
 
 export type ParentUncheckedUpdateManyWithoutUserInput = {
@@ -1088,11 +1350,15 @@ export type ParentUncheckedUpdateManyWithoutUserInput = {
 export type ParentCountOutputType = {
   students: number
   invitations: number
+  invoicesAsAccount: number
+  invoicesAsPayer: number
 }
 
 export type ParentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   students?: boolean | ParentCountOutputTypeCountStudentsArgs
   invitations?: boolean | ParentCountOutputTypeCountInvitationsArgs
+  invoicesAsAccount?: boolean | ParentCountOutputTypeCountInvoicesAsAccountArgs
+  invoicesAsPayer?: boolean | ParentCountOutputTypeCountInvoicesAsPayerArgs
 }
 
 /**
@@ -1119,6 +1385,20 @@ export type ParentCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.InvitationWhereInput
 }
 
+/**
+ * ParentCountOutputType without action
+ */
+export type ParentCountOutputTypeCountInvoicesAsAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
+/**
+ * ParentCountOutputType without action
+ */
+export type ParentCountOutputTypeCountInvoicesAsPayerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
 
 export type ParentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -1138,6 +1418,8 @@ export type ParentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   user?: boolean | Prisma.Parent$userArgs<ExtArgs>
   students?: boolean | Prisma.Parent$studentsArgs<ExtArgs>
   invitations?: boolean | Prisma.Parent$invitationsArgs<ExtArgs>
+  invoicesAsAccount?: boolean | Prisma.Parent$invoicesAsAccountArgs<ExtArgs>
+  invoicesAsPayer?: boolean | Prisma.Parent$invoicesAsPayerArgs<ExtArgs>
   _count?: boolean | Prisma.ParentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["parent"]>
 
@@ -1199,6 +1481,8 @@ export type ParentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   user?: boolean | Prisma.Parent$userArgs<ExtArgs>
   students?: boolean | Prisma.Parent$studentsArgs<ExtArgs>
   invitations?: boolean | Prisma.Parent$invitationsArgs<ExtArgs>
+  invoicesAsAccount?: boolean | Prisma.Parent$invoicesAsAccountArgs<ExtArgs>
+  invoicesAsPayer?: boolean | Prisma.Parent$invoicesAsPayerArgs<ExtArgs>
   _count?: boolean | Prisma.ParentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ParentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1217,6 +1501,8 @@ export type $ParentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     user: Prisma.$UserPayload<ExtArgs> | null
     students: Prisma.$StudentParentPayload<ExtArgs>[]
     invitations: Prisma.$InvitationPayload<ExtArgs>[]
+    invoicesAsAccount: Prisma.$InvoicePayload<ExtArgs>[]
+    invoicesAsPayer: Prisma.$InvoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1630,6 +1916,8 @@ export interface Prisma__ParentClient<T, Null = never, ExtArgs extends runtime.T
   user<T extends Prisma.Parent$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   students<T extends Prisma.Parent$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentParentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitations<T extends Prisma.Parent$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoicesAsAccount<T extends Prisma.Parent$invoicesAsAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$invoicesAsAccountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoicesAsPayer<T extends Prisma.Parent$invoicesAsPayerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$invoicesAsPayerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2137,6 +2425,54 @@ export type Parent$invitationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.InvitationScalarFieldEnum | Prisma.InvitationScalarFieldEnum[]
+}
+
+/**
+ * Parent.invoicesAsAccount
+ */
+export type Parent$invoicesAsAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * Parent.invoicesAsPayer
+ */
+export type Parent$invoicesAsPayerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

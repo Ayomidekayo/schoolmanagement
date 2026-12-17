@@ -38,7 +38,22 @@ interface GradeBandDraft {
   maximumScore: string;
   grade: string;
   remark: string;
+  isPassing: boolean | null;
 }
+
+type GradeBandRequest = {
+  minimumScore: number;
+  maximumScore: number;
+  grade: string;
+  remark: string;
+  isPassing: boolean;
+  sequence: number;
+};
+
+type CreateGradingConfigurationWithPassFail = Omit<
+  CreateGradingConfigurationInput,
+  "gradeBands"
+> & { gradeBands: GradeBandRequest[] };
 
 const INITIAL_COMPONENTS: ComponentDraft[] = [
   {
@@ -71,6 +86,7 @@ const INITIAL_GRADE_BANDS: GradeBandDraft[] = [
     maximumScore: "39.99",
     grade: "F",
     remark: "Fail",
+    isPassing: null,
   },
   {
     id: "grade-band-2",
@@ -78,6 +94,7 @@ const INITIAL_GRADE_BANDS: GradeBandDraft[] = [
     maximumScore: "49.99",
     grade: "E",
     remark: "Pass",
+    isPassing: null,
   },
   {
     id: "grade-band-3",
@@ -85,6 +102,7 @@ const INITIAL_GRADE_BANDS: GradeBandDraft[] = [
     maximumScore: "59.99",
     grade: "D",
     remark: "Fair",
+    isPassing: null,
   },
   {
     id: "grade-band-4",
@@ -92,6 +110,7 @@ const INITIAL_GRADE_BANDS: GradeBandDraft[] = [
     maximumScore: "69.99",
     grade: "C",
     remark: "Good",
+    isPassing: null,
   },
   {
     id: "grade-band-5",
@@ -99,6 +118,7 @@ const INITIAL_GRADE_BANDS: GradeBandDraft[] = [
     maximumScore: "79.99",
     grade: "B",
     remark: "Very Good",
+    isPassing: null,
   },
   {
     id: "grade-band-6",
@@ -106,6 +126,7 @@ const INITIAL_GRADE_BANDS: GradeBandDraft[] = [
     maximumScore: "100.00",
     grade: "A",
     remark: "Excellent",
+    isPassing: null,
   },
 ];
 
@@ -314,6 +335,16 @@ export default function CreateGradingConfigurationPage() {
       errors.push("Every grade band must have a remark.");
     }
 
+    if (orderedGradeBands.some((band) => band.isPassing === null)) {
+      errors.push("Choose Passing or Failing for every grade band.");
+    }
+    if (!orderedGradeBands.some((band) => band.isPassing === true)) {
+      errors.push("At least one grade band must be marked as Passing.");
+    }
+    if (!orderedGradeBands.some((band) => band.isPassing === false)) {
+      errors.push("At least one grade band must be marked as Failing.");
+    }
+
     if (orderedGradeBands.length >= 2) {
       const firstMinimum = toCents(
         orderedGradeBands[0].minimumScore,
@@ -397,10 +428,10 @@ export default function CreateGradingConfigurationPage() {
     );
   }
 
-  function updateGradeBand(
+  function updateGradeBand<K extends keyof GradeBandDraft>(
     id: string,
-    field: keyof GradeBandDraft,
-    value: string,
+    field: K,
+    value: GradeBandDraft[K],
   ) {
     setGradeBands((current) =>
       current.map((band) =>
@@ -445,6 +476,7 @@ export default function CreateGradingConfigurationPage() {
       maximumScore: (lastMaximum / 100).toFixed(2),
       grade: "",
       remark: "",
+      isPassing: null,
     };
 
     setGradeBands([
@@ -499,7 +531,7 @@ export default function CreateGradingConfigurationPage() {
       return;
     }
 
-  const payload: CreateGradingConfigurationInput = {
+  const payload: CreateGradingConfigurationWithPassFail = {
   academicSessionId,
 
   // Only send termId when creating a term-specific configuration.
@@ -523,12 +555,33 @@ export default function CreateGradingConfigurationPage() {
     maximumScore: Number(band.maximumScore),
     grade: band.grade.trim(),
     remark: band.remark.trim(),
+    isPassing: band.isPassing as boolean,
     sequence: index + 1,
   })),
 };
 
+    // TEMPORARY DIAGNOSTICS: confirms this updated create page is executing
+    // and shows the exact grade-band data before the mutation/API helper.
+    console.info(
+      "[GRADING_CONFIG][CREATE][PAGE_BUILD]",
+      "pass-fail-debug-2026-12-16",
+    );
+    console.info(
+      "[GRADING_CONFIG][CREATE][FINAL_PAYLOAD]",
+      JSON.parse(JSON.stringify(payload)),
+    );
+    console.table(
+      payload.gradeBands.map((band, index) => ({
+        index,
+        grade: band.grade,
+        hasIsPassing: Object.prototype.hasOwnProperty.call(band, "isPassing"),
+        isPassing: band.isPassing,
+        isPassingType: typeof band.isPassing,
+      })),
+    );
+
     try {
-      const created = await createMutation.mutateAsync(payload);
+      const created = await createMutation.mutateAsync(payload as unknown as CreateGradingConfigurationInput);
 
       navigate(
         `/results/grading-configurations/${created.id}`,
@@ -888,7 +941,7 @@ export default function CreateGradingConfigurationPage() {
             <SectionHeading
               number="03"
               title="Grading Scale"
-              description="Define the grade, score range and remark that should be assigned to each final percentage."
+              description="Define each score range and explicitly classify it as Passing or Failing. This drives the passed/failed subject totals on term reports."
             />
 
             <button
@@ -911,7 +964,7 @@ export default function CreateGradingConfigurationPage() {
             {orderedGradeBands.map((band, index) => (
               <div
                 key={band.id}
-                className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--color-border)] p-3 sm:grid-cols-2 lg:grid-cols-[0.75fr_1fr_1fr_1fr_auto] lg:items-end"
+                className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--color-border)] p-3 sm:grid-cols-2 lg:grid-cols-[0.65fr_0.9fr_0.9fr_1.2fr_0.9fr_auto] lg:items-end"
               >
                 <div className="flex items-center gap-2 lg:pb-3">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--color-surface-muted)] text-xs font-bold text-[var(--color-text-muted)]">
@@ -1015,6 +1068,31 @@ export default function CreateGradingConfigurationPage() {
                   </div>
                 </div>
 
+                <div>
+                  <label
+                    htmlFor={`grade-pass-status-${band.id}`}
+                    className={labelClassName}
+                  >
+                    Pass/fail status
+                  </label>
+                  <select
+                    id={`grade-pass-status-${band.id}`}
+                    value={band.isPassing === null ? "" : band.isPassing ? "PASS" : "FAIL"}
+                    onChange={(event) =>
+                      updateGradeBand(
+                        band.id,
+                        "isPassing",
+                        event.target.value === "" ? null : event.target.value === "PASS",
+                      )
+                    }
+                    className={inputClassName}
+                  >
+                    <option value="">Choose status</option>
+                    <option value="PASS">Passing</option>
+                    <option value="FAIL">Failing</option>
+                  </select>
+                </div>
+
                 <div className="flex justify-end lg:pb-1">
                   <button
                     type="button"
@@ -1053,6 +1131,9 @@ export default function CreateGradingConfigurationPage() {
                   </p>
                   <p className="mt-1 text-[10px] text-[var(--color-text-muted)]">
                     {band.remark || "No remark"}
+                  </p>
+                  <p className="mt-1 text-[10px] font-semibold text-[var(--color-text-muted)]">
+                    {band.isPassing === null ? "Pass/fail not defined" : band.isPassing ? "Passing" : "Failing"}
                   </p>
                 </div>
               ))}

@@ -251,6 +251,7 @@ export type LevelWhereInput = {
   classes?: Prisma.AcademicClassListRelationFilter
   programLevels?: Prisma.ProgramLevelListRelationFilter
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
+  feeStructureTargets?: Prisma.FeeStructureTargetListRelationFilter
 }
 
 export type LevelOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type LevelOrderByWithRelationInput = {
   classes?: Prisma.AcademicClassOrderByRelationAggregateInput
   programLevels?: Prisma.ProgramLevelOrderByRelationAggregateInput
   school?: Prisma.SchoolOrderByWithRelationInput
+  feeStructureTargets?: Prisma.FeeStructureTargetOrderByRelationAggregateInput
 }
 
 export type LevelWhereUniqueInput = Prisma.AtLeast<{
@@ -287,6 +289,7 @@ export type LevelWhereUniqueInput = Prisma.AtLeast<{
   classes?: Prisma.AcademicClassListRelationFilter
   programLevels?: Prisma.ProgramLevelListRelationFilter
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
+  feeStructureTargets?: Prisma.FeeStructureTargetListRelationFilter
 }, "id" | "id_schoolId" | "schoolId_code" | "schoolId_sequence">
 
 export type LevelOrderByWithAggregationInput = {
@@ -333,6 +336,7 @@ export type LevelCreateInput = {
   classes?: Prisma.AcademicClassCreateNestedManyWithoutLevelInput
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutLevelInput
   school: Prisma.SchoolCreateNestedOneWithoutLevelsInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutLevelInput
 }
 
 export type LevelUncheckedCreateInput = {
@@ -347,6 +351,7 @@ export type LevelUncheckedCreateInput = {
   updatedAt?: Date | string
   classes?: Prisma.AcademicClassUncheckedCreateNestedManyWithoutLevelInput
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutLevelInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutLevelInput
 }
 
 export type LevelUpdateInput = {
@@ -361,6 +366,7 @@ export type LevelUpdateInput = {
   classes?: Prisma.AcademicClassUpdateManyWithoutLevelNestedInput
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutLevelNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutLevelsNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelUncheckedUpdateInput = {
@@ -375,6 +381,7 @@ export type LevelUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.AcademicClassUncheckedUpdateManyWithoutLevelNestedInput
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutLevelNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelCreateManyInput = {
@@ -486,6 +493,11 @@ export type LevelScalarRelationFilter = {
   isNot?: Prisma.LevelWhereInput
 }
 
+export type LevelNullableScalarRelationFilter = {
+  is?: Prisma.LevelWhereInput | null
+  isNot?: Prisma.LevelWhereInput | null
+}
+
 export type LevelCreateNestedManyWithoutSchoolInput = {
   create?: Prisma.XOR<Prisma.LevelCreateWithoutSchoolInput, Prisma.LevelUncheckedCreateWithoutSchoolInput> | Prisma.LevelCreateWithoutSchoolInput[] | Prisma.LevelUncheckedCreateWithoutSchoolInput[]
   connectOrCreate?: Prisma.LevelCreateOrConnectWithoutSchoolInput | Prisma.LevelCreateOrConnectWithoutSchoolInput[]
@@ -556,6 +568,22 @@ export type LevelUpdateOneRequiredWithoutProgramLevelsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LevelUpdateToOneWithWhereWithoutProgramLevelsInput, Prisma.LevelUpdateWithoutProgramLevelsInput>, Prisma.LevelUncheckedUpdateWithoutProgramLevelsInput>
 }
 
+export type LevelCreateNestedOneWithoutFeeStructureTargetsInput = {
+  create?: Prisma.XOR<Prisma.LevelCreateWithoutFeeStructureTargetsInput, Prisma.LevelUncheckedCreateWithoutFeeStructureTargetsInput>
+  connectOrCreate?: Prisma.LevelCreateOrConnectWithoutFeeStructureTargetsInput
+  connect?: Prisma.LevelWhereUniqueInput
+}
+
+export type LevelUpdateOneWithoutFeeStructureTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.LevelCreateWithoutFeeStructureTargetsInput, Prisma.LevelUncheckedCreateWithoutFeeStructureTargetsInput>
+  connectOrCreate?: Prisma.LevelCreateOrConnectWithoutFeeStructureTargetsInput
+  upsert?: Prisma.LevelUpsertWithoutFeeStructureTargetsInput
+  disconnect?: Prisma.LevelWhereInput | boolean
+  delete?: Prisma.LevelWhereInput | boolean
+  connect?: Prisma.LevelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LevelUpdateToOneWithWhereWithoutFeeStructureTargetsInput, Prisma.LevelUpdateWithoutFeeStructureTargetsInput>, Prisma.LevelUncheckedUpdateWithoutFeeStructureTargetsInput>
+}
+
 export type LevelCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -567,6 +595,7 @@ export type LevelCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   classes?: Prisma.AcademicClassCreateNestedManyWithoutLevelInput
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutLevelInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutLevelInput
 }
 
 export type LevelUncheckedCreateWithoutSchoolInput = {
@@ -580,6 +609,7 @@ export type LevelUncheckedCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   classes?: Prisma.AcademicClassUncheckedCreateNestedManyWithoutLevelInput
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutLevelInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutLevelInput
 }
 
 export type LevelCreateOrConnectWithoutSchoolInput = {
@@ -634,6 +664,7 @@ export type LevelCreateWithoutClassesInput = {
   updatedAt?: Date | string
   programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutLevelInput
   school: Prisma.SchoolCreateNestedOneWithoutLevelsInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutLevelInput
 }
 
 export type LevelUncheckedCreateWithoutClassesInput = {
@@ -647,6 +678,7 @@ export type LevelUncheckedCreateWithoutClassesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutLevelInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutLevelInput
 }
 
 export type LevelCreateOrConnectWithoutClassesInput = {
@@ -676,6 +708,7 @@ export type LevelUpdateWithoutClassesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutLevelNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutLevelsNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelUncheckedUpdateWithoutClassesInput = {
@@ -689,6 +722,7 @@ export type LevelUncheckedUpdateWithoutClassesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutLevelNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelCreateWithoutProgramLevelsInput = {
@@ -702,6 +736,7 @@ export type LevelCreateWithoutProgramLevelsInput = {
   updatedAt?: Date | string
   classes?: Prisma.AcademicClassCreateNestedManyWithoutLevelInput
   school: Prisma.SchoolCreateNestedOneWithoutLevelsInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutLevelInput
 }
 
 export type LevelUncheckedCreateWithoutProgramLevelsInput = {
@@ -715,6 +750,7 @@ export type LevelUncheckedCreateWithoutProgramLevelsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   classes?: Prisma.AcademicClassUncheckedCreateNestedManyWithoutLevelInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutLevelInput
 }
 
 export type LevelCreateOrConnectWithoutProgramLevelsInput = {
@@ -744,6 +780,7 @@ export type LevelUpdateWithoutProgramLevelsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.AcademicClassUpdateManyWithoutLevelNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutLevelsNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelUncheckedUpdateWithoutProgramLevelsInput = {
@@ -757,6 +794,79 @@ export type LevelUncheckedUpdateWithoutProgramLevelsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.AcademicClassUncheckedUpdateManyWithoutLevelNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutLevelNestedInput
+}
+
+export type LevelCreateWithoutFeeStructureTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  code: string
+  sequence: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  classes?: Prisma.AcademicClassCreateNestedManyWithoutLevelInput
+  programLevels?: Prisma.ProgramLevelCreateNestedManyWithoutLevelInput
+  school: Prisma.SchoolCreateNestedOneWithoutLevelsInput
+}
+
+export type LevelUncheckedCreateWithoutFeeStructureTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  name: string
+  code: string
+  sequence: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  classes?: Prisma.AcademicClassUncheckedCreateNestedManyWithoutLevelInput
+  programLevels?: Prisma.ProgramLevelUncheckedCreateNestedManyWithoutLevelInput
+}
+
+export type LevelCreateOrConnectWithoutFeeStructureTargetsInput = {
+  where: Prisma.LevelWhereUniqueInput
+  create: Prisma.XOR<Prisma.LevelCreateWithoutFeeStructureTargetsInput, Prisma.LevelUncheckedCreateWithoutFeeStructureTargetsInput>
+}
+
+export type LevelUpsertWithoutFeeStructureTargetsInput = {
+  update: Prisma.XOR<Prisma.LevelUpdateWithoutFeeStructureTargetsInput, Prisma.LevelUncheckedUpdateWithoutFeeStructureTargetsInput>
+  create: Prisma.XOR<Prisma.LevelCreateWithoutFeeStructureTargetsInput, Prisma.LevelUncheckedCreateWithoutFeeStructureTargetsInput>
+  where?: Prisma.LevelWhereInput
+}
+
+export type LevelUpdateToOneWithWhereWithoutFeeStructureTargetsInput = {
+  where?: Prisma.LevelWhereInput
+  data: Prisma.XOR<Prisma.LevelUpdateWithoutFeeStructureTargetsInput, Prisma.LevelUncheckedUpdateWithoutFeeStructureTargetsInput>
+}
+
+export type LevelUpdateWithoutFeeStructureTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classes?: Prisma.AcademicClassUpdateManyWithoutLevelNestedInput
+  programLevels?: Prisma.ProgramLevelUpdateManyWithoutLevelNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutLevelsNestedInput
+}
+
+export type LevelUncheckedUpdateWithoutFeeStructureTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classes?: Prisma.AcademicClassUncheckedUpdateManyWithoutLevelNestedInput
+  programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelCreateManySchoolInput = {
@@ -781,6 +891,7 @@ export type LevelUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.AcademicClassUpdateManyWithoutLevelNestedInput
   programLevels?: Prisma.ProgramLevelUpdateManyWithoutLevelNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelUncheckedUpdateWithoutSchoolInput = {
@@ -794,6 +905,7 @@ export type LevelUncheckedUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.AcademicClassUncheckedUpdateManyWithoutLevelNestedInput
   programLevels?: Prisma.ProgramLevelUncheckedUpdateManyWithoutLevelNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutLevelNestedInput
 }
 
 export type LevelUncheckedUpdateManyWithoutSchoolInput = {
@@ -815,11 +927,13 @@ export type LevelUncheckedUpdateManyWithoutSchoolInput = {
 export type LevelCountOutputType = {
   classes: number
   programLevels: number
+  feeStructureTargets: number
 }
 
 export type LevelCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   classes?: boolean | LevelCountOutputTypeCountClassesArgs
   programLevels?: boolean | LevelCountOutputTypeCountProgramLevelsArgs
+  feeStructureTargets?: boolean | LevelCountOutputTypeCountFeeStructureTargetsArgs
 }
 
 /**
@@ -846,6 +960,13 @@ export type LevelCountOutputTypeCountProgramLevelsArgs<ExtArgs extends runtime.T
   where?: Prisma.ProgramLevelWhereInput
 }
 
+/**
+ * LevelCountOutputType without action
+ */
+export type LevelCountOutputTypeCountFeeStructureTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureTargetWhereInput
+}
+
 
 export type LevelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -860,6 +981,7 @@ export type LevelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   classes?: boolean | Prisma.Level$classesArgs<ExtArgs>
   programLevels?: boolean | Prisma.Level$programLevelsArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
+  feeStructureTargets?: boolean | Prisma.Level$feeStructureTargetsArgs<ExtArgs>
   _count?: boolean | Prisma.LevelCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["level"]>
 
@@ -906,6 +1028,7 @@ export type LevelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   classes?: boolean | Prisma.Level$classesArgs<ExtArgs>
   programLevels?: boolean | Prisma.Level$programLevelsArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
+  feeStructureTargets?: boolean | Prisma.Level$feeStructureTargetsArgs<ExtArgs>
   _count?: boolean | Prisma.LevelCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LevelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -921,6 +1044,7 @@ export type $LevelPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     classes: Prisma.$AcademicClassPayload<ExtArgs>[]
     programLevels: Prisma.$ProgramLevelPayload<ExtArgs>[]
     school: Prisma.$SchoolPayload<ExtArgs>
+    feeStructureTargets: Prisma.$FeeStructureTargetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1329,6 +1453,7 @@ export interface Prisma__LevelClient<T, Null = never, ExtArgs extends runtime.Ty
   classes<T extends Prisma.Level$classesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Level$classesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   programLevels<T extends Prisma.Level$programLevelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Level$programLevelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  feeStructureTargets<T extends Prisma.Level$feeStructureTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Level$feeStructureTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1813,6 +1938,30 @@ export type Level$programLevelsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ProgramLevelScalarFieldEnum | Prisma.ProgramLevelScalarFieldEnum[]
+}
+
+/**
+ * Level.feeStructureTargets
+ */
+export type Level$feeStructureTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructureTarget
+   */
+  select?: Prisma.FeeStructureTargetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructureTarget
+   */
+  omit?: Prisma.FeeStructureTargetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureTargetInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureTargetWhereInput
+  orderBy?: Prisma.FeeStructureTargetOrderByWithRelationInput | Prisma.FeeStructureTargetOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureTargetScalarFieldEnum | Prisma.FeeStructureTargetScalarFieldEnum[]
 }
 
 /**

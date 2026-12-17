@@ -241,6 +241,8 @@ export type CampusWhereInput = {
   academicSessions?: Prisma.AcademicSessionListRelationFilter
   membershipAssignments?: Prisma.MembershipCampusAssignmentListRelationFilter
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
+  feeStructures?: Prisma.FeeStructureListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }
 
 export type CampusOrderByWithRelationInput = {
@@ -259,6 +261,8 @@ export type CampusOrderByWithRelationInput = {
   academicSessions?: Prisma.AcademicSessionOrderByRelationAggregateInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentOrderByRelationAggregateInput
   school?: Prisma.SchoolOrderByWithRelationInput
+  feeStructures?: Prisma.FeeStructureOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
 }
 
 export type CampusWhereUniqueInput = Prisma.AtLeast<{
@@ -282,6 +286,8 @@ export type CampusWhereUniqueInput = Prisma.AtLeast<{
   academicSessions?: Prisma.AcademicSessionListRelationFilter
   membershipAssignments?: Prisma.MembershipCampusAssignmentListRelationFilter
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
+  feeStructures?: Prisma.FeeStructureListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }, "id" | "schoolId_code" | "id_schoolId">
 
 export type CampusOrderByWithAggregationInput = {
@@ -335,6 +341,8 @@ export type CampusCreateInput = {
   academicSessions?: Prisma.AcademicSessionCreateNestedManyWithoutCampusInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutCampusInput
   school: Prisma.SchoolCreateNestedOneWithoutCampusesInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUncheckedCreateInput = {
@@ -352,6 +360,8 @@ export type CampusUncheckedCreateInput = {
   updatedAt?: Date | string
   academicSessions?: Prisma.AcademicSessionUncheckedCreateNestedManyWithoutCampusInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutCampusInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUpdateInput = {
@@ -369,6 +379,8 @@ export type CampusUpdateInput = {
   academicSessions?: Prisma.AcademicSessionUpdateManyWithoutCampusNestedInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutCampusNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutCampusesNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusUncheckedUpdateInput = {
@@ -386,6 +398,8 @@ export type CampusUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicSessions?: Prisma.AcademicSessionUncheckedUpdateManyWithoutCampusNestedInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutCampusNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusCreateManyInput = {
@@ -579,6 +593,38 @@ export type CampusUpdateOneWithoutAcademicSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampusUpdateToOneWithWhereWithoutAcademicSessionsInput, Prisma.CampusUpdateWithoutAcademicSessionsInput>, Prisma.CampusUncheckedUpdateWithoutAcademicSessionsInput>
 }
 
+export type CampusCreateNestedOneWithoutFeeStructuresInput = {
+  create?: Prisma.XOR<Prisma.CampusCreateWithoutFeeStructuresInput, Prisma.CampusUncheckedCreateWithoutFeeStructuresInput>
+  connectOrCreate?: Prisma.CampusCreateOrConnectWithoutFeeStructuresInput
+  connect?: Prisma.CampusWhereUniqueInput
+}
+
+export type CampusUpdateOneWithoutFeeStructuresNestedInput = {
+  create?: Prisma.XOR<Prisma.CampusCreateWithoutFeeStructuresInput, Prisma.CampusUncheckedCreateWithoutFeeStructuresInput>
+  connectOrCreate?: Prisma.CampusCreateOrConnectWithoutFeeStructuresInput
+  upsert?: Prisma.CampusUpsertWithoutFeeStructuresInput
+  disconnect?: Prisma.CampusWhereInput | boolean
+  delete?: Prisma.CampusWhereInput | boolean
+  connect?: Prisma.CampusWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampusUpdateToOneWithWhereWithoutFeeStructuresInput, Prisma.CampusUpdateWithoutFeeStructuresInput>, Prisma.CampusUncheckedUpdateWithoutFeeStructuresInput>
+}
+
+export type CampusCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.CampusCreateWithoutInvoicesInput, Prisma.CampusUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.CampusCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.CampusWhereUniqueInput
+}
+
+export type CampusUpdateOneWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.CampusCreateWithoutInvoicesInput, Prisma.CampusUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.CampusCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.CampusUpsertWithoutInvoicesInput
+  disconnect?: Prisma.CampusWhereInput | boolean
+  delete?: Prisma.CampusWhereInput | boolean
+  connect?: Prisma.CampusWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampusUpdateToOneWithWhereWithoutInvoicesInput, Prisma.CampusUpdateWithoutInvoicesInput>, Prisma.CampusUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type CampusCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -593,6 +639,8 @@ export type CampusCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   academicSessions?: Prisma.AcademicSessionCreateNestedManyWithoutCampusInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutCampusInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUncheckedCreateWithoutSchoolInput = {
@@ -609,6 +657,8 @@ export type CampusUncheckedCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   academicSessions?: Prisma.AcademicSessionUncheckedCreateNestedManyWithoutCampusInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutCampusInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCampusInput
 }
 
 export type CampusCreateOrConnectWithoutSchoolInput = {
@@ -669,6 +719,8 @@ export type CampusCreateWithoutMembershipAssignmentsInput = {
   updatedAt?: Date | string
   academicSessions?: Prisma.AcademicSessionCreateNestedManyWithoutCampusInput
   school: Prisma.SchoolCreateNestedOneWithoutCampusesInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUncheckedCreateWithoutMembershipAssignmentsInput = {
@@ -685,6 +737,8 @@ export type CampusUncheckedCreateWithoutMembershipAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   academicSessions?: Prisma.AcademicSessionUncheckedCreateNestedManyWithoutCampusInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCampusInput
 }
 
 export type CampusCreateOrConnectWithoutMembershipAssignmentsInput = {
@@ -717,6 +771,8 @@ export type CampusUpdateWithoutMembershipAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicSessions?: Prisma.AcademicSessionUpdateManyWithoutCampusNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutCampusesNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusUncheckedUpdateWithoutMembershipAssignmentsInput = {
@@ -733,6 +789,8 @@ export type CampusUncheckedUpdateWithoutMembershipAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicSessions?: Prisma.AcademicSessionUncheckedUpdateManyWithoutCampusNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusCreateWithoutAcademicSessionsInput = {
@@ -749,6 +807,8 @@ export type CampusCreateWithoutAcademicSessionsInput = {
   updatedAt?: Date | string
   membershipAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutCampusInput
   school: Prisma.SchoolCreateNestedOneWithoutCampusesInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUncheckedCreateWithoutAcademicSessionsInput = {
@@ -765,6 +825,8 @@ export type CampusUncheckedCreateWithoutAcademicSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutCampusInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCampusInput
 }
 
 export type CampusCreateOrConnectWithoutAcademicSessionsInput = {
@@ -797,6 +859,8 @@ export type CampusUpdateWithoutAcademicSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membershipAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutCampusNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutCampusesNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusUncheckedUpdateWithoutAcademicSessionsInput = {
@@ -813,6 +877,184 @@ export type CampusUncheckedUpdateWithoutAcademicSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutCampusNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCampusNestedInput
+}
+
+export type CampusCreateWithoutFeeStructuresInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  code: string
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  isMain?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicSessions?: Prisma.AcademicSessionCreateNestedManyWithoutCampusInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutCampusInput
+  school: Prisma.SchoolCreateNestedOneWithoutCampusesInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCampusInput
+}
+
+export type CampusUncheckedCreateWithoutFeeStructuresInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  name: string
+  code: string
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  isMain?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicSessions?: Prisma.AcademicSessionUncheckedCreateNestedManyWithoutCampusInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutCampusInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCampusInput
+}
+
+export type CampusCreateOrConnectWithoutFeeStructuresInput = {
+  where: Prisma.CampusWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampusCreateWithoutFeeStructuresInput, Prisma.CampusUncheckedCreateWithoutFeeStructuresInput>
+}
+
+export type CampusUpsertWithoutFeeStructuresInput = {
+  update: Prisma.XOR<Prisma.CampusUpdateWithoutFeeStructuresInput, Prisma.CampusUncheckedUpdateWithoutFeeStructuresInput>
+  create: Prisma.XOR<Prisma.CampusCreateWithoutFeeStructuresInput, Prisma.CampusUncheckedCreateWithoutFeeStructuresInput>
+  where?: Prisma.CampusWhereInput
+}
+
+export type CampusUpdateToOneWithWhereWithoutFeeStructuresInput = {
+  where?: Prisma.CampusWhereInput
+  data: Prisma.XOR<Prisma.CampusUpdateWithoutFeeStructuresInput, Prisma.CampusUncheckedUpdateWithoutFeeStructuresInput>
+}
+
+export type CampusUpdateWithoutFeeStructuresInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMain?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicSessions?: Prisma.AcademicSessionUpdateManyWithoutCampusNestedInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutCampusNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutCampusesNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCampusNestedInput
+}
+
+export type CampusUncheckedUpdateWithoutFeeStructuresInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMain?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicSessions?: Prisma.AcademicSessionUncheckedUpdateManyWithoutCampusNestedInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCampusNestedInput
+}
+
+export type CampusCreateWithoutInvoicesInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  code: string
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  isMain?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicSessions?: Prisma.AcademicSessionCreateNestedManyWithoutCampusInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutCampusInput
+  school: Prisma.SchoolCreateNestedOneWithoutCampusesInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutCampusInput
+}
+
+export type CampusUncheckedCreateWithoutInvoicesInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  name: string
+  code: string
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  isMain?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicSessions?: Prisma.AcademicSessionUncheckedCreateNestedManyWithoutCampusInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutCampusInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCampusInput
+}
+
+export type CampusCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.CampusWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampusCreateWithoutInvoicesInput, Prisma.CampusUncheckedCreateWithoutInvoicesInput>
+}
+
+export type CampusUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.CampusUpdateWithoutInvoicesInput, Prisma.CampusUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.CampusCreateWithoutInvoicesInput, Prisma.CampusUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.CampusWhereInput
+}
+
+export type CampusUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.CampusWhereInput
+  data: Prisma.XOR<Prisma.CampusUpdateWithoutInvoicesInput, Prisma.CampusUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type CampusUpdateWithoutInvoicesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMain?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicSessions?: Prisma.AcademicSessionUpdateManyWithoutCampusNestedInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutCampusNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutCampusesNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutCampusNestedInput
+}
+
+export type CampusUncheckedUpdateWithoutInvoicesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMain?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicSessions?: Prisma.AcademicSessionUncheckedUpdateManyWithoutCampusNestedInput
+  membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutCampusNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusCreateManySchoolInput = {
@@ -843,6 +1085,8 @@ export type CampusUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicSessions?: Prisma.AcademicSessionUpdateManyWithoutCampusNestedInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutCampusNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusUncheckedUpdateWithoutSchoolInput = {
@@ -859,6 +1103,8 @@ export type CampusUncheckedUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicSessions?: Prisma.AcademicSessionUncheckedUpdateManyWithoutCampusNestedInput
   membershipAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutCampusNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutCampusNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusUncheckedUpdateManyWithoutSchoolInput = {
@@ -883,11 +1129,15 @@ export type CampusUncheckedUpdateManyWithoutSchoolInput = {
 export type CampusCountOutputType = {
   academicSessions: number
   membershipAssignments: number
+  feeStructures: number
+  invoices: number
 }
 
 export type CampusCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   academicSessions?: boolean | CampusCountOutputTypeCountAcademicSessionsArgs
   membershipAssignments?: boolean | CampusCountOutputTypeCountMembershipAssignmentsArgs
+  feeStructures?: boolean | CampusCountOutputTypeCountFeeStructuresArgs
+  invoices?: boolean | CampusCountOutputTypeCountInvoicesArgs
 }
 
 /**
@@ -914,6 +1164,20 @@ export type CampusCountOutputTypeCountMembershipAssignmentsArgs<ExtArgs extends 
   where?: Prisma.MembershipCampusAssignmentWhereInput
 }
 
+/**
+ * CampusCountOutputType without action
+ */
+export type CampusCountOutputTypeCountFeeStructuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureWhereInput
+}
+
+/**
+ * CampusCountOutputType without action
+ */
+export type CampusCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
 
 export type CampusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -931,6 +1195,8 @@ export type CampusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   academicSessions?: boolean | Prisma.Campus$academicSessionsArgs<ExtArgs>
   membershipAssignments?: boolean | Prisma.Campus$membershipAssignmentsArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
+  feeStructures?: boolean | Prisma.Campus$feeStructuresArgs<ExtArgs>
+  invoices?: boolean | Prisma.Campus$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.CampusCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campus"]>
 
@@ -986,6 +1252,8 @@ export type CampusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   academicSessions?: boolean | Prisma.Campus$academicSessionsArgs<ExtArgs>
   membershipAssignments?: boolean | Prisma.Campus$membershipAssignmentsArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
+  feeStructures?: boolean | Prisma.Campus$feeStructuresArgs<ExtArgs>
+  invoices?: boolean | Prisma.Campus$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.CampusCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampusIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1001,6 +1269,8 @@ export type $CampusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     academicSessions: Prisma.$AcademicSessionPayload<ExtArgs>[]
     membershipAssignments: Prisma.$MembershipCampusAssignmentPayload<ExtArgs>[]
     school: Prisma.$SchoolPayload<ExtArgs>
+    feeStructures: Prisma.$FeeStructurePayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -1412,6 +1682,8 @@ export interface Prisma__CampusClient<T, Null = never, ExtArgs extends runtime.T
   academicSessions<T extends Prisma.Campus$academicSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campus$academicSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   membershipAssignments<T extends Prisma.Campus$membershipAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campus$membershipAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipCampusAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  feeStructures<T extends Prisma.Campus$feeStructuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campus$feeStructuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.Campus$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campus$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1899,6 +2171,54 @@ export type Campus$membershipAssignmentsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.MembershipCampusAssignmentScalarFieldEnum | Prisma.MembershipCampusAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Campus.feeStructures
+ */
+export type Campus$feeStructuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructure
+   */
+  select?: Prisma.FeeStructureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructure
+   */
+  omit?: Prisma.FeeStructureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureWhereInput
+  orderBy?: Prisma.FeeStructureOrderByWithRelationInput | Prisma.FeeStructureOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureScalarFieldEnum | Prisma.FeeStructureScalarFieldEnum[]
+}
+
+/**
+ * Campus.invoices
+ */
+export type Campus$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

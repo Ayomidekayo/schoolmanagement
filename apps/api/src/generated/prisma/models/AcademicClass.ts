@@ -269,6 +269,8 @@ export type AcademicClassWhereInput = {
   programs?: Prisma.ProgramClassListRelationFilter
   resultPublicationBatches?: Prisma.ResultPublicationBatchListRelationFilter
   termReportCardDetails?: Prisma.TermReportCardDetailsListRelationFilter
+  feeStructureTargets?: Prisma.FeeStructureTargetListRelationFilter
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetListRelationFilter
 }
 
 export type AcademicClassOrderByWithRelationInput = {
@@ -295,6 +297,8 @@ export type AcademicClassOrderByWithRelationInput = {
   programs?: Prisma.ProgramClassOrderByRelationAggregateInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchOrderByRelationAggregateInput
   termReportCardDetails?: Prisma.TermReportCardDetailsOrderByRelationAggregateInput
+  feeStructureTargets?: Prisma.FeeStructureTargetOrderByRelationAggregateInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetOrderByRelationAggregateInput
 }
 
 export type AcademicClassWhereUniqueInput = Prisma.AtLeast<{
@@ -326,6 +330,8 @@ export type AcademicClassWhereUniqueInput = Prisma.AtLeast<{
   programs?: Prisma.ProgramClassListRelationFilter
   resultPublicationBatches?: Prisma.ResultPublicationBatchListRelationFilter
   termReportCardDetails?: Prisma.TermReportCardDetailsListRelationFilter
+  feeStructureTargets?: Prisma.FeeStructureTargetListRelationFilter
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetListRelationFilter
 }, "id" | "schoolId_code" | "id_schoolId">
 
 export type AcademicClassOrderByWithAggregationInput = {
@@ -384,6 +390,8 @@ export type AcademicClassCreateInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateInput = {
@@ -408,6 +416,8 @@ export type AcademicClassUncheckedCreateInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUpdateInput = {
@@ -432,6 +442,8 @@ export type AcademicClassUpdateInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateInput = {
@@ -456,6 +468,8 @@ export type AcademicClassUncheckedUpdateInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateManyInput = {
@@ -814,6 +828,38 @@ export type AcademicClassUpdateOneRequiredWithoutTermReportCardDetailsNestedInpu
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicClassUpdateToOneWithWhereWithoutTermReportCardDetailsInput, Prisma.AcademicClassUpdateWithoutTermReportCardDetailsInput>, Prisma.AcademicClassUncheckedUpdateWithoutTermReportCardDetailsInput>
 }
 
+export type AcademicClassCreateNestedOneWithoutFeeStructureTargetsInput = {
+  create?: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureTargetsInput>
+  connectOrCreate?: Prisma.AcademicClassCreateOrConnectWithoutFeeStructureTargetsInput
+  connect?: Prisma.AcademicClassWhereUniqueInput
+}
+
+export type AcademicClassCreateNestedOneWithoutFeeStructureSectionTargetsInput = {
+  create?: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureSectionTargetsInput>
+  connectOrCreate?: Prisma.AcademicClassCreateOrConnectWithoutFeeStructureSectionTargetsInput
+  connect?: Prisma.AcademicClassWhereUniqueInput
+}
+
+export type AcademicClassUpdateOneWithoutFeeStructureTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureTargetsInput>
+  connectOrCreate?: Prisma.AcademicClassCreateOrConnectWithoutFeeStructureTargetsInput
+  upsert?: Prisma.AcademicClassUpsertWithoutFeeStructureTargetsInput
+  disconnect?: Prisma.AcademicClassWhereInput | boolean
+  delete?: Prisma.AcademicClassWhereInput | boolean
+  connect?: Prisma.AcademicClassWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicClassUpdateToOneWithWhereWithoutFeeStructureTargetsInput, Prisma.AcademicClassUpdateWithoutFeeStructureTargetsInput>, Prisma.AcademicClassUncheckedUpdateWithoutFeeStructureTargetsInput>
+}
+
+export type AcademicClassUpdateOneWithoutFeeStructureSectionTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureSectionTargetsInput>
+  connectOrCreate?: Prisma.AcademicClassCreateOrConnectWithoutFeeStructureSectionTargetsInput
+  upsert?: Prisma.AcademicClassUpsertWithoutFeeStructureSectionTargetsInput
+  disconnect?: Prisma.AcademicClassWhereInput | boolean
+  delete?: Prisma.AcademicClassWhereInput | boolean
+  connect?: Prisma.AcademicClassWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicClassUpdateToOneWithWhereWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUpdateWithoutFeeStructureSectionTargetsInput>, Prisma.AcademicClassUncheckedUpdateWithoutFeeStructureSectionTargetsInput>
+}
+
 export type AcademicClassCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -835,6 +881,8 @@ export type AcademicClassCreateWithoutSchoolInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutSchoolInput = {
@@ -858,6 +906,8 @@ export type AcademicClassUncheckedCreateWithoutSchoolInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutSchoolInput = {
@@ -923,6 +973,8 @@ export type AcademicClassCreateWithoutStaffAssignmentsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutStaffAssignmentsInput = {
@@ -946,6 +998,8 @@ export type AcademicClassUncheckedCreateWithoutStaffAssignmentsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutStaffAssignmentsInput = {
@@ -985,6 +1039,8 @@ export type AcademicClassUpdateWithoutStaffAssignmentsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutStaffAssignmentsInput = {
@@ -1008,6 +1064,8 @@ export type AcademicClassUncheckedUpdateWithoutStaffAssignmentsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutLevelInput = {
@@ -1031,6 +1089,8 @@ export type AcademicClassCreateWithoutLevelInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutLevelInput = {
@@ -1054,6 +1114,8 @@ export type AcademicClassUncheckedCreateWithoutLevelInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutLevelInput = {
@@ -1103,6 +1165,8 @@ export type AcademicClassCreateWithoutSectionsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutSectionsInput = {
@@ -1126,6 +1190,8 @@ export type AcademicClassUncheckedCreateWithoutSectionsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutSectionsInput = {
@@ -1165,6 +1231,8 @@ export type AcademicClassUpdateWithoutSectionsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutSectionsInput = {
@@ -1188,6 +1256,8 @@ export type AcademicClassUncheckedUpdateWithoutSectionsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutEnrollmentsInput = {
@@ -1211,6 +1281,8 @@ export type AcademicClassCreateWithoutEnrollmentsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutEnrollmentsInput = {
@@ -1234,6 +1306,8 @@ export type AcademicClassUncheckedCreateWithoutEnrollmentsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutEnrollmentsInput = {
@@ -1273,6 +1347,8 @@ export type AcademicClassUpdateWithoutEnrollmentsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1296,6 +1372,8 @@ export type AcademicClassUncheckedUpdateWithoutEnrollmentsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutClassSubjectsInput = {
@@ -1319,6 +1397,8 @@ export type AcademicClassCreateWithoutClassSubjectsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutClassSubjectsInput = {
@@ -1342,6 +1422,8 @@ export type AcademicClassUncheckedCreateWithoutClassSubjectsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutClassSubjectsInput = {
@@ -1381,6 +1463,8 @@ export type AcademicClassUpdateWithoutClassSubjectsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutClassSubjectsInput = {
@@ -1404,6 +1488,8 @@ export type AcademicClassUncheckedUpdateWithoutClassSubjectsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutAttendanceSessionsInput = {
@@ -1427,6 +1513,8 @@ export type AcademicClassCreateWithoutAttendanceSessionsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutAttendanceSessionsInput = {
@@ -1450,6 +1538,8 @@ export type AcademicClassUncheckedCreateWithoutAttendanceSessionsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutAttendanceSessionsInput = {
@@ -1489,6 +1579,8 @@ export type AcademicClassUpdateWithoutAttendanceSessionsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutAttendanceSessionsInput = {
@@ -1512,6 +1604,8 @@ export type AcademicClassUncheckedUpdateWithoutAttendanceSessionsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutExamsInput = {
@@ -1535,6 +1629,8 @@ export type AcademicClassCreateWithoutExamsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutExamsInput = {
@@ -1558,6 +1654,8 @@ export type AcademicClassUncheckedCreateWithoutExamsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutExamsInput = {
@@ -1597,6 +1695,8 @@ export type AcademicClassUpdateWithoutExamsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutExamsInput = {
@@ -1620,6 +1720,8 @@ export type AcademicClassUncheckedUpdateWithoutExamsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutTermResultsInput = {
@@ -1643,6 +1745,8 @@ export type AcademicClassCreateWithoutTermResultsInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutTermResultsInput = {
@@ -1666,6 +1770,8 @@ export type AcademicClassUncheckedCreateWithoutTermResultsInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutTermResultsInput = {
@@ -1705,6 +1811,8 @@ export type AcademicClassUpdateWithoutTermResultsInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutTermResultsInput = {
@@ -1728,6 +1836,8 @@ export type AcademicClassUncheckedUpdateWithoutTermResultsInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutTimetableSchedulesInput = {
@@ -1751,6 +1861,8 @@ export type AcademicClassCreateWithoutTimetableSchedulesInput = {
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutTimetableSchedulesInput = {
@@ -1774,6 +1886,8 @@ export type AcademicClassUncheckedCreateWithoutTimetableSchedulesInput = {
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutTimetableSchedulesInput = {
@@ -1813,6 +1927,8 @@ export type AcademicClassUpdateWithoutTimetableSchedulesInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutTimetableSchedulesInput = {
@@ -1836,6 +1952,8 @@ export type AcademicClassUncheckedUpdateWithoutTimetableSchedulesInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutProgramsInput = {
@@ -1859,6 +1977,8 @@ export type AcademicClassCreateWithoutProgramsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutProgramsInput = {
@@ -1882,6 +2002,8 @@ export type AcademicClassUncheckedCreateWithoutProgramsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutProgramsInput = {
@@ -1921,6 +2043,8 @@ export type AcademicClassUpdateWithoutProgramsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutProgramsInput = {
@@ -1944,6 +2068,8 @@ export type AcademicClassUncheckedUpdateWithoutProgramsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutResultPublicationBatchesInput = {
@@ -1967,6 +2093,8 @@ export type AcademicClassCreateWithoutResultPublicationBatchesInput = {
   staffAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicClassInput
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutResultPublicationBatchesInput = {
@@ -1990,6 +2118,8 @@ export type AcademicClassUncheckedCreateWithoutResultPublicationBatchesInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicClassInput
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutResultPublicationBatchesInput = {
@@ -2029,6 +2159,8 @@ export type AcademicClassUpdateWithoutResultPublicationBatchesInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicClassNestedInput
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutResultPublicationBatchesInput = {
@@ -2052,6 +2184,8 @@ export type AcademicClassUncheckedUpdateWithoutResultPublicationBatchesInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicClassNestedInput
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassCreateWithoutTermReportCardDetailsInput = {
@@ -2075,6 +2209,8 @@ export type AcademicClassCreateWithoutTermReportCardDetailsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicClassInput
   programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassUncheckedCreateWithoutTermReportCardDetailsInput = {
@@ -2098,6 +2234,8 @@ export type AcademicClassUncheckedCreateWithoutTermReportCardDetailsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicClassInput
   programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
 }
 
 export type AcademicClassCreateOrConnectWithoutTermReportCardDetailsInput = {
@@ -2137,6 +2275,8 @@ export type AcademicClassUpdateWithoutTermReportCardDetailsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicClassNestedInput
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutTermReportCardDetailsInput = {
@@ -2160,6 +2300,240 @@ export type AcademicClassUncheckedUpdateWithoutTermReportCardDetailsInput = {
   staffAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicClassNestedInput
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
+}
+
+export type AcademicClassCreateWithoutFeeStructureTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  code: string
+  sequence?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  level: Prisma.LevelCreateNestedOneWithoutClassesInput
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicClassesInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutClassInput
+  timetableSchedules?: Prisma.TimetableScheduleCreateNestedManyWithoutAcademicClassInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutClassInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutClassInput
+  sections?: Prisma.SectionCreateNestedManyWithoutClassInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutAcademicClassInput
+  exams?: Prisma.ExamCreateNestedManyWithoutAcademicClassInput
+  staffAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicClassInput
+  programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionClassInput
+}
+
+export type AcademicClassUncheckedCreateWithoutFeeStructureTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  levelId: string
+  name: string
+  code: string
+  sequence?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutClassInput
+  timetableSchedules?: Prisma.TimetableScheduleUncheckedCreateNestedManyWithoutAcademicClassInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutClassInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutClassInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutClassInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutAcademicClassInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutAcademicClassInput
+  staffAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicClassInput
+  programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionClassInput
+}
+
+export type AcademicClassCreateOrConnectWithoutFeeStructureTargetsInput = {
+  where: Prisma.AcademicClassWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureTargetsInput>
+}
+
+export type AcademicClassCreateWithoutFeeStructureSectionTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  code: string
+  sequence?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  level: Prisma.LevelCreateNestedOneWithoutClassesInput
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicClassesInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutClassInput
+  timetableSchedules?: Prisma.TimetableScheduleCreateNestedManyWithoutAcademicClassInput
+  classSubjects?: Prisma.ClassSubjectCreateNestedManyWithoutClassInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutClassInput
+  sections?: Prisma.SectionCreateNestedManyWithoutClassInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutAcademicClassInput
+  exams?: Prisma.ExamCreateNestedManyWithoutAcademicClassInput
+  staffAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicClassInput
+  programs?: Prisma.ProgramClassCreateNestedManyWithoutAcademicClassInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicClassInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutAcademicClassInput
+}
+
+export type AcademicClassUncheckedCreateWithoutFeeStructureSectionTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  levelId: string
+  name: string
+  code: string
+  sequence?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutClassInput
+  timetableSchedules?: Prisma.TimetableScheduleUncheckedCreateNestedManyWithoutAcademicClassInput
+  classSubjects?: Prisma.ClassSubjectUncheckedCreateNestedManyWithoutClassInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutClassInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutClassInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutAcademicClassInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutAcademicClassInput
+  staffAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicClassInput
+  programs?: Prisma.ProgramClassUncheckedCreateNestedManyWithoutAcademicClassInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicClassInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicClassInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutAcademicClassInput
+}
+
+export type AcademicClassCreateOrConnectWithoutFeeStructureSectionTargetsInput = {
+  where: Prisma.AcademicClassWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureSectionTargetsInput>
+}
+
+export type AcademicClassUpsertWithoutFeeStructureTargetsInput = {
+  update: Prisma.XOR<Prisma.AcademicClassUpdateWithoutFeeStructureTargetsInput, Prisma.AcademicClassUncheckedUpdateWithoutFeeStructureTargetsInput>
+  create: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureTargetsInput>
+  where?: Prisma.AcademicClassWhereInput
+}
+
+export type AcademicClassUpdateToOneWithWhereWithoutFeeStructureTargetsInput = {
+  where?: Prisma.AcademicClassWhereInput
+  data: Prisma.XOR<Prisma.AcademicClassUpdateWithoutFeeStructureTargetsInput, Prisma.AcademicClassUncheckedUpdateWithoutFeeStructureTargetsInput>
+}
+
+export type AcademicClassUpdateWithoutFeeStructureTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  level?: Prisma.LevelUpdateOneRequiredWithoutClassesNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicClassesNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutClassNestedInput
+  timetableSchedules?: Prisma.TimetableScheduleUpdateManyWithoutAcademicClassNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutClassNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutClassNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutClassNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutAcademicClassNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutAcademicClassNestedInput
+  staffAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicClassNestedInput
+  programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
+}
+
+export type AcademicClassUncheckedUpdateWithoutFeeStructureTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  levelId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutClassNestedInput
+  timetableSchedules?: Prisma.TimetableScheduleUncheckedUpdateManyWithoutAcademicClassNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutClassNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutClassNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutClassNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutAcademicClassNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutAcademicClassNestedInput
+  staffAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicClassNestedInput
+  programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
+}
+
+export type AcademicClassUpsertWithoutFeeStructureSectionTargetsInput = {
+  update: Prisma.XOR<Prisma.AcademicClassUpdateWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUncheckedUpdateWithoutFeeStructureSectionTargetsInput>
+  create: Prisma.XOR<Prisma.AcademicClassCreateWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUncheckedCreateWithoutFeeStructureSectionTargetsInput>
+  where?: Prisma.AcademicClassWhereInput
+}
+
+export type AcademicClassUpdateToOneWithWhereWithoutFeeStructureSectionTargetsInput = {
+  where?: Prisma.AcademicClassWhereInput
+  data: Prisma.XOR<Prisma.AcademicClassUpdateWithoutFeeStructureSectionTargetsInput, Prisma.AcademicClassUncheckedUpdateWithoutFeeStructureSectionTargetsInput>
+}
+
+export type AcademicClassUpdateWithoutFeeStructureSectionTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  level?: Prisma.LevelUpdateOneRequiredWithoutClassesNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicClassesNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutClassNestedInput
+  timetableSchedules?: Prisma.TimetableScheduleUpdateManyWithoutAcademicClassNestedInput
+  classSubjects?: Prisma.ClassSubjectUpdateManyWithoutClassNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutClassNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutClassNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutAcademicClassNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutAcademicClassNestedInput
+  staffAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicClassNestedInput
+  programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+}
+
+export type AcademicClassUncheckedUpdateWithoutFeeStructureSectionTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  levelId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutClassNestedInput
+  timetableSchedules?: Prisma.TimetableScheduleUncheckedUpdateManyWithoutAcademicClassNestedInput
+  classSubjects?: Prisma.ClassSubjectUncheckedUpdateManyWithoutClassNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutClassNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutClassNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutAcademicClassNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutAcademicClassNestedInput
+  staffAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicClassNestedInput
+  programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
 }
 
 export type AcademicClassCreateManySchoolInput = {
@@ -2195,6 +2569,8 @@ export type AcademicClassUpdateWithoutSchoolInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutSchoolInput = {
@@ -2218,6 +2594,8 @@ export type AcademicClassUncheckedUpdateWithoutSchoolInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateManyWithoutSchoolInput = {
@@ -2265,6 +2643,8 @@ export type AcademicClassUpdateWithoutLevelInput = {
   programs?: Prisma.ProgramClassUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateWithoutLevelInput = {
@@ -2288,6 +2668,8 @@ export type AcademicClassUncheckedUpdateWithoutLevelInput = {
   programs?: Prisma.ProgramClassUncheckedUpdateManyWithoutAcademicClassNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutAcademicClassNestedInput
+  feeStructureSectionTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionClassNestedInput
 }
 
 export type AcademicClassUncheckedUpdateManyWithoutLevelInput = {
@@ -2319,6 +2701,8 @@ export type AcademicClassCountOutputType = {
   programs: number
   resultPublicationBatches: number
   termReportCardDetails: number
+  feeStructureTargets: number
+  feeStructureSectionTargets: number
 }
 
 export type AcademicClassCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2333,6 +2717,8 @@ export type AcademicClassCountOutputTypeSelect<ExtArgs extends runtime.Types.Ext
   programs?: boolean | AcademicClassCountOutputTypeCountProgramsArgs
   resultPublicationBatches?: boolean | AcademicClassCountOutputTypeCountResultPublicationBatchesArgs
   termReportCardDetails?: boolean | AcademicClassCountOutputTypeCountTermReportCardDetailsArgs
+  feeStructureTargets?: boolean | AcademicClassCountOutputTypeCountFeeStructureTargetsArgs
+  feeStructureSectionTargets?: boolean | AcademicClassCountOutputTypeCountFeeStructureSectionTargetsArgs
 }
 
 /**
@@ -2422,6 +2808,20 @@ export type AcademicClassCountOutputTypeCountTermReportCardDetailsArgs<ExtArgs e
   where?: Prisma.TermReportCardDetailsWhereInput
 }
 
+/**
+ * AcademicClassCountOutputType without action
+ */
+export type AcademicClassCountOutputTypeCountFeeStructureTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureTargetWhereInput
+}
+
+/**
+ * AcademicClassCountOutputType without action
+ */
+export type AcademicClassCountOutputTypeCountFeeStructureSectionTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureTargetWhereInput
+}
+
 
 export type AcademicClassSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -2447,6 +2847,8 @@ export type AcademicClassSelect<ExtArgs extends runtime.Types.Extensions.Interna
   programs?: boolean | Prisma.AcademicClass$programsArgs<ExtArgs>
   resultPublicationBatches?: boolean | Prisma.AcademicClass$resultPublicationBatchesArgs<ExtArgs>
   termReportCardDetails?: boolean | Prisma.AcademicClass$termReportCardDetailsArgs<ExtArgs>
+  feeStructureTargets?: boolean | Prisma.AcademicClass$feeStructureTargetsArgs<ExtArgs>
+  feeStructureSectionTargets?: boolean | Prisma.AcademicClass$feeStructureSectionTargetsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicClassCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["academicClass"]>
 
@@ -2508,6 +2910,8 @@ export type AcademicClassInclude<ExtArgs extends runtime.Types.Extensions.Intern
   programs?: boolean | Prisma.AcademicClass$programsArgs<ExtArgs>
   resultPublicationBatches?: boolean | Prisma.AcademicClass$resultPublicationBatchesArgs<ExtArgs>
   termReportCardDetails?: boolean | Prisma.AcademicClass$termReportCardDetailsArgs<ExtArgs>
+  feeStructureTargets?: boolean | Prisma.AcademicClass$feeStructureTargetsArgs<ExtArgs>
+  feeStructureSectionTargets?: boolean | Prisma.AcademicClass$feeStructureSectionTargetsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicClassCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AcademicClassIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2535,6 +2939,8 @@ export type $AcademicClassPayload<ExtArgs extends runtime.Types.Extensions.Inter
     programs: Prisma.$ProgramClassPayload<ExtArgs>[]
     resultPublicationBatches: Prisma.$ResultPublicationBatchPayload<ExtArgs>[]
     termReportCardDetails: Prisma.$TermReportCardDetailsPayload<ExtArgs>[]
+    feeStructureTargets: Prisma.$FeeStructureTargetPayload<ExtArgs>[]
+    feeStructureSectionTargets: Prisma.$FeeStructureTargetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -2954,6 +3360,8 @@ export interface Prisma__AcademicClassClient<T, Null = never, ExtArgs extends ru
   programs<T extends Prisma.AcademicClass$programsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClass$programsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resultPublicationBatches<T extends Prisma.AcademicClass$resultPublicationBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClass$resultPublicationBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   termReportCardDetails<T extends Prisma.AcademicClass$termReportCardDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClass$termReportCardDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermReportCardDetailsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructureTargets<T extends Prisma.AcademicClass$feeStructureTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClass$feeStructureTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructureSectionTargets<T extends Prisma.AcademicClass$feeStructureSectionTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClass$feeStructureSectionTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3655,6 +4063,54 @@ export type AcademicClass$termReportCardDetailsArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.TermReportCardDetailsScalarFieldEnum | Prisma.TermReportCardDetailsScalarFieldEnum[]
+}
+
+/**
+ * AcademicClass.feeStructureTargets
+ */
+export type AcademicClass$feeStructureTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructureTarget
+   */
+  select?: Prisma.FeeStructureTargetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructureTarget
+   */
+  omit?: Prisma.FeeStructureTargetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureTargetInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureTargetWhereInput
+  orderBy?: Prisma.FeeStructureTargetOrderByWithRelationInput | Prisma.FeeStructureTargetOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureTargetScalarFieldEnum | Prisma.FeeStructureTargetScalarFieldEnum[]
+}
+
+/**
+ * AcademicClass.feeStructureSectionTargets
+ */
+export type AcademicClass$feeStructureSectionTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructureTarget
+   */
+  select?: Prisma.FeeStructureTargetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructureTarget
+   */
+  omit?: Prisma.FeeStructureTargetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureTargetInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureTargetWhereInput
+  orderBy?: Prisma.FeeStructureTargetOrderByWithRelationInput | Prisma.FeeStructureTargetOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureTargetScalarFieldEnum | Prisma.FeeStructureTargetScalarFieldEnum[]
 }
 
 /**

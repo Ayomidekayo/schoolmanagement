@@ -188,6 +188,7 @@ function drawStudentTable(doc: PdfDoc, report: StudentReportCard, primary: strin
 export async function buildStudentReportCardPdf(
   report: StudentReportCard,
   logoBuffer?: Buffer | null,
+  studentPhotoBuffer?: Buffer | null,
 ): Promise<Buffer> {
   const primary = safeColor(report.school.primaryColor, "#17365d");
   const accent = safeColor(report.school.secondaryColor, "#d6a84f");
@@ -226,10 +227,43 @@ export async function buildStudentReportCardPdf(
     const left = doc.page.margins.left;
     const cardGap = 9;
     const cardY = y + 2;
-    const cardWidth = (doc.page.width - doc.page.margins.left - doc.page.margins.right - cardGap * 3) / 4;
+    const photoWidth = 56;
+    const photoHeight = 62;
+    const usableWidth = doc.page.width - doc.page.margins.left - doc.page.margins.right;
+    const cardWidth = (usableWidth - photoWidth - cardGap * 4) / 4;
     const name = [report.student.firstName, report.student.middleName, report.student.lastName]
       .filter(Boolean)
       .join(" ");
+
+    // The student photo is resolved by the API from the school's private media
+    // storage. Never make the PDF renderer fetch a browser-supplied URL.
+    const photoX = left;
+    doc.roundedRect(photoX, cardY, photoWidth, photoHeight, 5)
+      .fillAndStroke("#f8fafc", "#dbe3ed");
+    if (studentPhotoBuffer) {
+      try {
+        doc.image(studentPhotoBuffer, photoX + 4, cardY + 4, {
+          fit: [photoWidth - 8, photoHeight - 8],
+          align: "center",
+          valign: "center",
+        });
+      } catch {
+        doc.font("Helvetica").fontSize(6).fillColor("#94a3b8").text(
+          "PHOTO",
+          photoX + 3,
+          cardY + photoHeight / 2 - 3,
+          { width: photoWidth - 6, align: "center" },
+        );
+      }
+    } else {
+      doc.font("Helvetica").fontSize(6).fillColor("#94a3b8").text(
+        "PHOTO",
+        photoX + 3,
+        cardY + photoHeight / 2 - 3,
+        { width: photoWidth - 6, align: "center" },
+      );
+    }
+
     const metadata = [
       ["Student", name],
       ["Admission No.", report.student.admissionNumber],
@@ -237,12 +271,12 @@ export async function buildStudentReportCardPdf(
       ["Programme", report.program?.name ?? "—"],
     ];
     metadata.forEach(([label, value], index) => {
-      const x = left + index * (cardWidth + cardGap);
-      doc.roundedRect(x, cardY, cardWidth, 42, 5).fillAndStroke("#f8fafc", "#dbe3ed");
-      drawLabelValue(doc, label!, value!, x + 8, cardY + 8, cardWidth - 16);
+      const x = left + photoWidth + cardGap + index * (cardWidth + cardGap);
+      doc.roundedRect(x, cardY, cardWidth, photoHeight, 5).fillAndStroke("#f8fafc", "#dbe3ed");
+      drawLabelValue(doc, label!, value!, x + 8, cardY + 12, cardWidth - 16);
     });
 
-    const metricsY = cardY + 52;
+    const metricsY = cardY + photoHeight + 10;
     const metrics = [
       ["Total Score", report.overall.totalScore.toFixed(2)],
       ["Average", `${report.overall.averageScore.toFixed(2)}%`],

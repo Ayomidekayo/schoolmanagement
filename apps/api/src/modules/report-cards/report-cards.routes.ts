@@ -2,13 +2,17 @@ import { Router, type RequestHandler } from "express";
 import {
   createReportCardsController,
   type SchoolLogoResolver,
+  type StudentPhotoResolver,
   type VerifiedAcademicScopeResolver,
 } from "./report-cards.controller.js";
+import {
+  requireTeacherReportCardAssignment,
+} from "./report-cards.access.js";
 
 /**
- * Mount behind authentication. Each permission middleware must enforce the
- * application's actual RBAC and row-level access rules. In particular,
- * student/guardian self-service access must be limited to linked students.
+ * Mount this router behind authenticate. The injected permission middleware
+ * checks each user's SCHOOL.REPORTS.* permission; the assignment middleware
+ * additionally limits teachers to their assigned class/subjects.
  */
 export function createReportCardsRouter(
   requireStudentReportViewPermission: RequestHandler,
@@ -17,18 +21,44 @@ export function createReportCardsRouter(
   requireDetailsFinalizePermission: RequestHandler,
   resolveVerifiedScope: VerifiedAcademicScopeResolver,
   resolveSchoolLogo?: SchoolLogoResolver,
+  resolveStudentPhoto?: StudentPhotoResolver,
 ) {
   const router = Router();
-  const controller = createReportCardsController(resolveVerifiedScope, resolveSchoolLogo);
+  const controller = createReportCardsController(
+    resolveVerifiedScope,
+    resolveSchoolLogo,
+    resolveStudentPhoto,
+  );
 
-  router.get("/students/:studentId", requireStudentReportViewPermission, controller.getStudentReportCard);
-  router.get("/students/:studentId/pdf", requireStudentReportViewPermission, controller.downloadStudentPdf);
+  router.get(
+    "/students/:studentId",
+    requireStudentReportViewPermission,
+    requireTeacherReportCardAssignment,
+    controller.getStudentReportCard,
+  );
+  router.get(
+    "/students/:studentId/pdf",
+    requireStudentReportViewPermission,
+    requireTeacherReportCardAssignment,
+    controller.downloadStudentPdf,
+  );
 
   router.get("/classes/:classId/export.xlsx", requireClassReportExportPermission, controller.exportClassXlsx);
   router.get("/classes/:classId/export.csv", requireClassReportExportPermission, controller.exportClassCsv);
 
-  router.put("/students/:studentId/details", requireDetailsManagePermission, controller.updateDetails);
-  router.post("/students/:studentId/details/finalize", requireDetailsFinalizePermission, controller.finalizeDetails);
+  router.put(
+    "/students/:studentId/details",
+    requireDetailsManagePermission,
+    requireTeacherReportCardAssignment,
+    // protectPrincipalRemarkForNonAdministrators,
+    controller.updateDetails,
+  );
+  router.post(
+    "/students/:studentId/details/finalize",
+    requireDetailsFinalizePermission,
+    requireTeacherReportCardAssignment,
+    controller.finalizeDetails,
+  );
 
   return router;
 }

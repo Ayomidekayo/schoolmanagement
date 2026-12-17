@@ -230,6 +230,15 @@ export type SchoolMembershipWhereInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentListRelationFilter
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentListRelationFilter
   examPublicationEvents?: Prisma.ExamPublicationEventListRelationFilter
+  feeStructuresCreated?: Prisma.FeeStructureListRelationFilter
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideListRelationFilter
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideListRelationFilter
+  feeConcessionsCreated?: Prisma.FeeConcessionListRelationFilter
+  feeConcessionsApproved?: Prisma.FeeConcessionListRelationFilter
+  invoicesCreated?: Prisma.InvoiceListRelationFilter
+  invoicesIssued?: Prisma.InvoiceListRelationFilter
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentListRelationFilter
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentListRelationFilter
 }
 
 export type SchoolMembershipOrderByWithRelationInput = {
@@ -258,6 +267,15 @@ export type SchoolMembershipOrderByWithRelationInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentOrderByRelationAggregateInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentOrderByRelationAggregateInput
   examPublicationEvents?: Prisma.ExamPublicationEventOrderByRelationAggregateInput
+  feeStructuresCreated?: Prisma.FeeStructureOrderByRelationAggregateInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideOrderByRelationAggregateInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideOrderByRelationAggregateInput
+  feeConcessionsCreated?: Prisma.FeeConcessionOrderByRelationAggregateInput
+  feeConcessionsApproved?: Prisma.FeeConcessionOrderByRelationAggregateInput
+  invoicesCreated?: Prisma.InvoiceOrderByRelationAggregateInput
+  invoicesIssued?: Prisma.InvoiceOrderByRelationAggregateInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentOrderByRelationAggregateInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentOrderByRelationAggregateInput
 }
 
 export type SchoolMembershipWhereUniqueInput = Prisma.AtLeast<{
@@ -291,6 +309,15 @@ export type SchoolMembershipWhereUniqueInput = Prisma.AtLeast<{
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentListRelationFilter
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentListRelationFilter
   examPublicationEvents?: Prisma.ExamPublicationEventListRelationFilter
+  feeStructuresCreated?: Prisma.FeeStructureListRelationFilter
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideListRelationFilter
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideListRelationFilter
+  feeConcessionsCreated?: Prisma.FeeConcessionListRelationFilter
+  feeConcessionsApproved?: Prisma.FeeConcessionListRelationFilter
+  invoicesCreated?: Prisma.InvoiceListRelationFilter
+  invoicesIssued?: Prisma.InvoiceListRelationFilter
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentListRelationFilter
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentListRelationFilter
 }, "id" | "schoolId_userId" | "id_schoolId">
 
 export type SchoolMembershipOrderByWithAggregationInput = {
@@ -347,6 +374,15 @@ export type SchoolMembershipCreateInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateInput = {
@@ -373,6 +409,15 @@ export type SchoolMembershipUncheckedCreateInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUpdateInput = {
@@ -399,6 +444,15 @@ export type SchoolMembershipUpdateInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateInput = {
@@ -425,6 +479,15 @@ export type SchoolMembershipUncheckedUpdateInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateManyInput = {
@@ -819,6 +882,140 @@ export type SchoolMembershipUpdateOneRequiredWithoutExamPublicationEventsNestedI
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutExamPublicationEventsInput, Prisma.SchoolMembershipUpdateWithoutExamPublicationEventsInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutExamPublicationEventsInput>
 }
 
+export type SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeStructuresCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutFeeStructuresCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeStructuresCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutFeeStructuresCreatedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutFeeStructuresCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUpdateWithoutFeeStructuresCreatedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeStructuresCreatedInput>
+}
+
+export type SchoolMembershipCreateNestedOneWithoutStudentFeeOverridesCreatedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutStudentFeeOverridesCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipCreateNestedOneWithoutStudentFeeOverridesApprovedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesApprovedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutStudentFeeOverridesApprovedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipUpdateOneRequiredWithoutStudentFeeOverridesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutStudentFeeOverridesCreatedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutStudentFeeOverridesCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUpdateWithoutStudentFeeOverridesCreatedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesCreatedInput>
+}
+
+export type SchoolMembershipUpdateOneWithoutStudentFeeOverridesApprovedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesApprovedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutStudentFeeOverridesApprovedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutStudentFeeOverridesApprovedInput
+  disconnect?: Prisma.SchoolMembershipWhereInput | boolean
+  delete?: Prisma.SchoolMembershipWhereInput | boolean
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUpdateWithoutStudentFeeOverridesApprovedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesApprovedInput>
+}
+
+export type SchoolMembershipCreateNestedOneWithoutFeeConcessionsCreatedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutFeeConcessionsCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipCreateNestedOneWithoutFeeConcessionsApprovedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsApprovedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutFeeConcessionsApprovedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipUpdateOneRequiredWithoutFeeConcessionsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutFeeConcessionsCreatedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutFeeConcessionsCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUpdateWithoutFeeConcessionsCreatedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeConcessionsCreatedInput>
+}
+
+export type SchoolMembershipUpdateOneWithoutFeeConcessionsApprovedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsApprovedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutFeeConcessionsApprovedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutFeeConcessionsApprovedInput
+  disconnect?: Prisma.SchoolMembershipWhereInput | boolean
+  delete?: Prisma.SchoolMembershipWhereInput | boolean
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUpdateWithoutFeeConcessionsApprovedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeConcessionsApprovedInput>
+}
+
+export type SchoolMembershipCreateNestedOneWithoutInvoicesCreatedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoicesCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipCreateNestedOneWithoutInvoicesIssuedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesIssuedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoicesIssuedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipUpdateOneRequiredWithoutInvoicesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoicesCreatedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutInvoicesCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUpdateWithoutInvoicesCreatedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoicesCreatedInput>
+}
+
+export type SchoolMembershipUpdateOneWithoutInvoicesIssuedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesIssuedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoicesIssuedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutInvoicesIssuedInput
+  disconnect?: Prisma.SchoolMembershipWhereInput | boolean
+  delete?: Prisma.SchoolMembershipWhereInput | boolean
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUpdateWithoutInvoicesIssuedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoicesIssuedInput>
+}
+
+export type SchoolMembershipCreateNestedOneWithoutInvoiceAdjustmentsCreatedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoiceAdjustmentsCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipCreateNestedOneWithoutInvoiceAdjustmentsApprovedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsApprovedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoiceAdjustmentsApprovedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+}
+
+export type SchoolMembershipUpdateOneRequiredWithoutInvoiceAdjustmentsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsCreatedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoiceAdjustmentsCreatedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutInvoiceAdjustmentsCreatedInput
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUpdateWithoutInvoiceAdjustmentsCreatedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsCreatedInput>
+}
+
+export type SchoolMembershipUpdateOneWithoutInvoiceAdjustmentsApprovedNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsApprovedInput>
+  connectOrCreate?: Prisma.SchoolMembershipCreateOrConnectWithoutInvoiceAdjustmentsApprovedInput
+  upsert?: Prisma.SchoolMembershipUpsertWithoutInvoiceAdjustmentsApprovedInput
+  disconnect?: Prisma.SchoolMembershipWhereInput | boolean
+  delete?: Prisma.SchoolMembershipWhereInput | boolean
+  connect?: Prisma.SchoolMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolMembershipUpdateToOneWithWhereWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUpdateWithoutInvoiceAdjustmentsApprovedInput>, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsApprovedInput>
+}
+
 export type SchoolMembershipCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -842,6 +1039,15 @@ export type SchoolMembershipCreateWithoutSchoolInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutSchoolInput = {
@@ -867,6 +1073,15 @@ export type SchoolMembershipUncheckedCreateWithoutSchoolInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutSchoolInput = {
@@ -933,6 +1148,15 @@ export type SchoolMembershipCreateWithoutUserInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutUserInput = {
@@ -958,6 +1182,15 @@ export type SchoolMembershipUncheckedCreateWithoutUserInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutUserInput = {
@@ -1009,6 +1242,15 @@ export type SchoolMembershipCreateWithoutRolesLockedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutRolesLockedInput = {
@@ -1034,6 +1276,15 @@ export type SchoolMembershipUncheckedCreateWithoutRolesLockedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutRolesLockedInput = {
@@ -1075,6 +1326,15 @@ export type SchoolMembershipUpdateWithoutRolesLockedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutRolesLockedInput = {
@@ -1100,6 +1360,15 @@ export type SchoolMembershipUncheckedUpdateWithoutRolesLockedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutRolesInput = {
@@ -1125,6 +1394,15 @@ export type SchoolMembershipCreateWithoutRolesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutRolesInput = {
@@ -1150,6 +1428,15 @@ export type SchoolMembershipUncheckedCreateWithoutRolesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutRolesInput = {
@@ -1191,6 +1478,15 @@ export type SchoolMembershipUpdateWithoutRolesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutRolesInput = {
@@ -1216,6 +1512,15 @@ export type SchoolMembershipUncheckedUpdateWithoutRolesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutRolePermissionGrantsLockedInput = {
@@ -1241,6 +1546,15 @@ export type SchoolMembershipCreateWithoutRolePermissionGrantsLockedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutRolePermissionGrantsLockedInput = {
@@ -1266,6 +1580,15 @@ export type SchoolMembershipUncheckedCreateWithoutRolePermissionGrantsLockedInpu
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutRolePermissionGrantsLockedInput = {
@@ -1307,6 +1630,15 @@ export type SchoolMembershipUpdateWithoutRolePermissionGrantsLockedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutRolePermissionGrantsLockedInput = {
@@ -1332,6 +1664,15 @@ export type SchoolMembershipUncheckedUpdateWithoutRolePermissionGrantsLockedInpu
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutPermissionOverridesInput = {
@@ -1357,6 +1698,15 @@ export type SchoolMembershipCreateWithoutPermissionOverridesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutPermissionOverridesInput = {
@@ -1382,6 +1732,15 @@ export type SchoolMembershipUncheckedCreateWithoutPermissionOverridesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutPermissionOverridesInput = {
@@ -1412,6 +1771,15 @@ export type SchoolMembershipCreateWithoutPermissionOverridesCreatedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutPermissionOverridesCreatedInput = {
@@ -1437,6 +1805,15 @@ export type SchoolMembershipUncheckedCreateWithoutPermissionOverridesCreatedInpu
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutPermissionOverridesCreatedInput = {
@@ -1478,6 +1855,15 @@ export type SchoolMembershipUpdateWithoutPermissionOverridesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutPermissionOverridesInput = {
@@ -1503,6 +1889,15 @@ export type SchoolMembershipUncheckedUpdateWithoutPermissionOverridesInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUpsertWithoutPermissionOverridesCreatedInput = {
@@ -1539,6 +1934,15 @@ export type SchoolMembershipUpdateWithoutPermissionOverridesCreatedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutPermissionOverridesCreatedInput = {
@@ -1564,6 +1968,15 @@ export type SchoolMembershipUncheckedUpdateWithoutPermissionOverridesCreatedInpu
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutDelegationsReceivedInput = {
@@ -1589,6 +2002,15 @@ export type SchoolMembershipCreateWithoutDelegationsReceivedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutDelegationsReceivedInput = {
@@ -1614,6 +2036,15 @@ export type SchoolMembershipUncheckedCreateWithoutDelegationsReceivedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutDelegationsReceivedInput = {
@@ -1644,6 +2075,15 @@ export type SchoolMembershipCreateWithoutDelegationsGrantedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutDelegationsGrantedInput = {
@@ -1669,6 +2109,15 @@ export type SchoolMembershipUncheckedCreateWithoutDelegationsGrantedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutDelegationsGrantedInput = {
@@ -1710,6 +2159,15 @@ export type SchoolMembershipUpdateWithoutDelegationsReceivedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutDelegationsReceivedInput = {
@@ -1735,6 +2193,15 @@ export type SchoolMembershipUncheckedUpdateWithoutDelegationsReceivedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUpsertWithoutDelegationsGrantedInput = {
@@ -1771,6 +2238,15 @@ export type SchoolMembershipUpdateWithoutDelegationsGrantedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutDelegationsGrantedInput = {
@@ -1796,6 +2272,15 @@ export type SchoolMembershipUncheckedUpdateWithoutDelegationsGrantedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutAuthorizationActionsInput = {
@@ -1821,6 +2306,15 @@ export type SchoolMembershipCreateWithoutAuthorizationActionsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutAuthorizationActionsInput = {
@@ -1846,6 +2340,15 @@ export type SchoolMembershipUncheckedCreateWithoutAuthorizationActionsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutAuthorizationActionsInput = {
@@ -1876,6 +2379,15 @@ export type SchoolMembershipCreateWithoutAuthorizationTargetsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutAuthorizationTargetsInput = {
@@ -1901,6 +2413,15 @@ export type SchoolMembershipUncheckedCreateWithoutAuthorizationTargetsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutAuthorizationTargetsInput = {
@@ -1942,6 +2463,15 @@ export type SchoolMembershipUpdateWithoutAuthorizationActionsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutAuthorizationActionsInput = {
@@ -1967,6 +2497,15 @@ export type SchoolMembershipUncheckedUpdateWithoutAuthorizationActionsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUpsertWithoutAuthorizationTargetsInput = {
@@ -2003,6 +2542,15 @@ export type SchoolMembershipUpdateWithoutAuthorizationTargetsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutAuthorizationTargetsInput = {
@@ -2028,6 +2576,15 @@ export type SchoolMembershipUncheckedUpdateWithoutAuthorizationTargetsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutCampusAssignmentsInput = {
@@ -2053,6 +2610,15 @@ export type SchoolMembershipCreateWithoutCampusAssignmentsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutCampusAssignmentsInput = {
@@ -2078,6 +2644,15 @@ export type SchoolMembershipUncheckedCreateWithoutCampusAssignmentsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutCampusAssignmentsInput = {
@@ -2108,6 +2683,15 @@ export type SchoolMembershipCreateWithoutCampusAssignmentsCreatedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutCampusAssignmentsCreatedInput = {
@@ -2133,6 +2717,15 @@ export type SchoolMembershipUncheckedCreateWithoutCampusAssignmentsCreatedInput 
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutCampusAssignmentsCreatedInput = {
@@ -2174,6 +2767,15 @@ export type SchoolMembershipUpdateWithoutCampusAssignmentsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutCampusAssignmentsInput = {
@@ -2199,6 +2801,15 @@ export type SchoolMembershipUncheckedUpdateWithoutCampusAssignmentsInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUpsertWithoutCampusAssignmentsCreatedInput = {
@@ -2235,6 +2846,15 @@ export type SchoolMembershipUpdateWithoutCampusAssignmentsCreatedInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutCampusAssignmentsCreatedInput = {
@@ -2260,6 +2880,15 @@ export type SchoolMembershipUncheckedUpdateWithoutCampusAssignmentsCreatedInput 
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutStaffClassAssignmentsCreatedInput = {
@@ -2285,6 +2914,15 @@ export type SchoolMembershipCreateWithoutStaffClassAssignmentsCreatedInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutStaffClassAssignmentsCreatedInput = {
@@ -2310,6 +2948,15 @@ export type SchoolMembershipUncheckedCreateWithoutStaffClassAssignmentsCreatedIn
   authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutStaffClassAssignmentsCreatedInput = {
@@ -2351,6 +2998,15 @@ export type SchoolMembershipUpdateWithoutStaffClassAssignmentsCreatedInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutStaffClassAssignmentsCreatedInput = {
@@ -2376,6 +3032,15 @@ export type SchoolMembershipUncheckedUpdateWithoutStaffClassAssignmentsCreatedIn
   authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutStaffSubjectAssignmentsCreatedInput = {
@@ -2401,6 +3066,15 @@ export type SchoolMembershipCreateWithoutStaffSubjectAssignmentsCreatedInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutStaffSubjectAssignmentsCreatedInput = {
@@ -2426,6 +3100,15 @@ export type SchoolMembershipUncheckedCreateWithoutStaffSubjectAssignmentsCreated
   authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutStaffSubjectAssignmentsCreatedInput = {
@@ -2467,6 +3150,15 @@ export type SchoolMembershipUpdateWithoutStaffSubjectAssignmentsCreatedInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutStaffSubjectAssignmentsCreatedInput = {
@@ -2492,6 +3184,15 @@ export type SchoolMembershipUncheckedUpdateWithoutStaffSubjectAssignmentsCreated
   authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipCreateWithoutExamPublicationEventsInput = {
@@ -2517,6 +3218,15 @@ export type SchoolMembershipCreateWithoutExamPublicationEventsInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipUncheckedCreateWithoutExamPublicationEventsInput = {
@@ -2542,6 +3252,15 @@ export type SchoolMembershipUncheckedCreateWithoutExamPublicationEventsInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
 }
 
 export type SchoolMembershipCreateOrConnectWithoutExamPublicationEventsInput = {
@@ -2583,6 +3302,15 @@ export type SchoolMembershipUpdateWithoutExamPublicationEventsInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutExamPublicationEventsInput = {
@@ -2608,6 +3336,1383 @@ export type SchoolMembershipUncheckedUpdateWithoutExamPublicationEventsInput = {
   authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipCreateWithoutFeeStructuresCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutFeeStructuresCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutFeeStructuresCreatedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeStructuresCreatedInput>
+}
+
+export type SchoolMembershipUpsertWithoutFeeStructuresCreatedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeStructuresCreatedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeStructuresCreatedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutFeeStructuresCreatedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutFeeStructuresCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeStructuresCreatedInput>
+}
+
+export type SchoolMembershipUpdateWithoutFeeStructuresCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutFeeStructuresCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipCreateWithoutStudentFeeOverridesCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutStudentFeeOverridesCreatedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesCreatedInput>
+}
+
+export type SchoolMembershipCreateWithoutStudentFeeOverridesApprovedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesApprovedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutStudentFeeOverridesApprovedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesApprovedInput>
+}
+
+export type SchoolMembershipUpsertWithoutStudentFeeOverridesCreatedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesCreatedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesCreatedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutStudentFeeOverridesCreatedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutStudentFeeOverridesCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesCreatedInput>
+}
+
+export type SchoolMembershipUpdateWithoutStudentFeeOverridesCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUpsertWithoutStudentFeeOverridesApprovedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesApprovedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutStudentFeeOverridesApprovedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutStudentFeeOverridesApprovedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutStudentFeeOverridesApprovedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesApprovedInput>
+}
+
+export type SchoolMembershipUpdateWithoutStudentFeeOverridesApprovedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutStudentFeeOverridesApprovedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipCreateWithoutFeeConcessionsCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutFeeConcessionsCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutFeeConcessionsCreatedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsCreatedInput>
+}
+
+export type SchoolMembershipCreateWithoutFeeConcessionsApprovedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutFeeConcessionsApprovedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutFeeConcessionsApprovedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsApprovedInput>
+}
+
+export type SchoolMembershipUpsertWithoutFeeConcessionsCreatedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeConcessionsCreatedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsCreatedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutFeeConcessionsCreatedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutFeeConcessionsCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeConcessionsCreatedInput>
+}
+
+export type SchoolMembershipUpdateWithoutFeeConcessionsCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutFeeConcessionsCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUpsertWithoutFeeConcessionsApprovedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeConcessionsApprovedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutFeeConcessionsApprovedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutFeeConcessionsApprovedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutFeeConcessionsApprovedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutFeeConcessionsApprovedInput>
+}
+
+export type SchoolMembershipUpdateWithoutFeeConcessionsApprovedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutFeeConcessionsApprovedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipCreateWithoutInvoicesCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutInvoicesCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutInvoicesCreatedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesCreatedInput>
+}
+
+export type SchoolMembershipCreateWithoutInvoicesIssuedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutInvoicesIssuedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutInvoicesIssuedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesIssuedInput>
+}
+
+export type SchoolMembershipUpsertWithoutInvoicesCreatedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoicesCreatedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesCreatedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutInvoicesCreatedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoicesCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoicesCreatedInput>
+}
+
+export type SchoolMembershipUpdateWithoutInvoicesCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutInvoicesCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUpsertWithoutInvoicesIssuedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoicesIssuedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoicesIssuedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutInvoicesIssuedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoicesIssuedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoicesIssuedInput>
+}
+
+export type SchoolMembershipUpdateWithoutInvoicesIssuedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutInvoicesIssuedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipCreateWithoutInvoiceAdjustmentsCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsCreatedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutInvoiceAdjustmentsCreatedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsCreatedInput>
+}
+
+export type SchoolMembershipCreateWithoutInvoiceAdjustmentsApprovedInput = {
+  isDeleted?: boolean
+  id?: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutMembershipsInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutCreatedByInput
+}
+
+export type SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsApprovedInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  status?: $Enums.MembershipStatus
+  joinedAt?: Date | string
+  leftAt?: Date | string | null
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutMembershipInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedCreateNestedManyWithoutLockedByMembershipInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutMembershipInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutMembershipInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedCreateNestedManyWithoutGrantedByMembershipInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutActorMembershipInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedCreateNestedManyWithoutTargetMembershipInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedCreateNestedManyWithoutActorMembershipInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutCreatedByInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutApprovedByInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutCreatedByInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutApprovedByInput
+  invoicesCreated?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type SchoolMembershipCreateOrConnectWithoutInvoiceAdjustmentsApprovedInput = {
+  where: Prisma.SchoolMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsApprovedInput>
+}
+
+export type SchoolMembershipUpsertWithoutInvoiceAdjustmentsCreatedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsCreatedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsCreatedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutInvoiceAdjustmentsCreatedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoiceAdjustmentsCreatedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsCreatedInput>
+}
+
+export type SchoolMembershipUpdateWithoutInvoiceAdjustmentsCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsCreatedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type SchoolMembershipUpsertWithoutInvoiceAdjustmentsApprovedInput = {
+  update: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsApprovedInput>
+  create: Prisma.XOR<Prisma.SchoolMembershipCreateWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUncheckedCreateWithoutInvoiceAdjustmentsApprovedInput>
+  where?: Prisma.SchoolMembershipWhereInput
+}
+
+export type SchoolMembershipUpdateToOneWithWhereWithoutInvoiceAdjustmentsApprovedInput = {
+  where?: Prisma.SchoolMembershipWhereInput
+  data: Prisma.XOR<Prisma.SchoolMembershipUpdateWithoutInvoiceAdjustmentsApprovedInput, Prisma.SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsApprovedInput>
+}
+
+export type SchoolMembershipUpdateWithoutInvoiceAdjustmentsApprovedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type SchoolMembershipUncheckedUpdateWithoutInvoiceAdjustmentsApprovedInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverrides?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutMembershipNestedInput
+  permissionOverridesCreated?: Prisma.MembershipPermissionOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  rolePermissionGrantsLocked?: Prisma.SchoolRolePermissionUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  rolesLocked?: Prisma.SchoolRoleUncheckedUpdateManyWithoutLockedByMembershipNestedInput
+  campusAssignments?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutMembershipNestedInput
+  campusAssignmentsCreated?: Prisma.MembershipCampusAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  delegationsReceived?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutMembershipNestedInput
+  delegationsGranted?: Prisma.SchoolAccessDelegationUncheckedUpdateManyWithoutGrantedByMembershipNestedInput
+  authorizationActions?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutActorMembershipNestedInput
+  authorizationTargets?: Prisma.AuthorizationAuditLogUncheckedUpdateManyWithoutTargetMembershipNestedInput
+  staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type SchoolMembershipCreateManySchoolInput = {
@@ -2644,6 +4749,15 @@ export type SchoolMembershipUpdateWithoutSchoolInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutSchoolInput = {
@@ -2669,6 +4783,15 @@ export type SchoolMembershipUncheckedUpdateWithoutSchoolInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateManyWithoutSchoolInput = {
@@ -2716,6 +4839,15 @@ export type SchoolMembershipUpdateWithoutUserInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateWithoutUserInput = {
@@ -2741,6 +4873,15 @@ export type SchoolMembershipUncheckedUpdateWithoutUserInput = {
   staffClassAssignmentsCreated?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   staffSubjectAssignmentsCreated?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   examPublicationEvents?: Prisma.ExamPublicationEventUncheckedUpdateManyWithoutActorMembershipNestedInput
+  feeStructuresCreated?: Prisma.FeeStructureUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesCreated?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutCreatedByNestedInput
+  studentFeeOverridesApproved?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutApprovedByNestedInput
+  feeConcessionsCreated?: Prisma.FeeConcessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  feeConcessionsApproved?: Prisma.FeeConcessionUncheckedUpdateManyWithoutApprovedByNestedInput
+  invoicesCreated?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  invoiceAdjustmentsCreated?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoiceAdjustmentsApproved?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 export type SchoolMembershipUncheckedUpdateManyWithoutUserInput = {
@@ -2774,6 +4915,15 @@ export type SchoolMembershipCountOutputType = {
   staffClassAssignmentsCreated: number
   staffSubjectAssignmentsCreated: number
   examPublicationEvents: number
+  feeStructuresCreated: number
+  studentFeeOverridesCreated: number
+  studentFeeOverridesApproved: number
+  feeConcessionsCreated: number
+  feeConcessionsApproved: number
+  invoicesCreated: number
+  invoicesIssued: number
+  invoiceAdjustmentsCreated: number
+  invoiceAdjustmentsApproved: number
 }
 
 export type SchoolMembershipCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2791,6 +4941,15 @@ export type SchoolMembershipCountOutputTypeSelect<ExtArgs extends runtime.Types.
   staffClassAssignmentsCreated?: boolean | SchoolMembershipCountOutputTypeCountStaffClassAssignmentsCreatedArgs
   staffSubjectAssignmentsCreated?: boolean | SchoolMembershipCountOutputTypeCountStaffSubjectAssignmentsCreatedArgs
   examPublicationEvents?: boolean | SchoolMembershipCountOutputTypeCountExamPublicationEventsArgs
+  feeStructuresCreated?: boolean | SchoolMembershipCountOutputTypeCountFeeStructuresCreatedArgs
+  studentFeeOverridesCreated?: boolean | SchoolMembershipCountOutputTypeCountStudentFeeOverridesCreatedArgs
+  studentFeeOverridesApproved?: boolean | SchoolMembershipCountOutputTypeCountStudentFeeOverridesApprovedArgs
+  feeConcessionsCreated?: boolean | SchoolMembershipCountOutputTypeCountFeeConcessionsCreatedArgs
+  feeConcessionsApproved?: boolean | SchoolMembershipCountOutputTypeCountFeeConcessionsApprovedArgs
+  invoicesCreated?: boolean | SchoolMembershipCountOutputTypeCountInvoicesCreatedArgs
+  invoicesIssued?: boolean | SchoolMembershipCountOutputTypeCountInvoicesIssuedArgs
+  invoiceAdjustmentsCreated?: boolean | SchoolMembershipCountOutputTypeCountInvoiceAdjustmentsCreatedArgs
+  invoiceAdjustmentsApproved?: boolean | SchoolMembershipCountOutputTypeCountInvoiceAdjustmentsApprovedArgs
 }
 
 /**
@@ -2901,6 +5060,69 @@ export type SchoolMembershipCountOutputTypeCountExamPublicationEventsArgs<ExtArg
   where?: Prisma.ExamPublicationEventWhereInput
 }
 
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountFeeStructuresCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountStudentFeeOverridesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentFeeOverrideWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountStudentFeeOverridesApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentFeeOverrideWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountFeeConcessionsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeConcessionWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountFeeConcessionsApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeConcessionWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountInvoicesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountInvoicesIssuedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountInvoiceAdjustmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceAdjustmentWhereInput
+}
+
+/**
+ * SchoolMembershipCountOutputType without action
+ */
+export type SchoolMembershipCountOutputTypeCountInvoiceAdjustmentsApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceAdjustmentWhereInput
+}
+
 
 export type SchoolMembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -2928,6 +5150,15 @@ export type SchoolMembershipSelect<ExtArgs extends runtime.Types.Extensions.Inte
   staffClassAssignmentsCreated?: boolean | Prisma.SchoolMembership$staffClassAssignmentsCreatedArgs<ExtArgs>
   staffSubjectAssignmentsCreated?: boolean | Prisma.SchoolMembership$staffSubjectAssignmentsCreatedArgs<ExtArgs>
   examPublicationEvents?: boolean | Prisma.SchoolMembership$examPublicationEventsArgs<ExtArgs>
+  feeStructuresCreated?: boolean | Prisma.SchoolMembership$feeStructuresCreatedArgs<ExtArgs>
+  studentFeeOverridesCreated?: boolean | Prisma.SchoolMembership$studentFeeOverridesCreatedArgs<ExtArgs>
+  studentFeeOverridesApproved?: boolean | Prisma.SchoolMembership$studentFeeOverridesApprovedArgs<ExtArgs>
+  feeConcessionsCreated?: boolean | Prisma.SchoolMembership$feeConcessionsCreatedArgs<ExtArgs>
+  feeConcessionsApproved?: boolean | Prisma.SchoolMembership$feeConcessionsApprovedArgs<ExtArgs>
+  invoicesCreated?: boolean | Prisma.SchoolMembership$invoicesCreatedArgs<ExtArgs>
+  invoicesIssued?: boolean | Prisma.SchoolMembership$invoicesIssuedArgs<ExtArgs>
+  invoiceAdjustmentsCreated?: boolean | Prisma.SchoolMembership$invoiceAdjustmentsCreatedArgs<ExtArgs>
+  invoiceAdjustmentsApproved?: boolean | Prisma.SchoolMembership$invoiceAdjustmentsApprovedArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolMembershipCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolMembership"]>
 
@@ -2989,6 +5220,15 @@ export type SchoolMembershipInclude<ExtArgs extends runtime.Types.Extensions.Int
   staffClassAssignmentsCreated?: boolean | Prisma.SchoolMembership$staffClassAssignmentsCreatedArgs<ExtArgs>
   staffSubjectAssignmentsCreated?: boolean | Prisma.SchoolMembership$staffSubjectAssignmentsCreatedArgs<ExtArgs>
   examPublicationEvents?: boolean | Prisma.SchoolMembership$examPublicationEventsArgs<ExtArgs>
+  feeStructuresCreated?: boolean | Prisma.SchoolMembership$feeStructuresCreatedArgs<ExtArgs>
+  studentFeeOverridesCreated?: boolean | Prisma.SchoolMembership$studentFeeOverridesCreatedArgs<ExtArgs>
+  studentFeeOverridesApproved?: boolean | Prisma.SchoolMembership$studentFeeOverridesApprovedArgs<ExtArgs>
+  feeConcessionsCreated?: boolean | Prisma.SchoolMembership$feeConcessionsCreatedArgs<ExtArgs>
+  feeConcessionsApproved?: boolean | Prisma.SchoolMembership$feeConcessionsApprovedArgs<ExtArgs>
+  invoicesCreated?: boolean | Prisma.SchoolMembership$invoicesCreatedArgs<ExtArgs>
+  invoicesIssued?: boolean | Prisma.SchoolMembership$invoicesIssuedArgs<ExtArgs>
+  invoiceAdjustmentsCreated?: boolean | Prisma.SchoolMembership$invoiceAdjustmentsCreatedArgs<ExtArgs>
+  invoiceAdjustmentsApproved?: boolean | Prisma.SchoolMembership$invoiceAdjustmentsApprovedArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolMembershipCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolMembershipIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3019,6 +5259,15 @@ export type $SchoolMembershipPayload<ExtArgs extends runtime.Types.Extensions.In
     staffClassAssignmentsCreated: Prisma.$StaffClassAssignmentPayload<ExtArgs>[]
     staffSubjectAssignmentsCreated: Prisma.$StaffSubjectAssignmentPayload<ExtArgs>[]
     examPublicationEvents: Prisma.$ExamPublicationEventPayload<ExtArgs>[]
+    feeStructuresCreated: Prisma.$FeeStructurePayload<ExtArgs>[]
+    studentFeeOverridesCreated: Prisma.$StudentFeeOverridePayload<ExtArgs>[]
+    studentFeeOverridesApproved: Prisma.$StudentFeeOverridePayload<ExtArgs>[]
+    feeConcessionsCreated: Prisma.$FeeConcessionPayload<ExtArgs>[]
+    feeConcessionsApproved: Prisma.$FeeConcessionPayload<ExtArgs>[]
+    invoicesCreated: Prisma.$InvoicePayload<ExtArgs>[]
+    invoicesIssued: Prisma.$InvoicePayload<ExtArgs>[]
+    invoiceAdjustmentsCreated: Prisma.$InvoiceAdjustmentPayload<ExtArgs>[]
+    invoiceAdjustmentsApproved: Prisma.$InvoiceAdjustmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -3440,6 +5689,15 @@ export interface Prisma__SchoolMembershipClient<T, Null = never, ExtArgs extends
   staffClassAssignmentsCreated<T extends Prisma.SchoolMembership$staffClassAssignmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$staffClassAssignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffClassAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffSubjectAssignmentsCreated<T extends Prisma.SchoolMembership$staffSubjectAssignmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$staffSubjectAssignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffSubjectAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   examPublicationEvents<T extends Prisma.SchoolMembership$examPublicationEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$examPublicationEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPublicationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructuresCreated<T extends Prisma.SchoolMembership$feeStructuresCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$feeStructuresCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studentFeeOverridesCreated<T extends Prisma.SchoolMembership$studentFeeOverridesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$studentFeeOverridesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentFeeOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studentFeeOverridesApproved<T extends Prisma.SchoolMembership$studentFeeOverridesApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$studentFeeOverridesApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentFeeOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeConcessionsCreated<T extends Prisma.SchoolMembership$feeConcessionsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$feeConcessionsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeConcessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeConcessionsApproved<T extends Prisma.SchoolMembership$feeConcessionsApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$feeConcessionsApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeConcessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoicesCreated<T extends Prisma.SchoolMembership$invoicesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$invoicesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoicesIssued<T extends Prisma.SchoolMembership$invoicesIssuedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$invoicesIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceAdjustmentsCreated<T extends Prisma.SchoolMembership$invoiceAdjustmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$invoiceAdjustmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceAdjustmentsApproved<T extends Prisma.SchoolMembership$invoiceAdjustmentsApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembership$invoiceAdjustmentsApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4231,6 +6489,222 @@ export type SchoolMembership$examPublicationEventsArgs<ExtArgs extends runtime.T
   take?: number
   skip?: number
   distinct?: Prisma.ExamPublicationEventScalarFieldEnum | Prisma.ExamPublicationEventScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.feeStructuresCreated
+ */
+export type SchoolMembership$feeStructuresCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructure
+   */
+  select?: Prisma.FeeStructureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructure
+   */
+  omit?: Prisma.FeeStructureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureWhereInput
+  orderBy?: Prisma.FeeStructureOrderByWithRelationInput | Prisma.FeeStructureOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureScalarFieldEnum | Prisma.FeeStructureScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.studentFeeOverridesCreated
+ */
+export type SchoolMembership$studentFeeOverridesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentFeeOverride
+   */
+  select?: Prisma.StudentFeeOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentFeeOverride
+   */
+  omit?: Prisma.StudentFeeOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentFeeOverrideInclude<ExtArgs> | null
+  where?: Prisma.StudentFeeOverrideWhereInput
+  orderBy?: Prisma.StudentFeeOverrideOrderByWithRelationInput | Prisma.StudentFeeOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.StudentFeeOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentFeeOverrideScalarFieldEnum | Prisma.StudentFeeOverrideScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.studentFeeOverridesApproved
+ */
+export type SchoolMembership$studentFeeOverridesApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentFeeOverride
+   */
+  select?: Prisma.StudentFeeOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentFeeOverride
+   */
+  omit?: Prisma.StudentFeeOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentFeeOverrideInclude<ExtArgs> | null
+  where?: Prisma.StudentFeeOverrideWhereInput
+  orderBy?: Prisma.StudentFeeOverrideOrderByWithRelationInput | Prisma.StudentFeeOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.StudentFeeOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentFeeOverrideScalarFieldEnum | Prisma.StudentFeeOverrideScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.feeConcessionsCreated
+ */
+export type SchoolMembership$feeConcessionsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeConcession
+   */
+  select?: Prisma.FeeConcessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeConcession
+   */
+  omit?: Prisma.FeeConcessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeConcessionInclude<ExtArgs> | null
+  where?: Prisma.FeeConcessionWhereInput
+  orderBy?: Prisma.FeeConcessionOrderByWithRelationInput | Prisma.FeeConcessionOrderByWithRelationInput[]
+  cursor?: Prisma.FeeConcessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeConcessionScalarFieldEnum | Prisma.FeeConcessionScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.feeConcessionsApproved
+ */
+export type SchoolMembership$feeConcessionsApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeConcession
+   */
+  select?: Prisma.FeeConcessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeConcession
+   */
+  omit?: Prisma.FeeConcessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeConcessionInclude<ExtArgs> | null
+  where?: Prisma.FeeConcessionWhereInput
+  orderBy?: Prisma.FeeConcessionOrderByWithRelationInput | Prisma.FeeConcessionOrderByWithRelationInput[]
+  cursor?: Prisma.FeeConcessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeConcessionScalarFieldEnum | Prisma.FeeConcessionScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.invoicesCreated
+ */
+export type SchoolMembership$invoicesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.invoicesIssued
+ */
+export type SchoolMembership$invoicesIssuedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.invoiceAdjustmentsCreated
+ */
+export type SchoolMembership$invoiceAdjustmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceAdjustment
+   */
+  select?: Prisma.InvoiceAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceAdjustment
+   */
+  omit?: Prisma.InvoiceAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.InvoiceAdjustmentWhereInput
+  orderBy?: Prisma.InvoiceAdjustmentOrderByWithRelationInput | Prisma.InvoiceAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceAdjustmentScalarFieldEnum | Prisma.InvoiceAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * SchoolMembership.invoiceAdjustmentsApproved
+ */
+export type SchoolMembership$invoiceAdjustmentsApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceAdjustment
+   */
+  select?: Prisma.InvoiceAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceAdjustment
+   */
+  omit?: Prisma.InvoiceAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.InvoiceAdjustmentWhereInput
+  orderBy?: Prisma.InvoiceAdjustmentOrderByWithRelationInput | Prisma.InvoiceAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceAdjustmentScalarFieldEnum | Prisma.InvoiceAdjustmentScalarFieldEnum[]
 }
 
 /**

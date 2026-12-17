@@ -2,14 +2,14 @@ import {
   AcademicContextError,
   assertAcademicContextWritable,
   resolveAcademicContext,
-} from "../academic/academic-context/academic-context.service.js";
+} from "../academics/academic-context/academic-context.service.js";
 import {
   finalizeReportCardDetailsRepository,
   getClassReportCardsRepository,
   getStudentReportCardRepository,
   ReportCardsRepositoryError,
   saveReportCardDetailsRepository,
-} from "./report-cards.repository.js";
+} from "./report-cards.respository.js";
 import type {
   ClassReportExportQueryInput,
   ReportCardQueryInput,
@@ -22,7 +22,12 @@ import type {
 } from "./report-cards.types.js";
 
 export class ReportCardsServiceError extends Error {
-  constructor(message: string, public readonly statusCode = 400) {
+  constructor(
+    message: string,
+    public readonly statusCode = 400,
+    public readonly code?: string,
+    public readonly details?: Record<string, unknown>,
+  ) {
     super(message);
     this.name = "ReportCardsServiceError";
   }
@@ -30,7 +35,12 @@ export class ReportCardsServiceError extends Error {
 
 function translateError(error: unknown): never {
   if (error instanceof ReportCardsRepositoryError) {
-    throw new ReportCardsServiceError(error.message, error.statusCode);
+    throw new ReportCardsServiceError(
+      error.message,
+      error.statusCode,
+      error.code,
+      error.details,
+    );
   }
   throw error;
 }

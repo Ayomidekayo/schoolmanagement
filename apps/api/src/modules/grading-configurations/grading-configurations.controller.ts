@@ -7,12 +7,14 @@ import {
   gradingConfigurationIdParamsSchema,
   listGradingConfigurationsQuerySchema,
   updateGradingConfigurationSchema,
+  repairActiveGradingConfigurationPassFailSchema,
 } from "./grading-configurations.schema.js";
 
 import * as service from "./grading-configurations.service.js";
 
 import {
   GradingConfigurationError,
+  revertActiveGradingConfigurationToDraft,
 } from "./grading-configurations.repository.js";
 
 import type {
@@ -27,7 +29,7 @@ import {
  * Verified academic scope resolver contract.
  *
  * The resolver receives the authenticated request and an optional
- * campus ID requested by the client.
+ * campus ID requested by the clientááááá.
  */
 export type VerifiedAcademicScopeResolver = (
   req: Request,
@@ -346,6 +348,59 @@ export function createGradingConfigurationsController(
     },
 
     /**
+     * PATCH /:configurationId/pass-fail-repair
+     * Fill previously NULL pass/fail metadata without changing grading rules.
+     */
+    async repairPassFail(
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ) {
+      try {
+        const actorUserId = req.auth?.userId;
+        if (!actorUserId) {
+          return unauthenticated(res);
+        }
+
+        const params =
+          gradingConfigurationIdParamsSchema.safeParse(req.params);
+        if (!params.success) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid configuration identifier.",
+            errors: params.error.flatten(),
+          });
+        }
+
+        const body =
+          repairActiveGradingConfigurationPassFailSchema.safeParse(req.body);
+        if (!body.success) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid pass/fail metadata repair request.",
+            errors: body.error.flatten(),
+          });
+        }
+
+        const scope = await resolveVerifiedScope(req);
+        const data = await service.repairActiveGradingConfigurationPassFail(
+          scope,
+          params.data.configurationId,
+          body.data,
+          actorUserId,
+        );
+
+        return res.status(200).json({
+          success: true,
+          message: "Missing pass/fail metadata repaired successfully. No grading boundaries, grades, remarks or subject scores were changed.",
+          data,
+        });
+      } catch (error) {
+        return handleKnownError(error, res, next);
+      }
+    },
+
+    /**
      * POST /:configurationId/activate
      * Validate and activate a draft.
      */
@@ -380,6 +435,47 @@ export function createGradingConfigurationsController(
         return res.status(200).json({
           success: true,
           message: "Grading configuration activated successfully.",
+          data,
+        });
+      } catch (error) {
+        return handleKnownError(error, res, next);
+      }
+    },
+
+    /**
+     * POST /:configurationId/revert-to-draft
+     * Safely return an unused ACTIVE configuration to DRAFT.
+     */
+    async revertToDraft(
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ) {
+      try {
+        if (!req.auth) {
+          return unauthenticated(res);
+        }
+
+        const params =
+          gradingConfigurationIdParamsSchema.safeParse(req.params);
+
+        if (!params.success) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid configuration identifier.",
+            errors: params.error.flatten(),
+          });
+        }
+
+        const scope = await resolveVerifiedScope(req);
+        const data = await revertActiveGradingConfigurationToDraft(
+          scope,
+          params.data.configurationId,
+        );
+
+        return res.status(200).json({
+          success: true,
+          message: "Grading configuration returned to Draft successfully.",
           data,
         });
       } catch (error) {

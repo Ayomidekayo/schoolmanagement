@@ -268,6 +268,7 @@ export type SectionWhereInput = {
   exams?: Prisma.ExamListRelationFilter
   termReportCardDetails?: Prisma.TermReportCardDetailsListRelationFilter
   examSubjects?: Prisma.ExamSubjectListRelationFilter
+  feeStructureTargets?: Prisma.FeeStructureTargetListRelationFilter
 }
 
 export type SectionOrderByWithRelationInput = {
@@ -289,10 +290,12 @@ export type SectionOrderByWithRelationInput = {
   exams?: Prisma.ExamOrderByRelationAggregateInput
   termReportCardDetails?: Prisma.TermReportCardDetailsOrderByRelationAggregateInput
   examSubjects?: Prisma.ExamSubjectOrderByRelationAggregateInput
+  feeStructureTargets?: Prisma.FeeStructureTargetOrderByRelationAggregateInput
 }
 
 export type SectionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  id_classId?: Prisma.SectionIdClassIdCompoundUniqueInput
   classId_code?: Prisma.SectionClassIdCodeCompoundUniqueInput
   AND?: Prisma.SectionWhereInput | Prisma.SectionWhereInput[]
   OR?: Prisma.SectionWhereInput[]
@@ -314,7 +317,8 @@ export type SectionWhereUniqueInput = Prisma.AtLeast<{
   exams?: Prisma.ExamListRelationFilter
   termReportCardDetails?: Prisma.TermReportCardDetailsListRelationFilter
   examSubjects?: Prisma.ExamSubjectListRelationFilter
-}, "id" | "classId_code">
+  feeStructureTargets?: Prisma.FeeStructureTargetListRelationFilter
+}, "id" | "id_classId" | "classId_code">
 
 export type SectionOrderByWithAggregationInput = {
   isDeleted?: Prisma.SortOrder
@@ -368,6 +372,7 @@ export type SectionCreateInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateInput = {
@@ -388,6 +393,7 @@ export type SectionUncheckedCreateInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUpdateInput = {
@@ -408,6 +414,7 @@ export type SectionUpdateInput = {
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateInput = {
@@ -428,6 +435,7 @@ export type SectionUncheckedUpdateInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateManyInput = {
@@ -476,6 +484,11 @@ export type SectionListRelationFilter = {
 
 export type SectionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SectionIdClassIdCompoundUniqueInput = {
+  id: string
+  classId: string
 }
 
 export type SectionClassIdCodeCompoundUniqueInput = {
@@ -692,6 +705,22 @@ export type SectionUpdateOneWithoutTermReportCardDetailsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutTermReportCardDetailsInput, Prisma.SectionUpdateWithoutTermReportCardDetailsInput>, Prisma.SectionUncheckedUpdateWithoutTermReportCardDetailsInput>
 }
 
+export type SectionCreateNestedOneWithoutFeeStructureTargetsInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutFeeStructureTargetsInput, Prisma.SectionUncheckedCreateWithoutFeeStructureTargetsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutFeeStructureTargetsInput
+  connect?: Prisma.SectionWhereUniqueInput
+}
+
+export type SectionUpdateOneWithoutFeeStructureTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutFeeStructureTargetsInput, Prisma.SectionUncheckedCreateWithoutFeeStructureTargetsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutFeeStructureTargetsInput
+  upsert?: Prisma.SectionUpsertWithoutFeeStructureTargetsInput
+  disconnect?: Prisma.SectionWhereInput | boolean
+  delete?: Prisma.SectionWhereInput | boolean
+  connect?: Prisma.SectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutFeeStructureTargetsInput, Prisma.SectionUpdateWithoutFeeStructureTargetsInput>, Prisma.SectionUncheckedUpdateWithoutFeeStructureTargetsInput>
+}
+
 export type SectionCreateWithoutClassInput = {
   isDeleted?: boolean
   id?: string
@@ -709,6 +738,7 @@ export type SectionCreateWithoutClassInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutClassInput = {
@@ -728,6 +758,7 @@ export type SectionUncheckedCreateWithoutClassInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutClassInput = {
@@ -789,6 +820,7 @@ export type SectionCreateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutEnrollmentsInput = {
@@ -808,6 +840,7 @@ export type SectionUncheckedCreateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutEnrollmentsInput = {
@@ -843,6 +876,7 @@ export type SectionUpdateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutEnrollmentsInput = {
@@ -862,6 +896,7 @@ export type SectionUncheckedUpdateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutAttendanceSessionsInput = {
@@ -881,6 +916,7 @@ export type SectionCreateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutAttendanceSessionsInput = {
@@ -900,6 +936,7 @@ export type SectionUncheckedCreateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutAttendanceSessionsInput = {
@@ -935,6 +972,7 @@ export type SectionUpdateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutAttendanceSessionsInput = {
@@ -954,6 +992,7 @@ export type SectionUncheckedUpdateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutExamsInput = {
@@ -973,6 +1012,7 @@ export type SectionCreateWithoutExamsInput = {
   termResults?: Prisma.TermResultCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutExamsInput = {
@@ -992,6 +1032,7 @@ export type SectionUncheckedCreateWithoutExamsInput = {
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutExamsInput = {
@@ -1027,6 +1068,7 @@ export type SectionUpdateWithoutExamsInput = {
   termResults?: Prisma.TermResultUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutExamsInput = {
@@ -1046,6 +1088,7 @@ export type SectionUncheckedUpdateWithoutExamsInput = {
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutExamSubjectsInput = {
@@ -1065,6 +1108,7 @@ export type SectionCreateWithoutExamSubjectsInput = {
   termResults?: Prisma.TermResultCreateNestedManyWithoutSectionInput
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutExamSubjectsInput = {
@@ -1084,6 +1128,7 @@ export type SectionUncheckedCreateWithoutExamSubjectsInput = {
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutSectionInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutExamSubjectsInput = {
@@ -1119,6 +1164,7 @@ export type SectionUpdateWithoutExamSubjectsInput = {
   termResults?: Prisma.TermResultUpdateManyWithoutSectionNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutExamSubjectsInput = {
@@ -1138,6 +1184,7 @@ export type SectionUncheckedUpdateWithoutExamSubjectsInput = {
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutSectionNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutTermResultsInput = {
@@ -1157,6 +1204,7 @@ export type SectionCreateWithoutTermResultsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutTermResultsInput = {
@@ -1176,6 +1224,7 @@ export type SectionUncheckedCreateWithoutTermResultsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutTermResultsInput = {
@@ -1211,6 +1260,7 @@ export type SectionUpdateWithoutTermResultsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutTermResultsInput = {
@@ -1230,6 +1280,7 @@ export type SectionUncheckedUpdateWithoutTermResultsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutTimetableSchedulesInput = {
@@ -1249,6 +1300,7 @@ export type SectionCreateWithoutTimetableSchedulesInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutTimetableSchedulesInput = {
@@ -1268,6 +1320,7 @@ export type SectionUncheckedCreateWithoutTimetableSchedulesInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutTimetableSchedulesInput = {
@@ -1303,6 +1356,7 @@ export type SectionUpdateWithoutTimetableSchedulesInput = {
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutTimetableSchedulesInput = {
@@ -1322,6 +1376,7 @@ export type SectionUncheckedUpdateWithoutTimetableSchedulesInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutTermReportCardDetailsInput = {
@@ -1341,6 +1396,7 @@ export type SectionCreateWithoutTermReportCardDetailsInput = {
   termResults?: Prisma.TermResultCreateNestedManyWithoutSectionInput
   exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutTermReportCardDetailsInput = {
@@ -1360,6 +1416,7 @@ export type SectionUncheckedCreateWithoutTermReportCardDetailsInput = {
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutSectionInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
   examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutTermReportCardDetailsInput = {
@@ -1395,6 +1452,7 @@ export type SectionUpdateWithoutTermReportCardDetailsInput = {
   termResults?: Prisma.TermResultUpdateManyWithoutSectionNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutTermReportCardDetailsInput = {
@@ -1413,6 +1471,103 @@ export type SectionUncheckedUpdateWithoutTermReportCardDetailsInput = {
   timetableSchedules?: Prisma.TimetableScheduleUncheckedUpdateManyWithoutSectionNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutSectionNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
+  examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionCreateWithoutFeeStructureTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  sequence?: number | null
+  name: string
+  code: string
+  capacity?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSectionInput
+  timetableSchedules?: Prisma.TimetableScheduleCreateNestedManyWithoutSectionInput
+  class: Prisma.AcademicClassCreateNestedOneWithoutSectionsInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutSectionInput
+  exams?: Prisma.ExamCreateNestedManyWithoutSectionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutSectionInput
+  examSubjects?: Prisma.ExamSubjectCreateNestedManyWithoutSectionInput
+}
+
+export type SectionUncheckedCreateWithoutFeeStructureTargetsInput = {
+  isDeleted?: boolean
+  id?: string
+  sequence?: number | null
+  classId: string
+  name: string
+  code: string
+  capacity?: number | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutSectionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  timetableSchedules?: Prisma.TimetableScheduleUncheckedCreateNestedManyWithoutSectionInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutSectionInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSectionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutSectionInput
+  examSubjects?: Prisma.ExamSubjectUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type SectionCreateOrConnectWithoutFeeStructureTargetsInput = {
+  where: Prisma.SectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SectionCreateWithoutFeeStructureTargetsInput, Prisma.SectionUncheckedCreateWithoutFeeStructureTargetsInput>
+}
+
+export type SectionUpsertWithoutFeeStructureTargetsInput = {
+  update: Prisma.XOR<Prisma.SectionUpdateWithoutFeeStructureTargetsInput, Prisma.SectionUncheckedUpdateWithoutFeeStructureTargetsInput>
+  create: Prisma.XOR<Prisma.SectionCreateWithoutFeeStructureTargetsInput, Prisma.SectionUncheckedCreateWithoutFeeStructureTargetsInput>
+  where?: Prisma.SectionWhereInput
+}
+
+export type SectionUpdateToOneWithWhereWithoutFeeStructureTargetsInput = {
+  where?: Prisma.SectionWhereInput
+  data: Prisma.XOR<Prisma.SectionUpdateWithoutFeeStructureTargetsInput, Prisma.SectionUncheckedUpdateWithoutFeeStructureTargetsInput>
+}
+
+export type SectionUpdateWithoutFeeStructureTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSectionNestedInput
+  timetableSchedules?: Prisma.TimetableScheduleUpdateManyWithoutSectionNestedInput
+  class?: Prisma.AcademicClassUpdateOneRequiredWithoutSectionsNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutSectionNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
+  examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionUncheckedUpdateWithoutFeeStructureTargetsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutSectionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  timetableSchedules?: Prisma.TimetableScheduleUncheckedUpdateManyWithoutSectionNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutSectionNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
 }
 
@@ -1445,6 +1600,7 @@ export type SectionUpdateWithoutClassInput = {
   exams?: Prisma.ExamUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutClassInput = {
@@ -1464,6 +1620,7 @@ export type SectionUncheckedUpdateWithoutClassInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSectionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutSectionNestedInput
   examSubjects?: Prisma.ExamSubjectUncheckedUpdateManyWithoutSectionNestedInput
+  feeStructureTargets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateManyWithoutClassInput = {
@@ -1491,6 +1648,7 @@ export type SectionCountOutputType = {
   exams: number
   termReportCardDetails: number
   examSubjects: number
+  feeStructureTargets: number
 }
 
 export type SectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1501,6 +1659,7 @@ export type SectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   exams?: boolean | SectionCountOutputTypeCountExamsArgs
   termReportCardDetails?: boolean | SectionCountOutputTypeCountTermReportCardDetailsArgs
   examSubjects?: boolean | SectionCountOutputTypeCountExamSubjectsArgs
+  feeStructureTargets?: boolean | SectionCountOutputTypeCountFeeStructureTargetsArgs
 }
 
 /**
@@ -1562,6 +1721,13 @@ export type SectionCountOutputTypeCountExamSubjectsArgs<ExtArgs extends runtime.
   where?: Prisma.ExamSubjectWhereInput
 }
 
+/**
+ * SectionCountOutputType without action
+ */
+export type SectionCountOutputTypeCountFeeStructureTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureTargetWhereInput
+}
+
 
 export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -1582,6 +1748,7 @@ export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   exams?: boolean | Prisma.Section$examsArgs<ExtArgs>
   termReportCardDetails?: boolean | Prisma.Section$termReportCardDetailsArgs<ExtArgs>
   examSubjects?: boolean | Prisma.Section$examSubjectsArgs<ExtArgs>
+  feeStructureTargets?: boolean | Prisma.Section$feeStructureTargetsArgs<ExtArgs>
   _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["section"]>
 
@@ -1636,6 +1803,7 @@ export type SectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   exams?: boolean | Prisma.Section$examsArgs<ExtArgs>
   termReportCardDetails?: boolean | Prisma.Section$termReportCardDetailsArgs<ExtArgs>
   examSubjects?: boolean | Prisma.Section$examSubjectsArgs<ExtArgs>
+  feeStructureTargets?: boolean | Prisma.Section$feeStructureTargetsArgs<ExtArgs>
   _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1656,6 +1824,7 @@ export type $SectionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     exams: Prisma.$ExamPayload<ExtArgs>[]
     termReportCardDetails: Prisma.$TermReportCardDetailsPayload<ExtArgs>[]
     examSubjects: Prisma.$ExamSubjectPayload<ExtArgs>[]
+    feeStructureTargets: Prisma.$FeeStructureTargetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -2070,6 +2239,7 @@ export interface Prisma__SectionClient<T, Null = never, ExtArgs extends runtime.
   exams<T extends Prisma.Section$examsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$examsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   termReportCardDetails<T extends Prisma.Section$termReportCardDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$termReportCardDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermReportCardDetailsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   examSubjects<T extends Prisma.Section$examSubjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$examSubjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructureTargets<T extends Prisma.Section$feeStructureTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$feeStructureTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2675,6 +2845,30 @@ export type Section$examSubjectsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ExamSubjectScalarFieldEnum | Prisma.ExamSubjectScalarFieldEnum[]
+}
+
+/**
+ * Section.feeStructureTargets
+ */
+export type Section$feeStructureTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructureTarget
+   */
+  select?: Prisma.FeeStructureTargetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructureTarget
+   */
+  omit?: Prisma.FeeStructureTargetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureTargetInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureTargetWhereInput
+  orderBy?: Prisma.FeeStructureTargetOrderByWithRelationInput | Prisma.FeeStructureTargetOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureTargetScalarFieldEnum | Prisma.FeeStructureTargetScalarFieldEnum[]
 }
 
 /**

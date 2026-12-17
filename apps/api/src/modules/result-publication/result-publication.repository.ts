@@ -537,11 +537,188 @@ async function submitTermBatchInTransaction(
 
   if (results.length !== studentIds.length) {
     const resultStudentIds = new Set(results.map((result) => result.studentId));
-    const missingCount = studentIds.filter((id) => !resultStudentIds.has(id)).length;
-    throw new ResultPublicationRepositoryError(
-      `${missingCount} enrolled student(s) do not have a complete term result. Complete subject results and term calculation before submission.`,
-      409,
+    const missingStudentIds = studentIds.filter((id) => !resultStudentIds.has(id));
+
+    // Rebuild the same student/program/subject view used by term calculation.
+    // A term result is skipped when a compulsory class subject has no
+    // SubjectResult for that student, or when no subject results exist at all.
+    const diagnosticEnrollments = await tx.enrollment.findMany({
+      where: {
+        studentId: { in: missingStudentIds },
+        classId: academicClass.id,
+        academicSessionId: context.academicSessionId,
+        isDeleted: false,
+        OR: [{ termId: context.termId }, { termId: null }],
+        student: { schoolId: scope.schoolId, isDeleted: false },
+      },
+      select: {
+        id: true,
+        termId: true,
+        studentId: true,
+        programId: true,
+        section: { select: { name: true, code: true } },
+        student: {
+          select: {
+            admissionNumber: true,
+            firstName: true,
+            middleName: true,
+            lastName: true,
+          },
+        },
+      },
+      orderBy: [{ studentId: "asc" }, { termId: "desc" }],
+    });
+
+    const diagnosticEnrollmentByStudent = new Map<
+      string,
+      (typeof diagnosticEnrollments)[number]
+    >();
+    for (const enrollment of diagnosticEnrollments) {
+      const previous = diagnosticEnrollmentByStudent.get(enrollment.studentId);
+      if (!previous || (previous.termId === null && enrollment.termId === context.termId)) {
+        diagnosticEnrollmentByStudent.set(enrollment.studentId, enrollment);
+      }
+    }
+
+    const classSubjects = await tx.classSubject.findMany({
+      where: {
+        schoolId: scope.schoolId,
+        classId: academicClass.id,
+        isDeleted: false,
+        isActive: true,
+        class: { is: { schoolId: scope.schoolId, isDeleted: false, isActive: true } },
+        subject: { is: { schoolId: scope.schoolId, isDeleted: false, isActive: true } },
+      },
+      select: {
+        id: true,
+        programId: true,
+        isCompulsory: true,
+        subject: { select: { name: true, code: true } },
+      },
+      orderBy: [{ subject: { name: "asc" } }, { id: "asc" }],
+    });
+
+    const classSubjectIds = classSubjects.map((item) => item.id);
+    const subjectResults = classSubjectIds.length
+      ? await tx.subjectResult.findMany({
+          where: {
+            schoolId: scope.schoolId,
+            academicSessionId: context.academicSessionId,
+            termId: context.termId!,
+            studentId: { in: missingStudentIds },
+            classSubjectId: { in: classSubjectIds },
+            isDeleted: false,
+          },
+          select: { studentId: true, classSubjectId: true },
+        })
+      : [];
+
+    const subjectResultsByStudent = new Map<string, Set<string>>();
+    for (const subjectResult of subjectResults) {
+      const studentSubjectIds = subjectResultsByStudent.get(subjectResult.studentId) ?? new Set<string>();
+      studentSubjectIds.add(subjectResult.classSubjectId);
+      subjectResultsByStudent.set(subjectResult.studentId, studentSubjectIds);
+    }
+
+    type MissingSubjectEntry = {
+      classSubjectId: string;
+      subjectName: string;
+      subjectCode: string;
+      students: string[];
+    };
+    const missingSubjectsByClassSubject = new Map<string, MissingSubjectEntry>();
+    const otherBlockers: string[] = [];
+
+    for (const studentId of missingStudentIds) {
+      const enrollment = diagnosticEnrollmentByStudent.get(studentId);
+      if (!enrollment) {
+        otherBlockers.push(`${studentId}: the academic-period enrollment could not be reloaded for diagnosis.`);
+        continue;
+      }
+
+      const fullName = [
+        enrollment.student.firstName,
+        enrollment.student.middleName,
+        enrollment.student.lastName,
+      ].filter(Boolean).join(" ") || "Unnamed student";
+      const studentLabel = `${enrollment.student.admissionNumber} — ${fullName}`;
+      const sectionLabel = enrollment.section
+        ? `${enrollment.section.code || enrollment.section.name}`
+        : "Section not assigned";
+      const studentAndSection = `${sectionLabel} | ${studentLabel}`;
+      const eligibleSubjects = classSubjects.filter(
+        (classSubject) => classSubject.programId === null || classSubject.programId === enrollment.programId,
+      );
+      const calculatedSubjectIds = subjectResultsByStudent.get(studentId) ?? new Set<string>();
+
+      if (eligibleSubjects.length === 0) {
+        otherBlockers.push(`${studentAndSection}: no active subjects are assigned to this student's programme.`);
+        continue;
+      }
+
+      const missingCompulsorySubjects = eligibleSubjects.filter(
+        (classSubject) => classSubject.isCompulsory && !calculatedSubjectIds.has(classSubject.id),
+      );
+
+      for (const classSubject of missingCompulsorySubjects) {
+        const current = missingSubjectsByClassSubject.get(classSubject.id) ?? {
+          classSubjectId: classSubject.id,
+          subjectName: classSubject.subject.name,
+          subjectCode: classSubject.subject.code,
+          students: [],
+        };
+        current.students.push(studentAndSection);
+        missingSubjectsByClassSubject.set(classSubject.id, current);
+      }
+
+      if (missingCompulsorySubjects.length === 0 && calculatedSubjectIds.size === 0) {
+        otherBlockers.push(`${studentAndSection}: no calculated subject results exist for this academic period.`);
+      } else if (missingCompulsorySubjects.length === 0) {
+        otherBlockers.push(
+          `${studentAndSection}: subject results exist and no missing compulsory subject was detected, but the overall term result was not generated. Re-run term calculation and inspect its incomplete-student diagnostics.`,
+        );
+      }
+    }
+
+    const subjectDiagnostics = [...missingSubjectsByClassSubject.values()]
+      .sort((left, right) => left.subjectName.localeCompare(right.subjectName));
+    const diagnosisLines = [
+      `Cannot submit overall term results for ${academicClass.name}.`,
+      `${missingStudentIds.length} of ${studentIds.length} enrolled students do not have an overall term result for the selected session and term.`,
+      "",
+      "MISSING COMPULSORY SUBJECT CALCULATIONS",
+      subjectDiagnostics.length
+        ? "The subjects below have no calculated SubjectResult for the listed students. These missing compulsory subjects prevent their overall term results from being created."
+        : "No missing compulsory subject result was detected for these students. See the additional blockers below.",
+    ];
+
+    for (const diagnostic of subjectDiagnostics) {
+      diagnosisLines.push(
+        `\n${diagnostic.subjectName}${diagnostic.subjectCode ? ` (${diagnostic.subjectCode})` : ""} — ${diagnostic.students.length} student(s) missing this calculation [ClassSubject ID: ${diagnostic.classSubjectId}]`,
+      );
+      for (const student of diagnostic.students.sort((left, right) => left.localeCompare(right))) {
+        diagnosisLines.push(`  • ${student}`);
+      }
+    }
+
+    if (otherBlockers.length) {
+      diagnosisLines.push("\nOTHER TERM-CALCULATION BLOCKERS");
+      diagnosisLines.push(...otherBlockers.map((blocker) => `• ${blocker}`));
+    }
+
+    diagnosisLines.push(
+      "",
+      "WHAT TO DO NEXT",
+      "1. Open Results → Result Entry and select the same academic session, term, class and section/arm shown above.",
+      "2. For every subject listed, complete any missing assessment or exam component scores for the affected students, then run Calculate Subject Results.",
+      "3. Confirm each listed subject has a calculated result for its affected students. The subject-calculation response also identifies students with missing components.",
+      "4. Return to Result Calculations and run Calculate Term Results for the class again. Check that the incomplete-student count is zero (or that the remaining students have been resolved).",
+      "5. Return here and submit the class term results again.",
+      "",
+      "Only compulsory subjects without a calculated result are listed as direct subject blockers. Missing optional-subject results do not block the overall term calculation.",
     );
+
+    throw new ResultPublicationRepositoryError(diagnosisLines.join("\n"), 409);
   }
   if (results.some((result) => result.status !== "DRAFT")) {
     throw new ResultPublicationRepositoryError("Only draft term results can be submitted for approval.", 409);

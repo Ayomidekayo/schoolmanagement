@@ -246,6 +246,10 @@ export type AcademicSessionWhereInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreListRelationFilter
   resultPublicationBatches?: Prisma.ResultPublicationBatchListRelationFilter
   termReportCardDetails?: Prisma.TermReportCardDetailsListRelationFilter
+  feeStructures?: Prisma.FeeStructureListRelationFilter
+  studentFeeOverrides?: Prisma.StudentFeeOverrideListRelationFilter
+  feeConcessions?: Prisma.FeeConcessionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }
 
 export type AcademicSessionOrderByWithRelationInput = {
@@ -276,6 +280,10 @@ export type AcademicSessionOrderByWithRelationInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreOrderByRelationAggregateInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchOrderByRelationAggregateInput
   termReportCardDetails?: Prisma.TermReportCardDetailsOrderByRelationAggregateInput
+  feeStructures?: Prisma.FeeStructureOrderByRelationAggregateInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideOrderByRelationAggregateInput
+  feeConcessions?: Prisma.FeeConcessionOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
 }
 
 export type AcademicSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -311,6 +319,10 @@ export type AcademicSessionWhereUniqueInput = Prisma.AtLeast<{
   subjectComponentScores?: Prisma.SubjectComponentScoreListRelationFilter
   resultPublicationBatches?: Prisma.ResultPublicationBatchListRelationFilter
   termReportCardDetails?: Prisma.TermReportCardDetailsListRelationFilter
+  feeStructures?: Prisma.FeeStructureListRelationFilter
+  studentFeeOverrides?: Prisma.StudentFeeOverrideListRelationFilter
+  feeConcessions?: Prisma.FeeConcessionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }, "id" | "schoolId_name" | "id_schoolId">
 
 export type AcademicSessionOrderByWithAggregationInput = {
@@ -373,6 +385,10 @@ export type AcademicSessionCreateInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateInput = {
@@ -401,6 +417,10 @@ export type AcademicSessionUncheckedCreateInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUpdateInput = {
@@ -429,6 +449,10 @@ export type AcademicSessionUpdateInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateInput = {
@@ -457,6 +481,10 @@ export type AcademicSessionUncheckedUpdateInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateManyInput = {
@@ -846,6 +874,62 @@ export type AcademicSessionUpdateOneRequiredWithoutTermReportCardDetailsNestedIn
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutTermReportCardDetailsInput, Prisma.AcademicSessionUpdateWithoutTermReportCardDetailsInput>, Prisma.AcademicSessionUncheckedUpdateWithoutTermReportCardDetailsInput>
 }
 
+export type AcademicSessionCreateNestedOneWithoutFeeStructuresInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeStructuresInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeStructuresInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutFeeStructuresInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+}
+
+export type AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeStructuresInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeStructuresInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutFeeStructuresInput
+  upsert?: Prisma.AcademicSessionUpsertWithoutFeeStructuresInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutFeeStructuresInput, Prisma.AcademicSessionUpdateWithoutFeeStructuresInput>, Prisma.AcademicSessionUncheckedUpdateWithoutFeeStructuresInput>
+}
+
+export type AcademicSessionCreateNestedOneWithoutStudentFeeOverridesInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUncheckedCreateWithoutStudentFeeOverridesInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutStudentFeeOverridesInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+}
+
+export type AcademicSessionUpdateOneRequiredWithoutStudentFeeOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUncheckedCreateWithoutStudentFeeOverridesInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutStudentFeeOverridesInput
+  upsert?: Prisma.AcademicSessionUpsertWithoutStudentFeeOverridesInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUpdateWithoutStudentFeeOverridesInput>, Prisma.AcademicSessionUncheckedUpdateWithoutStudentFeeOverridesInput>
+}
+
+export type AcademicSessionCreateNestedOneWithoutFeeConcessionsInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeConcessionsInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeConcessionsInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutFeeConcessionsInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+}
+
+export type AcademicSessionUpdateOneRequiredWithoutFeeConcessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeConcessionsInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeConcessionsInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutFeeConcessionsInput
+  upsert?: Prisma.AcademicSessionUpsertWithoutFeeConcessionsInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutFeeConcessionsInput, Prisma.AcademicSessionUpdateWithoutFeeConcessionsInput>, Prisma.AcademicSessionUncheckedUpdateWithoutFeeConcessionsInput>
+}
+
+export type AcademicSessionCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutInvoicesInput, Prisma.AcademicSessionUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+}
+
+export type AcademicSessionUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutInvoicesInput, Prisma.AcademicSessionUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.AcademicSessionUpsertWithoutInvoicesInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutInvoicesInput, Prisma.AcademicSessionUpdateWithoutInvoicesInput>, Prisma.AcademicSessionUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type AcademicSessionCreateWithoutSchoolInput = {
   isDeleted?: boolean
   id?: string
@@ -871,6 +955,10 @@ export type AcademicSessionCreateWithoutSchoolInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutSchoolInput = {
@@ -898,6 +986,10 @@ export type AcademicSessionUncheckedCreateWithoutSchoolInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutSchoolInput = {
@@ -968,6 +1060,10 @@ export type AcademicSessionCreateWithoutCampusInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutCampusInput = {
@@ -995,6 +1091,10 @@ export type AcademicSessionUncheckedCreateWithoutCampusInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutCampusInput = {
@@ -1048,6 +1148,10 @@ export type AcademicSessionCreateWithoutStaffClassAssignmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutStaffClassAssignmentsInput = {
@@ -1075,6 +1179,10 @@ export type AcademicSessionUncheckedCreateWithoutStaffClassAssignmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutStaffClassAssignmentsInput = {
@@ -1118,6 +1226,10 @@ export type AcademicSessionUpdateWithoutStaffClassAssignmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutStaffClassAssignmentsInput = {
@@ -1145,6 +1257,10 @@ export type AcademicSessionUncheckedUpdateWithoutStaffClassAssignmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutStaffSubjectAssignmentsInput = {
@@ -1172,6 +1288,10 @@ export type AcademicSessionCreateWithoutStaffSubjectAssignmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutStaffSubjectAssignmentsInput = {
@@ -1199,6 +1319,10 @@ export type AcademicSessionUncheckedCreateWithoutStaffSubjectAssignmentsInput = 
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutStaffSubjectAssignmentsInput = {
@@ -1242,6 +1366,10 @@ export type AcademicSessionUpdateWithoutStaffSubjectAssignmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutStaffSubjectAssignmentsInput = {
@@ -1269,6 +1397,10 @@ export type AcademicSessionUncheckedUpdateWithoutStaffSubjectAssignmentsInput = 
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutTermsInput = {
@@ -1296,6 +1428,10 @@ export type AcademicSessionCreateWithoutTermsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutTermsInput = {
@@ -1323,6 +1459,10 @@ export type AcademicSessionUncheckedCreateWithoutTermsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutTermsInput = {
@@ -1366,6 +1506,10 @@ export type AcademicSessionUpdateWithoutTermsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutTermsInput = {
@@ -1393,6 +1537,10 @@ export type AcademicSessionUncheckedUpdateWithoutTermsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutEnrollmentsInput = {
@@ -1420,6 +1568,10 @@ export type AcademicSessionCreateWithoutEnrollmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutEnrollmentsInput = {
@@ -1447,6 +1599,10 @@ export type AcademicSessionUncheckedCreateWithoutEnrollmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutEnrollmentsInput = {
@@ -1490,6 +1646,10 @@ export type AcademicSessionUpdateWithoutEnrollmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1517,6 +1677,10 @@ export type AcademicSessionUncheckedUpdateWithoutEnrollmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutTimetableEntriesInput = {
@@ -1544,6 +1708,10 @@ export type AcademicSessionCreateWithoutTimetableEntriesInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutTimetableEntriesInput = {
@@ -1571,6 +1739,10 @@ export type AcademicSessionUncheckedCreateWithoutTimetableEntriesInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutTimetableEntriesInput = {
@@ -1614,6 +1786,10 @@ export type AcademicSessionUpdateWithoutTimetableEntriesInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -1641,6 +1817,10 @@ export type AcademicSessionUncheckedUpdateWithoutTimetableEntriesInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutAttendanceSessionsInput = {
@@ -1668,6 +1848,10 @@ export type AcademicSessionCreateWithoutAttendanceSessionsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutAttendanceSessionsInput = {
@@ -1695,6 +1879,10 @@ export type AcademicSessionUncheckedCreateWithoutAttendanceSessionsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutAttendanceSessionsInput = {
@@ -1738,6 +1926,10 @@ export type AcademicSessionUpdateWithoutAttendanceSessionsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutAttendanceSessionsInput = {
@@ -1765,6 +1957,10 @@ export type AcademicSessionUncheckedUpdateWithoutAttendanceSessionsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutExamsInput = {
@@ -1792,6 +1988,10 @@ export type AcademicSessionCreateWithoutExamsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutExamsInput = {
@@ -1819,6 +2019,10 @@ export type AcademicSessionUncheckedCreateWithoutExamsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutExamsInput = {
@@ -1862,6 +2066,10 @@ export type AcademicSessionUpdateWithoutExamsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutExamsInput = {
@@ -1889,6 +2097,10 @@ export type AcademicSessionUncheckedUpdateWithoutExamsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutAssessmentsInput = {
@@ -1916,6 +2128,10 @@ export type AcademicSessionCreateWithoutAssessmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutAssessmentsInput = {
@@ -1943,6 +2159,10 @@ export type AcademicSessionUncheckedCreateWithoutAssessmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutAssessmentsInput = {
@@ -1986,6 +2206,10 @@ export type AcademicSessionUpdateWithoutAssessmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutAssessmentsInput = {
@@ -2013,6 +2237,10 @@ export type AcademicSessionUncheckedUpdateWithoutAssessmentsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutGradingConfigurationsInput = {
@@ -2040,6 +2268,10 @@ export type AcademicSessionCreateWithoutGradingConfigurationsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutGradingConfigurationsInput = {
@@ -2067,6 +2299,10 @@ export type AcademicSessionUncheckedCreateWithoutGradingConfigurationsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutGradingConfigurationsInput = {
@@ -2110,6 +2346,10 @@ export type AcademicSessionUpdateWithoutGradingConfigurationsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutGradingConfigurationsInput = {
@@ -2137,6 +2377,10 @@ export type AcademicSessionUncheckedUpdateWithoutGradingConfigurationsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutSubjectResultsInput = {
@@ -2164,6 +2408,10 @@ export type AcademicSessionCreateWithoutSubjectResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutSubjectResultsInput = {
@@ -2191,6 +2439,10 @@ export type AcademicSessionUncheckedCreateWithoutSubjectResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutSubjectResultsInput = {
@@ -2234,6 +2486,10 @@ export type AcademicSessionUpdateWithoutSubjectResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutSubjectResultsInput = {
@@ -2261,6 +2517,10 @@ export type AcademicSessionUncheckedUpdateWithoutSubjectResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutTermResultsInput = {
@@ -2288,6 +2548,10 @@ export type AcademicSessionCreateWithoutTermResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutTermResultsInput = {
@@ -2315,6 +2579,10 @@ export type AcademicSessionUncheckedCreateWithoutTermResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutTermResultsInput = {
@@ -2358,6 +2626,10 @@ export type AcademicSessionUpdateWithoutTermResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutTermResultsInput = {
@@ -2385,6 +2657,10 @@ export type AcademicSessionUncheckedUpdateWithoutTermResultsInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutSubjectComponentScoresInput = {
@@ -2412,6 +2688,10 @@ export type AcademicSessionCreateWithoutSubjectComponentScoresInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutSubjectComponentScoresInput = {
@@ -2439,6 +2719,10 @@ export type AcademicSessionUncheckedCreateWithoutSubjectComponentScoresInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutSubjectComponentScoresInput = {
@@ -2482,6 +2766,10 @@ export type AcademicSessionUpdateWithoutSubjectComponentScoresInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutSubjectComponentScoresInput = {
@@ -2509,6 +2797,10 @@ export type AcademicSessionUncheckedUpdateWithoutSubjectComponentScoresInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutResultPublicationBatchesInput = {
@@ -2536,6 +2828,10 @@ export type AcademicSessionCreateWithoutResultPublicationBatchesInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutResultPublicationBatchesInput = {
@@ -2563,6 +2859,10 @@ export type AcademicSessionUncheckedCreateWithoutResultPublicationBatchesInput =
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutResultPublicationBatchesInput = {
@@ -2606,6 +2906,10 @@ export type AcademicSessionUpdateWithoutResultPublicationBatchesInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutResultPublicationBatchesInput = {
@@ -2633,6 +2937,10 @@ export type AcademicSessionUncheckedUpdateWithoutResultPublicationBatchesInput =
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutTermReportCardDetailsInput = {
@@ -2660,6 +2968,10 @@ export type AcademicSessionCreateWithoutTermReportCardDetailsInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
   subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutTermReportCardDetailsInput = {
@@ -2687,6 +2999,10 @@ export type AcademicSessionUncheckedCreateWithoutTermReportCardDetailsInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutTermReportCardDetailsInput = {
@@ -2730,6 +3046,10 @@ export type AcademicSessionUpdateWithoutTermReportCardDetailsInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutTermReportCardDetailsInput = {
@@ -2757,6 +3077,570 @@ export type AcademicSessionUncheckedUpdateWithoutTermReportCardDetailsInput = {
   staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionCreateWithoutFeeStructuresInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campus?: Prisma.CampusCreateNestedOneWithoutAcademicSessionsInput
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicSessionsInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionUncheckedCreateWithoutFeeStructuresInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionCreateOrConnectWithoutFeeStructuresInput = {
+  where: Prisma.AcademicSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeStructuresInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeStructuresInput>
+}
+
+export type AcademicSessionUpsertWithoutFeeStructuresInput = {
+  update: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutFeeStructuresInput, Prisma.AcademicSessionUncheckedUpdateWithoutFeeStructuresInput>
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeStructuresInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeStructuresInput>
+  where?: Prisma.AcademicSessionWhereInput
+}
+
+export type AcademicSessionUpdateToOneWithWhereWithoutFeeStructuresInput = {
+  where?: Prisma.AcademicSessionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutFeeStructuresInput, Prisma.AcademicSessionUncheckedUpdateWithoutFeeStructuresInput>
+}
+
+export type AcademicSessionUpdateWithoutFeeStructuresInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campus?: Prisma.CampusUpdateOneWithoutAcademicSessionsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicSessionsNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionUncheckedUpdateWithoutFeeStructuresInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionCreateWithoutStudentFeeOverridesInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campus?: Prisma.CampusCreateNestedOneWithoutAcademicSessionsInput
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicSessionsInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionUncheckedCreateWithoutStudentFeeOverridesInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionCreateOrConnectWithoutStudentFeeOverridesInput = {
+  where: Prisma.AcademicSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUncheckedCreateWithoutStudentFeeOverridesInput>
+}
+
+export type AcademicSessionUpsertWithoutStudentFeeOverridesInput = {
+  update: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUncheckedUpdateWithoutStudentFeeOverridesInput>
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUncheckedCreateWithoutStudentFeeOverridesInput>
+  where?: Prisma.AcademicSessionWhereInput
+}
+
+export type AcademicSessionUpdateToOneWithWhereWithoutStudentFeeOverridesInput = {
+  where?: Prisma.AcademicSessionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutStudentFeeOverridesInput, Prisma.AcademicSessionUncheckedUpdateWithoutStudentFeeOverridesInput>
+}
+
+export type AcademicSessionUpdateWithoutStudentFeeOverridesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campus?: Prisma.CampusUpdateOneWithoutAcademicSessionsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicSessionsNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionUncheckedUpdateWithoutStudentFeeOverridesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionCreateWithoutFeeConcessionsInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campus?: Prisma.CampusCreateNestedOneWithoutAcademicSessionsInput
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicSessionsInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionUncheckedCreateWithoutFeeConcessionsInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionCreateOrConnectWithoutFeeConcessionsInput = {
+  where: Prisma.AcademicSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeConcessionsInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeConcessionsInput>
+}
+
+export type AcademicSessionUpsertWithoutFeeConcessionsInput = {
+  update: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutFeeConcessionsInput, Prisma.AcademicSessionUncheckedUpdateWithoutFeeConcessionsInput>
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutFeeConcessionsInput, Prisma.AcademicSessionUncheckedCreateWithoutFeeConcessionsInput>
+  where?: Prisma.AcademicSessionWhereInput
+}
+
+export type AcademicSessionUpdateToOneWithWhereWithoutFeeConcessionsInput = {
+  where?: Prisma.AcademicSessionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutFeeConcessionsInput, Prisma.AcademicSessionUncheckedUpdateWithoutFeeConcessionsInput>
+}
+
+export type AcademicSessionUpdateWithoutFeeConcessionsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campus?: Prisma.CampusUpdateOneWithoutAcademicSessionsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicSessionsNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionUncheckedUpdateWithoutFeeConcessionsInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionCreateWithoutInvoicesInput = {
+  isDeleted?: boolean
+  id?: string
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campus?: Prisma.CampusCreateNestedOneWithoutAcademicSessionsInput
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicSessionsInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionUncheckedCreateWithoutInvoicesInput = {
+  isDeleted?: boolean
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  name: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutAcademicSessionInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  terms?: Prisma.TermUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutAcademicSessionInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicSessionInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedCreateNestedManyWithoutAcademicSessionInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutAcademicSessionInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutAcademicSessionInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedCreateNestedManyWithoutAcademicSessionInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedCreateNestedManyWithoutAcademicSessionInput
+}
+
+export type AcademicSessionCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.AcademicSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutInvoicesInput, Prisma.AcademicSessionUncheckedCreateWithoutInvoicesInput>
+}
+
+export type AcademicSessionUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutInvoicesInput, Prisma.AcademicSessionUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutInvoicesInput, Prisma.AcademicSessionUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.AcademicSessionWhereInput
+}
+
+export type AcademicSessionUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.AcademicSessionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutInvoicesInput, Prisma.AcademicSessionUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type AcademicSessionUpdateWithoutInvoicesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campus?: Prisma.CampusUpdateOneWithoutAcademicSessionsNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicSessionsNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+}
+
+export type AcademicSessionUncheckedUpdateWithoutInvoicesInput = {
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  gradingConfigurations?: Prisma.GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  terms?: Prisma.TermUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termResults?: Prisma.TermResultUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffClassAssignments?: Prisma.StaffClassAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  staffSubjectAssignments?: Prisma.StaffSubjectAssignmentUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionCreateManySchoolInput = {
@@ -2797,6 +3681,10 @@ export type AcademicSessionUpdateWithoutSchoolInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutSchoolInput = {
@@ -2824,6 +3712,10 @@ export type AcademicSessionUncheckedUpdateWithoutSchoolInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateManyWithoutSchoolInput = {
@@ -2877,6 +3769,10 @@ export type AcademicSessionUpdateWithoutCampusInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutCampusInput = {
@@ -2904,6 +3800,10 @@ export type AcademicSessionUncheckedUpdateWithoutCampusInput = {
   subjectComponentScores?: Prisma.SubjectComponentScoreUncheckedUpdateManyWithoutAcademicSessionNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionNestedInput
   termReportCardDetails?: Prisma.TermReportCardDetailsUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  studentFeeOverrides?: Prisma.StudentFeeOverrideUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  feeConcessions?: Prisma.FeeConcessionUncheckedUpdateManyWithoutAcademicSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutAcademicSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateManyWithoutCampusInput = {
@@ -2939,6 +3839,10 @@ export type AcademicSessionCountOutputType = {
   subjectComponentScores: number
   resultPublicationBatches: number
   termReportCardDetails: number
+  feeStructures: number
+  studentFeeOverrides: number
+  feeConcessions: number
+  invoices: number
 }
 
 export type AcademicSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2956,6 +3860,10 @@ export type AcademicSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   subjectComponentScores?: boolean | AcademicSessionCountOutputTypeCountSubjectComponentScoresArgs
   resultPublicationBatches?: boolean | AcademicSessionCountOutputTypeCountResultPublicationBatchesArgs
   termReportCardDetails?: boolean | AcademicSessionCountOutputTypeCountTermReportCardDetailsArgs
+  feeStructures?: boolean | AcademicSessionCountOutputTypeCountFeeStructuresArgs
+  studentFeeOverrides?: boolean | AcademicSessionCountOutputTypeCountStudentFeeOverridesArgs
+  feeConcessions?: boolean | AcademicSessionCountOutputTypeCountFeeConcessionsArgs
+  invoices?: boolean | AcademicSessionCountOutputTypeCountInvoicesArgs
 }
 
 /**
@@ -3066,6 +3974,34 @@ export type AcademicSessionCountOutputTypeCountTermReportCardDetailsArgs<ExtArgs
   where?: Prisma.TermReportCardDetailsWhereInput
 }
 
+/**
+ * AcademicSessionCountOutputType without action
+ */
+export type AcademicSessionCountOutputTypeCountFeeStructuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureWhereInput
+}
+
+/**
+ * AcademicSessionCountOutputType without action
+ */
+export type AcademicSessionCountOutputTypeCountStudentFeeOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentFeeOverrideWhereInput
+}
+
+/**
+ * AcademicSessionCountOutputType without action
+ */
+export type AcademicSessionCountOutputTypeCountFeeConcessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeConcessionWhereInput
+}
+
+/**
+ * AcademicSessionCountOutputType without action
+ */
+export type AcademicSessionCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
 
 export type AcademicSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   isDeleted?: boolean
@@ -3095,6 +4031,10 @@ export type AcademicSessionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   subjectComponentScores?: boolean | Prisma.AcademicSession$subjectComponentScoresArgs<ExtArgs>
   resultPublicationBatches?: boolean | Prisma.AcademicSession$resultPublicationBatchesArgs<ExtArgs>
   termReportCardDetails?: boolean | Prisma.AcademicSession$termReportCardDetailsArgs<ExtArgs>
+  feeStructures?: boolean | Prisma.AcademicSession$feeStructuresArgs<ExtArgs>
+  studentFeeOverrides?: boolean | Prisma.AcademicSession$studentFeeOverridesArgs<ExtArgs>
+  feeConcessions?: boolean | Prisma.AcademicSession$feeConcessionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.AcademicSession$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["academicSession"]>
 
@@ -3162,6 +4102,10 @@ export type AcademicSessionInclude<ExtArgs extends runtime.Types.Extensions.Inte
   subjectComponentScores?: boolean | Prisma.AcademicSession$subjectComponentScoresArgs<ExtArgs>
   resultPublicationBatches?: boolean | Prisma.AcademicSession$resultPublicationBatchesArgs<ExtArgs>
   termReportCardDetails?: boolean | Prisma.AcademicSession$termReportCardDetailsArgs<ExtArgs>
+  feeStructures?: boolean | Prisma.AcademicSession$feeStructuresArgs<ExtArgs>
+  studentFeeOverrides?: boolean | Prisma.AcademicSession$studentFeeOverridesArgs<ExtArgs>
+  feeConcessions?: boolean | Prisma.AcademicSession$feeConcessionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.AcademicSession$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AcademicSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3192,6 +4136,10 @@ export type $AcademicSessionPayload<ExtArgs extends runtime.Types.Extensions.Int
     subjectComponentScores: Prisma.$SubjectComponentScorePayload<ExtArgs>[]
     resultPublicationBatches: Prisma.$ResultPublicationBatchPayload<ExtArgs>[]
     termReportCardDetails: Prisma.$TermReportCardDetailsPayload<ExtArgs>[]
+    feeStructures: Prisma.$FeeStructurePayload<ExtArgs>[]
+    studentFeeOverrides: Prisma.$StudentFeeOverridePayload<ExtArgs>[]
+    feeConcessions: Prisma.$FeeConcessionPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     isDeleted: boolean
@@ -3615,6 +4563,10 @@ export interface Prisma__AcademicSessionClient<T, Null = never, ExtArgs extends 
   subjectComponentScores<T extends Prisma.AcademicSession$subjectComponentScoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$subjectComponentScoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectComponentScorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resultPublicationBatches<T extends Prisma.AcademicSession$resultPublicationBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$resultPublicationBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResultPublicationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   termReportCardDetails<T extends Prisma.AcademicSession$termReportCardDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$termReportCardDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermReportCardDetailsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeStructures<T extends Prisma.AcademicSession$feeStructuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$feeStructuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studentFeeOverrides<T extends Prisma.AcademicSession$studentFeeOverridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$studentFeeOverridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentFeeOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feeConcessions<T extends Prisma.AcademicSession$feeConcessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$feeConcessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeConcessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.AcademicSession$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4408,6 +5360,102 @@ export type AcademicSession$termReportCardDetailsArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.TermReportCardDetailsScalarFieldEnum | Prisma.TermReportCardDetailsScalarFieldEnum[]
+}
+
+/**
+ * AcademicSession.feeStructures
+ */
+export type AcademicSession$feeStructuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructure
+   */
+  select?: Prisma.FeeStructureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructure
+   */
+  omit?: Prisma.FeeStructureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureWhereInput
+  orderBy?: Prisma.FeeStructureOrderByWithRelationInput | Prisma.FeeStructureOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureScalarFieldEnum | Prisma.FeeStructureScalarFieldEnum[]
+}
+
+/**
+ * AcademicSession.studentFeeOverrides
+ */
+export type AcademicSession$studentFeeOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentFeeOverride
+   */
+  select?: Prisma.StudentFeeOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentFeeOverride
+   */
+  omit?: Prisma.StudentFeeOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentFeeOverrideInclude<ExtArgs> | null
+  where?: Prisma.StudentFeeOverrideWhereInput
+  orderBy?: Prisma.StudentFeeOverrideOrderByWithRelationInput | Prisma.StudentFeeOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.StudentFeeOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentFeeOverrideScalarFieldEnum | Prisma.StudentFeeOverrideScalarFieldEnum[]
+}
+
+/**
+ * AcademicSession.feeConcessions
+ */
+export type AcademicSession$feeConcessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeConcession
+   */
+  select?: Prisma.FeeConcessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeConcession
+   */
+  omit?: Prisma.FeeConcessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeConcessionInclude<ExtArgs> | null
+  where?: Prisma.FeeConcessionWhereInput
+  orderBy?: Prisma.FeeConcessionOrderByWithRelationInput | Prisma.FeeConcessionOrderByWithRelationInput[]
+  cursor?: Prisma.FeeConcessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeConcessionScalarFieldEnum | Prisma.FeeConcessionScalarFieldEnum[]
+}
+
+/**
+ * AcademicSession.invoices
+ */
+export type AcademicSession$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

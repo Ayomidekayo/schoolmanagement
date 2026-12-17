@@ -66,6 +66,8 @@ import { resolveVerifiedGradingScope } from "./modules/grading-configurations/gr
 import { createResultEntryRouter } from "./modules/result-entry/result-entry.routes.js";
 import { createResultCalculationRouter } from "./modules/result-calculation/result-calculation.routes.js";
 import { createResultPublicationRouter } from "./modules/result-publication/result-publication.routes.js";
+import { createReportCardsRouter } from "./modules/report-cards/report-cards.routes.js";
+import { resolveSchoolLogoFromPrivateStorage, resolveStudentPhotoFromPrivateStorage } from "./modules/report-cards/report-cards.media.js";
 
 // ─────────────────────────────────────────────
 // EXPRESS APPLICATION
@@ -348,6 +350,23 @@ app.use(
     resolveVerifiedGradingScope,
   ),
 );
+
+
+
+app.use(
+  "/api/v1/report-cards",
+  authenticate,
+  createReportCardsRouter(
+    requirePermission("SCHOOL.RESULTS.VIEW"),
+    requirePermission("SCHOOL.RESULTS.EDIT_DRAFT"),
+    requirePermission("SCHOOL.RESULTS.APPROVE"),
+    requirePermission("SCHOOL.RESULTS.PUBLISH"),
+    resolveVerifiedGradingScope,
+    resolveSchoolLogoFromPrivateStorage,
+    resolveStudentPhotoFromPrivateStorage,
+  ),
+);
+
 // ─────────────────────────────────────────────
 // ATTENDANCE
 // ─────────────────────────────────────────────
