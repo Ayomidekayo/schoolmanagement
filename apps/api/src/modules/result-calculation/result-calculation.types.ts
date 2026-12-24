@@ -5,6 +5,9 @@ import type {
 
 export type { CalculateSubjectResultsInput, CalculateTermResultsInput };
 
+export type TermRankingScope = "CLASS" | "SECTION";
+export type SubjectRankingScope = "CLASS" | "SECTION";
+
 export interface VerifiedAcademicScope {
   schoolId: string;
   /** Must come from the authenticated membership's verified campus grants. */
@@ -33,6 +36,8 @@ export interface CalculatedSubjectRow {
   grade: string;
   remark: string;
   position: number | null;
+  programId: string | null;
+  sectionId: string | null;
 }
 
 export interface SubjectCalculationResult {
@@ -41,7 +46,10 @@ export interface SubjectCalculationResult {
   class: { id: string; name: string };
   subject: { id: string; name: string; code: string };
   gradingConfiguration: { id: string; name: string };
+  /** Calculation dimension, retained for backwards compatibility. */
   rankingScope: "CLASS_SUBJECT";
+  /** Independent policy used to calculate positions for this subject. */
+  subjectRankingScope: SubjectRankingScope;
   rankingMethod: "COMPETITION";
   calculatedCount: number;
   incompleteCount: number;
@@ -71,7 +79,7 @@ export interface TermCalculationResult {
   term: { id: string; name: string; sequence: number };
   class: { id: string; name: string };
   gradingConfiguration: { id: string; name: string };
-  rankingScope: "CLASS_AND_PROGRAM_ACROSS_SECTIONS";
+  rankingScope: TermRankingScope;
   rankingMethod: "COMPETITION";
   calculatedCount: number;
   incompleteCount: number;

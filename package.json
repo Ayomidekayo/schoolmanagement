@@ -26,7 +26,10 @@
   "prisma:reset:results-demo": "tsx scripts/reset-result-demo.ts",
   "prisma:clean-old-grading-config-demo": "tsx scripts/cleanup-old-grading-config-demo.ts",
   "prisma:seed:all": "npm run prisma:seed:academic-templates && npm run prisma:seed:rbac",
-  "prisma:seed:results:primary56": "tsx prisma/seed-primary-5-6-results.ts"
+  "prisma:seed:results:primary56": "tsx prisma/seed-primary-5-6-results.ts",
+  "prisma:seed:sunrise-model":" tsx scripts/seed-sunrise-model.ts",
+"prisma:seed:sunrise-model-second-term": "tsx scripts/seed-sunrise-model-second-term.ts",
+"prisma:seed:sunrise-model-third-term": "tsx scripts/seed-third-term-section-ranking.ts"
 },
   "type": "module"
 }

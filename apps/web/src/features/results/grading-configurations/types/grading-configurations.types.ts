@@ -1,29 +1,18 @@
+export type GradingEntryMode = "MANUAL" | "AUTOMATIC" | "HYBRID";
 
-/*
- * ============================================================
- * GRADING CONFIGURATION TYPES
- * ============================================================
+export type GradingConfigurationStatus = "DRAFT" | "ACTIVE" | "ARCHIVED";
+
+/**
+ * Scope used to calculate an overall term position.
+ * CLASS ranks across sections in the same class/programme cohort.
+ * SECTION ranks students separately inside their section.
  */
+export type TermRankingScope = "CLASS" | "SECTION";
 
-export type GradingEntryMode =
-  | "AUTOMATIC"
-  | "MANUAL"
-  | "HYBRID";
+/** Scope used to compare students for each individual subject position. */
+export type SubjectRankingScope = "CLASS" | "SECTION";
 
-export type GradingComponentType =
-  | "ASSESSMENT"
-  | "EXAM";
-
-export type GradingConfigurationStatus =
-  | "DRAFT"
-  | "ACTIVE"
-  | "ARCHIVED";
-
-/*
- * ============================================================
- * COMPONENTS
- * ============================================================
- */
+export type GradingComponentType = "ASSESSMENT" | "EXAM";
 
 export interface GradingComponentInput {
   name: string;
@@ -33,136 +22,88 @@ export interface GradingComponentInput {
   sequence: number;
 }
 
-export interface GradingComponent extends GradingComponentInput {
-  id: string;
-  configurationId: string;
-  isDeleted?: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/*
- * ============================================================
- * GRADE BANDS
- * ============================================================
- */
-
 export interface GradeBandInput {
   minimumScore: number;
   maximumScore: number;
   grade: string;
   remark: string;
+  isPassing: boolean;
   sequence: number;
 }
 
-export interface GradeBand extends GradeBandInput {
+export interface GradingConfigurationComponent extends GradingComponentInput {
   id: string;
-  configurationId: string;
-  isDeleted?: boolean;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-/*
- * ============================================================
- * RELATED ACADEMIC RECORDS
- * ============================================================
- */
-
-export interface GradingAcademicSession {
+export interface GradingConfigurationGradeBand extends Omit<GradeBandInput, "isPassing"> {
   id: string;
-  schoolId: string;
-  campusId: string | null;
+  isPassing: boolean | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface GradingConfigurationAcademicSession {
+  id: string;
   name: string;
-  startDate: string | null;
-  endDate: string | null;
-  isCurrent: boolean;
   isActive: boolean;
-  campus: {
-    id: string;
-    name: string;
-    isActive: boolean;
-  } | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  isCurrent?: boolean;
 }
 
-export interface GradingAcademicTerm {
+export interface GradingConfigurationTerm {
   id: string;
   academicSessionId: string;
   name: string;
   sequence: number;
-  isCurrent: boolean;
   isActive: boolean;
+  isCurrent?: boolean;
 }
-
-/*
- * ============================================================
- * GRADING CONFIGURATION
- * ============================================================
- */
 
 export interface GradingConfiguration {
   id: string;
-  schoolId: string;
+  schoolId?: string;
   academicSessionId: string;
   termId: string | null;
-
   name: string;
   entryMode: GradingEntryMode;
+  /** Older API responses may omit this; the UI treats omission as CLASS. */
+  rankingScope?: TermRankingScope;
+  /** Older API responses may omit this; the UI treats omission as CLASS. */
+  subjectRankingScope?: SubjectRankingScope;
   status: GradingConfigurationStatus;
-
-  isDeleted?: boolean;
-
+  components: GradingConfigurationComponent[];
+  gradeBands: GradingConfigurationGradeBand[];
+  academicSession: GradingConfigurationAcademicSession;
+  term: GradingConfigurationTerm | null;
   createdAt: string;
   updatedAt: string;
-
-  components: GradingComponent[];
-  gradeBands: GradeBand[];
-
-  academicSession: GradingAcademicSession;
-  term: GradingAcademicTerm | null;
 }
 
-/*
- * ============================================================
- * CREATE CONFIGURATION
- * ============================================================
- */
-
 export interface CreateGradingConfigurationInput {
-  name: string;
-  entryMode: GradingEntryMode;
-
   academicSessionId: string;
   termId?: string | null;
-
-  // Optional until multi-campus selection is introduced.
   campusId?: string;
-
+  name: string;
+  entryMode: GradingEntryMode;
+  rankingScope: TermRankingScope;
+  subjectRankingScope: SubjectRankingScope;
   components: GradingComponentInput[];
   gradeBands: GradeBandInput[];
 }
 
-/*
- * ============================================================
- * UPDATE CONFIGURATION
- * ============================================================
- */
-
 export interface UpdateGradingConfigurationInput {
   name?: string;
   entryMode?: GradingEntryMode;
+  rankingScope?: TermRankingScope;
+  subjectRankingScope?: SubjectRankingScope;
   components?: GradingComponentInput[];
   gradeBands?: GradeBandInput[];
 }
 
-/*
- * ============================================================
- * LIST FILTERS
- * ============================================================
- */
-
 export interface GradingConfigurationFilters {
-  campusId?: string;
   academicSessionId?: string;
   termId?: string;
   status?: GradingConfigurationStatus;
@@ -170,32 +111,17 @@ export interface GradingConfigurationFilters {
   pageSize?: number;
 }
 
-/*
- * ============================================================
- * APPLICABLE CONFIGURATION
- * ============================================================
- */
-
-export interface ApplicableGradingConfigurationParams {
-  campusId?: string;
-  academicSessionId?: string;
-  termId?: string;
-}
-
-/*
- * ============================================================
- * PAGINATION
- * ============================================================
- */
-
-export interface GradingConfigurationPagination {
-  page: number;
-  pageSize: number;
-  totalItems: number;
-  totalPages: number;
-}
-
 export interface GradingConfigurationListData {
   items: GradingConfiguration[];
-  pagination: GradingConfigurationPagination;
+  pagination: {
+    page: number;
+    pageSize: number;
+    totalItems: number;
+    totalPages: number;
+  };
+}
+
+export interface ApplicableGradingConfigurationParams {
+  academicSessionId?: string;
+  termId?: string;
 }

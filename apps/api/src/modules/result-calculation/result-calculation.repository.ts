@@ -93,6 +93,169 @@
 //     .join(" ");
 // }
 
+
+// type SubjectResultWriteRow = {
+//   id: string;
+//   gradingConfigurationId: string;
+//   assessmentPercentage: Prisma.Decimal;
+//   assessmentContribution: Prisma.Decimal;
+//   examPercentage: Prisma.Decimal;
+//   examContribution: Prisma.Decimal;
+//   finalPercentage: Prisma.Decimal;
+//   grade: string;
+//   remark: string;
+// };
+
+// /**
+//  * Update existing draft subject results in bounded SQL batches. The previous
+//  * implementation issued one interactive-transaction upsert per student, which
+//  * made large cohorts vulnerable to Prisma's transaction timeout.
+//  */
+// async function updateSubjectResultRows(
+//   tx: Tx,
+//   schoolId: string,
+//   rows: SubjectResultWriteRow[],
+// ): Promise<void> {
+//   const batchSize = 250;
+//   for (let offset = 0; offset < rows.length; offset += batchSize) {
+//     const batch = rows.slice(offset, offset + batchSize);
+//     const values = batch.map((row) => Prisma.sql`(
+//       ${row.id}::text,
+//       ${row.gradingConfigurationId}::text,
+//       ${row.assessmentPercentage.toString()}::numeric,
+//       ${row.assessmentContribution.toString()}::numeric,
+//       ${row.examPercentage.toString()}::numeric,
+//       ${row.examContribution.toString()}::numeric,
+//       ${row.finalPercentage.toString()}::numeric,
+//       ${row.grade}::text,
+//       ${row.remark}::text
+//     )`);
+
+//     const updatedCount = await tx.$executeRaw(Prisma.sql`
+//       UPDATE "SubjectResult" AS target
+//       SET
+//         "gradingConfigurationId" = source."gradingConfigurationId",
+//         "assessmentPercentage" = source."assessmentPercentage",
+//         "assessmentContribution" = source."assessmentContribution",
+//         "examPercentage" = source."examPercentage",
+//         "examContribution" = source."examContribution",
+//         "finalPercentage" = source."finalPercentage",
+//         "grade" = source."grade",
+//         "remark" = source."remark",
+//         "position" = NULL,
+//         "status" = 'DRAFT',
+//         "isDeleted" = false,
+//         "updatedAt" = CURRENT_TIMESTAMP
+//       FROM (VALUES ${Prisma.join(values)}) AS source(
+//         "id",
+//         "gradingConfigurationId",
+//         "assessmentPercentage",
+//         "assessmentContribution",
+//         "examPercentage",
+//         "examContribution",
+//         "finalPercentage",
+//         "grade",
+//         "remark"
+//       )
+//       WHERE target."id" = source."id"
+//         AND target."schoolId" = ${schoolId}::text
+//         AND target."status" = 'DRAFT'
+//     `);
+
+//     if (updatedCount !== batch.length) {
+//       throw new ResultCalculationRepositoryError(
+//         "One or more subject results changed while calculation was running. No results were committed; refresh the page and retry.",
+//         409,
+//       );
+//     }
+//   }
+// }
+
+// type TermResultWriteRow = {
+//   id: string;
+//   classId: string;
+//   sectionId: string | null;
+//   programId: string | null;
+//   gradingConfigurationId: string;
+//   totalScore: Prisma.Decimal;
+//   averageScore: Prisma.Decimal;
+//   totalSubjects: number;
+//   passedSubjects: number;
+//   failedSubjects: number;
+//   grade: string;
+//   remark: string;
+// };
+
+// /** Batch-update existing draft term results without per-student Prisma calls. */
+// async function updateTermResultRows(
+//   tx: Tx,
+//   schoolId: string,
+//   rows: TermResultWriteRow[],
+// ): Promise<void> {
+//   const batchSize = 200;
+//   for (let offset = 0; offset < rows.length; offset += batchSize) {
+//     const batch = rows.slice(offset, offset + batchSize);
+//     const values = batch.map((row) => Prisma.sql`(
+//       ${row.id}::text,
+//       ${row.classId}::text,
+//       ${row.sectionId}::text,
+//       ${row.programId}::text,
+//       ${row.gradingConfigurationId}::text,
+//       ${row.totalScore.toString()}::numeric,
+//       ${row.averageScore.toString()}::numeric,
+//       ${row.totalSubjects}::integer,
+//       ${row.passedSubjects}::integer,
+//       ${row.failedSubjects}::integer,
+//       ${row.grade}::text,
+//       ${row.remark}::text
+//     )`);
+
+//     const updatedCount = await tx.$executeRaw(Prisma.sql`
+//       UPDATE "TermResult" AS target
+//       SET
+//         "classId" = source."classId",
+//         "sectionId" = source."sectionId",
+//         "programId" = source."programId",
+//         "gradingConfigurationId" = source."gradingConfigurationId",
+//         "totalScore" = source."totalScore",
+//         "averageScore" = source."averageScore",
+//         "totalSubjects" = source."totalSubjects",
+//         "passedSubjects" = source."passedSubjects",
+//         "failedSubjects" = source."failedSubjects",
+//         "grade" = source."grade",
+//         "remark" = source."remark",
+//         "position" = NULL,
+//         "status" = 'DRAFT',
+//         "isDeleted" = false,
+//         "updatedAt" = CURRENT_TIMESTAMP
+//       FROM (VALUES ${Prisma.join(values)}) AS source(
+//         "id",
+//         "classId",
+//         "sectionId",
+//         "programId",
+//         "gradingConfigurationId",
+//         "totalScore",
+//         "averageScore",
+//         "totalSubjects",
+//         "passedSubjects",
+//         "failedSubjects",
+//         "grade",
+//         "remark"
+//       )
+//       WHERE target."id" = source."id"
+//         AND target."schoolId" = ${schoolId}::text
+//         AND target."status" = 'DRAFT'
+//     `);
+
+//     if (updatedCount !== batch.length) {
+//       throw new ResultCalculationRepositoryError(
+//         "One or more term results changed while calculation was running. No results were committed; refresh the page and retry.",
+//         409,
+//       );
+//     }
+//   }
+// }
+
 // async function lockAcademicPeriod(
 //   tx: Tx,
 //   schoolId: string,
@@ -366,13 +529,13 @@
 //       termId: context.termId!,
 //       classSubjectId: classSubject.id,
 //       studentId: { in: studentIds },
-//       isDeleted: false,
 //     },
 //     select: {
 //       id: true,
 //       studentId: true,
 //       status: true,
 //       gradingConfigurationId: true,
+//       isDeleted: true,
 //     },
 //   });
 
@@ -382,7 +545,9 @@
 //       409,
 //     );
 //   }
-//   if (existingResults.some((result) => result.gradingConfigurationId !== configuration.id)) {
+//   if (existingResults.some((result) =>
+//     !result.isDeleted && result.gradingConfigurationId !== configuration.id
+//   )) {
 //     throw new ResultCalculationRepositoryError(
 //       "Existing subject results are linked to a different or unknown grading configuration. Resolve the historical configuration mapping before recalculating this class subject.",
 //       409,
@@ -420,7 +585,16 @@
 //   }
 
 //   const incompleteStudents: IncompleteStudentResult[] = [];
-//   let calculatedCount = 0;
+//   const calculatedSubjectRows: Array<{
+//     studentId: string;
+//     assessmentPercentage: Prisma.Decimal;
+//     assessmentContribution: Prisma.Decimal;
+//     examPercentage: Prisma.Decimal;
+//     examContribution: Prisma.Decimal;
+//     finalPercentage: Prisma.Decimal;
+//     grade: string;
+//     remark: string;
+//   }> = [];
 
 //   for (const enrollment of enrollments) {
 //     const student = enrollment.student;
@@ -498,49 +672,73 @@
 //       throw error;
 //     }
 
-//     await tx.subjectResult.upsert({
-//       where: {
-//         studentId_academicSessionId_termId_classSubjectId: {
-//           studentId: student.id,
-//           academicSessionId: context.academicSessionId,
-//           termId: context.termId!,
-//           classSubjectId: classSubject.id,
-//         },
-//       },
-//       create: {
+//     calculatedSubjectRows.push({
+//       studentId: student.id,
+//       assessmentPercentage: decimal(snapshot.assessmentPercentage),
+//       assessmentContribution: decimal(snapshot.assessmentContribution),
+//       examPercentage: decimal(snapshot.examPercentage),
+//       examContribution: decimal(snapshot.examContribution),
+//       finalPercentage: decimal(snapshot.finalPercentage),
+//       grade: snapshot.grade,
+//       remark: snapshot.remark,
+//     });
+//   }
+
+//   const existingSubjectResultByStudentId = new Map(
+//     existingResults.map((result) => [result.studentId, result]),
+//   );
+//   const subjectResultUpdates: SubjectResultWriteRow[] = [];
+//   const subjectResultCreates: Prisma.SubjectResultCreateManyInput[] = [];
+
+//   for (const row of calculatedSubjectRows) {
+//     const existing = existingSubjectResultByStudentId.get(row.studentId);
+//     if (existing) {
+//       subjectResultUpdates.push({
+//         id: existing.id,
+//         gradingConfigurationId: configuration.id,
+//         assessmentPercentage: row.assessmentPercentage,
+//         assessmentContribution: row.assessmentContribution,
+//         examPercentage: row.examPercentage,
+//         examContribution: row.examContribution,
+//         finalPercentage: row.finalPercentage,
+//         grade: row.grade,
+//         remark: row.remark,
+//       });
+//     } else {
+//       subjectResultCreates.push({
 //         schoolId: scope.schoolId,
-//         studentId: student.id,
+//         studentId: row.studentId,
 //         academicSessionId: context.academicSessionId,
 //         termId: context.termId!,
 //         classSubjectId: classSubject.id,
 //         gradingConfigurationId: configuration.id,
-//         assessmentPercentage: decimal(snapshot.assessmentPercentage),
-//         assessmentContribution: decimal(snapshot.assessmentContribution),
-//         examPercentage: decimal(snapshot.examPercentage),
-//         examContribution: decimal(snapshot.examContribution),
-//         finalPercentage: decimal(snapshot.finalPercentage),
-//         grade: snapshot.grade,
-//         remark: snapshot.remark,
+//         assessmentPercentage: row.assessmentPercentage,
+//         assessmentContribution: row.assessmentContribution,
+//         examPercentage: row.examPercentage,
+//         examContribution: row.examContribution,
+//         finalPercentage: row.finalPercentage,
+//         grade: row.grade,
+//         remark: row.remark,
 //         position: null,
 //         status: "DRAFT",
 //         isDeleted: false,
-//       },
-//       update: {
-//         gradingConfigurationId: configuration.id,
-//         assessmentPercentage: decimal(snapshot.assessmentPercentage),
-//         assessmentContribution: decimal(snapshot.assessmentContribution),
-//         examPercentage: decimal(snapshot.examPercentage),
-//         examContribution: decimal(snapshot.examContribution),
-//         finalPercentage: decimal(snapshot.finalPercentage),
-//         grade: snapshot.grade,
-//         remark: snapshot.remark,
-//         position: null,
-//         status: "DRAFT",
-//         isDeleted: false,
-//       },
-//     });
-//     calculatedCount += 1;
+//       });
+//     }
 //   }
+
+//   await updateSubjectResultRows(tx, scope.schoolId, subjectResultUpdates);
+//   for (let offset = 0; offset < subjectResultCreates.length; offset += 500) {
+//     const batch = subjectResultCreates.slice(offset, offset + 500);
+//     const created = await tx.subjectResult.createMany({ data: batch });
+//     if (created.count !== batch.length) {
+//       throw new ResultCalculationRepositoryError(
+//         "Not all subject results could be saved. No results were committed; retry the calculation.",
+//         409,
+//       );
+//     }
+//   }
+
+//   const calculatedCount = calculatedSubjectRows.length;
 
 //   // Existing draft results for students whose component marks are now incomplete
 //   // must not remain rankable as if they still represented a complete result.
@@ -652,7 +850,7 @@
 // ): Promise<SubjectCalculationResult> {
 //   return prisma.$transaction(
 //     (tx) => calculateSubjectResultsInTransaction(tx, scope, actorUserId, context, input),
-//     { isolationLevel: "Serializable", timeout: 60_000 },
+//     { isolationLevel: "Serializable", timeout: 120_000 },
 //   );
 // }
 
@@ -804,9 +1002,171 @@
 //     },
 //   });
 
-//   if (subjectResults.some((result) => result.gradingConfigurationId !== configuration.id)) {
+//   // Subject results may legitimately have been finalized under different
+//   // grading-configuration versions. A published subject batch also retains the
+//   // configuration ID used when a legacy result was published, allowing a null
+//   // SubjectResult.gradingConfigurationId to be recovered only from one
+//   // unambiguous, exact batch-item relationship.
+//   const publishedSubjectBatchItems = subjectResults.length
+//     ? await tx.resultPublicationBatchItem.findMany({
+//         where: {
+//           schoolId: scope.schoolId,
+//           subjectResultId: { in: subjectResults.map((result) => result.id) },
+//           batch: {
+//             is: {
+//               schoolId: scope.schoolId,
+//               academicSessionId: context.academicSessionId,
+//               termId: context.termId!,
+//               classId: academicClass.id,
+//               scope: "SUBJECT",
+//               status: "PUBLISHED",
+//               isDeleted: false,
+//             },
+//           },
+//         },
+//         select: {
+//           subjectResultId: true,
+//           batch: { select: { gradingConfigurationId: true } },
+//         },
+//       })
+//     : [];
+//   const publishedBatchConfigurationIdsByResultId = new Map<string, Set<string>>();
+//   for (const item of publishedSubjectBatchItems) {
+//     if (!item.subjectResultId) continue;
+//     const ids = publishedBatchConfigurationIdsByResultId.get(item.subjectResultId) ?? new Set<string>();
+//     ids.add(item.batch.gradingConfigurationId);
+//     publishedBatchConfigurationIdsByResultId.set(item.subjectResultId, ids);
+//   }
+
+//   const subjectConfigurationIdByResultId = new Map<string, string>();
+//   for (const result of subjectResults) {
+//     const publishedConfigurationIds = publishedBatchConfigurationIdsByResultId.get(result.id) ?? new Set<string>();
+//     if (publishedConfigurationIds.size > 1) {
+//       throw new ResultCalculationRepositoryError(
+//         "A subject result is linked to published batch history from multiple grading configurations. Resolve that result's publication history before calculating the term summary.",
+//         409,
+//       );
+//     }
+//     if (
+//       result.gradingConfigurationId &&
+//       publishedConfigurationIds.size === 1 &&
+//       !publishedConfigurationIds.has(result.gradingConfigurationId)
+//     ) {
+//       throw new ResultCalculationRepositoryError(
+//         "A subject result's grading configuration conflicts with its published batch history. Resolve that result before calculating the term summary.",
+//         409,
+//       );
+//     }
+
+//     const resolvedId = result.gradingConfigurationId ??
+//       (result.status === "PUBLISHED" && publishedConfigurationIds.size === 1
+//         ? [...publishedConfigurationIds][0]
+//         : undefined);
+//     if (!resolvedId) {
+//       throw new ResultCalculationRepositoryError(
+//         "A subject result has no grading-configuration reference, and published history does not provide one unique reference. Its historical pass/fail rule cannot be verified, so the term result cannot be calculated safely.",
+//         409,
+//       );
+//     }
+//     subjectConfigurationIdByResultId.set(result.id, resolvedId);
+//   }
+
+//   const referencedSubjectConfigurationIds = [...new Set(
+//     subjectResults.map((result) => subjectConfigurationIdByResultId.get(result.id)!),
+//   )];
+//   const referencedSubjectConfigurations = referencedSubjectConfigurationIds.length
+//     ? await tx.gradingConfiguration.findMany({
+//         where: {
+//           id: { in: referencedSubjectConfigurationIds },
+//           schoolId: scope.schoolId,
+//           academicSessionId: context.academicSessionId,
+//           OR: [{ termId: context.termId }, { termId: null }],
+//           isDeleted: false,
+//         },
+//         include: calculationConfigurationInclude,
+//       })
+//     : [];
+
+//   const subjectConfigurationById = new Map<string, Configuration>([
+//     [configuration.id, configuration],
+//     ...referencedSubjectConfigurations.map((item) => [item.id, item] as const),
+//   ]);
+//   const subjectGradeBandsByConfigurationId = new Map<string, Array<{
+//     minimumScore: number;
+//     maximumScore: number;
+//     grade: string;
+//     remark: string;
+//     isPassing: boolean | null;
+//     sequence: number;
+//   }>>();
+
+//   for (const configurationId of referencedSubjectConfigurationIds) {
+//     const subjectConfiguration = subjectConfigurationById.get(configurationId);
+//     if (!subjectConfiguration) {
+//       throw new ResultCalculationRepositoryError(
+//         "A subject result refers to a missing, deleted or out-of-period grading configuration. Restore or formally map that historical configuration before calculating the term result.",
+//         409,
+//       );
+//     }
+//     if (subjectConfiguration.gradeBands.length === 0) {
+//       throw new ResultCalculationRepositoryError(
+//         `The historical grading configuration "${subjectConfiguration.name}" has no grade bands. Its subject results cannot be classified as pass or fail safely.`,
+//         409,
+//       );
+//     }
+//     if (subjectConfiguration.gradeBands.some((band) => band.isPassing === null)) {
+//       throw new ResultCalculationRepositoryError(
+//         `The historical grading configuration "${subjectConfiguration.name}" has grade bands without a pass/fail definition. Complete that historical grade scale before calculating term results.`,
+//         409,
+//       );
+//     }
+
+//     subjectGradeBandsByConfigurationId.set(
+//       configurationId,
+//       subjectConfiguration.gradeBands.map((band) => ({
+//         minimumScore: Number(band.minimumScore),
+//         maximumScore: Number(band.maximumScore),
+//         grade: band.grade,
+//         remark: band.remark,
+//         isPassing: band.isPassing,
+//         sequence: band.sequence,
+//       })),
+//     );
+//   }
+
+//   const pendingPublicationBatch = await tx.resultPublicationBatch.findFirst({
+//     where: {
+//       schoolId: scope.schoolId,
+//       academicSessionId: context.academicSessionId,
+//       termId: context.termId!,
+//       classId: academicClass.id,
+//       isDeleted: false,
+//       status: { in: ["SUBMITTED", "APPROVED"] },
+//     },
+//     select: { id: true, scope: true, status: true },
+//   });
+//   if (pendingPublicationBatch) {
 //     throw new ResultCalculationRepositoryError(
-//       "One or more subject results use a different or unknown grading configuration. Resolve the historical result mapping before calculating the term result.",
+//       `A ${pendingPublicationBatch.status.toLowerCase()} ${pendingPublicationBatch.scope.toLowerCase()} publication batch is still in progress. Complete or reject that workflow before calculating the term summary.`,
+//       409,
+//     );
+//   }
+
+//   const publishedTermBatch = await tx.resultPublicationBatch.findFirst({
+//     where: {
+//       schoolId: scope.schoolId,
+//       academicSessionId: context.academicSessionId,
+//       termId: context.termId!,
+//       classId: academicClass.id,
+//       scope: "TERM",
+//       status: "PUBLISHED",
+//       isDeleted: false,
+//     },
+//     select: { id: true },
+//   });
+//   if (publishedTermBatch) {
+//     throw new ResultCalculationRepositoryError(
+//       "A term-result publication batch has already been published for this class and term. Published term results cannot be recalculated; use the result-amendment workflow.",
 //       409,
 //     );
 //   }
@@ -817,11 +1177,17 @@
 //       academicSessionId: context.academicSessionId,
 //       termId: context.termId!,
 //       studentId: { in: studentIds },
-//       isDeleted: false,
 //     },
-//     select: { id: true, studentId: true, classId: true, status: true, gradingConfigurationId: true },
+//     select: {
+//       id: true,
+//       studentId: true,
+//       classId: true,
+//       status: true,
+//       gradingConfigurationId: true,
+//       isDeleted: true,
+//     },
 //   });
-//   if (existingTermResults.some((result) => result.classId !== academicClass.id)) {
+//   if (existingTermResults.some((result) => !result.isDeleted && result.classId !== academicClass.id)) {
 //     throw new ResultCalculationRepositoryError(
 //       "A student already has a term result for this academic period in a different class. Resolve the student's class-transfer history before recalculating this class.",
 //       409,
@@ -833,12 +1199,9 @@
 //       409,
 //     );
 //   }
-//   if (existingTermResults.some((result) => result.gradingConfigurationId !== configuration.id)) {
-//     throw new ResultCalculationRepositoryError(
-//       "Existing term results are linked to a different or unknown grading configuration. Resolve the historical configuration mapping before recalculating the class.",
-//       409,
-//     );
-//   }
+//   // Existing DRAFT term summaries are replaceable calculations, not published
+//   // academic history. They are recalculated and re-linked to the currently active
+//   // aggregate grade scale below. PUBLISHED term results remain protected above.
 
 //   const subjectResultByStudent = new Map<string, Map<string, (typeof subjectResults)[number]>>();
 //   for (const result of subjectResults) {
@@ -857,7 +1220,14 @@
 //   }));
 
 //   const incompleteStudents: IncompleteStudentResult[] = [];
-//   const calculatedByProgram = new Map<string, Array<{
+//   const calculatedTermRows: Array<{
+//     student: (typeof cohort)[number]["student"];
+//     sectionId: string;
+//     programId: string | null;
+//     summary: ReturnType<typeof calculateTermSummary>;
+//   }> = [];
+//   const rankingScope = configuration.rankingScope ?? "CLASS";
+//   const calculatedByRankingCohort = new Map<string, Array<{
 //     student: (typeof cohort)[number]["student"];
 //     programId: string | null;
 //     sectionId: string;
@@ -885,10 +1255,20 @@
 //         if (classSubject.isCompulsory) missingSubjects.push(classSubject.subject.name);
 //         continue;
 //       }
-//       const band = findGradeBand(Number(subjectResult.finalPercentage), gradeBands);
+//       const subjectConfigurationId = subjectConfigurationIdByResultId.get(subjectResult.id);
+//       const subjectGradeBands = subjectConfigurationId
+//         ? subjectGradeBandsByConfigurationId.get(subjectConfigurationId)
+//         : undefined;
+//       if (!subjectConfigurationId || !subjectGradeBands) {
+//         throw new ResultCalculationRepositoryError(
+//           "A subject result's historical grading configuration could not be resolved. The term summary cannot safely classify this subject.",
+//           409,
+//         );
+//       }
+//       const band = findGradeBand(Number(subjectResult.finalPercentage), subjectGradeBands);
 //       if (band.isPassing === null) {
 //         throw new ResultCalculationRepositoryError(
-//           `The grade band ${band.grade} has no pass/fail definition. Update the grading configuration before calculating term results.`,
+//           `The historical grade band ${band.grade} has no pass/fail definition. Complete its original grading configuration before calculating term results.`,
 //           409,
 //         );
 //       }
@@ -913,68 +1293,121 @@
 //     }
 
 //     const summary = calculateTermSummary(completedSubjectScores, gradeBands);
-//     const saved = await tx.termResult.upsert({
-//       where: {
-//         studentId_academicSessionId_termId: {
-//           studentId: enrollment.student.id,
-//           academicSessionId: context.academicSessionId,
-//           termId: context.termId!,
-//         },
-//       },
-//       create: {
+//     calculatedTermRows.push({
+//       student: enrollment.student,
+//       sectionId: enrollment.sectionId,
+//       programId: enrollment.programId,
+//       summary,
+//     });
+//   }
+
+//   const existingTermResultByStudentId = new Map(
+//     existingTermResults.map((result) => [result.studentId, result]),
+//   );
+//   const termResultUpdates: TermResultWriteRow[] = [];
+//   const termResultCreates: Prisma.TermResultCreateManyInput[] = [];
+
+//   for (const row of calculatedTermRows) {
+//     const existing = existingTermResultByStudentId.get(row.student.id);
+//     if (existing) {
+//       termResultUpdates.push({
+//         id: existing.id,
+//         classId: academicClass.id,
+//         sectionId: row.sectionId,
+//         programId: row.programId,
+//         gradingConfigurationId: configuration.id,
+//         totalScore: decimal(row.summary.totalScore),
+//         averageScore: decimal(row.summary.averageScore),
+//         totalSubjects: row.summary.totalSubjects,
+//         passedSubjects: row.summary.passedSubjects,
+//         failedSubjects: row.summary.failedSubjects,
+//         grade: row.summary.grade,
+//         remark: row.summary.remark,
+//       });
+//     } else {
+//       termResultCreates.push({
 //         schoolId: scope.schoolId,
-//         studentId: enrollment.student.id,
+//         studentId: row.student.id,
 //         academicSessionId: context.academicSessionId,
 //         termId: context.termId!,
 //         classId: academicClass.id,
-//         sectionId: enrollment.sectionId,
-//         programId: enrollment.programId,
+//         sectionId: row.sectionId,
+//         programId: row.programId,
 //         gradingConfigurationId: configuration.id,
-//         totalScore: decimal(summary.totalScore),
-//         averageScore: decimal(summary.averageScore),
-//         totalSubjects: summary.totalSubjects,
-//         passedSubjects: summary.passedSubjects,
-//         failedSubjects: summary.failedSubjects,
-//         grade: summary.grade,
-//         remark: summary.remark,
+//         totalScore: decimal(row.summary.totalScore),
+//         averageScore: decimal(row.summary.averageScore),
+//         totalSubjects: row.summary.totalSubjects,
+//         passedSubjects: row.summary.passedSubjects,
+//         failedSubjects: row.summary.failedSubjects,
+//         grade: row.summary.grade,
+//         remark: row.summary.remark,
 //         position: null,
 //         status: "DRAFT",
 //         isDeleted: false,
-//       },
-//       update: {
-//         classId: academicClass.id,
-//         sectionId: enrollment.sectionId,
-//         programId: enrollment.programId,
-//         gradingConfigurationId: configuration.id,
-//         totalScore: decimal(summary.totalScore),
-//         averageScore: decimal(summary.averageScore),
-//         totalSubjects: summary.totalSubjects,
-//         passedSubjects: summary.passedSubjects,
-//         failedSubjects: summary.failedSubjects,
-//         grade: summary.grade,
-//         remark: summary.remark,
-//         position: null,
-//         status: "DRAFT",
-//         isDeleted: false,
-//       },
-//     });
+//       });
+//     }
+//   }
 
-//     const groupKey = enrollment.programId ?? "__NO_PROGRAM__";
-//     const bucket = calculatedByProgram.get(groupKey) ?? [];
+//   await updateTermResultRows(tx, scope.schoolId, termResultUpdates);
+//   for (let offset = 0; offset < termResultCreates.length; offset += 500) {
+//     const batch = termResultCreates.slice(offset, offset + 500);
+//     const created = await tx.termResult.createMany({ data: batch });
+//     if (created.count !== batch.length) {
+//       throw new ResultCalculationRepositoryError(
+//         "Not all term results could be saved. No results were committed; retry the calculation.",
+//         409,
+//       );
+//     }
+//   }
+
+//   const calculatedStudentIds = calculatedTermRows.map((row) => row.student.id);
+//   const persistedTermResults = calculatedStudentIds.length > 0
+//     ? await tx.termResult.findMany({
+//         where: {
+//           schoolId: scope.schoolId,
+//           academicSessionId: context.academicSessionId,
+//           termId: context.termId!,
+//           classId: academicClass.id,
+//           studentId: { in: calculatedStudentIds },
+//           status: "DRAFT",
+//           isDeleted: false,
+//         },
+//         select: { id: true, studentId: true },
+//       })
+//     : [];
+//   const termResultIdByStudentId = new Map(
+//     persistedTermResults.map((result) => [result.studentId, result.id]),
+//   );
+//   if (termResultIdByStudentId.size !== calculatedTermRows.length) {
+//     throw new ResultCalculationRepositoryError(
+//       "The saved term-result records could not be verified after batch persistence. No results were committed; retry the calculation.",
+//       409,
+//     );
+//   }
+
+//   // CLASS ranks across every section in the class, but never mixes programme cohorts.
+//   // SECTION adds the selected section to the cohort key while preserving programme separation.
+//   for (const row of calculatedTermRows) {
+//     const totalResultId = termResultIdByStudentId.get(row.student.id)!;
+//     const groupKey = JSON.stringify([
+//       row.programId ?? "__NO_PROGRAM__",
+//       rankingScope === "SECTION" ? (row.sectionId ?? "__NO_SECTION__") : null,
+//     ]);
+//     const bucket = calculatedByRankingCohort.get(groupKey) ?? [];
 //     bucket.push({
-//       student: enrollment.student,
-//       programId: enrollment.programId,
-//       sectionId: enrollment.sectionId,
-//       totalResultId: saved.id,
-//       totalScore: summary.totalScore,
-//       averageScore: summary.averageScore,
-//       totalSubjects: summary.totalSubjects,
-//       passedSubjects: summary.passedSubjects,
-//       failedSubjects: summary.failedSubjects,
-//       grade: summary.grade,
-//       remark: summary.remark,
+//       student: row.student,
+//       programId: row.programId,
+//       sectionId: row.sectionId,
+//       totalResultId,
+//       totalScore: row.summary.totalScore,
+//       averageScore: row.summary.averageScore,
+//       totalSubjects: row.summary.totalSubjects,
+//       passedSubjects: row.summary.passedSubjects,
+//       failedSubjects: row.summary.failedSubjects,
+//       grade: row.summary.grade,
+//       remark: row.summary.remark,
 //     });
-//     calculatedByProgram.set(groupKey, bucket);
+//     calculatedByRankingCohort.set(groupKey, bucket);
 //   }
 
 //   const incompleteIds = incompleteStudents.map((student) => student.studentId);
@@ -994,7 +1427,7 @@
 //   }
 
 //   const results: CalculatedTermRow[] = [];
-//   for (const group of calculatedByProgram.values()) {
+//   for (const group of calculatedByRankingCohort.values()) {
 //     const ranked = rankCompetition(group.map((item) => ({
 //       id: item.totalResultId,
 //       score: item.averageScore,
@@ -1032,6 +1465,10 @@
 //   results.sort((a, b) => {
 //     const programCompare = (a.programId ?? "").localeCompare(b.programId ?? "");
 //     if (programCompare !== 0) return programCompare;
+//     if (rankingScope === "SECTION") {
+//       const sectionCompare = (a.sectionId ?? "").localeCompare(b.sectionId ?? "");
+//       if (sectionCompare !== 0) return sectionCompare;
+//     }
 //     return (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER);
 //   });
 
@@ -1040,7 +1477,7 @@
 //     term: { id: context.termId!, name: context.termName!, sequence: context.term!.sequence },
 //     class: academicClass,
 //     gradingConfiguration: { id: configuration.id, name: configuration.name },
-//     rankingScope: "CLASS_AND_PROGRAM_ACROSS_SECTIONS",
+//     rankingScope,
 //     rankingMethod: "COMPETITION",
 //     calculatedCount: results.length,
 //     incompleteCount: incompleteStudents.length,
@@ -1057,7 +1494,7 @@
 // ): Promise<TermCalculationResult> {
 //   return prisma.$transaction(
 //     (tx) => calculateTermResultsInTransaction(tx, scope, actorUserId, context, input),
-//     { isolationLevel: "Serializable", timeout: 60_000 },
+//     { isolationLevel: "Serializable", timeout: 120_000 },
 //   );
 // }
 // /* ============================================================
@@ -1336,7 +1773,7 @@
 //   });
 //   const cohortStudentIds = [...new Set(enrolledRows.map((row) => row.studentId))];
 
-//   const [subjectResults, scoreRows, assessmentRows, examRows, termResults, publicationBatch] =
+//   const [subjectResults, scoreRows, assessmentRows, examRows, termResults, publicationBatches] =
 //     await Promise.all([
 //       tx.subjectResult.findMany({
 //         where: {
@@ -1454,7 +1891,7 @@
 //           gradingConfigurationId: true,
 //         },
 //       }),
-//       tx.resultPublicationBatch.findFirst({
+//       tx.resultPublicationBatch.findMany({
 //         where: {
 //           schoolId: scope.schoolId,
 //           academicSessionId: context.academicSessionId,
@@ -1464,6 +1901,7 @@
 //           status: { in: ["SUBMITTED", "APPROVED", "PUBLISHED"] },
 //         },
 //         select: { id: true, scope: true, status: true },
+//         orderBy: [{ createdAt: "desc" }],
 //       }),
 //     ]);
 
@@ -1489,9 +1927,19 @@
 //     );
 //   }
 
-//   if (publicationBatch) {
+//   const pendingPublicationBatch = publicationBatches.find(
+//     (batch) => batch.status === "SUBMITTED" || batch.status === "APPROVED",
+//   );
+//   const publishedPublicationBatch = publicationBatches.find(
+//     (batch) => batch.status === "PUBLISHED",
+//   );
+//   if (pendingPublicationBatch) {
 //     classBlockers.push(
-//       `A ${publicationBatch.status.toLowerCase()} ${publicationBatch.scope.toLowerCase()} result-publication batch exists for this class and term. Complete or reject that publication workflow before migrating scores.`,
+//       `A ${pendingPublicationBatch.status.toLowerCase()} ${pendingPublicationBatch.scope.toLowerCase()} result-publication batch exists for this class and term. Complete or reject that in-progress workflow before migrating draft scores.`,
+//     );
+//   } else if (publishedPublicationBatch) {
+//     classBlockers.push(
+//       `A published ${publishedPublicationBatch.scope.toLowerCase()} result-publication batch exists for this class and term. Its published records are immutable and must not be migrated. Use the published result history for term calculation; use the result-amendment workflow for corrections.`,
 //     );
 //   }
 
@@ -1922,12 +2370,6 @@
 //     subjectPlans.some((subject) => subject.needsMigration) ||
 //     mismatchedTermResults.length > 0;
 
-//   if (needsMigration && classBlockers.length === 0 && publicationBatch) {
-//     classWarnings.push(
-//       "The pending publication batch must be resolved before any score migration can be committed.",
-//     );
-//   }
-
 //   const blockers = [
 //     ...classBlockers,
 //     ...subjectPlans.flatMap((subject) =>
@@ -2262,7 +2704,7 @@
 //       timeout: 120_000,
 //     },
 //   );
-// }import { prisma } from "../../database/prisma.js";
+// }
 import { prisma } from "../../database/prisma.js";
 import { Prisma } from "../../generated/prisma/client.js";
 import { AcademicContext } from "../academics/academic-context/academic-context.types.js";
@@ -2356,6 +2798,169 @@ function studentName(student: {
   return [student.firstName, student.middleName, student.lastName]
     .filter(Boolean)
     .join(" ");
+}
+
+
+type SubjectResultWriteRow = {
+  id: string;
+  gradingConfigurationId: string;
+  assessmentPercentage: Prisma.Decimal;
+  assessmentContribution: Prisma.Decimal;
+  examPercentage: Prisma.Decimal;
+  examContribution: Prisma.Decimal;
+  finalPercentage: Prisma.Decimal;
+  grade: string;
+  remark: string;
+};
+
+/**
+ * Update existing draft subject results in bounded SQL batches. The previous
+ * implementation issued one interactive-transaction upsert per student, which
+ * made large cohorts vulnerable to Prisma's transaction timeout.
+ */
+async function updateSubjectResultRows(
+  tx: Tx,
+  schoolId: string,
+  rows: SubjectResultWriteRow[],
+): Promise<void> {
+  const batchSize = 250;
+  for (let offset = 0; offset < rows.length; offset += batchSize) {
+    const batch = rows.slice(offset, offset + batchSize);
+    const values = batch.map((row) => Prisma.sql`(
+      ${row.id}::text,
+      ${row.gradingConfigurationId}::text,
+      ${row.assessmentPercentage.toString()}::numeric,
+      ${row.assessmentContribution.toString()}::numeric,
+      ${row.examPercentage.toString()}::numeric,
+      ${row.examContribution.toString()}::numeric,
+      ${row.finalPercentage.toString()}::numeric,
+      ${row.grade}::text,
+      ${row.remark}::text
+    )`);
+
+    const updatedCount = await tx.$executeRaw(Prisma.sql`
+      UPDATE "SubjectResult" AS target
+      SET
+        "gradingConfigurationId" = source."gradingConfigurationId",
+        "assessmentPercentage" = source."assessmentPercentage",
+        "assessmentContribution" = source."assessmentContribution",
+        "examPercentage" = source."examPercentage",
+        "examContribution" = source."examContribution",
+        "finalPercentage" = source."finalPercentage",
+        "grade" = source."grade",
+        "remark" = source."remark",
+        "position" = NULL,
+        "status" = 'DRAFT',
+        "isDeleted" = false,
+        "updatedAt" = CURRENT_TIMESTAMP
+      FROM (VALUES ${Prisma.join(values)}) AS source(
+        "id",
+        "gradingConfigurationId",
+        "assessmentPercentage",
+        "assessmentContribution",
+        "examPercentage",
+        "examContribution",
+        "finalPercentage",
+        "grade",
+        "remark"
+      )
+      WHERE target."id" = source."id"
+        AND target."schoolId" = ${schoolId}::text
+        AND target."status" = 'DRAFT'
+    `);
+
+    if (updatedCount !== batch.length) {
+      throw new ResultCalculationRepositoryError(
+        "One or more subject results changed while calculation was running. No results were committed; refresh the page and retry.",
+        409,
+      );
+    }
+  }
+}
+
+type TermResultWriteRow = {
+  id: string;
+  classId: string;
+  sectionId: string | null;
+  programId: string | null;
+  gradingConfigurationId: string;
+  totalScore: Prisma.Decimal;
+  averageScore: Prisma.Decimal;
+  totalSubjects: number;
+  passedSubjects: number;
+  failedSubjects: number;
+  grade: string;
+  remark: string;
+};
+
+/** Batch-update existing draft term results without per-student Prisma calls. */
+async function updateTermResultRows(
+  tx: Tx,
+  schoolId: string,
+  rows: TermResultWriteRow[],
+): Promise<void> {
+  const batchSize = 200;
+  for (let offset = 0; offset < rows.length; offset += batchSize) {
+    const batch = rows.slice(offset, offset + batchSize);
+    const values = batch.map((row) => Prisma.sql`(
+      ${row.id}::text,
+      ${row.classId}::text,
+      ${row.sectionId}::text,
+      ${row.programId}::text,
+      ${row.gradingConfigurationId}::text,
+      ${row.totalScore.toString()}::numeric,
+      ${row.averageScore.toString()}::numeric,
+      ${row.totalSubjects}::integer,
+      ${row.passedSubjects}::integer,
+      ${row.failedSubjects}::integer,
+      ${row.grade}::text,
+      ${row.remark}::text
+    )`);
+
+    const updatedCount = await tx.$executeRaw(Prisma.sql`
+      UPDATE "TermResult" AS target
+      SET
+        "classId" = source."classId",
+        "sectionId" = source."sectionId",
+        "programId" = source."programId",
+        "gradingConfigurationId" = source."gradingConfigurationId",
+        "totalScore" = source."totalScore",
+        "averageScore" = source."averageScore",
+        "totalSubjects" = source."totalSubjects",
+        "passedSubjects" = source."passedSubjects",
+        "failedSubjects" = source."failedSubjects",
+        "grade" = source."grade",
+        "remark" = source."remark",
+        "position" = NULL,
+        "status" = 'DRAFT',
+        "isDeleted" = false,
+        "updatedAt" = CURRENT_TIMESTAMP
+      FROM (VALUES ${Prisma.join(values)}) AS source(
+        "id",
+        "classId",
+        "sectionId",
+        "programId",
+        "gradingConfigurationId",
+        "totalScore",
+        "averageScore",
+        "totalSubjects",
+        "passedSubjects",
+        "failedSubjects",
+        "grade",
+        "remark"
+      )
+      WHERE target."id" = source."id"
+        AND target."schoolId" = ${schoolId}::text
+        AND target."status" = 'DRAFT'
+    `);
+
+    if (updatedCount !== batch.length) {
+      throw new ResultCalculationRepositoryError(
+        "One or more term results changed while calculation was running. No results were committed; refresh the page and retry.",
+        409,
+      );
+    }
+  }
 }
 
 async function lockAcademicPeriod(
@@ -2536,6 +3141,7 @@ async function listSubjectEnrollments(
       id: true,
       termId: true,
       status: true,
+      programId: true,
       sectionId: true,
       section: { select: { id: true, name: true } },
       student: {
@@ -2631,13 +3237,13 @@ async function calculateSubjectResultsInTransaction(
       termId: context.termId!,
       classSubjectId: classSubject.id,
       studentId: { in: studentIds },
-      isDeleted: false,
     },
     select: {
       id: true,
       studentId: true,
       status: true,
       gradingConfigurationId: true,
+      isDeleted: true,
     },
   });
 
@@ -2647,7 +3253,9 @@ async function calculateSubjectResultsInTransaction(
       409,
     );
   }
-  if (existingResults.some((result) => result.gradingConfigurationId !== configuration.id)) {
+  if (existingResults.some((result) =>
+    !result.isDeleted && result.gradingConfigurationId !== configuration.id
+  )) {
     throw new ResultCalculationRepositoryError(
       "Existing subject results are linked to a different or unknown grading configuration. Resolve the historical configuration mapping before recalculating this class subject.",
       409,
@@ -2685,7 +3293,16 @@ async function calculateSubjectResultsInTransaction(
   }
 
   const incompleteStudents: IncompleteStudentResult[] = [];
-  let calculatedCount = 0;
+  const calculatedSubjectRows: Array<{
+    studentId: string;
+    assessmentPercentage: Prisma.Decimal;
+    assessmentContribution: Prisma.Decimal;
+    examPercentage: Prisma.Decimal;
+    examContribution: Prisma.Decimal;
+    finalPercentage: Prisma.Decimal;
+    grade: string;
+    remark: string;
+  }> = [];
 
   for (const enrollment of enrollments) {
     const student = enrollment.student;
@@ -2763,49 +3380,73 @@ async function calculateSubjectResultsInTransaction(
       throw error;
     }
 
-    await tx.subjectResult.upsert({
-      where: {
-        studentId_academicSessionId_termId_classSubjectId: {
-          studentId: student.id,
-          academicSessionId: context.academicSessionId,
-          termId: context.termId!,
-          classSubjectId: classSubject.id,
-        },
-      },
-      create: {
+    calculatedSubjectRows.push({
+      studentId: student.id,
+      assessmentPercentage: decimal(snapshot.assessmentPercentage),
+      assessmentContribution: decimal(snapshot.assessmentContribution),
+      examPercentage: decimal(snapshot.examPercentage),
+      examContribution: decimal(snapshot.examContribution),
+      finalPercentage: decimal(snapshot.finalPercentage),
+      grade: snapshot.grade,
+      remark: snapshot.remark,
+    });
+  }
+
+  const existingSubjectResultByStudentId = new Map(
+    existingResults.map((result) => [result.studentId, result]),
+  );
+  const subjectResultUpdates: SubjectResultWriteRow[] = [];
+  const subjectResultCreates: Prisma.SubjectResultCreateManyInput[] = [];
+
+  for (const row of calculatedSubjectRows) {
+    const existing = existingSubjectResultByStudentId.get(row.studentId);
+    if (existing) {
+      subjectResultUpdates.push({
+        id: existing.id,
+        gradingConfigurationId: configuration.id,
+        assessmentPercentage: row.assessmentPercentage,
+        assessmentContribution: row.assessmentContribution,
+        examPercentage: row.examPercentage,
+        examContribution: row.examContribution,
+        finalPercentage: row.finalPercentage,
+        grade: row.grade,
+        remark: row.remark,
+      });
+    } else {
+      subjectResultCreates.push({
         schoolId: scope.schoolId,
-        studentId: student.id,
+        studentId: row.studentId,
         academicSessionId: context.academicSessionId,
         termId: context.termId!,
         classSubjectId: classSubject.id,
         gradingConfigurationId: configuration.id,
-        assessmentPercentage: decimal(snapshot.assessmentPercentage),
-        assessmentContribution: decimal(snapshot.assessmentContribution),
-        examPercentage: decimal(snapshot.examPercentage),
-        examContribution: decimal(snapshot.examContribution),
-        finalPercentage: decimal(snapshot.finalPercentage),
-        grade: snapshot.grade,
-        remark: snapshot.remark,
+        assessmentPercentage: row.assessmentPercentage,
+        assessmentContribution: row.assessmentContribution,
+        examPercentage: row.examPercentage,
+        examContribution: row.examContribution,
+        finalPercentage: row.finalPercentage,
+        grade: row.grade,
+        remark: row.remark,
         position: null,
         status: "DRAFT",
         isDeleted: false,
-      },
-      update: {
-        gradingConfigurationId: configuration.id,
-        assessmentPercentage: decimal(snapshot.assessmentPercentage),
-        assessmentContribution: decimal(snapshot.assessmentContribution),
-        examPercentage: decimal(snapshot.examPercentage),
-        examContribution: decimal(snapshot.examContribution),
-        finalPercentage: decimal(snapshot.finalPercentage),
-        grade: snapshot.grade,
-        remark: snapshot.remark,
-        position: null,
-        status: "DRAFT",
-        isDeleted: false,
-      },
-    });
-    calculatedCount += 1;
+      });
+    }
   }
+
+  await updateSubjectResultRows(tx, scope.schoolId, subjectResultUpdates);
+  for (let offset = 0; offset < subjectResultCreates.length; offset += 500) {
+    const batch = subjectResultCreates.slice(offset, offset + 500);
+    const created = await tx.subjectResult.createMany({ data: batch });
+    if (created.count !== batch.length) {
+      throw new ResultCalculationRepositoryError(
+        "Not all subject results could be saved. No results were committed; retry the calculation.",
+        409,
+      );
+    }
+  }
+
+  const calculatedCount = calculatedSubjectRows.length;
 
   // Existing draft results for students whose component marks are now incomplete
   // must not remain rankable as if they still represented a complete result.
@@ -2858,11 +3499,42 @@ async function calculateSubjectResultsInTransaction(
     },
   });
 
-  const ranked = rankCompetition(draftResults.map((result) => ({
-    id: result.id,
-    score: Number(result.finalPercentage),
-  })));
-  const positionByResult = new Map(ranked.map((result) => [result.id, result.position]));
+  const subjectRankingScope = configuration.subjectRankingScope ?? "CLASS";
+  const enrollmentByStudentId = new Map(
+    enrollments.map((enrollment) => [enrollment.student.id, enrollment]),
+  );
+  const rankingCohorts = new Map<string, Array<(typeof draftResults)[number]>>();
+
+  // Subject rankings always preserve programme cohorts. SECTION adds the
+  // student's selected-period section to that cohort key; CLASS compares
+  // every section in the same programme for this class subject.
+  for (const result of draftResults) {
+    const enrollment = enrollmentByStudentId.get(result.studentId);
+    if (!enrollment) {
+      throw new ResultCalculationRepositoryError(
+        "A calculated subject result has no matching academic-term enrollment. Refresh the enrollment records before ranking this subject.",
+        409,
+      );
+    }
+    const cohortKey = JSON.stringify([
+      enrollment.programId ?? "__NO_PROGRAM__",
+      subjectRankingScope === "SECTION"
+        ? (enrollment.sectionId ?? "__NO_SECTION__")
+        : null,
+    ]);
+    const bucket = rankingCohorts.get(cohortKey) ?? [];
+    bucket.push(result);
+    rankingCohorts.set(cohortKey, bucket);
+  }
+
+  const positionByResult = new Map<string, number>();
+  for (const cohort of rankingCohorts.values()) {
+    const ranked = rankCompetition(cohort.map((result) => ({
+      id: result.id,
+      score: Number(result.finalPercentage),
+    })));
+    for (const item of ranked) positionByResult.set(item.id, item.position);
+  }
 
   await updateResultPositions(
     tx,
@@ -2876,6 +3548,7 @@ async function calculateSubjectResultsInTransaction(
   const rows: CalculatedSubjectRow[] = draftResults
     .map((result) => {
       const student = result.student;
+      const enrollment = enrollmentByStudentId.get(result.studentId)!;
       return {
         studentId: student.id,
         admissionNumber: student.admissionNumber,
@@ -2890,9 +3563,19 @@ async function calculateSubjectResultsInTransaction(
         grade: result.grade,
         remark: result.remark,
         position: positionByResult.get(result.id) ?? null,
+        programId: enrollment.programId,
+        sectionId: enrollment.sectionId,
       } satisfies CalculatedSubjectRow;
     })
-    .sort((a, b) => (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER));
+    .sort((a, b) => {
+      const programmeCompare = (a.programId ?? "").localeCompare(b.programId ?? "");
+      if (programmeCompare !== 0) return programmeCompare;
+      if (subjectRankingScope === "SECTION") {
+        const sectionCompare = (a.sectionId ?? "").localeCompare(b.sectionId ?? "");
+        if (sectionCompare !== 0) return sectionCompare;
+      }
+      return (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER);
+    });
 
   return {
     academicSession: { id: context.academicSessionId, name: context.academicSessionName },
@@ -2900,7 +3583,9 @@ async function calculateSubjectResultsInTransaction(
     class: classSubject.class,
     subject: classSubject.subject,
     gradingConfiguration: { id: configuration.id, name: configuration.name },
+    // Kept for compatibility: this calculation is a subject ranking.
     rankingScope: "CLASS_SUBJECT",
+    subjectRankingScope,
     rankingMethod: "COMPETITION",
     calculatedCount,
     incompleteCount: incompleteStudents.length,
@@ -2917,7 +3602,7 @@ export async function calculateSubjectResultsRepository(
 ): Promise<SubjectCalculationResult> {
   return prisma.$transaction(
     (tx) => calculateSubjectResultsInTransaction(tx, scope, actorUserId, context, input),
-    { isolationLevel: "Serializable", timeout: 60_000 },
+    { isolationLevel: "Serializable", timeout: 120_000 },
   );
 }
 
@@ -3244,11 +3929,17 @@ async function calculateTermResultsInTransaction(
       academicSessionId: context.academicSessionId,
       termId: context.termId!,
       studentId: { in: studentIds },
-      isDeleted: false,
     },
-    select: { id: true, studentId: true, classId: true, status: true, gradingConfigurationId: true },
+    select: {
+      id: true,
+      studentId: true,
+      classId: true,
+      status: true,
+      gradingConfigurationId: true,
+      isDeleted: true,
+    },
   });
-  if (existingTermResults.some((result) => result.classId !== academicClass.id)) {
+  if (existingTermResults.some((result) => !result.isDeleted && result.classId !== academicClass.id)) {
     throw new ResultCalculationRepositoryError(
       "A student already has a term result for this academic period in a different class. Resolve the student's class-transfer history before recalculating this class.",
       409,
@@ -3281,7 +3972,14 @@ async function calculateTermResultsInTransaction(
   }));
 
   const incompleteStudents: IncompleteStudentResult[] = [];
-  const calculatedByProgram = new Map<string, Array<{
+  const calculatedTermRows: Array<{
+    student: (typeof cohort)[number]["student"];
+    sectionId: string;
+    programId: string | null;
+    summary: ReturnType<typeof calculateTermSummary>;
+  }> = [];
+  const rankingScope = configuration.rankingScope ?? "CLASS";
+  const calculatedByRankingCohort = new Map<string, Array<{
     student: (typeof cohort)[number]["student"];
     programId: string | null;
     sectionId: string;
@@ -3347,68 +4045,121 @@ async function calculateTermResultsInTransaction(
     }
 
     const summary = calculateTermSummary(completedSubjectScores, gradeBands);
-    const saved = await tx.termResult.upsert({
-      where: {
-        studentId_academicSessionId_termId: {
-          studentId: enrollment.student.id,
-          academicSessionId: context.academicSessionId,
-          termId: context.termId!,
-        },
-      },
-      create: {
+    calculatedTermRows.push({
+      student: enrollment.student,
+      sectionId: enrollment.sectionId,
+      programId: enrollment.programId,
+      summary,
+    });
+  }
+
+  const existingTermResultByStudentId = new Map(
+    existingTermResults.map((result) => [result.studentId, result]),
+  );
+  const termResultUpdates: TermResultWriteRow[] = [];
+  const termResultCreates: Prisma.TermResultCreateManyInput[] = [];
+
+  for (const row of calculatedTermRows) {
+    const existing = existingTermResultByStudentId.get(row.student.id);
+    if (existing) {
+      termResultUpdates.push({
+        id: existing.id,
+        classId: academicClass.id,
+        sectionId: row.sectionId,
+        programId: row.programId,
+        gradingConfigurationId: configuration.id,
+        totalScore: decimal(row.summary.totalScore),
+        averageScore: decimal(row.summary.averageScore),
+        totalSubjects: row.summary.totalSubjects,
+        passedSubjects: row.summary.passedSubjects,
+        failedSubjects: row.summary.failedSubjects,
+        grade: row.summary.grade,
+        remark: row.summary.remark,
+      });
+    } else {
+      termResultCreates.push({
         schoolId: scope.schoolId,
-        studentId: enrollment.student.id,
+        studentId: row.student.id,
         academicSessionId: context.academicSessionId,
         termId: context.termId!,
         classId: academicClass.id,
-        sectionId: enrollment.sectionId,
-        programId: enrollment.programId,
+        sectionId: row.sectionId,
+        programId: row.programId,
         gradingConfigurationId: configuration.id,
-        totalScore: decimal(summary.totalScore),
-        averageScore: decimal(summary.averageScore),
-        totalSubjects: summary.totalSubjects,
-        passedSubjects: summary.passedSubjects,
-        failedSubjects: summary.failedSubjects,
-        grade: summary.grade,
-        remark: summary.remark,
+        totalScore: decimal(row.summary.totalScore),
+        averageScore: decimal(row.summary.averageScore),
+        totalSubjects: row.summary.totalSubjects,
+        passedSubjects: row.summary.passedSubjects,
+        failedSubjects: row.summary.failedSubjects,
+        grade: row.summary.grade,
+        remark: row.summary.remark,
         position: null,
         status: "DRAFT",
         isDeleted: false,
-      },
-      update: {
-        classId: academicClass.id,
-        sectionId: enrollment.sectionId,
-        programId: enrollment.programId,
-        gradingConfigurationId: configuration.id,
-        totalScore: decimal(summary.totalScore),
-        averageScore: decimal(summary.averageScore),
-        totalSubjects: summary.totalSubjects,
-        passedSubjects: summary.passedSubjects,
-        failedSubjects: summary.failedSubjects,
-        grade: summary.grade,
-        remark: summary.remark,
-        position: null,
-        status: "DRAFT",
-        isDeleted: false,
-      },
-    });
+      });
+    }
+  }
 
-    const groupKey = enrollment.programId ?? "__NO_PROGRAM__";
-    const bucket = calculatedByProgram.get(groupKey) ?? [];
+  await updateTermResultRows(tx, scope.schoolId, termResultUpdates);
+  for (let offset = 0; offset < termResultCreates.length; offset += 500) {
+    const batch = termResultCreates.slice(offset, offset + 500);
+    const created = await tx.termResult.createMany({ data: batch });
+    if (created.count !== batch.length) {
+      throw new ResultCalculationRepositoryError(
+        "Not all term results could be saved. No results were committed; retry the calculation.",
+        409,
+      );
+    }
+  }
+
+  const calculatedStudentIds = calculatedTermRows.map((row) => row.student.id);
+  const persistedTermResults = calculatedStudentIds.length > 0
+    ? await tx.termResult.findMany({
+        where: {
+          schoolId: scope.schoolId,
+          academicSessionId: context.academicSessionId,
+          termId: context.termId!,
+          classId: academicClass.id,
+          studentId: { in: calculatedStudentIds },
+          status: "DRAFT",
+          isDeleted: false,
+        },
+        select: { id: true, studentId: true },
+      })
+    : [];
+  const termResultIdByStudentId = new Map(
+    persistedTermResults.map((result) => [result.studentId, result.id]),
+  );
+  if (termResultIdByStudentId.size !== calculatedTermRows.length) {
+    throw new ResultCalculationRepositoryError(
+      "The saved term-result records could not be verified after batch persistence. No results were committed; retry the calculation.",
+      409,
+    );
+  }
+
+  // CLASS ranks across every section in the class, but never mixes programme cohorts.
+  // SECTION adds the selected section to the cohort key while preserving programme separation.
+  for (const row of calculatedTermRows) {
+    const totalResultId = termResultIdByStudentId.get(row.student.id)!;
+    const groupKey = JSON.stringify([
+      row.programId ?? "__NO_PROGRAM__",
+      rankingScope === "SECTION" ? (row.sectionId ?? "__NO_SECTION__") : null,
+    ]);
+    const bucket = calculatedByRankingCohort.get(groupKey) ?? [];
     bucket.push({
-      student: enrollment.student,
-      programId: enrollment.programId,
-      sectionId: enrollment.sectionId,
-      totalResultId: saved.id,
-      totalScore: summary.totalScore,
-      averageScore: summary.averageScore,
-      totalSubjects: summary.totalSubjects,
-      passedSubjects: summary.passedSubjects,
-      failedSubjects: summary.failedSubjects,
-      grade: summary.grade,
-      remark: summary.remark,
+      student: row.student,
+      programId: row.programId,
+      sectionId: row.sectionId,
+      totalResultId,
+      totalScore: row.summary.totalScore,
+      averageScore: row.summary.averageScore,
+      totalSubjects: row.summary.totalSubjects,
+      passedSubjects: row.summary.passedSubjects,
+      failedSubjects: row.summary.failedSubjects,
+      grade: row.summary.grade,
+      remark: row.summary.remark,
     });
-    calculatedByProgram.set(groupKey, bucket);
+    calculatedByRankingCohort.set(groupKey, bucket);
   }
 
   const incompleteIds = incompleteStudents.map((student) => student.studentId);
@@ -3428,7 +4179,7 @@ async function calculateTermResultsInTransaction(
   }
 
   const results: CalculatedTermRow[] = [];
-  for (const group of calculatedByProgram.values()) {
+  for (const group of calculatedByRankingCohort.values()) {
     const ranked = rankCompetition(group.map((item) => ({
       id: item.totalResultId,
       score: item.averageScore,
@@ -3466,6 +4217,10 @@ async function calculateTermResultsInTransaction(
   results.sort((a, b) => {
     const programCompare = (a.programId ?? "").localeCompare(b.programId ?? "");
     if (programCompare !== 0) return programCompare;
+    if (rankingScope === "SECTION") {
+      const sectionCompare = (a.sectionId ?? "").localeCompare(b.sectionId ?? "");
+      if (sectionCompare !== 0) return sectionCompare;
+    }
     return (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER);
   });
 
@@ -3474,7 +4229,7 @@ async function calculateTermResultsInTransaction(
     term: { id: context.termId!, name: context.termName!, sequence: context.term!.sequence },
     class: academicClass,
     gradingConfiguration: { id: configuration.id, name: configuration.name },
-    rankingScope: "CLASS_AND_PROGRAM_ACROSS_SECTIONS",
+    rankingScope,
     rankingMethod: "COMPETITION",
     calculatedCount: results.length,
     incompleteCount: incompleteStudents.length,
@@ -3491,7 +4246,7 @@ export async function calculateTermResultsRepository(
 ): Promise<TermCalculationResult> {
   return prisma.$transaction(
     (tx) => calculateTermResultsInTransaction(tx, scope, actorUserId, context, input),
-    { isolationLevel: "Serializable", timeout: 60_000 },
+    { isolationLevel: "Serializable", timeout: 120_000 },
   );
 }
 /* ============================================================
@@ -4367,12 +5122,6 @@ async function buildClassMigrationPlan(
     subjectPlans.some((subject) => subject.needsMigration) ||
     mismatchedTermResults.length > 0;
 
-  if (needsMigration && classBlockers.length === 0 && publicationBatch) {
-    classWarnings.push(
-      "The pending publication batch must be resolved before any score migration can be committed.",
-    );
-  }
-
   const blockers = [
     ...classBlockers,
     ...subjectPlans.flatMap((subject) =>
@@ -4708,4 +5457,3 @@ export async function migrateClassGradingConfigurationRepository(
     },
   );
 }
-

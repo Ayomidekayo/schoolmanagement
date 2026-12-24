@@ -488,7 +488,8 @@ export const SchoolSettingScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   examTeacherAccessPolicy: 'examTeacherAccessPolicy',
-  examPublicationPolicy: 'examPublicationPolicy'
+  examPublicationPolicy: 'examPublicationPolicy',
+  resultPublicationApprovalEnabled: 'resultPublicationApprovalEnabled'
 } as const
 
 export type SchoolSettingScalarFieldEnum = (typeof SchoolSettingScalarFieldEnum)[keyof typeof SchoolSettingScalarFieldEnum]
@@ -1203,7 +1204,9 @@ export const GradingConfigurationScalarFieldEnum = {
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  entryMode: 'entryMode'
+  entryMode: 'entryMode',
+  subjectRankingScope: 'subjectRankingScope',
+  rankingScope: 'rankingScope'
 } as const
 
 export type GradingConfigurationScalarFieldEnum = (typeof GradingConfigurationScalarFieldEnum)[keyof typeof GradingConfigurationScalarFieldEnum]
@@ -1521,7 +1524,9 @@ export const ResultPublicationBatchScalarFieldEnum = {
   reviewedAt: 'reviewedAt',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  approvalRequired: 'approvalRequired',
+  reportCardVisibility: 'reportCardVisibility'
 } as const
 
 export type ResultPublicationBatchScalarFieldEnum = (typeof ResultPublicationBatchScalarFieldEnum)[keyof typeof ResultPublicationBatchScalarFieldEnum]
@@ -1638,8 +1643,13 @@ export const FeeStructureScalarFieldEnum = {
   effectiveFrom: 'effectiveFrom',
   effectiveUntil: 'effectiveUntil',
   publishedAt: 'publishedAt',
+  supersededAt: 'supersededAt',
   archivedAt: 'archivedAt',
   createdByMembershipId: 'createdByMembershipId',
+  revisionGroupId: 'revisionGroupId',
+  revisionNumber: 'revisionNumber',
+  revisionOfId: 'revisionOfId',
+  revisionOfSchoolId: 'revisionOfSchoolId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

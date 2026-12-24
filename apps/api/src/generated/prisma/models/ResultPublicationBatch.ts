@@ -46,6 +46,7 @@ export type ResultPublicationBatchMinAggregateOutputType = {
   publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  approvalRequired: boolean | null
 }
 
 export type ResultPublicationBatchMaxAggregateOutputType = {
@@ -70,6 +71,7 @@ export type ResultPublicationBatchMaxAggregateOutputType = {
   publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  approvalRequired: boolean | null
 }
 
 export type ResultPublicationBatchCountAggregateOutputType = {
@@ -94,6 +96,8 @@ export type ResultPublicationBatchCountAggregateOutputType = {
   publishedAt: number
   createdAt: number
   updatedAt: number
+  approvalRequired: number
+  reportCardVisibility: number
   _all: number
 }
 
@@ -120,6 +124,7 @@ export type ResultPublicationBatchMinAggregateInputType = {
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
+  approvalRequired?: true
 }
 
 export type ResultPublicationBatchMaxAggregateInputType = {
@@ -144,6 +149,7 @@ export type ResultPublicationBatchMaxAggregateInputType = {
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
+  approvalRequired?: true
 }
 
 export type ResultPublicationBatchCountAggregateInputType = {
@@ -168,6 +174,8 @@ export type ResultPublicationBatchCountAggregateInputType = {
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
+  approvalRequired?: true
+  reportCardVisibility?: true
   _all?: true
 }
 
@@ -265,6 +273,8 @@ export type ResultPublicationBatchGroupByOutputType = {
   publishedAt: Date | null
   createdAt: Date
   updatedAt: Date
+  approvalRequired: boolean
+  reportCardVisibility: runtime.JsonValue | null
   _count: ResultPublicationBatchCountAggregateOutputType | null
   _min: ResultPublicationBatchMinAggregateOutputType | null
   _max: ResultPublicationBatchMaxAggregateOutputType | null
@@ -310,6 +320,8 @@ export type ResultPublicationBatchWhereInput = {
   publishedAt?: Prisma.DateTimeNullableFilter<"ResultPublicationBatch"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ResultPublicationBatch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResultPublicationBatch"> | Date | string
+  approvalRequired?: Prisma.BoolFilter<"ResultPublicationBatch"> | boolean
+  reportCardVisibility?: Prisma.JsonNullableFilter<"ResultPublicationBatch">
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   term?: Prisma.XOR<Prisma.TermScalarRelationFilter, Prisma.TermWhereInput>
@@ -345,6 +357,8 @@ export type ResultPublicationBatchOrderByWithRelationInput = {
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  approvalRequired?: Prisma.SortOrder
+  reportCardVisibility?: Prisma.SortOrderInput | Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
   academicSession?: Prisma.AcademicSessionOrderByWithRelationInput
   term?: Prisma.TermOrderByWithRelationInput
@@ -384,6 +398,8 @@ export type ResultPublicationBatchWhereUniqueInput = Prisma.AtLeast<{
   publishedAt?: Prisma.DateTimeNullableFilter<"ResultPublicationBatch"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ResultPublicationBatch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResultPublicationBatch"> | Date | string
+  approvalRequired?: Prisma.BoolFilter<"ResultPublicationBatch"> | boolean
+  reportCardVisibility?: Prisma.JsonNullableFilter<"ResultPublicationBatch">
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   term?: Prisma.XOR<Prisma.TermScalarRelationFilter, Prisma.TermWhereInput>
@@ -419,6 +435,8 @@ export type ResultPublicationBatchOrderByWithAggregationInput = {
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  approvalRequired?: Prisma.SortOrder
+  reportCardVisibility?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ResultPublicationBatchCountOrderByAggregateInput
   _max?: Prisma.ResultPublicationBatchMaxOrderByAggregateInput
   _min?: Prisma.ResultPublicationBatchMinOrderByAggregateInput
@@ -449,6 +467,8 @@ export type ResultPublicationBatchScalarWhereWithAggregatesInput = {
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ResultPublicationBatch"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ResultPublicationBatch"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ResultPublicationBatch"> | Date | string
+  approvalRequired?: Prisma.BoolWithAggregatesFilter<"ResultPublicationBatch"> | boolean
+  reportCardVisibility?: Prisma.JsonNullableWithAggregatesFilter<"ResultPublicationBatch">
 }
 
 export type ResultPublicationBatchCreateInput = {
@@ -464,6 +484,8 @@ export type ResultPublicationBatchCreateInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -499,6 +521,8 @@ export type ResultPublicationBatchUncheckedCreateInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -516,6 +540,8 @@ export type ResultPublicationBatchUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -551,6 +577,8 @@ export type ResultPublicationBatchUncheckedUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -577,6 +605,8 @@ export type ResultPublicationBatchCreateManyInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateManyMutationInput = {
@@ -592,6 +622,8 @@ export type ResultPublicationBatchUpdateManyMutationInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUncheckedUpdateManyInput = {
@@ -616,6 +648,8 @@ export type ResultPublicationBatchUncheckedUpdateManyInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchListRelationFilter = {
@@ -655,6 +689,8 @@ export type ResultPublicationBatchCountOrderByAggregateInput = {
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  approvalRequired?: Prisma.SortOrder
+  reportCardVisibility?: Prisma.SortOrder
 }
 
 export type ResultPublicationBatchMaxOrderByAggregateInput = {
@@ -679,6 +715,7 @@ export type ResultPublicationBatchMaxOrderByAggregateInput = {
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  approvalRequired?: Prisma.SortOrder
 }
 
 export type ResultPublicationBatchMinOrderByAggregateInput = {
@@ -703,6 +740,7 @@ export type ResultPublicationBatchMinOrderByAggregateInput = {
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  approvalRequired?: Prisma.SortOrder
 }
 
 export type ResultPublicationBatchScalarRelationFilter = {
@@ -1137,6 +1175,8 @@ export type ResultPublicationBatchCreateWithoutSchoolInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1170,6 +1210,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutSchoolInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1225,6 +1267,8 @@ export type ResultPublicationBatchScalarWhereInput = {
   publishedAt?: Prisma.DateTimeNullableFilter<"ResultPublicationBatch"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ResultPublicationBatch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResultPublicationBatch"> | Date | string
+  approvalRequired?: Prisma.BoolFilter<"ResultPublicationBatch"> | boolean
+  reportCardVisibility?: Prisma.JsonNullableFilter<"ResultPublicationBatch">
 }
 
 export type ResultPublicationBatchCreateWithoutSubmittedByInput = {
@@ -1240,6 +1284,8 @@ export type ResultPublicationBatchCreateWithoutSubmittedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1273,6 +1319,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutSubmittedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1300,6 +1348,8 @@ export type ResultPublicationBatchCreateWithoutReviewedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1333,6 +1383,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutReviewedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1360,6 +1412,8 @@ export type ResultPublicationBatchCreateWithoutPublishedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1393,6 +1447,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutPublishedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1468,6 +1524,8 @@ export type ResultPublicationBatchCreateWithoutAcademicSessionInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1501,6 +1559,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutAcademicSessionInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1544,6 +1604,8 @@ export type ResultPublicationBatchCreateWithoutTermInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   academicClass: Prisma.AcademicClassCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1577,6 +1639,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutTermInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1620,6 +1684,8 @@ export type ResultPublicationBatchCreateWithoutAcademicClassInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1653,6 +1719,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutAcademicClassInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1696,6 +1764,8 @@ export type ResultPublicationBatchCreateWithoutClassSubjectInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1729,6 +1799,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutClassSubjectInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1772,6 +1844,8 @@ export type ResultPublicationBatchCreateWithoutGradingConfigurationInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1805,6 +1879,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutGradingConfigurationInpu
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
@@ -1848,6 +1924,8 @@ export type ResultPublicationBatchCreateWithoutItemsInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1882,6 +1960,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutItemsInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   events?: Prisma.ResultPublicationEventUncheckedCreateNestedManyWithoutBatchInput
 }
 
@@ -1914,6 +1994,8 @@ export type ResultPublicationBatchUpdateWithoutItemsInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -1948,6 +2030,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutItemsInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
 
@@ -1964,6 +2048,8 @@ export type ResultPublicationBatchCreateWithoutEventsInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school: Prisma.SchoolCreateNestedOneWithoutResultPublicationBatchesInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutResultPublicationBatchesInput
   term: Prisma.TermCreateNestedOneWithoutResultPublicationBatchesInput
@@ -1998,6 +2084,8 @@ export type ResultPublicationBatchUncheckedCreateWithoutEventsInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedCreateNestedManyWithoutBatchInput
 }
 
@@ -2030,6 +2118,8 @@ export type ResultPublicationBatchUpdateWithoutEventsInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2064,6 +2154,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutEventsInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
 }
 
@@ -2088,6 +2180,8 @@ export type ResultPublicationBatchCreateManySchoolInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutSchoolInput = {
@@ -2103,6 +2197,8 @@ export type ResultPublicationBatchUpdateWithoutSchoolInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2136,6 +2232,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutSchoolInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2161,6 +2259,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutSchoolInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManySubmittedByInput = {
@@ -2184,6 +2284,8 @@ export type ResultPublicationBatchCreateManySubmittedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyReviewedByInput = {
@@ -2207,6 +2309,8 @@ export type ResultPublicationBatchCreateManyReviewedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyPublishedByInput = {
@@ -2230,6 +2334,8 @@ export type ResultPublicationBatchCreateManyPublishedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutSubmittedByInput = {
@@ -2245,6 +2351,8 @@ export type ResultPublicationBatchUpdateWithoutSubmittedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2278,6 +2386,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutSubmittedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2303,6 +2413,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutSubmittedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutReviewedByInput = {
@@ -2318,6 +2430,8 @@ export type ResultPublicationBatchUpdateWithoutReviewedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2351,6 +2465,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutReviewedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2376,6 +2492,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutReviewedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutPublishedByInput = {
@@ -2391,6 +2509,8 @@ export type ResultPublicationBatchUpdateWithoutPublishedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2424,6 +2544,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutPublishedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2449,6 +2571,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutPublishedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyAcademicSessionInput = {
@@ -2472,6 +2596,8 @@ export type ResultPublicationBatchCreateManyAcademicSessionInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutAcademicSessionInput = {
@@ -2487,6 +2613,8 @@ export type ResultPublicationBatchUpdateWithoutAcademicSessionInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2520,6 +2648,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutAcademicSessionInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2545,6 +2675,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutAcademicSessionInput
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyTermInput = {
@@ -2568,6 +2700,8 @@ export type ResultPublicationBatchCreateManyTermInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutTermInput = {
@@ -2583,6 +2717,8 @@ export type ResultPublicationBatchUpdateWithoutTermInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicClass?: Prisma.AcademicClassUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2616,6 +2752,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutTermInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2641,6 +2779,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutTermInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyAcademicClassInput = {
@@ -2664,6 +2804,8 @@ export type ResultPublicationBatchCreateManyAcademicClassInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutAcademicClassInput = {
@@ -2679,6 +2821,8 @@ export type ResultPublicationBatchUpdateWithoutAcademicClassInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2712,6 +2856,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutAcademicClassInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2737,6 +2883,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutAcademicClassInput =
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyClassSubjectInput = {
@@ -2760,6 +2908,8 @@ export type ResultPublicationBatchCreateManyClassSubjectInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutClassSubjectInput = {
@@ -2775,6 +2925,8 @@ export type ResultPublicationBatchUpdateWithoutClassSubjectInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2808,6 +2960,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutClassSubjectInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2833,6 +2987,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutClassSubjectInput = 
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchCreateManyGradingConfigurationInput = {
@@ -2856,6 +3012,8 @@ export type ResultPublicationBatchCreateManyGradingConfigurationInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  approvalRequired?: boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ResultPublicationBatchUpdateWithoutGradingConfigurationInput = {
@@ -2871,6 +3029,8 @@ export type ResultPublicationBatchUpdateWithoutGradingConfigurationInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   school?: Prisma.SchoolUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
   term?: Prisma.TermUpdateOneRequiredWithoutResultPublicationBatchesNestedInput
@@ -2904,6 +3064,8 @@ export type ResultPublicationBatchUncheckedUpdateWithoutGradingConfigurationInpu
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   items?: Prisma.ResultPublicationBatchItemUncheckedUpdateManyWithoutBatchNestedInput
   events?: Prisma.ResultPublicationEventUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -2929,6 +3091,8 @@ export type ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfiguration
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvalRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reportCardVisibility?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -2993,6 +3157,8 @@ export type ResultPublicationBatchSelect<ExtArgs extends runtime.Types.Extension
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  approvalRequired?: boolean
+  reportCardVisibility?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
@@ -3029,6 +3195,8 @@ export type ResultPublicationBatchSelectCreateManyAndReturn<ExtArgs extends runt
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  approvalRequired?: boolean
+  reportCardVisibility?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
@@ -3062,6 +3230,8 @@ export type ResultPublicationBatchSelectUpdateManyAndReturn<ExtArgs extends runt
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  approvalRequired?: boolean
+  reportCardVisibility?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.TermDefaultArgs<ExtArgs>
@@ -3095,9 +3265,11 @@ export type ResultPublicationBatchSelectScalar = {
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  approvalRequired?: boolean
+  reportCardVisibility?: boolean
 }
 
-export type ResultPublicationBatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "scope" | "classId" | "classSubjectId" | "gradingConfigurationId" | "status" | "submittedById" | "reviewedById" | "publishedById" | "submissionNote" | "reviewNote" | "publicationNote" | "submittedAt" | "reviewedAt" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["resultPublicationBatch"]>
+export type ResultPublicationBatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "scope" | "classId" | "classSubjectId" | "gradingConfigurationId" | "status" | "submittedById" | "reviewedById" | "publishedById" | "submissionNote" | "reviewNote" | "publicationNote" | "submittedAt" | "reviewedAt" | "publishedAt" | "createdAt" | "updatedAt" | "approvalRequired" | "reportCardVisibility", ExtArgs["result"]["resultPublicationBatch"]>
 export type ResultPublicationBatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
@@ -3172,6 +3344,8 @@ export type $ResultPublicationBatchPayload<ExtArgs extends runtime.Types.Extensi
     publishedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    approvalRequired: boolean
+    reportCardVisibility: runtime.JsonValue | null
   }, ExtArgs["result"]["resultPublicationBatch"]>
   composites: {}
 }
@@ -3627,6 +3801,8 @@ export interface ResultPublicationBatchFieldRefs {
   readonly publishedAt: Prisma.FieldRef<"ResultPublicationBatch", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ResultPublicationBatch", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ResultPublicationBatch", 'DateTime'>
+  readonly approvalRequired: Prisma.FieldRef<"ResultPublicationBatch", 'Boolean'>
+  readonly reportCardVisibility: Prisma.FieldRef<"ResultPublicationBatch", 'Json'>
 }
     
 

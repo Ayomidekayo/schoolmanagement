@@ -585,6 +585,7 @@ model SchoolSetting {
   examTeacherAccessPolicy ExamTeacherAccessPolicy @default(ALL_ACTIVE_TEACHERS)
   examPublicationPolicy   ExamPublicationPolicy   @default(ADMIN_ONLY)
   school                  School                  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  resultPublicationApprovalEnabled Boolean @default(true)
 }
 
 enum AcademicPeriodType {
@@ -1644,6 +1645,10 @@ model AssessmentScore {
   @@index([assessmentId])
   @@index([studentId])
 }
+enum TermRankingScope {
+  CLASS
+  SECTION
+}
 
 model GradingConfiguration {
   isDeleted                Boolean                  @default(false)
@@ -1668,6 +1673,8 @@ model GradingConfiguration {
 
   gradeBands GradeBand[]
 
+subjectRankingScope TermRankingScope @default(CLASS)
+rankingScope TermRankingScope @default(CLASS)
   @@index([schoolId])
   @@index([academicSessionId])
   @@index([termId])
@@ -2426,7 +2433,8 @@ model ResultPublicationBatch {
   publishedAt            DateTime?
   createdAt              DateTime                @default(now())
   updatedAt              DateTime                @updatedAt
-
+ approvalRequired    Boolean @default(true)
+reportCardVisibility Json?
   school               School                       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   academicSession      AcademicSession              @relation(fields: [academicSessionId], references: [id], onDelete: Restrict)
   term                 Term                         @relation(fields: [termId], references: [id], onDelete: Restrict)
@@ -2565,11 +2573,6 @@ enum FeeBillingParty {
   PARENT
 }
 
-enum FeeStructureStatus {
-  DRAFT
-  ACTIVE
-  ARCHIVED
-}
 
 enum FeeStructureTargetType {
   LEVEL
@@ -2718,42 +2721,69 @@ model FeeItem {
 }
 
 // --------------------------- FEE STRUCTURES ---------------------------------
+enum FeeStructureStatus {
+  DRAFT
+  ACTIVE
+  SUPERSEDED
+  ARCHIVED
+}
 
+// Replace the existing FeeStructure model block with this updated block.
+// Its existing relations to School, Campus, AcademicSession, Term,
+// SchoolMembership, FeeStructureTarget, FeeStructureLine and Invoice are kept.
 model FeeStructure {
-  id                     String             @id @default(uuid())
-  schoolId               String
-  campusId               String?
-  campusSchoolId         String?
-  academicSessionId      String
-  termId                 String?
-  termAcademicSessionId  String?
-  name                   String
-  code                   String
-  description            String?
-  currencyCode           String             @default("NGN")
-  status                 FeeStructureStatus @default(DRAFT)
-  effectiveFrom          DateTime?
-  effectiveUntil         DateTime?
-  publishedAt            DateTime?
-  archivedAt             DateTime?
-  createdByMembershipId  String
-  createdAt              DateTime           @default(now())
-  updatedAt              DateTime           @updatedAt
+  id                    String             @id @default(uuid())
+  schoolId              String
+  campusId              String?
+  campusSchoolId        String?
+  academicSessionId     String
+  termId                String?
+  termAcademicSessionId String?
+  name                  String
+  code                  String
+  description           String?
+  currencyCode          String             @default("NGN")
+  status                FeeStructureStatus @default(DRAFT)
+  effectiveFrom         DateTime?
+  effectiveUntil        DateTime?
+  publishedAt           DateTime?
+  supersededAt          DateTime?
+  archivedAt            DateTime?
+  createdByMembershipId String
+
+  // Each root structure starts a version group. A revision copies this group
+  // ID and increments revisionNumber. Existing rows are backfilled by SQL.
+  revisionGroupId    String @default(dbgenerated("gen_random_uuid()::text"))
+  revisionNumber     Int    @default(1)
+  revisionOfId       String?
+  revisionOfSchoolId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   school          School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   campus          Campus?          @relation(fields: [campusId, campusSchoolId], references: [id, schoolId], onDelete: Restrict)
   academicSession AcademicSession  @relation(fields: [academicSessionId, schoolId], references: [id, schoolId], onDelete: Restrict)
   term            Term?            @relation(fields: [termId, termAcademicSessionId], references: [id, academicSessionId], onDelete: Restrict)
   createdBy       SchoolMembership @relation("FeeStructureCreatedBy", fields: [createdByMembershipId, schoolId], references: [id, schoolId], onDelete: Restrict)
-  targets         FeeStructureTarget[]
-  lines           FeeStructureLine[]
-  invoices        Invoice[]
+
+  // Tenant-safe self-relation: a revision can only point to a version in
+  // the same school. revisionOfId + revisionOfSchoolId are both null on v1.
+  revisionOf FeeStructure?  @relation("FeeStructureRevisionChain", fields: [revisionOfId, revisionOfSchoolId], references: [id, schoolId], onDelete: Restrict)
+  revisions  FeeStructure[] @relation("FeeStructureRevisionChain")
+
+  targets  FeeStructureTarget[]
+  lines    FeeStructureLine[]
+  invoices Invoice[]
 
   @@unique([id, schoolId])
   @@unique([schoolId, code])
+  @@unique([schoolId, revisionGroupId, revisionNumber])
   @@index([schoolId, academicSessionId, termId, status])
   @@index([schoolId, campusId, status])
+  @@index([schoolId, revisionOfId, revisionOfSchoolId])
 }
+
 
 // A structure with no target rows applies to the whole school (or to the
 // campus selected on FeeStructure). Otherwise, it applies to the listed

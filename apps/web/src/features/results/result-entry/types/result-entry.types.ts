@@ -12,6 +12,24 @@ export interface ResultEntryComponent {
   mappedSourceCount: number;
 }
 
+export interface ResultEntryGradeBand {
+  id: string;
+  minimumScore: number;
+  maximumScore: number;
+  grade: string;
+  remark: string;
+  sequence: number;
+}
+
+export interface ResultEntryGradingConfiguration {
+  id: string;
+  name: string;
+  status: "ACTIVE" | "ARCHIVED" | "DRAFT";
+  entryMode: ResultEntryMode;
+  components: ResultEntryComponent[];
+  gradeBands: ResultEntryGradeBand[];
+}
+
 export interface ResultEntryStudentRow {
   student: {
     id: string;
@@ -23,6 +41,8 @@ export interface ResultEntryStudentRow {
   };
   section: { id: string; name: string } | null;
   enrollmentStatus: string;
+  gradingConfigurationId: string | null;
+  configurationIssue: string | null;
   components: Array<{
     gradingComponentId: string;
     score: number | null;
@@ -33,6 +53,8 @@ export interface ResultEntryStudentRow {
     source: ResultEntrySource | null;
   }>;
   existingResult: {
+    /** Exact published SubjectResult ID used by the amendment request endpoint. */
+    id: string;
     assessmentPercentage: number;
     assessmentContribution: number;
     examPercentage: number;
@@ -49,6 +71,22 @@ export interface ResultEntryStudentRow {
   canEdit: boolean;
 }
 
+export interface ResultEntryConfigurationGroup {
+  id: string;
+  status: "ACTIVE" | "HISTORICAL" | "NEEDS_REVIEW";
+  label: string;
+  gradingConfiguration: ResultEntryGradingConfiguration | null;
+  isWritable: boolean;
+  readOnlyReason: string | null;
+  rows: ResultEntryStudentRow[];
+  summary: {
+    totalStudents: number;
+    completeEntries: number;
+    incompleteEntries: number;
+    publishedResults: number;
+  };
+}
+
 export interface ResultEntrySheet {
   classSubject: {
     id: string;
@@ -59,23 +97,12 @@ export interface ResultEntrySheet {
   };
   academicSession: { id: string; name: string; isActive: boolean };
   term: { id: string; name: string; sequence: number; isActive: boolean };
-  gradingConfiguration: {
-    id: string;
-    name: string;
-    status: "ACTIVE" | "ARCHIVED";
-    entryMode: ResultEntryMode;
-    components: ResultEntryComponent[];
-    gradeBands: Array<{
-      id: string;
-      minimumScore: number;
-      maximumScore: number;
-      grade: string;
-      remark: string;
-      sequence: number;
-    }>;
-  };
+  /** Compatibility default. New screens should use configurationGroups. */
+  gradingConfiguration: ResultEntryGradingConfiguration;
   isWritable: boolean;
+  /** Compatibility default rows, containing only the active/default group. */
   rows: ResultEntryStudentRow[];
+  configurationGroups: ResultEntryConfigurationGroup[];
   summary: {
     totalStudents: number;
     completeEntries: number;
@@ -89,6 +116,7 @@ export interface AutomaticSyncResult {
   mode: "AUTOMATIC" | "HYBRID";
   synchronizedComponents: string[];
   synchronizedScores: number;
+  skippedStudents: number;
   incompleteStudentsByComponent: Array<{
     gradingComponentId: string;
     componentName: string;

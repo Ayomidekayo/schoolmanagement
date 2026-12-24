@@ -13,16 +13,16 @@ import {
   Trash2,
 } from "lucide-react";
 
-import type {
-  CreateGradingConfigurationInput,
-  GradingEntryMode,
-} from "../types/grading-configurations.types";
+
 import { useAcademicContext } from "../../../academic-context/AcademicContextProvider";
-import { useCreateGradingConfiguration } from "../hook/grading-configurations.hooks";
+
 import AcademicContextSelector from "../../../academic-context/components/AcademicContextSelector";
+import { useCreateGradingConfiguration } from "../../hooks/useResults";
+import type { CreateGradingConfigurationInput, GradingEntryMode, SubjectRankingScope } from "../types/grading-configurations.types";
 
 type ComponentType = "ASSESSMENT" | "EXAM";
 type ConfigurationScope = "SESSION" | "TERM";
+type TermRankingScope = "CLASS" | "SECTION";
 
 interface ComponentDraft {
   name: string;
@@ -216,6 +216,10 @@ export default function CreateGradingConfigurationPage() {
   const [name, setName] = useState("");
   const [entryMode, setEntryMode] =
     useState<GradingEntryMode>("HYBRID");
+  const [rankingScope, setRankingScope] =
+    useState<TermRankingScope>("CLASS");
+  const [subjectRankingScope, setSubjectRankingScope] =
+    useState<SubjectRankingScope>("CLASS");
 
   const [scope, setScope] =
     useState<ConfigurationScope>("SESSION");
@@ -541,6 +545,8 @@ export default function CreateGradingConfigurationPage() {
 
   name: name.trim(),
   entryMode,
+  rankingScope,
+  subjectRankingScope,
 
   components: components.map((component) => ({
     name: component.name.trim(),
@@ -1139,6 +1145,143 @@ export default function CreateGradingConfigurationPage() {
               ))}
             </div>
           </div>
+        </section>
+
+
+        {/* TERM RANKING POLICY */}
+        <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-6">
+          <SectionHeading
+            number="04"
+            title="Term Ranking Policy"
+            description="Choose how overall term positions are calculated for students in this class."
+          />
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                rankingScope === "CLASS"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="term-ranking-scope"
+                value="CLASS"
+                checked={rankingScope === "CLASS"}
+                onChange={() => setRankingScope("CLASS")}
+                className="mt-1 accent-[var(--color-primary)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--color-text)]">
+                  Across the entire class
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                  Combine all sections, such as JS1A, JS1B and JS1C, when
+                  calculating positions. Students following different programme
+                  subject combinations remain in their respective programme
+                  cohorts.
+                </span>
+              </span>
+            </label>
+
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                rankingScope === "SECTION"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="term-ranking-scope"
+                value="SECTION"
+                checked={rankingScope === "SECTION"}
+                onChange={() => setRankingScope("SECTION")}
+                className="mt-1 accent-[var(--color-primary)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--color-text)]">
+                  Within each section
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                  Calculate positions separately within each section. JS1A
+                  students compete with JS1A students, JS1B with JS1B, and so
+                  on. Programme cohorts remain separate where applicable.
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <p className="mt-3 text-[11px] leading-5 text-[var(--color-text-muted)]">
+            This policy affects overall term positions only. Individual subject
+            positions are controlled independently in the Subject Ranking Policy below.
+          </p>
+        </section>
+
+        {/* SUBJECT RANKING POLICY */}
+        <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-6">
+          <SectionHeading
+            number="05"
+            title="Subject Ranking Policy"
+            description="Choose how students compete for positions in each individual subject. This setting is independent of overall term ranking."
+          />
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                subjectRankingScope === "CLASS"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="subject-ranking-scope"
+                value="CLASS"
+                checked={subjectRankingScope === "CLASS"}
+                onChange={() => setSubjectRankingScope("CLASS")}
+                className="mt-1 accent-[var(--color-primary)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--color-text)]">
+                  Across the entire class
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                  Compare students in all sections taking this subject, while keeping different programme cohorts separate.
+                </span>
+              </span>
+            </label>
+
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                subjectRankingScope === "SECTION"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="subject-ranking-scope"
+                value="SECTION"
+                checked={subjectRankingScope === "SECTION"}
+                onChange={() => setSubjectRankingScope("SECTION")}
+                className="mt-1 accent-[var(--color-primary)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--color-text)]">
+                  Within each section
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                  Calculate a separate subject position for each section, such as Year 1 A, Year 1 B and Year 1 C.
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <p className="mt-3 text-[11px] leading-5 text-[var(--color-text-muted)]">
+            This policy affects subject positions only. Overall term positions continue to follow the Term Ranking Policy above.
+          </p>
         </section>
 
         {/* VALIDATION AND SUBMISSION */}

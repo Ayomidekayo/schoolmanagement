@@ -1,10 +1,15 @@
-
-import { AcademicContextError, assertAcademicContextWritable, resolveAcademicContext } from "../academics/academic-context/academic-context.service.js";
+import {
+  AcademicContextError,
+  assertAcademicContextWritable,
+  resolveAcademicContext,
+} from "../academics/academic-context/academic-context.service.js";
 import {
   approvePublicationBatch as approvePublicationBatchRepository,
   getPublicationBatch as getPublicationBatchRepository,
   listPublicationBatches as listPublicationBatchesRepository,
   publishPublicationBatch as publishPublicationBatchRepository,
+  getPublicationSettings as getPublicationSettingsRepository,
+  updatePublicationSettings as updatePublicationSettingsRepository,
   rejectPublicationBatch as rejectPublicationBatchRepository,
   ResultPublicationRepositoryError,
   submitSubjectPublicationBatch as submitSubjectPublicationBatchRepository,
@@ -14,6 +19,7 @@ import type {
   ListPublicationBatchesQuery,
   SubmitSubjectResultsInput,
   SubmitTermResultsInput,
+  UpdatePublicationSettingsInput,
 } from "./result-publication.schema.js";
 import type { VerifiedAcademicScope } from "./result-publication.types.js";
 
@@ -131,6 +137,27 @@ export async function listPublicationBatches(
 ) {
   try {
     return await listPublicationBatchesRepository(scope, query);
+  } catch (error) {
+    translateRepositoryError(error);
+  }
+}
+
+
+export async function getPublicationSettings(scope: VerifiedAcademicScope) {
+  try {
+    return await getPublicationSettingsRepository(scope);
+  } catch (error) {
+    translateRepositoryError(error);
+  }
+}
+
+export async function updatePublicationSettings(
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  input: UpdatePublicationSettingsInput,
+) {
+  try {
+    return await updatePublicationSettingsRepository(scope, actorUserId, input);
   } catch (error) {
     translateRepositoryError(error);
   }

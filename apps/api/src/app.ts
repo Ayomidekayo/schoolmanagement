@@ -1,5 +1,7 @@
 
 import express from "express";
+import type { RequestHandler } from "express";
+import type { ZodType } from "zod";
 import cors from "cors";
 import helmet from "helmet";
 
@@ -69,11 +71,51 @@ import { createResultPublicationRouter } from "./modules/result-publication/resu
 import { createReportCardsRouter } from "./modules/report-cards/report-cards.routes.js";
 import { resolveSchoolLogoFromPrivateStorage, resolveStudentPhotoFromPrivateStorage } from "./modules/report-cards/report-cards.media.js";
 
+import { createFeeCategoriesRouter } from "./modules/finance/finance-fee-categories/fee-categories.module.js";
+import { createFeeStructuresRouter } from "./modules/finance/finance-fee-structures/fee-structures.module.js";
+import { createFeeItemsRouter } from "./modules/finance/finance-fee-items/fee-items.module.js";
+import { createResultAmendmentRouter } from "./modules/result-amendments/result-amendments.routes.js";
+
+
 // ─────────────────────────────────────────────
 // EXPRESS APPLICATION
 // ─────────────────────────────────────────────
 
 const app = express();
+
+// Zod validation middleware used by Finance router factories.
+// Finance controllers also parse their inputs, so validation remains enforced
+// at the feature boundary and again at the controller boundary.
+const validateBody = (schema: ZodType): RequestHandler => (req, res, next) => {
+  const parsed = schema.safeParse(req.body);
+
+  if (!parsed.success) {
+    res.status(400).json({
+      success: false,
+      message: "Request validation failed",
+      errors: parsed.error.flatten(),
+    });
+    return;
+  }
+
+  req.body = parsed.data;
+  next();
+};
+
+const validateQuery = (schema: ZodType): RequestHandler => (req, res, next) => {
+  const parsed = schema.safeParse(req.query);
+
+  if (!parsed.success) {
+    res.status(400).json({
+      success: false,
+      message: "Query validation failed",
+      errors: parsed.error.flatten(),
+    });
+    return;
+  }
+
+  next();
+};
 
 // ─────────────────────────────────────────────
 // CORS CONFIGURATION
@@ -394,6 +436,55 @@ app.use(
   profileRoutes,
 );
 
+// ─────────────────────────────────────────────
+// FINANCE AND BURSARY
+// ─────────────────────────────────────────────
+
+app.use(
+  "/api/v1/finance/fee-categories",
+  createFeeCategoriesRouter({
+    authenticate,
+    requirePermission,
+    validateBody,
+    validateQuery,
+  }),
+);
+
+app.use(
+  "/api/v1/finance/fee-items",
+  createFeeItemsRouter({
+    authenticate,
+    requirePermission,
+    validateBody,
+    validateQuery,
+  }),
+);
+
+app.use(
+  "/api/v1/finance/fee-structures",
+  createFeeStructuresRouter({
+    authenticate,
+    requirePermission,
+    validateBody,
+    validateQuery,
+  }),
+);
+
+
+// ─────────────────────────────────────────────
+// RESULT AMENDMENTS
+// ─────────────────────────────────────────────
+
+app.use(
+  "/api/v1/results/amendments",
+  authenticate,
+  createResultAmendmentRouter(
+    requirePermission("SCHOOL.RESULTS.VIEW"),
+    requirePermission("SCHOOL.RESULTS.AMEND"),
+    requirePermission("SCHOOL.RESULTS.APPROVE"),
+    resolveVerifiedGradingScope,
+  ),
+);
 // ─────────────────────────────────────────────
 // EXPORT APPLICATION
 // ─────────────────────────────────────────────

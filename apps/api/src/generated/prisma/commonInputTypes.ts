@@ -946,6 +946,13 @@ export type EnumResultEntryModeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumResultEntryModeFilter<$PrismaModel> | $Enums.ResultEntryMode
 }
 
+export type EnumTermRankingScopeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TermRankingScope | Prisma.EnumTermRankingScopeFieldRefInput<$PrismaModel>
+  in?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTermRankingScopeFilter<$PrismaModel> | $Enums.TermRankingScope
+}
+
 export type EnumGradingConfigStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.GradingConfigStatus | Prisma.EnumGradingConfigStatusFieldRefInput<$PrismaModel>
   in?: $Enums.GradingConfigStatus[] | Prisma.ListEnumGradingConfigStatusFieldRefInput<$PrismaModel>
@@ -964,6 +971,16 @@ export type EnumResultEntryModeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumResultEntryModeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumResultEntryModeFilter<$PrismaModel>
+}
+
+export type EnumTermRankingScopeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TermRankingScope | Prisma.EnumTermRankingScopeFieldRefInput<$PrismaModel>
+  in?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTermRankingScopeWithAggregatesFilter<$PrismaModel> | $Enums.TermRankingScope
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTermRankingScopeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTermRankingScopeFilter<$PrismaModel>
 }
 
 export type EnumGradingComponentTypeFilter<$PrismaModel = never> = {
@@ -2394,6 +2411,13 @@ export type NestedEnumResultEntryModeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumResultEntryModeFilter<$PrismaModel> | $Enums.ResultEntryMode
 }
 
+export type NestedEnumTermRankingScopeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TermRankingScope | Prisma.EnumTermRankingScopeFieldRefInput<$PrismaModel>
+  in?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTermRankingScopeFilter<$PrismaModel> | $Enums.TermRankingScope
+}
+
 export type NestedEnumGradingConfigStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.GradingConfigStatus | Prisma.EnumGradingConfigStatusFieldRefInput<$PrismaModel>
   in?: $Enums.GradingConfigStatus[] | Prisma.ListEnumGradingConfigStatusFieldRefInput<$PrismaModel>
@@ -2412,6 +2436,16 @@ export type NestedEnumResultEntryModeWithAggregatesFilter<$PrismaModel = never> 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumResultEntryModeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumResultEntryModeFilter<$PrismaModel>
+}
+
+export type NestedEnumTermRankingScopeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TermRankingScope | Prisma.EnumTermRankingScopeFieldRefInput<$PrismaModel>
+  in?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TermRankingScope[] | Prisma.ListEnumTermRankingScopeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTermRankingScopeWithAggregatesFilter<$PrismaModel> | $Enums.TermRankingScope
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTermRankingScopeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTermRankingScopeFilter<$PrismaModel>
 }
 
 export type NestedEnumGradingComponentTypeFilter<$PrismaModel = never> = {

@@ -20,8 +20,18 @@ export type FeeStructureModel = runtime.Types.Result.DefaultSelection<Prisma.$Fe
 
 export type AggregateFeeStructure = {
   _count: FeeStructureCountAggregateOutputType | null
+  _avg: FeeStructureAvgAggregateOutputType | null
+  _sum: FeeStructureSumAggregateOutputType | null
   _min: FeeStructureMinAggregateOutputType | null
   _max: FeeStructureMaxAggregateOutputType | null
+}
+
+export type FeeStructureAvgAggregateOutputType = {
+  revisionNumber: number | null
+}
+
+export type FeeStructureSumAggregateOutputType = {
+  revisionNumber: number | null
 }
 
 export type FeeStructureMinAggregateOutputType = {
@@ -40,8 +50,13 @@ export type FeeStructureMinAggregateOutputType = {
   effectiveFrom: Date | null
   effectiveUntil: Date | null
   publishedAt: Date | null
+  supersededAt: Date | null
   archivedAt: Date | null
   createdByMembershipId: string | null
+  revisionGroupId: string | null
+  revisionNumber: number | null
+  revisionOfId: string | null
+  revisionOfSchoolId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,8 +77,13 @@ export type FeeStructureMaxAggregateOutputType = {
   effectiveFrom: Date | null
   effectiveUntil: Date | null
   publishedAt: Date | null
+  supersededAt: Date | null
   archivedAt: Date | null
   createdByMembershipId: string | null
+  revisionGroupId: string | null
+  revisionNumber: number | null
+  revisionOfId: string | null
+  revisionOfSchoolId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,13 +104,26 @@ export type FeeStructureCountAggregateOutputType = {
   effectiveFrom: number
   effectiveUntil: number
   publishedAt: number
+  supersededAt: number
   archivedAt: number
   createdByMembershipId: number
+  revisionGroupId: number
+  revisionNumber: number
+  revisionOfId: number
+  revisionOfSchoolId: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type FeeStructureAvgAggregateInputType = {
+  revisionNumber?: true
+}
+
+export type FeeStructureSumAggregateInputType = {
+  revisionNumber?: true
+}
 
 export type FeeStructureMinAggregateInputType = {
   id?: true
@@ -108,8 +141,13 @@ export type FeeStructureMinAggregateInputType = {
   effectiveFrom?: true
   effectiveUntil?: true
   publishedAt?: true
+  supersededAt?: true
   archivedAt?: true
   createdByMembershipId?: true
+  revisionGroupId?: true
+  revisionNumber?: true
+  revisionOfId?: true
+  revisionOfSchoolId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,8 +168,13 @@ export type FeeStructureMaxAggregateInputType = {
   effectiveFrom?: true
   effectiveUntil?: true
   publishedAt?: true
+  supersededAt?: true
   archivedAt?: true
   createdByMembershipId?: true
+  revisionGroupId?: true
+  revisionNumber?: true
+  revisionOfId?: true
+  revisionOfSchoolId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -152,8 +195,13 @@ export type FeeStructureCountAggregateInputType = {
   effectiveFrom?: true
   effectiveUntil?: true
   publishedAt?: true
+  supersededAt?: true
   archivedAt?: true
   createdByMembershipId?: true
+  revisionGroupId?: true
+  revisionNumber?: true
+  revisionOfId?: true
+  revisionOfSchoolId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -197,6 +245,18 @@ export type FeeStructureAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: FeeStructureAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: FeeStructureSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: FeeStructureMinAggregateInputType
@@ -227,6 +287,8 @@ export type FeeStructureGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: FeeStructureCountAggregateInputType | true
+  _avg?: FeeStructureAvgAggregateInputType
+  _sum?: FeeStructureSumAggregateInputType
   _min?: FeeStructureMinAggregateInputType
   _max?: FeeStructureMaxAggregateInputType
 }
@@ -247,11 +309,18 @@ export type FeeStructureGroupByOutputType = {
   effectiveFrom: Date | null
   effectiveUntil: Date | null
   publishedAt: Date | null
+  supersededAt: Date | null
   archivedAt: Date | null
   createdByMembershipId: string
+  revisionGroupId: string
+  revisionNumber: number
+  revisionOfId: string | null
+  revisionOfSchoolId: string | null
   createdAt: Date
   updatedAt: Date
   _count: FeeStructureCountAggregateOutputType | null
+  _avg: FeeStructureAvgAggregateOutputType | null
+  _sum: FeeStructureSumAggregateOutputType | null
   _min: FeeStructureMinAggregateOutputType | null
   _max: FeeStructureMaxAggregateOutputType | null
 }
@@ -290,8 +359,13 @@ export type FeeStructureWhereInput = {
   effectiveFrom?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   effectiveUntil?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
+  supersededAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   archivedAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   createdByMembershipId?: Prisma.StringFilter<"FeeStructure"> | string
+  revisionGroupId?: Prisma.StringFilter<"FeeStructure"> | string
+  revisionNumber?: Prisma.IntFilter<"FeeStructure"> | number
+  revisionOfId?: Prisma.StringNullableFilter<"FeeStructure"> | string | null
+  revisionOfSchoolId?: Prisma.StringNullableFilter<"FeeStructure"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FeeStructure"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FeeStructure"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -299,6 +373,8 @@ export type FeeStructureWhereInput = {
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.SchoolMembershipScalarRelationFilter, Prisma.SchoolMembershipWhereInput>
+  revisionOf?: Prisma.XOR<Prisma.FeeStructureNullableScalarRelationFilter, Prisma.FeeStructureWhereInput> | null
+  revisions?: Prisma.FeeStructureListRelationFilter
   targets?: Prisma.FeeStructureTargetListRelationFilter
   lines?: Prisma.FeeStructureLineListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
@@ -320,8 +396,13 @@ export type FeeStructureOrderByWithRelationInput = {
   effectiveFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   effectiveUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  supersededAt?: Prisma.SortOrderInput | Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
+  revisionGroupId?: Prisma.SortOrder
+  revisionNumber?: Prisma.SortOrder
+  revisionOfId?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionOfSchoolId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
@@ -329,6 +410,8 @@ export type FeeStructureOrderByWithRelationInput = {
   academicSession?: Prisma.AcademicSessionOrderByWithRelationInput
   term?: Prisma.TermOrderByWithRelationInput
   createdBy?: Prisma.SchoolMembershipOrderByWithRelationInput
+  revisionOf?: Prisma.FeeStructureOrderByWithRelationInput
+  revisions?: Prisma.FeeStructureOrderByRelationAggregateInput
   targets?: Prisma.FeeStructureTargetOrderByRelationAggregateInput
   lines?: Prisma.FeeStructureLineOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
@@ -338,6 +421,7 @@ export type FeeStructureWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   id_schoolId?: Prisma.FeeStructureIdSchoolIdCompoundUniqueInput
   schoolId_code?: Prisma.FeeStructureSchoolIdCodeCompoundUniqueInput
+  schoolId_revisionGroupId_revisionNumber?: Prisma.FeeStructureSchoolIdRevisionGroupIdRevisionNumberCompoundUniqueInput
   AND?: Prisma.FeeStructureWhereInput | Prisma.FeeStructureWhereInput[]
   OR?: Prisma.FeeStructureWhereInput[]
   NOT?: Prisma.FeeStructureWhereInput | Prisma.FeeStructureWhereInput[]
@@ -355,8 +439,13 @@ export type FeeStructureWhereUniqueInput = Prisma.AtLeast<{
   effectiveFrom?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   effectiveUntil?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
+  supersededAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   archivedAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   createdByMembershipId?: Prisma.StringFilter<"FeeStructure"> | string
+  revisionGroupId?: Prisma.StringFilter<"FeeStructure"> | string
+  revisionNumber?: Prisma.IntFilter<"FeeStructure"> | number
+  revisionOfId?: Prisma.StringNullableFilter<"FeeStructure"> | string | null
+  revisionOfSchoolId?: Prisma.StringNullableFilter<"FeeStructure"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FeeStructure"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FeeStructure"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -364,10 +453,12 @@ export type FeeStructureWhereUniqueInput = Prisma.AtLeast<{
   academicSession?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.SchoolMembershipScalarRelationFilter, Prisma.SchoolMembershipWhereInput>
+  revisionOf?: Prisma.XOR<Prisma.FeeStructureNullableScalarRelationFilter, Prisma.FeeStructureWhereInput> | null
+  revisions?: Prisma.FeeStructureListRelationFilter
   targets?: Prisma.FeeStructureTargetListRelationFilter
   lines?: Prisma.FeeStructureLineListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
-}, "id" | "id_schoolId" | "schoolId_code">
+}, "id" | "id_schoolId" | "schoolId_code" | "schoolId_revisionGroupId_revisionNumber">
 
 export type FeeStructureOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -385,13 +476,20 @@ export type FeeStructureOrderByWithAggregationInput = {
   effectiveFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   effectiveUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  supersededAt?: Prisma.SortOrderInput | Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
+  revisionGroupId?: Prisma.SortOrder
+  revisionNumber?: Prisma.SortOrder
+  revisionOfId?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionOfSchoolId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FeeStructureCountOrderByAggregateInput
+  _avg?: Prisma.FeeStructureAvgOrderByAggregateInput
   _max?: Prisma.FeeStructureMaxOrderByAggregateInput
   _min?: Prisma.FeeStructureMinOrderByAggregateInput
+  _sum?: Prisma.FeeStructureSumOrderByAggregateInput
 }
 
 export type FeeStructureScalarWhereWithAggregatesInput = {
@@ -413,8 +511,13 @@ export type FeeStructureScalarWhereWithAggregatesInput = {
   effectiveFrom?: Prisma.DateTimeNullableWithAggregatesFilter<"FeeStructure"> | Date | string | null
   effectiveUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"FeeStructure"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FeeStructure"> | Date | string | null
+  supersededAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FeeStructure"> | Date | string | null
   archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FeeStructure"> | Date | string | null
   createdByMembershipId?: Prisma.StringWithAggregatesFilter<"FeeStructure"> | string
+  revisionGroupId?: Prisma.StringWithAggregatesFilter<"FeeStructure"> | string
+  revisionNumber?: Prisma.IntWithAggregatesFilter<"FeeStructure"> | number
+  revisionOfId?: Prisma.StringNullableWithAggregatesFilter<"FeeStructure"> | string | null
+  revisionOfSchoolId?: Prisma.StringNullableWithAggregatesFilter<"FeeStructure"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FeeStructure"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"FeeStructure"> | Date | string
 }
@@ -429,7 +532,10 @@ export type FeeStructureCreateInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
@@ -437,6 +543,8 @@ export type FeeStructureCreateInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
@@ -458,10 +566,16 @@ export type FeeStructureUncheckedCreateInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
@@ -477,7 +591,10 @@ export type FeeStructureUpdateInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
@@ -485,6 +602,8 @@ export type FeeStructureUpdateInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
@@ -506,10 +625,16 @@ export type FeeStructureUncheckedUpdateInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
@@ -531,8 +656,13 @@ export type FeeStructureCreateManyInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -547,7 +677,10 @@ export type FeeStructureUpdateManyMutationInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -568,8 +701,13 @@ export type FeeStructureUncheckedUpdateManyInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -584,6 +722,11 @@ export type FeeStructureOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type FeeStructureNullableScalarRelationFilter = {
+  is?: Prisma.FeeStructureWhereInput | null
+  isNot?: Prisma.FeeStructureWhereInput | null
+}
+
 export type FeeStructureIdSchoolIdCompoundUniqueInput = {
   id: string
   schoolId: string
@@ -592,6 +735,12 @@ export type FeeStructureIdSchoolIdCompoundUniqueInput = {
 export type FeeStructureSchoolIdCodeCompoundUniqueInput = {
   schoolId: string
   code: string
+}
+
+export type FeeStructureSchoolIdRevisionGroupIdRevisionNumberCompoundUniqueInput = {
+  schoolId: string
+  revisionGroupId: string
+  revisionNumber: number
 }
 
 export type FeeStructureCountOrderByAggregateInput = {
@@ -610,10 +759,19 @@ export type FeeStructureCountOrderByAggregateInput = {
   effectiveFrom?: Prisma.SortOrder
   effectiveUntil?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
+  supersededAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
+  revisionGroupId?: Prisma.SortOrder
+  revisionNumber?: Prisma.SortOrder
+  revisionOfId?: Prisma.SortOrder
+  revisionOfSchoolId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type FeeStructureAvgOrderByAggregateInput = {
+  revisionNumber?: Prisma.SortOrder
 }
 
 export type FeeStructureMaxOrderByAggregateInput = {
@@ -632,8 +790,13 @@ export type FeeStructureMaxOrderByAggregateInput = {
   effectiveFrom?: Prisma.SortOrder
   effectiveUntil?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
+  supersededAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
+  revisionGroupId?: Prisma.SortOrder
+  revisionNumber?: Prisma.SortOrder
+  revisionOfId?: Prisma.SortOrder
+  revisionOfSchoolId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -654,20 +817,24 @@ export type FeeStructureMinOrderByAggregateInput = {
   effectiveFrom?: Prisma.SortOrder
   effectiveUntil?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
+  supersededAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
+  revisionGroupId?: Prisma.SortOrder
+  revisionNumber?: Prisma.SortOrder
+  revisionOfId?: Prisma.SortOrder
+  revisionOfSchoolId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type FeeStructureSumOrderByAggregateInput = {
+  revisionNumber?: Prisma.SortOrder
 }
 
 export type FeeStructureScalarRelationFilter = {
   is?: Prisma.FeeStructureWhereInput
   isNot?: Prisma.FeeStructureWhereInput
-}
-
-export type FeeStructureNullableScalarRelationFilter = {
-  is?: Prisma.FeeStructureWhereInput | null
-  isNot?: Prisma.FeeStructureWhereInput | null
 }
 
 export type FeeStructureCreateNestedManyWithoutSchoolInput = {
@@ -880,8 +1047,66 @@ export type FeeStructureUncheckedUpdateManyWithoutTermNestedInput = {
   deleteMany?: Prisma.FeeStructureScalarWhereInput | Prisma.FeeStructureScalarWhereInput[]
 }
 
+export type FeeStructureCreateNestedOneWithoutRevisionsInput = {
+  create?: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionsInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.FeeStructureCreateOrConnectWithoutRevisionsInput
+  connect?: Prisma.FeeStructureWhereUniqueInput
+}
+
+export type FeeStructureCreateNestedManyWithoutRevisionOfInput = {
+  create?: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput> | Prisma.FeeStructureCreateWithoutRevisionOfInput[] | Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput[]
+  connectOrCreate?: Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput | Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput[]
+  createMany?: Prisma.FeeStructureCreateManyRevisionOfInputEnvelope
+  connect?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+}
+
+export type FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput = {
+  create?: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput> | Prisma.FeeStructureCreateWithoutRevisionOfInput[] | Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput[]
+  connectOrCreate?: Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput | Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput[]
+  createMany?: Prisma.FeeStructureCreateManyRevisionOfInputEnvelope
+  connect?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+}
+
 export type EnumFeeStructureStatusFieldUpdateOperationsInput = {
   set?: $Enums.FeeStructureStatus
+}
+
+export type FeeStructureUpdateOneWithoutRevisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionsInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.FeeStructureCreateOrConnectWithoutRevisionsInput
+  upsert?: Prisma.FeeStructureUpsertWithoutRevisionsInput
+  disconnect?: Prisma.FeeStructureWhereInput | boolean
+  delete?: Prisma.FeeStructureWhereInput | boolean
+  connect?: Prisma.FeeStructureWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FeeStructureUpdateToOneWithWhereWithoutRevisionsInput, Prisma.FeeStructureUpdateWithoutRevisionsInput>, Prisma.FeeStructureUncheckedUpdateWithoutRevisionsInput>
+}
+
+export type FeeStructureUpdateManyWithoutRevisionOfNestedInput = {
+  create?: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput> | Prisma.FeeStructureCreateWithoutRevisionOfInput[] | Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput[]
+  connectOrCreate?: Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput | Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput[]
+  upsert?: Prisma.FeeStructureUpsertWithWhereUniqueWithoutRevisionOfInput | Prisma.FeeStructureUpsertWithWhereUniqueWithoutRevisionOfInput[]
+  createMany?: Prisma.FeeStructureCreateManyRevisionOfInputEnvelope
+  set?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  disconnect?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  delete?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  connect?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  update?: Prisma.FeeStructureUpdateWithWhereUniqueWithoutRevisionOfInput | Prisma.FeeStructureUpdateWithWhereUniqueWithoutRevisionOfInput[]
+  updateMany?: Prisma.FeeStructureUpdateManyWithWhereWithoutRevisionOfInput | Prisma.FeeStructureUpdateManyWithWhereWithoutRevisionOfInput[]
+  deleteMany?: Prisma.FeeStructureScalarWhereInput | Prisma.FeeStructureScalarWhereInput[]
+}
+
+export type FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput = {
+  create?: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput> | Prisma.FeeStructureCreateWithoutRevisionOfInput[] | Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput[]
+  connectOrCreate?: Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput | Prisma.FeeStructureCreateOrConnectWithoutRevisionOfInput[]
+  upsert?: Prisma.FeeStructureUpsertWithWhereUniqueWithoutRevisionOfInput | Prisma.FeeStructureUpsertWithWhereUniqueWithoutRevisionOfInput[]
+  createMany?: Prisma.FeeStructureCreateManyRevisionOfInputEnvelope
+  set?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  disconnect?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  delete?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  connect?: Prisma.FeeStructureWhereUniqueInput | Prisma.FeeStructureWhereUniqueInput[]
+  update?: Prisma.FeeStructureUpdateWithWhereUniqueWithoutRevisionOfInput | Prisma.FeeStructureUpdateWithWhereUniqueWithoutRevisionOfInput[]
+  updateMany?: Prisma.FeeStructureUpdateManyWithWhereWithoutRevisionOfInput | Prisma.FeeStructureUpdateManyWithWhereWithoutRevisionOfInput[]
+  deleteMany?: Prisma.FeeStructureScalarWhereInput | Prisma.FeeStructureScalarWhereInput[]
 }
 
 export type FeeStructureCreateNestedOneWithoutTargetsInput = {
@@ -938,13 +1163,18 @@ export type FeeStructureCreateWithoutSchoolInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   campus?: Prisma.CampusCreateNestedOneWithoutFeeStructuresInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
@@ -965,10 +1195,16 @@ export type FeeStructureUncheckedCreateWithoutSchoolInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
@@ -1019,8 +1255,13 @@ export type FeeStructureScalarWhereInput = {
   effectiveFrom?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   effectiveUntil?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
+  supersededAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   archivedAt?: Prisma.DateTimeNullableFilter<"FeeStructure"> | Date | string | null
   createdByMembershipId?: Prisma.StringFilter<"FeeStructure"> | string
+  revisionGroupId?: Prisma.StringFilter<"FeeStructure"> | string
+  revisionNumber?: Prisma.IntFilter<"FeeStructure"> | number
+  revisionOfId?: Prisma.StringNullableFilter<"FeeStructure"> | string | null
+  revisionOfSchoolId?: Prisma.StringNullableFilter<"FeeStructure"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FeeStructure"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FeeStructure"> | Date | string
 }
@@ -1035,13 +1276,18 @@ export type FeeStructureCreateWithoutCreatedByInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
   campus?: Prisma.CampusCreateNestedOneWithoutFeeStructuresInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
@@ -1062,9 +1308,15 @@ export type FeeStructureUncheckedCreateWithoutCreatedByInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
@@ -1106,13 +1358,18 @@ export type FeeStructureCreateWithoutCampusInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
@@ -1132,10 +1389,16 @@ export type FeeStructureUncheckedCreateWithoutCampusInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
@@ -1177,13 +1440,18 @@ export type FeeStructureCreateWithoutAcademicSessionInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
   campus?: Prisma.CampusCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
@@ -1203,10 +1471,16 @@ export type FeeStructureUncheckedCreateWithoutAcademicSessionInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
@@ -1248,13 +1522,18 @@ export type FeeStructureCreateWithoutTermInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
   campus?: Prisma.CampusCreateNestedOneWithoutFeeStructuresInput
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
@@ -1274,10 +1553,16 @@ export type FeeStructureUncheckedCreateWithoutTermInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
@@ -1309,6 +1594,218 @@ export type FeeStructureUpdateManyWithWhereWithoutTermInput = {
   data: Prisma.XOR<Prisma.FeeStructureUpdateManyMutationInput, Prisma.FeeStructureUncheckedUpdateManyWithoutTermInput>
 }
 
+export type FeeStructureCreateWithoutRevisionsInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  currencyCode?: string
+  status?: $Enums.FeeStructureStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
+  archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
+  campus?: Prisma.CampusCreateNestedOneWithoutFeeStructuresInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
+  term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
+  createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
+  lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
+}
+
+export type FeeStructureUncheckedCreateWithoutRevisionsInput = {
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  campusSchoolId?: string | null
+  academicSessionId: string
+  termId?: string | null
+  termAcademicSessionId?: string | null
+  name: string
+  code: string
+  description?: string | null
+  currencyCode?: string
+  status?: $Enums.FeeStructureStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
+  archivedAt?: Date | string | null
+  createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
+  lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
+}
+
+export type FeeStructureCreateOrConnectWithoutRevisionsInput = {
+  where: Prisma.FeeStructureWhereUniqueInput
+  create: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionsInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionsInput>
+}
+
+export type FeeStructureCreateWithoutRevisionOfInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  currencyCode?: string
+  status?: $Enums.FeeStructureStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
+  archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
+  campus?: Prisma.CampusCreateNestedOneWithoutFeeStructuresInput
+  academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
+  term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
+  createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
+  targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
+  lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
+}
+
+export type FeeStructureUncheckedCreateWithoutRevisionOfInput = {
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  campusSchoolId?: string | null
+  academicSessionId: string
+  termId?: string | null
+  termAcademicSessionId?: string | null
+  name: string
+  code: string
+  description?: string | null
+  currencyCode?: string
+  status?: $Enums.FeeStructureStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
+  archivedAt?: Date | string | null
+  createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
+  targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
+  lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
+}
+
+export type FeeStructureCreateOrConnectWithoutRevisionOfInput = {
+  where: Prisma.FeeStructureWhereUniqueInput
+  create: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput>
+}
+
+export type FeeStructureCreateManyRevisionOfInputEnvelope = {
+  data: Prisma.FeeStructureCreateManyRevisionOfInput | Prisma.FeeStructureCreateManyRevisionOfInput[]
+  skipDuplicates?: boolean
+}
+
+export type FeeStructureUpsertWithoutRevisionsInput = {
+  update: Prisma.XOR<Prisma.FeeStructureUpdateWithoutRevisionsInput, Prisma.FeeStructureUncheckedUpdateWithoutRevisionsInput>
+  create: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionsInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionsInput>
+  where?: Prisma.FeeStructureWhereInput
+}
+
+export type FeeStructureUpdateToOneWithWhereWithoutRevisionsInput = {
+  where?: Prisma.FeeStructureWhereInput
+  data: Prisma.XOR<Prisma.FeeStructureUpdateWithoutRevisionsInput, Prisma.FeeStructureUncheckedUpdateWithoutRevisionsInput>
+}
+
+export type FeeStructureUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFeeStructureStatusFieldUpdateOperationsInput | $Enums.FeeStructureStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
+  campus?: Prisma.CampusUpdateOneWithoutFeeStructuresNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
+  term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
+  createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
+  lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
+}
+
+export type FeeStructureUncheckedUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campusSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termAcademicSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFeeStructureStatusFieldUpdateOperationsInput | $Enums.FeeStructureStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
+  lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
+}
+
+export type FeeStructureUpsertWithWhereUniqueWithoutRevisionOfInput = {
+  where: Prisma.FeeStructureWhereUniqueInput
+  update: Prisma.XOR<Prisma.FeeStructureUpdateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedUpdateWithoutRevisionOfInput>
+  create: Prisma.XOR<Prisma.FeeStructureCreateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedCreateWithoutRevisionOfInput>
+}
+
+export type FeeStructureUpdateWithWhereUniqueWithoutRevisionOfInput = {
+  where: Prisma.FeeStructureWhereUniqueInput
+  data: Prisma.XOR<Prisma.FeeStructureUpdateWithoutRevisionOfInput, Prisma.FeeStructureUncheckedUpdateWithoutRevisionOfInput>
+}
+
+export type FeeStructureUpdateManyWithWhereWithoutRevisionOfInput = {
+  where: Prisma.FeeStructureScalarWhereInput
+  data: Prisma.XOR<Prisma.FeeStructureUpdateManyMutationInput, Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfInput>
+}
+
 export type FeeStructureCreateWithoutTargetsInput = {
   id?: string
   name: string
@@ -1319,7 +1816,10 @@ export type FeeStructureCreateWithoutTargetsInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
@@ -1327,6 +1827,8 @@ export type FeeStructureCreateWithoutTargetsInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
 }
@@ -1347,10 +1849,16 @@ export type FeeStructureUncheckedCreateWithoutTargetsInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
 }
@@ -1381,7 +1889,10 @@ export type FeeStructureUpdateWithoutTargetsInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
@@ -1389,6 +1900,8 @@ export type FeeStructureUpdateWithoutTargetsInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
 }
@@ -1409,10 +1922,16 @@ export type FeeStructureUncheckedUpdateWithoutTargetsInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
 }
@@ -1427,7 +1946,10 @@ export type FeeStructureCreateWithoutLinesInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
@@ -1435,6 +1957,8 @@ export type FeeStructureCreateWithoutLinesInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutFeeStructureInput
 }
@@ -1455,10 +1979,16 @@ export type FeeStructureUncheckedCreateWithoutLinesInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFeeStructureInput
 }
@@ -1489,7 +2019,10 @@ export type FeeStructureUpdateWithoutLinesInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
@@ -1497,6 +2030,8 @@ export type FeeStructureUpdateWithoutLinesInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
 }
@@ -1517,10 +2052,16 @@ export type FeeStructureUncheckedUpdateWithoutLinesInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
 }
@@ -1535,7 +2076,10 @@ export type FeeStructureCreateWithoutInvoicesInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutFinanceFeeStructuresInput
@@ -1543,6 +2087,8 @@ export type FeeStructureCreateWithoutInvoicesInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutFeeStructuresInput
   term?: Prisma.TermCreateNestedOneWithoutFeeStructuresInput
   createdBy: Prisma.SchoolMembershipCreateNestedOneWithoutFeeStructuresCreatedInput
+  revisionOf?: Prisma.FeeStructureCreateNestedOneWithoutRevisionsInput
+  revisions?: Prisma.FeeStructureCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineCreateNestedManyWithoutFeeStructureInput
 }
@@ -1563,10 +2109,16 @@ export type FeeStructureUncheckedCreateWithoutInvoicesInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutRevisionOfInput
   targets?: Prisma.FeeStructureTargetUncheckedCreateNestedManyWithoutFeeStructureInput
   lines?: Prisma.FeeStructureLineUncheckedCreateNestedManyWithoutFeeStructureInput
 }
@@ -1597,7 +2149,10 @@ export type FeeStructureUpdateWithoutInvoicesInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
@@ -1605,6 +2160,8 @@ export type FeeStructureUpdateWithoutInvoicesInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
 }
@@ -1625,10 +2182,16 @@ export type FeeStructureUncheckedUpdateWithoutInvoicesInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
 }
@@ -1648,8 +2211,13 @@ export type FeeStructureCreateManySchoolInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1664,13 +2232,18 @@ export type FeeStructureUpdateWithoutSchoolInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campus?: Prisma.CampusUpdateOneWithoutFeeStructuresNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
@@ -1691,10 +2264,16 @@ export type FeeStructureUncheckedUpdateWithoutSchoolInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
@@ -1715,8 +2294,13 @@ export type FeeStructureUncheckedUpdateManyWithoutSchoolInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1736,7 +2320,12 @@ export type FeeStructureCreateManyCreatedByInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1751,13 +2340,18 @@ export type FeeStructureUpdateWithoutCreatedByInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
   campus?: Prisma.CampusUpdateOneWithoutFeeStructuresNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
@@ -1778,9 +2372,15 @@ export type FeeStructureUncheckedUpdateWithoutCreatedByInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
@@ -1801,7 +2401,12 @@ export type FeeStructureUncheckedUpdateManyWithoutCreatedByInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1820,8 +2425,13 @@ export type FeeStructureCreateManyCampusInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1836,13 +2446,18 @@ export type FeeStructureUpdateWithoutCampusInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
@@ -1862,10 +2477,16 @@ export type FeeStructureUncheckedUpdateWithoutCampusInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
@@ -1885,8 +2506,13 @@ export type FeeStructureUncheckedUpdateManyWithoutCampusInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1905,8 +2531,13 @@ export type FeeStructureCreateManyAcademicSessionInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1921,13 +2552,18 @@ export type FeeStructureUpdateWithoutAcademicSessionInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
   campus?: Prisma.CampusUpdateOneWithoutFeeStructuresNestedInput
   term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
@@ -1947,10 +2583,16 @@ export type FeeStructureUncheckedUpdateWithoutAcademicSessionInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
@@ -1970,8 +2612,13 @@ export type FeeStructureUncheckedUpdateManyWithoutAcademicSessionInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1990,8 +2637,13 @@ export type FeeStructureCreateManyTermInput = {
   effectiveFrom?: Date | string | null
   effectiveUntil?: Date | string | null
   publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
   archivedAt?: Date | string | null
   createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  revisionOfId?: string | null
+  revisionOfSchoolId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2006,13 +2658,18 @@ export type FeeStructureUpdateWithoutTermInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
   campus?: Prisma.CampusUpdateOneWithoutFeeStructuresNestedInput
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
   createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisionOf?: Prisma.FeeStructureUpdateOneWithoutRevisionsNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
@@ -2032,10 +2689,16 @@ export type FeeStructureUncheckedUpdateWithoutTermInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
   targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
   lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
@@ -2055,8 +2718,119 @@ export type FeeStructureUncheckedUpdateManyWithoutTermInput = {
   effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionOfSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FeeStructureCreateManyRevisionOfInput = {
+  id?: string
+  schoolId: string
+  campusId?: string | null
+  campusSchoolId?: string | null
+  academicSessionId: string
+  termId?: string | null
+  termAcademicSessionId?: string | null
+  name: string
+  code: string
+  description?: string | null
+  currencyCode?: string
+  status?: $Enums.FeeStructureStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  publishedAt?: Date | string | null
+  supersededAt?: Date | string | null
+  archivedAt?: Date | string | null
+  createdByMembershipId: string
+  revisionGroupId?: string
+  revisionNumber?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FeeStructureUpdateWithoutRevisionOfInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFeeStructureStatusFieldUpdateOperationsInput | $Enums.FeeStructureStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutFinanceFeeStructuresNestedInput
+  campus?: Prisma.CampusUpdateOneWithoutFeeStructuresNestedInput
+  academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutFeeStructuresNestedInput
+  term?: Prisma.TermUpdateOneWithoutFeeStructuresNestedInput
+  createdBy?: Prisma.SchoolMembershipUpdateOneRequiredWithoutFeeStructuresCreatedNestedInput
+  revisions?: Prisma.FeeStructureUpdateManyWithoutRevisionOfNestedInput
+  targets?: Prisma.FeeStructureTargetUpdateManyWithoutFeeStructureNestedInput
+  lines?: Prisma.FeeStructureLineUpdateManyWithoutFeeStructureNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutFeeStructureNestedInput
+}
+
+export type FeeStructureUncheckedUpdateWithoutRevisionOfInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campusSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termAcademicSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFeeStructureStatusFieldUpdateOperationsInput | $Enums.FeeStructureStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.FeeStructureUncheckedUpdateManyWithoutRevisionOfNestedInput
+  targets?: Prisma.FeeStructureTargetUncheckedUpdateManyWithoutFeeStructureNestedInput
+  lines?: Prisma.FeeStructureLineUncheckedUpdateManyWithoutFeeStructureNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFeeStructureNestedInput
+}
+
+export type FeeStructureUncheckedUpdateManyWithoutRevisionOfInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  campusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campusSchoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termAcademicSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFeeStructureStatusFieldUpdateOperationsInput | $Enums.FeeStructureStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByMembershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionGroupId?: Prisma.StringFieldUpdateOperationsInput | string
+  revisionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2067,12 +2841,14 @@ export type FeeStructureUncheckedUpdateManyWithoutTermInput = {
  */
 
 export type FeeStructureCountOutputType = {
+  revisions: number
   targets: number
   lines: number
   invoices: number
 }
 
 export type FeeStructureCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  revisions?: boolean | FeeStructureCountOutputTypeCountRevisionsArgs
   targets?: boolean | FeeStructureCountOutputTypeCountTargetsArgs
   lines?: boolean | FeeStructureCountOutputTypeCountLinesArgs
   invoices?: boolean | FeeStructureCountOutputTypeCountInvoicesArgs
@@ -2086,6 +2862,13 @@ export type FeeStructureCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
    * Select specific fields to fetch from the FeeStructureCountOutputType
    */
   select?: Prisma.FeeStructureCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * FeeStructureCountOutputType without action
+ */
+export type FeeStructureCountOutputTypeCountRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeStructureWhereInput
 }
 
 /**
@@ -2126,8 +2909,13 @@ export type FeeStructureSelect<ExtArgs extends runtime.Types.Extensions.Internal
   effectiveFrom?: boolean
   effectiveUntil?: boolean
   publishedAt?: boolean
+  supersededAt?: boolean
   archivedAt?: boolean
   createdByMembershipId?: boolean
+  revisionGroupId?: boolean
+  revisionNumber?: boolean
+  revisionOfId?: boolean
+  revisionOfSchoolId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -2135,6 +2923,8 @@ export type FeeStructureSelect<ExtArgs extends runtime.Types.Extensions.Internal
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.FeeStructure$termArgs<ExtArgs>
   createdBy?: boolean | Prisma.SchoolMembershipDefaultArgs<ExtArgs>
+  revisionOf?: boolean | Prisma.FeeStructure$revisionOfArgs<ExtArgs>
+  revisions?: boolean | Prisma.FeeStructure$revisionsArgs<ExtArgs>
   targets?: boolean | Prisma.FeeStructure$targetsArgs<ExtArgs>
   lines?: boolean | Prisma.FeeStructure$linesArgs<ExtArgs>
   invoices?: boolean | Prisma.FeeStructure$invoicesArgs<ExtArgs>
@@ -2157,8 +2947,13 @@ export type FeeStructureSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   effectiveFrom?: boolean
   effectiveUntil?: boolean
   publishedAt?: boolean
+  supersededAt?: boolean
   archivedAt?: boolean
   createdByMembershipId?: boolean
+  revisionGroupId?: boolean
+  revisionNumber?: boolean
+  revisionOfId?: boolean
+  revisionOfSchoolId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -2166,6 +2961,7 @@ export type FeeStructureSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.FeeStructure$termArgs<ExtArgs>
   createdBy?: boolean | Prisma.SchoolMembershipDefaultArgs<ExtArgs>
+  revisionOf?: boolean | Prisma.FeeStructure$revisionOfArgs<ExtArgs>
 }, ExtArgs["result"]["feeStructure"]>
 
 export type FeeStructureSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2184,8 +2980,13 @@ export type FeeStructureSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   effectiveFrom?: boolean
   effectiveUntil?: boolean
   publishedAt?: boolean
+  supersededAt?: boolean
   archivedAt?: boolean
   createdByMembershipId?: boolean
+  revisionGroupId?: boolean
+  revisionNumber?: boolean
+  revisionOfId?: boolean
+  revisionOfSchoolId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -2193,6 +2994,7 @@ export type FeeStructureSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.FeeStructure$termArgs<ExtArgs>
   createdBy?: boolean | Prisma.SchoolMembershipDefaultArgs<ExtArgs>
+  revisionOf?: boolean | Prisma.FeeStructure$revisionOfArgs<ExtArgs>
 }, ExtArgs["result"]["feeStructure"]>
 
 export type FeeStructureSelectScalar = {
@@ -2211,19 +3013,26 @@ export type FeeStructureSelectScalar = {
   effectiveFrom?: boolean
   effectiveUntil?: boolean
   publishedAt?: boolean
+  supersededAt?: boolean
   archivedAt?: boolean
   createdByMembershipId?: boolean
+  revisionGroupId?: boolean
+  revisionNumber?: boolean
+  revisionOfId?: boolean
+  revisionOfSchoolId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FeeStructureOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "campusId" | "campusSchoolId" | "academicSessionId" | "termId" | "termAcademicSessionId" | "name" | "code" | "description" | "currencyCode" | "status" | "effectiveFrom" | "effectiveUntil" | "publishedAt" | "archivedAt" | "createdByMembershipId" | "createdAt" | "updatedAt", ExtArgs["result"]["feeStructure"]>
+export type FeeStructureOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "campusId" | "campusSchoolId" | "academicSessionId" | "termId" | "termAcademicSessionId" | "name" | "code" | "description" | "currencyCode" | "status" | "effectiveFrom" | "effectiveUntil" | "publishedAt" | "supersededAt" | "archivedAt" | "createdByMembershipId" | "revisionGroupId" | "revisionNumber" | "revisionOfId" | "revisionOfSchoolId" | "createdAt" | "updatedAt", ExtArgs["result"]["feeStructure"]>
 export type FeeStructureInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   campus?: boolean | Prisma.FeeStructure$campusArgs<ExtArgs>
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.FeeStructure$termArgs<ExtArgs>
   createdBy?: boolean | Prisma.SchoolMembershipDefaultArgs<ExtArgs>
+  revisionOf?: boolean | Prisma.FeeStructure$revisionOfArgs<ExtArgs>
+  revisions?: boolean | Prisma.FeeStructure$revisionsArgs<ExtArgs>
   targets?: boolean | Prisma.FeeStructure$targetsArgs<ExtArgs>
   lines?: boolean | Prisma.FeeStructure$linesArgs<ExtArgs>
   invoices?: boolean | Prisma.FeeStructure$invoicesArgs<ExtArgs>
@@ -2235,6 +3044,7 @@ export type FeeStructureIncludeCreateManyAndReturn<ExtArgs extends runtime.Types
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.FeeStructure$termArgs<ExtArgs>
   createdBy?: boolean | Prisma.SchoolMembershipDefaultArgs<ExtArgs>
+  revisionOf?: boolean | Prisma.FeeStructure$revisionOfArgs<ExtArgs>
 }
 export type FeeStructureIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -2242,6 +3052,7 @@ export type FeeStructureIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   term?: boolean | Prisma.FeeStructure$termArgs<ExtArgs>
   createdBy?: boolean | Prisma.SchoolMembershipDefaultArgs<ExtArgs>
+  revisionOf?: boolean | Prisma.FeeStructure$revisionOfArgs<ExtArgs>
 }
 
 export type $FeeStructurePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2252,6 +3063,8 @@ export type $FeeStructurePayload<ExtArgs extends runtime.Types.Extensions.Intern
     academicSession: Prisma.$AcademicSessionPayload<ExtArgs>
     term: Prisma.$TermPayload<ExtArgs> | null
     createdBy: Prisma.$SchoolMembershipPayload<ExtArgs>
+    revisionOf: Prisma.$FeeStructurePayload<ExtArgs> | null
+    revisions: Prisma.$FeeStructurePayload<ExtArgs>[]
     targets: Prisma.$FeeStructureTargetPayload<ExtArgs>[]
     lines: Prisma.$FeeStructureLinePayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
@@ -2272,8 +3085,13 @@ export type $FeeStructurePayload<ExtArgs extends runtime.Types.Extensions.Intern
     effectiveFrom: Date | null
     effectiveUntil: Date | null
     publishedAt: Date | null
+    supersededAt: Date | null
     archivedAt: Date | null
     createdByMembershipId: string
+    revisionGroupId: string
+    revisionNumber: number
+    revisionOfId: string | null
+    revisionOfSchoolId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["feeStructure"]>
@@ -2675,6 +3493,8 @@ export interface Prisma__FeeStructureClient<T, Null = never, ExtArgs extends run
   academicSession<T extends Prisma.AcademicSessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSessionDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicSessionClient<runtime.Types.Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   term<T extends Prisma.FeeStructure$termArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FeeStructure$termArgs<ExtArgs>>): Prisma.Prisma__TermClient<runtime.Types.Result.GetResult<Prisma.$TermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.SchoolMembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolMembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolMembershipClient<runtime.Types.Result.GetResult<Prisma.$SchoolMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  revisionOf<T extends Prisma.FeeStructure$revisionOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FeeStructure$revisionOfArgs<ExtArgs>>): Prisma.Prisma__FeeStructureClient<runtime.Types.Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  revisions<T extends Prisma.FeeStructure$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FeeStructure$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   targets<T extends Prisma.FeeStructure$targetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FeeStructure$targetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lines<T extends Prisma.FeeStructure$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FeeStructure$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeeStructureLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.FeeStructure$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FeeStructure$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2722,8 +3542,13 @@ export interface FeeStructureFieldRefs {
   readonly effectiveFrom: Prisma.FieldRef<"FeeStructure", 'DateTime'>
   readonly effectiveUntil: Prisma.FieldRef<"FeeStructure", 'DateTime'>
   readonly publishedAt: Prisma.FieldRef<"FeeStructure", 'DateTime'>
+  readonly supersededAt: Prisma.FieldRef<"FeeStructure", 'DateTime'>
   readonly archivedAt: Prisma.FieldRef<"FeeStructure", 'DateTime'>
   readonly createdByMembershipId: Prisma.FieldRef<"FeeStructure", 'String'>
+  readonly revisionGroupId: Prisma.FieldRef<"FeeStructure", 'String'>
+  readonly revisionNumber: Prisma.FieldRef<"FeeStructure", 'Int'>
+  readonly revisionOfId: Prisma.FieldRef<"FeeStructure", 'String'>
+  readonly revisionOfSchoolId: Prisma.FieldRef<"FeeStructure", 'String'>
   readonly createdAt: Prisma.FieldRef<"FeeStructure", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"FeeStructure", 'DateTime'>
 }
@@ -3162,6 +3987,49 @@ export type FeeStructure$termArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.TermInclude<ExtArgs> | null
   where?: Prisma.TermWhereInput
+}
+
+/**
+ * FeeStructure.revisionOf
+ */
+export type FeeStructure$revisionOfArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructure
+   */
+  select?: Prisma.FeeStructureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructure
+   */
+  omit?: Prisma.FeeStructureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureWhereInput
+}
+
+/**
+ * FeeStructure.revisions
+ */
+export type FeeStructure$revisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeeStructure
+   */
+  select?: Prisma.FeeStructureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeeStructure
+   */
+  omit?: Prisma.FeeStructureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeeStructureInclude<ExtArgs> | null
+  where?: Prisma.FeeStructureWhereInput
+  orderBy?: Prisma.FeeStructureOrderByWithRelationInput | Prisma.FeeStructureOrderByWithRelationInput[]
+  cursor?: Prisma.FeeStructureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeeStructureScalarFieldEnum | Prisma.FeeStructureScalarFieldEnum[]
 }
 
 /**

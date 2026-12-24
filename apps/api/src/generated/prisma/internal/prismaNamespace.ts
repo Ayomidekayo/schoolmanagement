@@ -7756,7 +7756,8 @@ export const SchoolSettingScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   examTeacherAccessPolicy: 'examTeacherAccessPolicy',
-  examPublicationPolicy: 'examPublicationPolicy'
+  examPublicationPolicy: 'examPublicationPolicy',
+  resultPublicationApprovalEnabled: 'resultPublicationApprovalEnabled'
 } as const
 
 export type SchoolSettingScalarFieldEnum = (typeof SchoolSettingScalarFieldEnum)[keyof typeof SchoolSettingScalarFieldEnum]
@@ -8471,7 +8472,9 @@ export const GradingConfigurationScalarFieldEnum = {
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  entryMode: 'entryMode'
+  entryMode: 'entryMode',
+  subjectRankingScope: 'subjectRankingScope',
+  rankingScope: 'rankingScope'
 } as const
 
 export type GradingConfigurationScalarFieldEnum = (typeof GradingConfigurationScalarFieldEnum)[keyof typeof GradingConfigurationScalarFieldEnum]
@@ -8789,7 +8792,9 @@ export const ResultPublicationBatchScalarFieldEnum = {
   reviewedAt: 'reviewedAt',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  approvalRequired: 'approvalRequired',
+  reportCardVisibility: 'reportCardVisibility'
 } as const
 
 export type ResultPublicationBatchScalarFieldEnum = (typeof ResultPublicationBatchScalarFieldEnum)[keyof typeof ResultPublicationBatchScalarFieldEnum]
@@ -8906,8 +8911,13 @@ export const FeeStructureScalarFieldEnum = {
   effectiveFrom: 'effectiveFrom',
   effectiveUntil: 'effectiveUntil',
   publishedAt: 'publishedAt',
+  supersededAt: 'supersededAt',
   archivedAt: 'archivedAt',
   createdByMembershipId: 'createdByMembershipId',
+  revisionGroupId: 'revisionGroupId',
+  revisionNumber: 'revisionNumber',
+  revisionOfId: 'revisionOfId',
+  revisionOfSchoolId: 'revisionOfSchoolId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -9785,6 +9795,20 @@ export type EnumResultEntryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'ResultEntryMode[]'
  */
 export type ListEnumResultEntryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResultEntryMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TermRankingScope'
+ */
+export type EnumTermRankingScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TermRankingScope'>
+    
+
+
+/**
+ * Reference to a field of type 'TermRankingScope[]'
+ */
+export type ListEnumTermRankingScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TermRankingScope[]'>
     
 
 

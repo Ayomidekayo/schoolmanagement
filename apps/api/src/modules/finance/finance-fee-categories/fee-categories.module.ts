@@ -36,7 +36,7 @@ export function createFeeCategoriesRouter(
   router.get(
     "/",
     middleware.authenticate,
-    middleware.requirePermission("finance.fees.view"),
+    middleware.requirePermission("SCHOOL.FINANCE.FEES.VIEW"),
     middleware.validateQuery(listFeeCategoriesQuerySchema),
     listFeeCategories,
   );
@@ -44,14 +44,14 @@ export function createFeeCategoriesRouter(
   router.get(
     "/:id",
     middleware.authenticate,
-    middleware.requirePermission("finance.fees.view"),
+    middleware.requirePermission("SCHOOL.FINANCE.FEES.VIEW"),
     getFeeCategory,
   );
 
   router.post(
     "/",
     middleware.authenticate,
-    middleware.requirePermission("finance.fees.manage"),
+    middleware.requirePermission("SCHOOL.FINANCE.FEES.MANAGE"),
     middleware.validateBody(createFeeCategorySchema),
     createFeeCategory,
   );
@@ -59,7 +59,7 @@ export function createFeeCategoriesRouter(
   router.patch(
     "/:id",
     middleware.authenticate,
-    middleware.requirePermission("finance.fees.manage"),
+    middleware.requirePermission("SCHOOL.FINANCE.FEES.MANAGE"),
     middleware.validateBody(updateFeeCategorySchema),
     updateFeeCategory,
   );
@@ -67,7 +67,7 @@ export function createFeeCategoriesRouter(
   router.delete(
     "/:id",
     middleware.authenticate,
-    middleware.requirePermission("finance.fees.manage"),
+    middleware.requirePermission("SCHOOL.FINANCE.FEES.MANAGE"),
     removeFeeCategory,
   );
 

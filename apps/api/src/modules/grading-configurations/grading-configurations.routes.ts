@@ -1,30 +1,37 @@
 import { Router, type RequestHandler } from "express";
-import {
-  createGradingConfigurationsController,
-  type VerifiedAcademicScopeResolver,
-} from "./grading-configurations.controller.js";
+import * as controller from "./grading-configurations.controller.js";
 
-/**
- * Permission middleware, authentication and verified campus-scope resolution
- * are injected from the existing SchoolOS authorization system.
- */
 export function createGradingConfigurationsRouter(
   requireViewPermission: RequestHandler,
   requireManagePermission: RequestHandler,
-  resolveVerifiedScope: VerifiedAcademicScopeResolver,
+  resolveVerifiedScope: Parameters<
+    typeof controller.createGradingConfigurationsController
+  >[0],
 ) {
   const router = Router();
-  const controller = createGradingConfigurationsController(resolveVerifiedScope);
 
-  router.get("/", requireViewPermission, controller.list);
-  router.get("/applicable", requireViewPermission, controller.getApplicable);
-  router.get("/:configurationId", requireViewPermission, controller.getById);
+  // Create the controller handlers using the existing verified-scope resolver.
+  const handlers =
+    controller.createGradingConfigurationsController(resolveVerifiedScope);
 
-  router.post("/", requireManagePermission, controller.create);
-  router.patch("/:configurationId", requireManagePermission, controller.update);
-  router.post("/:configurationId/activate", requireManagePermission, controller.activate);
-  router.post("/:configurationId/archive", requireManagePermission, controller.archive);
-  router.post("/:configurationId/revert-to-draft", requireManagePermission, controller.revertToDraft);
+  // Read operations
+  router.get("/", requireViewPermission, handlers.list);
+  router.get("/applicable", requireViewPermission, handlers.getApplicable);
+  router.get("/:configurationId", requireViewPermission, handlers.getById);
+
+  // Write operations
+  router.post("/", requireManagePermission, handlers.create);
+  router.patch("/:configurationId", requireManagePermission, handlers.update);
+  router.post(
+    "/:configurationId/activate",
+    requireManagePermission,
+    handlers.activate,
+  );
+  router.post(
+    "/:configurationId/archive",
+    requireManagePermission,
+    handlers.archive,
+  );
 
   return router;
 }

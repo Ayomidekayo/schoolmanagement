@@ -18,10 +18,12 @@ import {
   Settings2,
   SlidersHorizontal,
 } from "lucide-react";
-import type { GradingConfigurationStatus } from "../types/grading-configurations.types";
+
 import AcademicContextSelector from "../../../academic-context/components/AcademicContextSelector";
 import { useAcademicContext } from "../../../academic-context/AcademicContextProvider";
-import { useGradingConfigurations } from "../hook/grading-configurations.hooks";
+import type { GradingConfigurationStatus } from "../types/grading-configurations.types";
+import { useGradingConfigurations } from "../../hooks/useResults";
+
 
 
 
@@ -599,7 +601,7 @@ export default function GradingConfigurationsPage() {
               configurations.length > 0 && (
                 <>
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[850px] border-collapse text-left">
+                    <table className="w-full min-w-[1000px] border-collapse text-left">
                       <thead>
                         <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface-muted)]/60">
                           <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-subtle)]">
@@ -612,6 +614,10 @@ export default function GradingConfigurationsPage() {
 
                           <th className="px-5 py-4 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-subtle)]">
                             Entry mode
+                          </th>
+
+                          <th className="px-5 py-4 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-subtle)]">
+                            Ranking policies
                           </th>
 
                           <th className="px-5 py-4 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-subtle)]">
@@ -673,6 +679,21 @@ export default function GradingConfigurationsPage() {
                                   configuration.entryMode,
                                 )}
                               </span>
+                            </td>
+
+                            <td className="px-5 py-4">
+                              <div className="space-y-1.5">
+                                <span className="block text-[10px] font-semibold text-[var(--color-text-muted)]">
+                                  Overall: {configuration.rankingScope === "SECTION"
+                                    ? "Within each section"
+                                    : "Across all sections"}
+                                </span>
+                                <span className="block text-[10px] font-semibold text-[var(--color-text-muted)]">
+                                  Subjects: {configuration.subjectRankingScope === "SECTION"
+                                    ? "Within each section"
+                                    : "Across all sections"}
+                                </span>
+                              </div>
                             </td>
 
                             <td className="px-5 py-4">

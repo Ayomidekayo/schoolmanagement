@@ -5,6 +5,8 @@ import type {
   ReviewPublicationBatchInput,
   SubmitSubjectResultsInput,
   SubmitTermResultsInput,
+  ReportCardVisibilityInput,
+  UpdatePublicationSettingsInput,
 } from "./result-publication.schema.js";
 
 export type {
@@ -14,6 +16,8 @@ export type {
   ReviewPublicationBatchInput,
   SubmitSubjectResultsInput,
   SubmitTermResultsInput,
+  ReportCardVisibilityInput,
+  UpdatePublicationSettingsInput,
 };
 
 export interface VerifiedAcademicScope {
@@ -26,6 +30,8 @@ export interface PublicationBatchSummary {
   id: string;
   scope: "SUBJECT" | "TERM";
   status: "SUBMITTED" | "APPROVED" | "REJECTED" | "PUBLISHED";
+  approvalRequired: boolean;
+  reportCardVisibility: ReportCardVisibilityInput | null;
   academicSession: { id: string; name: string };
   term: { id: string; name: string };
   class: { id: string; name: string };

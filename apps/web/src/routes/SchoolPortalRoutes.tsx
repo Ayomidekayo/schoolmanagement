@@ -85,14 +85,24 @@ import AcademicProgramFormPage from '../features/program/pages/programs/Academic
 import AcademicProgramDetailsPage from '../features/program/pages/programs/AcademicProgramDetailsPage'
 import AcademicOverviewPage from '../features/academics/pages/AcademicOverviewPage'
 import ResultsDashboardPage from '../features/results/dashboard/ResultsDashboardPage'
-import GradingConfigurationsPage from '../features/results/grading-configurations/page/GradingConfigurationsPage'
-import CreateGradingConfigurationPage from '../features/results/grading-configurations/page/CreateGradingConfigurationPage'
-import GradingConfigurationDetailsPage from '../features/results/grading-configurations/page/GradingConfigurationDetailsPage'
+
 import ResultAmendmentsPage from '../features/results/result-amendments/page/ResultAmendmentsPage'
 import ReportCardsPage from '../features/results/report-cards/page/ReportCardsPage'
 import ResultPublicationPage from '../features/results/result-publication/page/ResultPublicationPage'
-import ResultCalculationsPage from '../features/results/result-calculations/page/ResultCalculationsPage'
 import ResultEntryPage from '../features/results/result-entry/page/ResultEntryPage'
+
+import FeeStructuresPage from '../features/finance/pages/FeeStructuresPage'
+import FeeItemsPage from '../features/finance/pages/FeeItemsPage'
+import FeeCategoriesPage from '../features/finance/pages/FeeCategoriesPage'
+import FinanceDashboardPage from '../features/finance/pages/FinanceDashboardPage'
+import CreateFeeStructurePage from '../features/finance/pages/CreateFeeStructurePage'
+
+import EditFeeStructurePage from '../features/finance/pages/EditFeeStructurePage (1)'
+import GradingConfigurationsPage from '../features/results/grading-configurations/pages/GradingConfigurationsPage'
+import CreateGradingConfigurationPage from '../features/results/grading-configurations/pages/CreateGradingConfigurationPage'
+import GradingConfigurationDetailsPage from '../features/results/grading-configurations/pages/GradingConfigurationDetailsPage'
+import ResultCalculationsPage from '../features/results/result-calculations/page/ResultCalculationsPage'
+
 export const schoolPortalRoutes = createRoutesFromElements(
   <Route element={<PortalRoute allowedPortals={['SCHOOL']} />}>
     <Route element={<AppLayout />}>
@@ -954,21 +964,62 @@ export const schoolPortalRoutes = createRoutesFromElements(
       {/* FINANCE */}
       {/* Move all existing finance routes here. */}
 
-      <Route
-        path="/finance"
-        element={
-          <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
-            <ModulePlaceholder
-              title="Finance"
-              description="Manage school fees, payments, invoices, expenses and financial records."
-            />
-          </PermissionRoute>
-        }
-      />
+      
+<Route
+  path="/finance"
+  element={
+    <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
+      <FinanceDashboardPage />
+    </PermissionRoute>
+  }
+/>
 
-      {/* =================================================
+<Route
+  path="/finance/fee-categories"
+  element={
+    <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
+      <FeeCategoriesPage />
+    </PermissionRoute>
+  }
+/>
+
+
+<Route
+  path="/finance/fee-structures/:id/edit"
+  element={
+    <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
+      <EditFeeStructurePage />
+    </PermissionRoute>
+  }
+/>
+<Route
+  path="/finance/fee-items"
+  element={
+    <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
+      <FeeItemsPage />
+    </PermissionRoute>
+  }
+/>
+
+<Route
+  path="/finance/fee-structures"
+  element={
+    <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
+      <FeeStructuresPage />
+    </PermissionRoute>
+  }
+/>
+
+<Route
+  path="/finance/fee-structures/new"
+  element={
+    <PermissionRoute permission="SCHOOL.FINANCE.DASHBOARD.VIEW">
+      <CreateFeeStructurePage />
+    </PermissionRoute>
+  }
+/>============================================
                       AI
-                  ================================================= */}
+                  {/* ================================================= */} 
 
       <Route
         path="/admin/ai"

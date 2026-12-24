@@ -68,6 +68,14 @@ export const TimetableScheduleScope = {
 export type TimetableScheduleScope = (typeof TimetableScheduleScope)[keyof typeof TimetableScheduleScope]
 
 
+export const TermRankingScope = {
+  CLASS: 'CLASS',
+  SECTION: 'SECTION'
+} as const
+
+export type TermRankingScope = (typeof TermRankingScope)[keyof typeof TermRankingScope]
+
+
 export const ResultEntryMode = {
   AUTOMATIC: 'AUTOMATIC',
   MANUAL: 'MANUAL',
@@ -502,15 +510,6 @@ export const FeeBillingParty = {
 export type FeeBillingParty = (typeof FeeBillingParty)[keyof typeof FeeBillingParty]
 
 
-export const FeeStructureStatus = {
-  DRAFT: 'DRAFT',
-  ACTIVE: 'ACTIVE',
-  ARCHIVED: 'ARCHIVED'
-} as const
-
-export type FeeStructureStatus = (typeof FeeStructureStatus)[keyof typeof FeeStructureStatus]
-
-
 export const FeeStructureTargetType = {
   LEVEL: 'LEVEL',
   CLASS: 'CLASS',
@@ -639,3 +638,13 @@ export const FeeCouponRedemptionStatus = {
 } as const
 
 export type FeeCouponRedemptionStatus = (typeof FeeCouponRedemptionStatus)[keyof typeof FeeCouponRedemptionStatus]
+
+
+export const FeeStructureStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  SUPERSEDED: 'SUPERSEDED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type FeeStructureStatus = (typeof FeeStructureStatus)[keyof typeof FeeStructureStatus]

@@ -1,15 +1,11 @@
-import {
-  AcademicContextError,
-  assertAcademicContextWritable,
-  resolveAcademicContext,
-} from "../academics/academic-context/academic-context.service.js";
+
+import { AcademicContextError, assertAcademicContextWritable, resolveAcademicContext } from "../academics/academic-context/academic-context.service.js";
 import * as repository from "./grading-configurations.repository.js";
 import type {
   ApplicableGradingConfigurationQuery,
   CreateGradingConfigurationInput,
   ListGradingConfigurationsQuery,
   UpdateGradingConfigurationInput,
-  RepairActiveGradingConfigurationPassFailInput,
   VerifiedAcademicScope,
 } from "./grading-configurations.types.js";
 
@@ -116,32 +112,6 @@ export async function updateGradingConfiguration(
   );
   return presentConfiguration(
     await repository.updateGradingConfiguration(scope, configurationId, input),
-  );
-}
-
-export async function repairActiveGradingConfigurationPassFail(
-  scope: VerifiedAcademicScope,
-  configurationId: string,
-  input: RepairActiveGradingConfigurationPassFailInput,
-  actorUserId: string,
-) {
-  const existing = await repository.getGradingConfiguration(scope, configurationId);
-  const context = await resolveAcademicContext({
-    schoolId: scope.schoolId,
-    campusId: scope.campusId,
-    academicSessionId: existing.academicSessionId,
-    termId: input.termId,
-    requireTerm: true,
-  });
-  assertAcademicContextWritable(context, { requireTerm: true });
-
-  return presentConfiguration(
-    await repository.repairActiveGradingConfigurationPassFail(
-      scope,
-      configurationId,
-      { ...input, termId: context.termId! },
-      actorUserId,
-    ),
   );
 }
 

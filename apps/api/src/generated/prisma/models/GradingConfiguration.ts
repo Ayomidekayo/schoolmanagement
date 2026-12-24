@@ -35,6 +35,8 @@ export type GradingConfigurationMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   entryMode: $Enums.ResultEntryMode | null
+  subjectRankingScope: $Enums.TermRankingScope | null
+  rankingScope: $Enums.TermRankingScope | null
 }
 
 export type GradingConfigurationMaxAggregateOutputType = {
@@ -48,6 +50,8 @@ export type GradingConfigurationMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   entryMode: $Enums.ResultEntryMode | null
+  subjectRankingScope: $Enums.TermRankingScope | null
+  rankingScope: $Enums.TermRankingScope | null
 }
 
 export type GradingConfigurationCountAggregateOutputType = {
@@ -61,6 +65,8 @@ export type GradingConfigurationCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   entryMode: number
+  subjectRankingScope: number
+  rankingScope: number
   _all: number
 }
 
@@ -76,6 +82,8 @@ export type GradingConfigurationMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   entryMode?: true
+  subjectRankingScope?: true
+  rankingScope?: true
 }
 
 export type GradingConfigurationMaxAggregateInputType = {
@@ -89,6 +97,8 @@ export type GradingConfigurationMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   entryMode?: true
+  subjectRankingScope?: true
+  rankingScope?: true
 }
 
 export type GradingConfigurationCountAggregateInputType = {
@@ -102,6 +112,8 @@ export type GradingConfigurationCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   entryMode?: true
+  subjectRankingScope?: true
+  rankingScope?: true
   _all?: true
 }
 
@@ -188,6 +200,8 @@ export type GradingConfigurationGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   entryMode: $Enums.ResultEntryMode
+  subjectRankingScope: $Enums.TermRankingScope
+  rankingScope: $Enums.TermRankingScope
   _count: GradingConfigurationCountAggregateOutputType | null
   _min: GradingConfigurationMinAggregateOutputType | null
   _max: GradingConfigurationMaxAggregateOutputType | null
@@ -222,6 +236,8 @@ export type GradingConfigurationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   entryMode?: Prisma.EnumResultEntryModeFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFilter<"GradingConfiguration"> | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFilter<"GradingConfiguration"> | $Enums.TermRankingScope
   components?: Prisma.GradingComponentListRelationFilter
   subjectResults?: Prisma.SubjectResultListRelationFilter
   termResults?: Prisma.TermResultListRelationFilter
@@ -243,6 +259,8 @@ export type GradingConfigurationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   entryMode?: Prisma.SortOrder
+  subjectRankingScope?: Prisma.SortOrder
+  rankingScope?: Prisma.SortOrder
   components?: Prisma.GradingComponentOrderByRelationAggregateInput
   subjectResults?: Prisma.SubjectResultOrderByRelationAggregateInput
   termResults?: Prisma.TermResultOrderByRelationAggregateInput
@@ -267,6 +285,8 @@ export type GradingConfigurationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   entryMode?: Prisma.EnumResultEntryModeFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFilter<"GradingConfiguration"> | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFilter<"GradingConfiguration"> | $Enums.TermRankingScope
   components?: Prisma.GradingComponentListRelationFilter
   subjectResults?: Prisma.SubjectResultListRelationFilter
   termResults?: Prisma.TermResultListRelationFilter
@@ -288,6 +308,8 @@ export type GradingConfigurationOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   entryMode?: Prisma.SortOrder
+  subjectRankingScope?: Prisma.SortOrder
+  rankingScope?: Prisma.SortOrder
   _count?: Prisma.GradingConfigurationCountOrderByAggregateInput
   _max?: Prisma.GradingConfigurationMaxOrderByAggregateInput
   _min?: Prisma.GradingConfigurationMinOrderByAggregateInput
@@ -307,6 +329,8 @@ export type GradingConfigurationScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"GradingConfiguration"> | Date | string
   entryMode?: Prisma.EnumResultEntryModeWithAggregatesFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeWithAggregatesFilter<"GradingConfiguration"> | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeWithAggregatesFilter<"GradingConfiguration"> | $Enums.TermRankingScope
 }
 
 export type GradingConfigurationCreateInput = {
@@ -317,6 +341,8 @@ export type GradingConfigurationCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
@@ -338,6 +364,8 @@ export type GradingConfigurationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -353,6 +381,8 @@ export type GradingConfigurationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
@@ -374,6 +404,8 @@ export type GradingConfigurationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -392,6 +424,8 @@ export type GradingConfigurationCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
 }
 
 export type GradingConfigurationUpdateManyMutationInput = {
@@ -402,6 +436,8 @@ export type GradingConfigurationUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
 }
 
 export type GradingConfigurationUncheckedUpdateManyInput = {
@@ -415,6 +451,8 @@ export type GradingConfigurationUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
 }
 
 export type GradingConfigurationListRelationFilter = {
@@ -438,6 +476,8 @@ export type GradingConfigurationCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   entryMode?: Prisma.SortOrder
+  subjectRankingScope?: Prisma.SortOrder
+  rankingScope?: Prisma.SortOrder
 }
 
 export type GradingConfigurationMaxOrderByAggregateInput = {
@@ -451,6 +491,8 @@ export type GradingConfigurationMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   entryMode?: Prisma.SortOrder
+  subjectRankingScope?: Prisma.SortOrder
+  rankingScope?: Prisma.SortOrder
 }
 
 export type GradingConfigurationMinOrderByAggregateInput = {
@@ -464,6 +506,8 @@ export type GradingConfigurationMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   entryMode?: Prisma.SortOrder
+  subjectRankingScope?: Prisma.SortOrder
+  rankingScope?: Prisma.SortOrder
 }
 
 export type GradingConfigurationScalarRelationFilter = {
@@ -610,6 +654,10 @@ export type EnumResultEntryModeFieldUpdateOperationsInput = {
   set?: $Enums.ResultEntryMode
 }
 
+export type EnumTermRankingScopeFieldUpdateOperationsInput = {
+  set?: $Enums.TermRankingScope
+}
+
 export type GradingConfigurationCreateNestedOneWithoutComponentsInput = {
   create?: Prisma.XOR<Prisma.GradingConfigurationCreateWithoutComponentsInput, Prisma.GradingConfigurationUncheckedCreateWithoutComponentsInput>
   connectOrCreate?: Prisma.GradingConfigurationCreateOrConnectWithoutComponentsInput
@@ -692,6 +740,8 @@ export type GradingConfigurationCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
@@ -711,6 +761,8 @@ export type GradingConfigurationUncheckedCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -758,6 +810,8 @@ export type GradingConfigurationScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GradingConfiguration"> | Date | string
   entryMode?: Prisma.EnumResultEntryModeFilter<"GradingConfiguration"> | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFilter<"GradingConfiguration"> | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFilter<"GradingConfiguration"> | $Enums.TermRankingScope
 }
 
 export type GradingConfigurationCreateWithoutAcademicSessionInput = {
@@ -768,6 +822,8 @@ export type GradingConfigurationCreateWithoutAcademicSessionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
@@ -787,6 +843,8 @@ export type GradingConfigurationUncheckedCreateWithoutAcademicSessionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -828,6 +886,8 @@ export type GradingConfigurationCreateWithoutTermInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
@@ -847,6 +907,8 @@ export type GradingConfigurationUncheckedCreateWithoutTermInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -888,6 +950,8 @@ export type GradingConfigurationCreateWithoutComponentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
@@ -908,6 +972,8 @@ export type GradingConfigurationUncheckedCreateWithoutComponentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -938,6 +1004,8 @@ export type GradingConfigurationUpdateWithoutComponentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
@@ -958,6 +1026,8 @@ export type GradingConfigurationUncheckedUpdateWithoutComponentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -972,6 +1042,8 @@ export type GradingConfigurationCreateWithoutGradeBandsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
@@ -992,6 +1064,8 @@ export type GradingConfigurationUncheckedCreateWithoutGradeBandsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -1022,6 +1096,8 @@ export type GradingConfigurationUpdateWithoutGradeBandsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
@@ -1042,6 +1118,8 @@ export type GradingConfigurationUncheckedUpdateWithoutGradeBandsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1056,6 +1134,8 @@ export type GradingConfigurationCreateWithoutSubjectResultsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
@@ -1076,6 +1156,8 @@ export type GradingConfigurationUncheckedCreateWithoutSubjectResultsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -1106,6 +1188,8 @@ export type GradingConfigurationUpdateWithoutSubjectResultsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
@@ -1126,6 +1210,8 @@ export type GradingConfigurationUncheckedUpdateWithoutSubjectResultsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1140,6 +1226,8 @@ export type GradingConfigurationCreateWithoutTermResultsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchCreateNestedManyWithoutGradingConfigurationInput
@@ -1160,6 +1248,8 @@ export type GradingConfigurationUncheckedCreateWithoutTermResultsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -1190,6 +1280,8 @@ export type GradingConfigurationUpdateWithoutTermResultsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUpdateManyWithoutGradingConfigurationNestedInput
@@ -1210,6 +1302,8 @@ export type GradingConfigurationUncheckedUpdateWithoutTermResultsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   resultPublicationBatches?: Prisma.ResultPublicationBatchUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1224,6 +1318,8 @@ export type GradingConfigurationCreateWithoutResultPublicationBatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultCreateNestedManyWithoutGradingConfigurationInput
@@ -1244,6 +1340,8 @@ export type GradingConfigurationUncheckedCreateWithoutResultPublicationBatchesIn
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedCreateNestedManyWithoutConfigurationInput
   subjectResults?: Prisma.SubjectResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
   termResults?: Prisma.TermResultUncheckedCreateNestedManyWithoutGradingConfigurationInput
@@ -1274,6 +1372,8 @@ export type GradingConfigurationUpdateWithoutResultPublicationBatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
@@ -1294,6 +1394,8 @@ export type GradingConfigurationUncheckedUpdateWithoutResultPublicationBatchesIn
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1310,6 +1412,8 @@ export type GradingConfigurationCreateManySchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
 }
 
 export type GradingConfigurationUpdateWithoutSchoolInput = {
@@ -1320,6 +1424,8 @@ export type GradingConfigurationUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
@@ -1339,6 +1445,8 @@ export type GradingConfigurationUncheckedUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1356,6 +1464,8 @@ export type GradingConfigurationUncheckedUpdateManyWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
 }
 
 export type GradingConfigurationCreateManyAcademicSessionInput = {
@@ -1368,6 +1478,8 @@ export type GradingConfigurationCreateManyAcademicSessionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
 }
 
 export type GradingConfigurationUpdateWithoutAcademicSessionInput = {
@@ -1378,6 +1490,8 @@ export type GradingConfigurationUpdateWithoutAcademicSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
@@ -1397,6 +1511,8 @@ export type GradingConfigurationUncheckedUpdateWithoutAcademicSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1414,6 +1530,8 @@ export type GradingConfigurationUncheckedUpdateManyWithoutAcademicSessionInput =
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
 }
 
 export type GradingConfigurationCreateManyTermInput = {
@@ -1426,6 +1544,8 @@ export type GradingConfigurationCreateManyTermInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entryMode?: $Enums.ResultEntryMode
+  subjectRankingScope?: $Enums.TermRankingScope
+  rankingScope?: $Enums.TermRankingScope
 }
 
 export type GradingConfigurationUpdateWithoutTermInput = {
@@ -1436,6 +1556,8 @@ export type GradingConfigurationUpdateWithoutTermInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUpdateManyWithoutGradingConfigurationNestedInput
@@ -1455,6 +1577,8 @@ export type GradingConfigurationUncheckedUpdateWithoutTermInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
   components?: Prisma.GradingComponentUncheckedUpdateManyWithoutConfigurationNestedInput
   subjectResults?: Prisma.SubjectResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
   termResults?: Prisma.TermResultUncheckedUpdateManyWithoutGradingConfigurationNestedInput
@@ -1472,6 +1596,8 @@ export type GradingConfigurationUncheckedUpdateManyWithoutTermInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryMode?: Prisma.EnumResultEntryModeFieldUpdateOperationsInput | $Enums.ResultEntryMode
+  subjectRankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
+  rankingScope?: Prisma.EnumTermRankingScopeFieldUpdateOperationsInput | $Enums.TermRankingScope
 }
 
 
@@ -1552,6 +1678,8 @@ export type GradingConfigurationSelect<ExtArgs extends runtime.Types.Extensions.
   createdAt?: boolean
   updatedAt?: boolean
   entryMode?: boolean
+  subjectRankingScope?: boolean
+  rankingScope?: boolean
   components?: boolean | Prisma.GradingConfiguration$componentsArgs<ExtArgs>
   subjectResults?: boolean | Prisma.GradingConfiguration$subjectResultsArgs<ExtArgs>
   termResults?: boolean | Prisma.GradingConfiguration$termResultsArgs<ExtArgs>
@@ -1574,6 +1702,8 @@ export type GradingConfigurationSelectCreateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   updatedAt?: boolean
   entryMode?: boolean
+  subjectRankingScope?: boolean
+  rankingScope?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.GradingConfiguration$termArgs<ExtArgs>
@@ -1590,6 +1720,8 @@ export type GradingConfigurationSelectUpdateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   updatedAt?: boolean
   entryMode?: boolean
+  subjectRankingScope?: boolean
+  rankingScope?: boolean
   academicSession?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   term?: boolean | Prisma.GradingConfiguration$termArgs<ExtArgs>
@@ -1606,9 +1738,11 @@ export type GradingConfigurationSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   entryMode?: boolean
+  subjectRankingScope?: boolean
+  rankingScope?: boolean
 }
 
-export type GradingConfigurationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "name" | "status" | "createdAt" | "updatedAt" | "entryMode", ExtArgs["result"]["gradingConfiguration"]>
+export type GradingConfigurationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "academicSessionId" | "termId" | "name" | "status" | "createdAt" | "updatedAt" | "entryMode" | "subjectRankingScope" | "rankingScope", ExtArgs["result"]["gradingConfiguration"]>
 export type GradingConfigurationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   components?: boolean | Prisma.GradingConfiguration$componentsArgs<ExtArgs>
   subjectResults?: boolean | Prisma.GradingConfiguration$subjectResultsArgs<ExtArgs>
@@ -1654,6 +1788,8 @@ export type $GradingConfigurationPayload<ExtArgs extends runtime.Types.Extension
     createdAt: Date
     updatedAt: Date
     entryMode: $Enums.ResultEntryMode
+    subjectRankingScope: $Enums.TermRankingScope
+    rankingScope: $Enums.TermRankingScope
   }, ExtArgs["result"]["gradingConfiguration"]>
   composites: {}
 }
@@ -2095,6 +2231,8 @@ export interface GradingConfigurationFieldRefs {
   readonly createdAt: Prisma.FieldRef<"GradingConfiguration", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"GradingConfiguration", 'DateTime'>
   readonly entryMode: Prisma.FieldRef<"GradingConfiguration", 'ResultEntryMode'>
+  readonly subjectRankingScope: Prisma.FieldRef<"GradingConfiguration", 'TermRankingScope'>
+  readonly rankingScope: Prisma.FieldRef<"GradingConfiguration", 'TermRankingScope'>
 }
     
 

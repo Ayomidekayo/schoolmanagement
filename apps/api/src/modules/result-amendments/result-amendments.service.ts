@@ -1,4 +1,5 @@
-import { resolveAcademicContext, AcademicContextError } from "../academic/academic-context/academic-context.service.js";
+
+import { AcademicContextError, resolveAcademicContext } from "../academics/academic-context/academic-context.service.js";
 import {
   approveResultAmendmentRepository,
   getResultAmendmentRepository,

@@ -9,6 +9,7 @@ import {
   reviewPublicationBatchSchema,
   submitSubjectResultsSchema,
   submitTermResultsSchema,
+  updatePublicationSettingsSchema,
 } from "./result-publication.schema.js";
 import type { VerifiedAcademicScope } from "./result-publication.types.js";
 
@@ -60,6 +61,34 @@ export function createResultPublicationController(
   resolveVerifiedScope: VerifiedAcademicScopeResolver,
 ) {
   return {
+    async getSettings(req: Request, res: Response, next: NextFunction) {
+      try {
+        if (!req.auth) return res.status(401).json({ success: false, message: "Authentication required." });
+        const scope = await resolveVerifiedScope(req);
+        const data = await service.getPublicationSettings(scope);
+        return res.status(200).json({ success: true, data });
+      } catch (error) {
+        return handleError(error, res, next);
+      }
+    },
+
+    async updateSettings(req: Request, res: Response, next: NextFunction) {
+      try {
+        if (!req.auth) return res.status(401).json({ success: false, message: "Authentication required." });
+        const actorUserId = getActorUserId(req as AuthenticatedRequest);
+        if (!actorUserId) return res.status(401).json({ success: false, message: "Authenticated user ID is missing." });
+        const parsed = updatePublicationSettingsSchema.safeParse(req.body);
+        if (!parsed.success) {
+          return res.status(400).json({ success: false, message: "Invalid publication settings.", errors: parsed.error.flatten() });
+        }
+        const scope = await resolveVerifiedScope(req);
+        const data = await service.updatePublicationSettings(scope, actorUserId, parsed.data);
+        return res.status(200).json({ success: true, message: "Result publication settings updated.", data });
+      } catch (error) {
+        return handleError(error, res, next);
+      }
+    },
+
     async list(req: Request, res: Response, next: NextFunction) {
       try {
         if (!req.auth) return res.status(401).json({ success: false, message: "Authentication required." });

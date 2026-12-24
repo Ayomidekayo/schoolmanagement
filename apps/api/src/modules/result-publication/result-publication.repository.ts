@@ -8,6 +8,8 @@ import type {
   ListPublicationBatchesQuery,
   SubmitSubjectResultsInput,
   SubmitTermResultsInput,
+  UpdatePublicationSettingsInput,
+  ReportCardVisibilityInput,
 } from "./result-publication.schema.js";
 import type {
   PublicationBatchListResult,
@@ -281,7 +283,7 @@ async function listPeriodEnrollments(
       OR: [{ termId: context.termId }, { termId: null }],
       student: { schoolId: scope.schoolId, isDeleted: false },
     },
-    select: { id: true, termId: true, studentId: true },
+    select: { id: true, termId: true, studentId: true, programId: true },
     orderBy: [{ studentId: "asc" }, { termId: "desc" }],
   });
 
@@ -732,13 +734,79 @@ async function submitTermBatchInTransaction(
   }
   await assertGradingConfigurationInScope(tx, scope, context, [...configurationIds][0]!);
 
+  // A TERM batch owns the final publication for the complete class: it snapshots
+  // every calculated draft subject result together with the overall term rows.
+  // Already-published legacy subject rows remain published and are not rewritten.
+  const activeClassSubjects = await tx.classSubject.findMany({
+    where: {
+      schoolId: scope.schoolId,
+      classId: academicClass.id,
+      isDeleted: false,
+      isActive: true,
+      subject: { is: { schoolId: scope.schoolId, isDeleted: false, isActive: true } },
+    },
+    select: { id: true, programId: true },
+  });
+  const classSubjectIds = activeClassSubjects.map((item) => item.id);
+  const allSubjectRows = classSubjectIds.length
+    ? await tx.subjectResult.findMany({
+        where: {
+          schoolId: scope.schoolId,
+          academicSessionId: context.academicSessionId,
+          termId: context.termId!,
+          studentId: { in: studentIds },
+          classSubjectId: { in: classSubjectIds },
+          isDeleted: false,
+        },
+      })
+    : [];
+
+  const enrollmentByStudent = new Map(enrollments.map((item) => [item.studentId, item]));
+  const draftSubjectRows: typeof allSubjectRows = [];
+  for (const termResult of results) {
+    const enrollment = enrollmentByStudent.get(termResult.studentId);
+    if (!enrollment) {
+      throw new ResultPublicationRepositoryError(
+        "An enrolment record could not be resolved for one of the term results.",
+        409,
+      );
+    }
+    const eligibleSubjectIds = new Set(
+      activeClassSubjects
+        .filter((subject) => subject.programId === null || subject.programId === enrollment.programId)
+        .map((subject) => subject.id),
+    );
+    const studentSubjectRows = allSubjectRows.filter(
+      (subject) => subject.studentId === termResult.studentId && eligibleSubjectIds.has(subject.classSubjectId),
+    );
+    if (studentSubjectRows.length !== termResult.totalSubjects) {
+      throw new ResultPublicationRepositoryError(
+        `${termResult.totalSubjects} subject result(s) are required for student ${termResult.studentId}, but ${studentSubjectRows.length} calculated subject result(s) were found. Complete subject calculation before final publication.`,
+        409,
+      );
+    }
+    if (studentSubjectRows.some((subject) => subject.status !== "DRAFT" && subject.status !== "PUBLISHED")) {
+      throw new ResultPublicationRepositoryError(
+        "A subject result has an unsupported status and cannot be included in final publication.",
+        409,
+      );
+    }
+    draftSubjectRows.push(...studentSubjectRows.filter((subject) => subject.status === "DRAFT"));
+  }
+
   await assertNoOpenBatchForItems(tx, scope, results.map((result) => result.id), "TERM");
+  await assertNoOpenBatchForItems(tx, scope, draftSubjectRows.map((result) => result.id), "SUBJECT");
   const pendingAmendment = await tx.resultAmendment.findFirst({
     where: {
       schoolId: scope.schoolId,
       status: "PENDING",
       isDeleted: false,
-      termResultId: { in: results.map((result) => result.id) },
+      OR: [
+        { termResultId: { in: results.map((result) => result.id) } },
+        ...(draftSubjectRows.length
+          ? [{ subjectResultId: { in: draftSubjectRows.map((result) => result.id) } }]
+          : []),
+      ],
     },
     select: { id: true },
   });
@@ -755,6 +823,19 @@ async function submitTermBatchInTransaction(
       classId: academicClass.id,
       classSubjectId: null,
       gradingConfigurationId: [...configurationIds][0]!,
+      reportCardVisibility: (input.reportCardVisibility ?? {
+        showSubjectPosition: true,
+        showClassPosition: true,
+        showSectionPosition: true,
+        showSubjectPassFail: true,
+        showPassedSubjectCount: true,
+        showFailedSubjectCount: true,
+        showOverallPassFail: true,
+      }) as Prisma.InputJsonValue,
+      approvalRequired: (await tx.schoolSetting.findFirst({
+        where: { schoolId: scope.schoolId, isDeleted: false },
+        select: { resultPublicationApprovalEnabled: true },
+      }))?.resultPublicationApprovalEnabled ?? true,
       status: "SUBMITTED",
       submittedById: actorUserId,
       submissionNote: input.note?.trim() || null,
@@ -767,21 +848,31 @@ async function submitTermBatchInTransaction(
           actor: { connect: { id: actorUserId } },
           action: "SUBMITTED",
           note: input.note?.trim() || null,
-          details: { scope: "TERM", itemCount: results.length },
+          details: { scope: "TERM", itemCount: results.length + draftSubjectRows.length },
         },
       },
     },
   });
 
   await tx.resultPublicationBatchItem.createMany({
-    data: results.map((result) => ({
-      id: randomUUID(),
-      schoolId: scope.schoolId,
-      batchId: batch.id,
-      subjectResultId: null,
-      termResultId: result.id,
-      snapshot: toTermSnapshot(result),
-    })),
+    data: [
+      ...draftSubjectRows.map((result) => ({
+        id: randomUUID(),
+        schoolId: scope.schoolId,
+        batchId: batch.id,
+        subjectResultId: result.id,
+        termResultId: null,
+        snapshot: toSubjectSnapshot(result),
+      })),
+      ...results.map((result) => ({
+        id: randomUUID(),
+        schoolId: scope.schoolId,
+        batchId: batch.id,
+        subjectResultId: null,
+        termResultId: result.id,
+        snapshot: toTermSnapshot(result),
+      })),
+    ],
   });
 
   const completeBatch = await tx.resultPublicationBatch.findFirst({
@@ -795,11 +886,37 @@ async function submitTermBatchInTransaction(
   return toBatchSummary(completeBatch);
 }
 
+function parseReportCardVisibility(value: Prisma.JsonValue | null): ReportCardVisibilityInput | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const source = value as Record<string, Prisma.JsonValue>;
+  const keys = [
+    "showSubjectPosition",
+    "showClassPosition",
+    "showSectionPosition",
+    "showSubjectPassFail",
+    "showPassedSubjectCount",
+    "showFailedSubjectCount",
+    "showOverallPassFail",
+  ] as const;
+  if (keys.some((key) => typeof source[key] !== "boolean")) return null;
+  return {
+    showSubjectPosition: source.showSubjectPosition as boolean,
+    showClassPosition: source.showClassPosition as boolean,
+    showSectionPosition: source.showSectionPosition as boolean,
+    showSubjectPassFail: source.showSubjectPassFail as boolean,
+    showPassedSubjectCount: source.showPassedSubjectCount as boolean,
+    showFailedSubjectCount: source.showFailedSubjectCount as boolean,
+    showOverallPassFail: source.showOverallPassFail as boolean,
+  };
+}
+
 function toBatchSummary(batch: PublicationBatch): PublicationBatchSummary {
   return {
     id: batch.id,
     scope: batch.scope,
     status: batch.status,
+    approvalRequired: batch.approvalRequired,
+    reportCardVisibility: parseReportCardVisibility(batch.reportCardVisibility),
     academicSession: batch.academicSession,
     term: batch.term,
     class: batch.academicClass,
@@ -855,16 +972,12 @@ function assertBatchItemsUnchanged(batch: ReviewBatch): void {
     throw new ResultPublicationRepositoryError("The publication batch contains no results.", 409);
   }
   for (const item of batch.items) {
-    if (batch.scope === "SUBJECT") {
-      if (!item.subjectResultId || item.termResultId) {
-        throw new ResultPublicationRepositoryError("The publication batch contains an invalid subject-result item.", 409);
-      }
+    if (item.subjectResultId && !item.termResultId) {
       assertSubjectSnapshotMatches(item);
-    } else {
-      if (!item.termResultId || item.subjectResultId) {
-        throw new ResultPublicationRepositoryError("The publication batch contains an invalid term-result item.", 409);
-      }
+    } else if (item.termResultId && !item.subjectResultId) {
       assertTermSnapshotMatches(item);
+    } else {
+      throw new ResultPublicationRepositoryError("The publication batch contains an invalid result item.", 409);
     }
   }
 }
@@ -913,6 +1026,102 @@ async function getSelfPublicationOverrideRole(
   return null;
 }
 
+async function publishBatchRows(
+  tx: Tx,
+  batch: ReviewBatch,
+  actorUserId: string,
+  note: string | null,
+  now: Date,
+  reviewed: boolean,
+  makerCheckerOverrideRole: "SCHOOL_OWNER" | "SCHOOL_ADMIN" | null,
+) {
+  assertBatchItemsUnchanged(batch);
+  const subjectIds = batch.items.flatMap((item) => item.subjectResultId ? [item.subjectResultId] : []);
+  const termIds = batch.items.flatMap((item) => item.termResultId ? [item.termResultId] : []);
+
+  if (subjectIds.length) {
+    const result = await tx.subjectResult.updateMany({
+      where: {
+        id: { in: subjectIds },
+        schoolId: batch.schoolId,
+        status: "DRAFT",
+        isDeleted: false,
+      },
+      data: { status: "PUBLISHED", publishedAt: now },
+    });
+    if (result.count !== subjectIds.length) {
+      throw new ResultPublicationRepositoryError(
+        "Not all subject results could be published. No partial publication was committed.",
+        409,
+      );
+    }
+  }
+
+  if (termIds.length) {
+    const result = await tx.termResult.updateMany({
+      where: {
+        id: { in: termIds },
+        schoolId: batch.schoolId,
+        status: "DRAFT",
+        isDeleted: false,
+      },
+      data: { status: "PUBLISHED", publishedAt: now },
+    });
+    if (result.count !== termIds.length) {
+      throw new ResultPublicationRepositoryError(
+        "Not all term results could be published. No partial publication was committed.",
+        409,
+      );
+    }
+  }
+
+  await tx.resultPublicationBatch.update({
+    where: { id: batch.id },
+    data: {
+      status: "PUBLISHED",
+      ...(reviewed ? { reviewedById: actorUserId, reviewedAt: now, reviewNote: note } : {}),
+      publishedById: actorUserId,
+      publishedAt: now,
+      publicationNote: note,
+    },
+  });
+
+  if (reviewed) {
+    await tx.resultPublicationEvent.create({
+      data: {
+        schoolId: batch.schoolId,
+        batchId: batch.id,
+        actorUserId,
+        action: "APPROVED",
+        note,
+        details: {
+          scope: batch.scope,
+          itemCount: batch.items.length,
+          approvalAndPublicationCombined: true,
+          makerCheckerOverride: makerCheckerOverrideRole !== null,
+          ...(makerCheckerOverrideRole ? { makerCheckerOverrideRole } : {}),
+        },
+      },
+    });
+  }
+  await tx.resultPublicationEvent.create({
+    data: {
+      schoolId: batch.schoolId,
+      batchId: batch.id,
+      actorUserId,
+      action: "PUBLISHED",
+      note,
+      details: {
+        scope: batch.scope,
+        itemCount: batch.items.length,
+        approvalAndPublicationCombined: reviewed,
+        makerCheckerOverride: makerCheckerOverrideRole !== null,
+        ...(makerCheckerOverrideRole ? { makerCheckerOverrideRole } : {}),
+      },
+    },
+  });
+}
+
 async function updateBatchState(
   tx: Tx,
   batch: ReviewBatch,
@@ -923,16 +1132,12 @@ async function updateBatchState(
   const now = new Date();
   let makerCheckerOverrideRole: "SCHOOL_OWNER" | "SCHOOL_ADMIN" | null = null;
 
-  // Ordinary staff must not review or publish their own submission. An active
-  // School Owner or School Admin may do so because these roles are explicitly
-  // authorised to perform the complete school-level results workflow.
   if (batch.submittedById === actorUserId) {
     makerCheckerOverrideRole = await getSelfPublicationOverrideRole(
       tx,
       batch.schoolId,
       actorUserId,
     );
-
     if (!makerCheckerOverrideRole) {
       const message =
         action === "APPROVED"
@@ -946,88 +1151,74 @@ async function updateBatchState(
 
   if (action === "APPROVED") {
     if (batch.status !== "SUBMITTED") {
-      throw new ResultPublicationRepositoryError("Only submitted batches can be approved.", 409);
+      throw new ResultPublicationRepositoryError("Only submitted batches can be finally approved.", 409);
     }
-    assertBatchItemsUnchanged(batch);
-    await tx.resultPublicationBatch.update({
-      where: { id: batch.id },
-      data: { status: "APPROVED", reviewedById: actorUserId, reviewedAt: now, reviewNote: note },
-    });
+    if (batch.approvalRequired === false) {
+      throw new ResultPublicationRepositoryError(
+        "This school has disabled final approval. Publish the completed result batch directly.",
+        409,
+      );
+    }
+    await publishBatchRows(
+      tx,
+      batch,
+      actorUserId,
+      note,
+      now,
+      true,
+      makerCheckerOverrideRole,
+    );
   } else if (action === "REJECTED") {
     if (batch.status !== "SUBMITTED") {
-      throw new ResultPublicationRepositoryError("Only submitted batches can be rejected.", 409);
+      throw new ResultPublicationRepositoryError("Only submitted batches awaiting final approval can be rejected.", 409);
     }
     assertBatchItemsUnchanged(batch);
-    await tx.resultPublicationBatch.update({
-      where: { id: batch.id },
-      data: { status: "REJECTED", reviewedById: actorUserId, reviewedAt: now, reviewNote: note },
-    });
-  } else {
-    if (batch.status !== "APPROVED") {
-      throw new ResultPublicationRepositoryError("Only approved batches can be published.", 409);
-    }
-    assertBatchItemsUnchanged(batch);
-
-    const subjectIds = batch.items.flatMap((item) => item.subjectResultId ? [item.subjectResultId] : []);
-    const termIds = batch.items.flatMap((item) => item.termResultId ? [item.termResultId] : []);
-    const publishedAt = now;
-
-    if (batch.scope === "SUBJECT") {
-      const result = await tx.subjectResult.updateMany({
-        where: {
-          id: { in: subjectIds },
-          schoolId: batch.schoolId,
-          status: "DRAFT",
-          isDeleted: false,
-        },
-        data: { status: "PUBLISHED", publishedAt },
-      });
-      if (result.count !== subjectIds.length) {
-        throw new ResultPublicationRepositoryError("Not all subject results could be published. No partial publication was committed.", 409);
-      }
-    } else {
-      const result = await tx.termResult.updateMany({
-        where: {
-          id: { in: termIds },
-          schoolId: batch.schoolId,
-          status: "DRAFT",
-          isDeleted: false,
-        },
-        data: { status: "PUBLISHED", publishedAt },
-      });
-      if (result.count !== termIds.length) {
-        throw new ResultPublicationRepositoryError("Not all term results could be published. No partial publication was committed.", 409);
-      }
-    }
-
     await tx.resultPublicationBatch.update({
       where: { id: batch.id },
       data: {
-        status: "PUBLISHED",
-        publishedById: actorUserId,
-        publishedAt,
-        publicationNote: note,
+        status: "REJECTED",
+        reviewedById: actorUserId,
+        reviewedAt: now,
+        reviewNote: note,
       },
     });
-  }
-
-  await tx.resultPublicationEvent.create({
-    data: {
-      schoolId: batch.schoolId,
-      batchId: batch.id,
-      actorUserId,
-      action,
-      note,
-      details: {
-        scope: batch.scope,
-        itemCount: batch.items.length,
-        makerCheckerOverride: makerCheckerOverrideRole !== null,
-        ...(makerCheckerOverrideRole
-          ? { makerCheckerOverrideRole }
-          : {}),
+    await tx.resultPublicationEvent.create({
+      data: {
+        schoolId: batch.schoolId,
+        batchId: batch.id,
+        actorUserId,
+        action: "REJECTED",
+        note,
+        details: {
+          scope: batch.scope,
+          itemCount: batch.items.length,
+          makerCheckerOverride: makerCheckerOverrideRole !== null,
+          ...(makerCheckerOverrideRole ? { makerCheckerOverrideRole } : {}),
+        },
       },
-    },
-  });
+    });
+  } else {
+    // New approval-disabled batches can move directly from SUBMITTED to
+    // PUBLISHED. APPROVED remains supported only for batches created under
+    // the previous two-step workflow.
+    const isDirectPublish = batch.status === "SUBMITTED" && batch.approvalRequired === false;
+    const isLegacyApprovedPublish = batch.status === "APPROVED";
+    if (!isDirectPublish && !isLegacyApprovedPublish) {
+      throw new ResultPublicationRepositoryError(
+        "Direct publication is available only when final approval is disabled. Otherwise use Approve & Publish.",
+        409,
+      );
+    }
+    await publishBatchRows(
+      tx,
+      batch,
+      actorUserId,
+      note,
+      now,
+      false,
+      makerCheckerOverrideRole,
+    );
+  }
 
   return tx.resultPublicationBatch.findFirstOrThrow({
     where: { id: batch.id, schoolId: batch.schoolId },
@@ -1138,4 +1329,42 @@ export async function listPublicationBatches(
       totalPages: Math.ceil(totalItems / query.pageSize),
     },
   };
+}
+
+
+export async function getPublicationSettings(scope: VerifiedAcademicScope): Promise<{ approvalRequired: boolean }> {
+  const settings = await prisma.schoolSetting.findFirst({
+    where: { schoolId: scope.schoolId, isDeleted: false },
+    select: { resultPublicationApprovalEnabled: true },
+  });
+  return { approvalRequired: settings?.resultPublicationApprovalEnabled ?? true };
+}
+
+export async function updatePublicationSettings(
+  scope: VerifiedAcademicScope,
+  actorUserId: string,
+  input: UpdatePublicationSettingsInput,
+): Promise<{ approvalRequired: boolean }> {
+  return prisma.$transaction(async (tx) => {
+    const role = await getSelfPublicationOverrideRole(tx, scope.schoolId, actorUserId);
+    if (!role) {
+      throw new ResultPublicationRepositoryError(
+        "Only the School Owner or School Admin can change the school's final result-approval setting.",
+        403,
+      );
+    }
+    const settings = await tx.schoolSetting.upsert({
+      where: { schoolId: scope.schoolId },
+      create: {
+        schoolId: scope.schoolId,
+        resultPublicationApprovalEnabled: input.approvalRequired,
+      },
+      update: {
+        isDeleted: false,
+        resultPublicationApprovalEnabled: input.approvalRequired,
+      },
+      select: { resultPublicationApprovalEnabled: true },
+    });
+    return { approvalRequired: settings.resultPublicationApprovalEnabled };
+  }, { isolationLevel: "ReadCommitted", timeout: 15_000 });
 }

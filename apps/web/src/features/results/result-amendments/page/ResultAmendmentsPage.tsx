@@ -53,6 +53,19 @@ function valueLabel(value: unknown): string {
   try { return JSON.stringify(value); } catch { return "Saved snapshot"; }
 }
 
+function componentSnapshotLabel(value: unknown): string {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return valueLabel(value);
+  const root = value as Record<string, unknown>;
+  const raw = root.component;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return valueLabel(value);
+  const component = raw as Record<string, unknown>;
+  if (typeof component.score !== "number") return valueLabel(value);
+  const name = typeof component.componentName === "string" ? component.componentName : "Component";
+  const maximum = typeof component.maximumMarks === "number" ? component.maximumMarks : null;
+  const source = typeof component.source === "string" ? ` · ${component.source}` : "";
+  return `${name}: ${component.score}${maximum === null ? "" : ` / ${maximum}`}${source}`;
+}
+
 export default function ResultAmendmentsPage() {
   const queryClient = useQueryClient();
   const { academicSessionId, selectedSession, selectedTerm } = useAcademicContext();
@@ -114,6 +127,14 @@ export default function ResultAmendmentsPage() {
         <AcademicContextSelector />
       </section>
 
+      <section className="flex flex-col gap-3 rounded-2xl border border-[var(--color-primary)]/20 p-4 sm:flex-row sm:items-center sm:justify-between" style={cardStyle}>
+        <div>
+          <h2 className="text-sm font-bold text-[var(--color-text)]">Need to correct a published score?</h2>
+          <p className="mt-1 text-xs leading-5 text-[var(--color-text-muted)]">Open Result Entry, select the class, arm and subject, then choose <strong>Request correction</strong> on the student's published row. This page is where authorised staff review those requests.</p>
+        </div>
+        <Link to="/results/entry" className={secondaryClass}>Open Result Entry</Link>
+      </section>
+
       <section className="rounded-2xl border" style={cardStyle}>
         <div className="flex flex-col gap-3 border-b border-[var(--color-border)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div><h2 className="text-sm font-bold text-[var(--color-text)]">Amendment register</h2><p className="mt-1 text-xs text-[var(--color-text-muted)]">Approval is independent; the requester cannot approve their own correction.</p></div>
@@ -129,8 +150,8 @@ export default function ResultAmendmentsPage() {
                   <p className="mt-1 text-xs text-[var(--color-text-muted)]">{item.subjectResult?.classSubject?.subject?.name ?? "Subject result"} · Requested by {item.requestedBy ? `${item.requestedBy.firstName} ${item.requestedBy.lastName}` : "staff member"}</p>
                   <p className="mt-2 text-xs leading-5 text-[var(--color-text-muted)]">Reason: {item.reason}</p>
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div className="rounded-lg bg-rose-500/5 p-3"><p className="text-[10px] font-semibold text-[var(--color-text-muted)]">Original value</p><p className="mt-1 break-all text-xs font-semibold text-[var(--color-text)]">{valueLabel(item.oldValue)}</p></div>
-                    <div className="rounded-lg bg-emerald-500/5 p-3"><p className="text-[10px] font-semibold text-[var(--color-text-muted)]">Requested value</p><p className="mt-1 break-all text-xs font-semibold text-[var(--color-text)]">{valueLabel(item.newValue)}</p></div>
+                    <div className="rounded-lg bg-rose-500/5 p-3"><p className="text-[10px] font-semibold text-[var(--color-text-muted)]">Original value</p><p className="mt-1 break-all text-xs font-semibold text-[var(--color-text)]">{componentSnapshotLabel(item.oldValue)}</p></div>
+                    <div className="rounded-lg bg-emerald-500/5 p-3"><p className="text-[10px] font-semibold text-[var(--color-text-muted)]">Requested value</p><p className="mt-1 break-all text-xs font-semibold text-[var(--color-text)]">{componentSnapshotLabel(item.newValue)}</p></div>
                   </div>
                   {item.reviewedBy && <p className="mt-2 text-[10px] text-[var(--color-text-muted)]">Reviewed by {item.reviewedBy.firstName} {item.reviewedBy.lastName}</p>}
                 </div>

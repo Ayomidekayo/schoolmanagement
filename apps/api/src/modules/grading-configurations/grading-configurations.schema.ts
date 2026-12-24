@@ -34,7 +34,8 @@ export const gradeBandSchema = z.object({
     .refine(hasAtMostTwoDecimals, "Maximum score can have at most two decimal places."),
   grade: z.string().trim().min(1, "Grade label is required.").max(10),
   remark: z.string().trim().min(1, "Grade remark is required.").max(100),
-  // Required so no grade band reaches calculation with an undefined policy.
+  // New and updated grade bands must explicitly state pass/fail.
+  // Existing database rows may remain NULL until the school configures them.
   isPassing: z.boolean(),
   sequence: z.number().int().min(1).max(30),
 }).strict().superRefine((band, ctx) => {
@@ -54,8 +55,14 @@ const configurationDefinition = {
   gradeBands: z.array(gradeBandSchema).min(2).max(30),
 };
 
+const rankingScopeSchema = z.enum(["CLASS", "SECTION"]);
+
 export const createGradingConfigurationSchema = z.object({
   ...configurationDefinition,
+  // Overall term ranking and subject ranking are independent school policies.
+  // CLASS preserves the historical class-wide subject ranking behaviour.
+  rankingScope: rankingScopeSchema.default("CLASS"),
+  subjectRankingScope: rankingScopeSchema.default("CLASS"),
   campusId: idSchema.optional(),
   academicSessionId: idSchema,
   termId: idSchema.nullable().optional(),
@@ -73,49 +80,12 @@ export const createGradingConfigurationSchema = z.object({
 export const updateGradingConfigurationSchema = z.object({
   name: configurationDefinition.name.optional(),
   entryMode: configurationDefinition.entryMode.optional(),
+  rankingScope: rankingScopeSchema.optional(),
+  subjectRankingScope: rankingScopeSchema.optional(),
   components: configurationDefinition.components.optional(),
   gradeBands: configurationDefinition.gradeBands.optional(),
 }).strict().refine((input) => Object.keys(input).length > 0, {
   message: "Provide at least one field to update.",
-});
-
-const gradeBandPassFailRepairItemSchema = z.object({
-  gradeBandId: idSchema,
-  isPassing: z.boolean(),
-}).strict();
-
-/**
- * Repairs only missing pass/fail metadata on an existing ACTIVE configuration.
- * The caller must identify the target term because a session-wide configuration
- * can be applicable to multiple terms.
- */
-export const repairActiveGradingConfigurationPassFailSchema = z.object({
-  classId: idSchema,
-  termId: idSchema,
-  gradeBands: z.array(gradeBandPassFailRepairItemSchema).min(2).max(30),
-}).strict().superRefine((input, ctx) => {
-  const ids = input.gradeBands.map((band) => band.gradeBandId);
-  if (new Set(ids).size !== ids.length) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["gradeBands"],
-      message: "Each grade band must be included exactly once.",
-    });
-  }
-  if (!input.gradeBands.some((band) => band.isPassing)) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["gradeBands"],
-      message: "At least one grade band must be marked as Passing.",
-    });
-  }
-  if (!input.gradeBands.some((band) => !band.isPassing)) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["gradeBands"],
-      message: "At least one grade band must be marked as Failing.",
-    });
-  }
 });
 
 export const gradingConfigurationIdParamsSchema = z.object({

@@ -19,8 +19,11 @@ export function createResultPublicationRouter(
   const controller = createResultPublicationController(resolveVerifiedScope);
 
   router.get("/", requireViewPermission, controller.list);
+  router.get("/settings", requireViewPermission, controller.getSettings);
+  router.patch("/settings", requirePublishPermission, controller.updateSettings);
   router.get("/:batchId", requireViewPermission, controller.getById);
-  router.post("/subjects/submit", requireSubmitPermission, controller.submitSubject);
+  // New publication batches are class-and-term scoped. Subject-level submission
+  // is intentionally no longer exposed; historical subject batches remain reviewable.
   router.post("/terms/submit", requireSubmitPermission, controller.submitTerm);
   router.post("/:batchId/approve", requireApprovePermission, controller.approve);
   router.post("/:batchId/reject", requireApprovePermission, controller.reject);

@@ -1,14 +1,8 @@
 
 import { api } from "../../../../lib/api";
+import type { ApplicableGradingConfigurationParams, CreateGradingConfigurationInput, GradingConfiguration, GradingConfigurationFilters, GradingConfigurationListData, UpdateGradingConfigurationInput } from "../types/grading-configurations.types";
 
-import type {
-  ApplicableGradingConfigurationParams,
-  CreateGradingConfigurationInput,
-  GradingConfiguration,
-  GradingConfigurationFilters,
-  GradingConfigurationListData,
-  UpdateGradingConfigurationInput,
-} from "../types/grading-configurations.types";
+
 
 /* ============================================================
    API RESPONSE
@@ -299,6 +293,8 @@ function buildCreatePayload(
 
     name: input.name.trim(),
     entryMode: input.entryMode,
+    rankingScope: input.rankingScope ?? "CLASS",
+    subjectRankingScope: input.subjectRankingScope ?? "CLASS",
 
     // Explicitly include every component field.
     components: normalizeComponents(input.components),
@@ -323,6 +319,14 @@ function buildUpdatePayload(
 
   if (input.entryMode !== undefined) {
     payload.entryMode = input.entryMode;
+  }
+
+  if (input.rankingScope !== undefined) {
+    payload.rankingScope = input.rankingScope;
+  }
+
+  if (input.subjectRankingScope !== undefined) {
+    payload.subjectRankingScope = input.subjectRankingScope;
   }
 
   if (input.components !== undefined) {

@@ -20,18 +20,14 @@ import {
 } from "lucide-react";
 
 
-import type {
-  GradingEntryMode,
-  GradingConfigurationStatus,
-  UpdateGradingConfigurationInput,
-} from "../types/grading-configurations.types";
-import { useGradingConfiguration } from "../hook/grading-configurations.hooks";
 import {
   activateGradingConfiguration,
   archiveGradingConfiguration,
   revertActiveGradingConfigurationToDraft,
   updateGradingConfiguration,
 } from "../api/grading-configuration.api";
+import type { GradingConfigurationStatus, GradingEntryMode, SubjectRankingScope, TermRankingScope, UpdateGradingConfigurationInput } from "../types/grading-configurations.types";
+import { useGradingConfiguration } from "../../hooks/useResults";
 
 type ComponentType = "ASSESSMENT" | "EXAM";
 
@@ -219,7 +215,6 @@ function LoadingState() {
 
 export default function GradingConfigurationDetailsPage() {
   const { configurationId = "" } = useParams();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const configurationQuery = useGradingConfiguration(configurationId);
@@ -228,6 +223,10 @@ export default function GradingConfigurationDetailsPage() {
   const [name, setName] = useState("");
   const [entryMode, setEntryMode] =
     useState<GradingEntryMode>("HYBRID");
+  const [rankingScope, setRankingScope] =
+    useState<TermRankingScope>("CLASS");
+  const [subjectRankingScope, setSubjectRankingScope] =
+    useState<SubjectRankingScope>("CLASS");
 
   const [components, setComponents] =
     useState<ComponentDraft[]>([]);
@@ -259,6 +258,8 @@ export default function GradingConfigurationDetailsPage() {
 
     setName(configuration.name);
     setEntryMode(configuration.entryMode);
+    setRankingScope(configuration.rankingScope ?? "CLASS");
+    setSubjectRankingScope(configuration.subjectRankingScope ?? "CLASS");
 
     setComponents(
       [...configuration.components]
@@ -701,6 +702,8 @@ setGradeBands(
     const payload: UpdateGradingConfigurationWithPassFail = {
       name: name.trim(),
       entryMode,
+      rankingScope,
+      subjectRankingScope,
 
       components: [...components]
         .sort((a, b) => a.sequence - b.sequence)
@@ -1186,6 +1189,146 @@ setGradeBands(
               </select>
             </div>
           </div>
+
+          <div className="mt-6">
+            <label className={labelClassName}>
+              Overall term ranking policy
+            </label>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <label
+                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                  rankingScope === "CLASS"
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                    : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+                } ${!canEdit ? "cursor-not-allowed opacity-70" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="term-ranking-scope"
+                  value="CLASS"
+                  checked={rankingScope === "CLASS"}
+                  onChange={() => {
+                    setRankingScope("CLASS");
+                    markDirty();
+                  }}
+                  disabled={!canEdit}
+                  className="mt-1 accent-[var(--color-primary)]"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-[var(--color-text)]">
+                    Across the entire class
+                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                    Rank across all sections in the class, retaining programme
+                    cohorts where students follow different subject combinations.
+                  </span>
+                </span>
+              </label>
+
+              <label
+                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                  rankingScope === "SECTION"
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                    : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+                } ${!canEdit ? "cursor-not-allowed opacity-70" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="term-ranking-scope"
+                  value="SECTION"
+                  checked={rankingScope === "SECTION"}
+                  onChange={() => {
+                    setRankingScope("SECTION");
+                    markDirty();
+                  }}
+                  disabled={!canEdit}
+                  className="mt-1 accent-[var(--color-primary)]"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-[var(--color-text)]">
+                    Within each section
+                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                    Rank JS1A only against JS1A, JS1B against JS1B, and so on.
+                    Programme cohorts remain separate where applicable.
+                  </span>
+                </span>
+              </label>
+            </div>
+            <p className="mt-3 text-[11px] leading-5 text-[var(--color-text-muted)]">
+              This setting controls overall term positions only. Subject positions
+              are controlled independently in the Subject Ranking Policy below.
+            </p>
+          </div>
+        </section>
+
+        {/* SUBJECT RANKING POLICY */}
+        <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-6">
+          <SectionHeading
+            title="Subject Ranking Policy"
+            description="Choose how students compete for positions in each individual subject. This is independent of overall term ranking."
+          />
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                subjectRankingScope === "CLASS"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+              } ${!canEdit ? "cursor-not-allowed opacity-70" : ""}`}
+            >
+              <input
+                type="radio"
+                name="subject-ranking-scope"
+                value="CLASS"
+                checked={subjectRankingScope === "CLASS"}
+                onChange={() => {
+                  setSubjectRankingScope("CLASS");
+                  markDirty();
+                }}
+                disabled={!canEdit}
+                className="mt-1 accent-[var(--color-primary)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--color-text)]">
+                  Across the entire class
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                  Compare students in all sections taking this subject, while keeping different programme cohorts separate.
+                </span>
+              </span>
+            </label>
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                subjectRankingScope === "SECTION"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-primary)]/50"
+              } ${!canEdit ? "cursor-not-allowed opacity-70" : ""}`}
+            >
+              <input
+                type="radio"
+                name="subject-ranking-scope"
+                value="SECTION"
+                checked={subjectRankingScope === "SECTION"}
+                onChange={() => {
+                  setSubjectRankingScope("SECTION");
+                  markDirty();
+                }}
+                disabled={!canEdit}
+                className="mt-1 accent-[var(--color-primary)]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[var(--color-text)]">
+                  Within each section
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--color-text-muted)]">
+                  Calculate a separate position for each section, such as Year 1 A, Year 1 B and Year 1 C.
+                </span>
+              </span>
+            </label>
+          </div>
+          <p className="mt-3 text-[11px] leading-5 text-[var(--color-text-muted)]">
+            This setting controls individual subject positions only. Overall term positions continue to follow the Term Ranking Policy above.
+          </p>
         </section>
 
         {/* COMPONENTS */}

@@ -35,6 +35,7 @@ export type SchoolSettingMinAggregateOutputType = {
   updatedAt: Date | null
   examTeacherAccessPolicy: $Enums.ExamTeacherAccessPolicy | null
   examPublicationPolicy: $Enums.ExamPublicationPolicy | null
+  resultPublicationApprovalEnabled: boolean | null
 }
 
 export type SchoolSettingMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type SchoolSettingMaxAggregateOutputType = {
   updatedAt: Date | null
   examTeacherAccessPolicy: $Enums.ExamTeacherAccessPolicy | null
   examPublicationPolicy: $Enums.ExamPublicationPolicy | null
+  resultPublicationApprovalEnabled: boolean | null
 }
 
 export type SchoolSettingCountAggregateOutputType = {
@@ -61,6 +63,7 @@ export type SchoolSettingCountAggregateOutputType = {
   updatedAt: number
   examTeacherAccessPolicy: number
   examPublicationPolicy: number
+  resultPublicationApprovalEnabled: number
   _all: number
 }
 
@@ -76,6 +79,7 @@ export type SchoolSettingMinAggregateInputType = {
   updatedAt?: true
   examTeacherAccessPolicy?: true
   examPublicationPolicy?: true
+  resultPublicationApprovalEnabled?: true
 }
 
 export type SchoolSettingMaxAggregateInputType = {
@@ -89,6 +93,7 @@ export type SchoolSettingMaxAggregateInputType = {
   updatedAt?: true
   examTeacherAccessPolicy?: true
   examPublicationPolicy?: true
+  resultPublicationApprovalEnabled?: true
 }
 
 export type SchoolSettingCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type SchoolSettingCountAggregateInputType = {
   updatedAt?: true
   examTeacherAccessPolicy?: true
   examPublicationPolicy?: true
+  resultPublicationApprovalEnabled?: true
   _all?: true
 }
 
@@ -188,6 +194,7 @@ export type SchoolSettingGroupByOutputType = {
   updatedAt: Date
   examTeacherAccessPolicy: $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy: $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled: boolean
   _count: SchoolSettingCountAggregateOutputType | null
   _min: SchoolSettingMinAggregateOutputType | null
   _max: SchoolSettingMaxAggregateOutputType | null
@@ -222,6 +229,7 @@ export type SchoolSettingWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"SchoolSetting"> | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFilter<"SchoolSetting"> | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFilter<"SchoolSetting"> | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFilter<"SchoolSetting"> | boolean
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
 }
 
@@ -236,6 +244,7 @@ export type SchoolSettingOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   examTeacherAccessPolicy?: Prisma.SortOrder
   examPublicationPolicy?: Prisma.SortOrder
+  resultPublicationApprovalEnabled?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
 }
 
@@ -253,6 +262,7 @@ export type SchoolSettingWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"SchoolSetting"> | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFilter<"SchoolSetting"> | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFilter<"SchoolSetting"> | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFilter<"SchoolSetting"> | boolean
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
 }, "id" | "schoolId">
 
@@ -267,6 +277,7 @@ export type SchoolSettingOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   examTeacherAccessPolicy?: Prisma.SortOrder
   examPublicationPolicy?: Prisma.SortOrder
+  resultPublicationApprovalEnabled?: Prisma.SortOrder
   _count?: Prisma.SchoolSettingCountOrderByAggregateInput
   _max?: Prisma.SchoolSettingMaxOrderByAggregateInput
   _min?: Prisma.SchoolSettingMinOrderByAggregateInput
@@ -286,6 +297,7 @@ export type SchoolSettingScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SchoolSetting"> | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyWithAggregatesFilter<"SchoolSetting"> | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyWithAggregatesFilter<"SchoolSetting"> | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolWithAggregatesFilter<"SchoolSetting"> | boolean
 }
 
 export type SchoolSettingCreateInput = {
@@ -298,6 +310,7 @@ export type SchoolSettingCreateInput = {
   updatedAt?: Date | string
   examTeacherAccessPolicy?: $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: boolean
   school: Prisma.SchoolCreateNestedOneWithoutSettingsInput
 }
 
@@ -312,6 +325,7 @@ export type SchoolSettingUncheckedCreateInput = {
   updatedAt?: Date | string
   examTeacherAccessPolicy?: $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: boolean
 }
 
 export type SchoolSettingUpdateInput = {
@@ -324,6 +338,7 @@ export type SchoolSettingUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFieldUpdateOperationsInput | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFieldUpdateOperationsInput | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   school?: Prisma.SchoolUpdateOneRequiredWithoutSettingsNestedInput
 }
 
@@ -338,6 +353,7 @@ export type SchoolSettingUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFieldUpdateOperationsInput | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFieldUpdateOperationsInput | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SchoolSettingCreateManyInput = {
@@ -351,6 +367,7 @@ export type SchoolSettingCreateManyInput = {
   updatedAt?: Date | string
   examTeacherAccessPolicy?: $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: boolean
 }
 
 export type SchoolSettingUpdateManyMutationInput = {
@@ -363,6 +380,7 @@ export type SchoolSettingUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFieldUpdateOperationsInput | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFieldUpdateOperationsInput | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SchoolSettingUncheckedUpdateManyInput = {
@@ -376,6 +394,7 @@ export type SchoolSettingUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFieldUpdateOperationsInput | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFieldUpdateOperationsInput | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SchoolSettingNullableScalarRelationFilter = {
@@ -394,6 +413,7 @@ export type SchoolSettingCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   examTeacherAccessPolicy?: Prisma.SortOrder
   examPublicationPolicy?: Prisma.SortOrder
+  resultPublicationApprovalEnabled?: Prisma.SortOrder
 }
 
 export type SchoolSettingMaxOrderByAggregateInput = {
@@ -407,6 +427,7 @@ export type SchoolSettingMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   examTeacherAccessPolicy?: Prisma.SortOrder
   examPublicationPolicy?: Prisma.SortOrder
+  resultPublicationApprovalEnabled?: Prisma.SortOrder
 }
 
 export type SchoolSettingMinOrderByAggregateInput = {
@@ -420,6 +441,7 @@ export type SchoolSettingMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   examTeacherAccessPolicy?: Prisma.SortOrder
   examPublicationPolicy?: Prisma.SortOrder
+  resultPublicationApprovalEnabled?: Prisma.SortOrder
 }
 
 export type SchoolSettingCreateNestedOneWithoutSchoolInput = {
@@ -472,6 +494,7 @@ export type SchoolSettingCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   examTeacherAccessPolicy?: $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: boolean
 }
 
 export type SchoolSettingUncheckedCreateWithoutSchoolInput = {
@@ -484,6 +507,7 @@ export type SchoolSettingUncheckedCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   examTeacherAccessPolicy?: $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: boolean
 }
 
 export type SchoolSettingCreateOrConnectWithoutSchoolInput = {
@@ -512,6 +536,7 @@ export type SchoolSettingUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFieldUpdateOperationsInput | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFieldUpdateOperationsInput | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SchoolSettingUncheckedUpdateWithoutSchoolInput = {
@@ -524,6 +549,7 @@ export type SchoolSettingUncheckedUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   examTeacherAccessPolicy?: Prisma.EnumExamTeacherAccessPolicyFieldUpdateOperationsInput | $Enums.ExamTeacherAccessPolicy
   examPublicationPolicy?: Prisma.EnumExamPublicationPolicyFieldUpdateOperationsInput | $Enums.ExamPublicationPolicy
+  resultPublicationApprovalEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -539,6 +565,7 @@ export type SchoolSettingSelect<ExtArgs extends runtime.Types.Extensions.Interna
   updatedAt?: boolean
   examTeacherAccessPolicy?: boolean
   examPublicationPolicy?: boolean
+  resultPublicationApprovalEnabled?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolSetting"]>
 
@@ -553,6 +580,7 @@ export type SchoolSettingSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   updatedAt?: boolean
   examTeacherAccessPolicy?: boolean
   examPublicationPolicy?: boolean
+  resultPublicationApprovalEnabled?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolSetting"]>
 
@@ -567,6 +595,7 @@ export type SchoolSettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   updatedAt?: boolean
   examTeacherAccessPolicy?: boolean
   examPublicationPolicy?: boolean
+  resultPublicationApprovalEnabled?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolSetting"]>
 
@@ -581,9 +610,10 @@ export type SchoolSettingSelectScalar = {
   updatedAt?: boolean
   examTeacherAccessPolicy?: boolean
   examPublicationPolicy?: boolean
+  resultPublicationApprovalEnabled?: boolean
 }
 
-export type SchoolSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "timezone" | "currency" | "themePreference" | "createdAt" | "updatedAt" | "examTeacherAccessPolicy" | "examPublicationPolicy", ExtArgs["result"]["schoolSetting"]>
+export type SchoolSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"isDeleted" | "id" | "schoolId" | "timezone" | "currency" | "themePreference" | "createdAt" | "updatedAt" | "examTeacherAccessPolicy" | "examPublicationPolicy" | "resultPublicationApprovalEnabled", ExtArgs["result"]["schoolSetting"]>
 export type SchoolSettingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }
@@ -610,6 +640,7 @@ export type $SchoolSettingPayload<ExtArgs extends runtime.Types.Extensions.Inter
     updatedAt: Date
     examTeacherAccessPolicy: $Enums.ExamTeacherAccessPolicy
     examPublicationPolicy: $Enums.ExamPublicationPolicy
+    resultPublicationApprovalEnabled: boolean
   }, ExtArgs["result"]["schoolSetting"]>
   composites: {}
 }
@@ -1044,6 +1075,7 @@ export interface SchoolSettingFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"SchoolSetting", 'DateTime'>
   readonly examTeacherAccessPolicy: Prisma.FieldRef<"SchoolSetting", 'ExamTeacherAccessPolicy'>
   readonly examPublicationPolicy: Prisma.FieldRef<"SchoolSetting", 'ExamPublicationPolicy'>
+  readonly resultPublicationApprovalEnabled: Prisma.FieldRef<"SchoolSetting", 'Boolean'>
 }
     
 

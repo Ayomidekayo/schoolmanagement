@@ -31,14 +31,29 @@ export const submitSubjectResultsSchema = z
   .strict()
   .superRefine(validateAcademicPeriod);
 
+export const reportCardVisibilitySchema = z.object({
+  showSubjectPosition: z.boolean(),
+  showClassPosition: z.boolean(),
+  showSectionPosition: z.boolean(),
+  showSubjectPassFail: z.boolean(),
+  showPassedSubjectCount: z.boolean(),
+  showFailedSubjectCount: z.boolean(),
+  showOverallPassFail: z.boolean(),
+}).strict();
+
 export const submitTermResultsSchema = z
   .object({
     ...academicPeriodShape,
     classId: idSchema,
     note: noteSchema,
+    reportCardVisibility: reportCardVisibilitySchema.optional(),
   })
   .strict()
   .superRefine(validateAcademicPeriod);
+
+export const updatePublicationSettingsSchema = z.object({
+  approvalRequired: z.boolean(),
+}).strict();
 
 export const reviewPublicationBatchSchema = z
   .object({ note: noteSchema })
@@ -77,3 +92,5 @@ export type ReviewPublicationBatchInput = z.infer<typeof reviewPublicationBatchS
 export type RejectPublicationBatchInput = z.infer<typeof rejectPublicationBatchSchema>;
 export type PublishPublicationBatchInput = z.infer<typeof publishPublicationBatchSchema>;
 export type ListPublicationBatchesQuery = z.infer<typeof listPublicationBatchesSchema>;
+export type ReportCardVisibilityInput = z.infer<typeof reportCardVisibilitySchema>;
+export type UpdatePublicationSettingsInput = z.infer<typeof updatePublicationSettingsSchema>;
