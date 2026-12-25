@@ -1327,6 +1327,13 @@ export default function CreateGradingConfigurationPage() {
               <button
                 type="submit"
                 disabled={createMutation.isPending}
+                title={
+                  canCreate
+                    ? "Save this grading configuration as a draft."
+                    : createMutation.isPending
+                      ? "Saving your grading configuration."
+                      : "Complete the required fields and validation checks before saving."
+                }
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-xs font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {createMutation.isPending ? (
