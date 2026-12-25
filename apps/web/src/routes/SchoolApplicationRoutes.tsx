@@ -52,7 +52,9 @@ const protectedBaseRoutes = createRoutesFromElements(
 
     
   <Route
-      path="/school/complete-profile"
+      // path="/school/complete-profile"
+      
+       path="/settings"
       element={<CompleteSchoolProfilePage />}
     />
 

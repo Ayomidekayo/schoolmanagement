@@ -102,6 +102,7 @@ import GradingConfigurationsPage from '../features/results/grading-configuration
 import CreateGradingConfigurationPage from '../features/results/grading-configurations/pages/CreateGradingConfigurationPage'
 import GradingConfigurationDetailsPage from '../features/results/grading-configurations/pages/GradingConfigurationDetailsPage'
 import ResultCalculationsPage from '../features/results/result-calculations/page/ResultCalculationsPage'
+import CompleteSchoolProfilePage from '../features/schools/CompleteSchoolProfilePage'
 
 export const schoolPortalRoutes = createRoutesFromElements(
   <Route element={<PortalRoute allowedPortals={['SCHOOL']} />}>
@@ -1058,10 +1059,7 @@ export const schoolPortalRoutes = createRoutesFromElements(
         path="/settings"
         element={
           <PermissionRoute permission="SCHOOL.SETTINGS.VIEW">
-            <ModulePlaceholder
-              title="Settings"
-              description="Configure your school's profile, branding, preferences, users and system settings."
-            />
+           <CompleteSchoolProfilePage />
           </PermissionRoute>
         }
       />
