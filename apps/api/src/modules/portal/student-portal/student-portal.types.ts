@@ -58,10 +58,9 @@ export interface StudentPortalEnrollmentDto {
     code: string;
     level: { id: string; name: string; code: string; sequence: number };
   };
-  section: { id: string; name: string; code: string };
+  section: { id: string; name: string; code: string } | null;
   program: { id: string; name: string; code: string } | null;
 }
-
 
 export interface StudentPortalAttendanceWeekDto {
   weekStart: string;
@@ -90,7 +89,7 @@ export interface StudentPortalAttendanceOverviewDto {
     termId: string | null;
     termName: string | null;
     className: string;
-    sectionName: string;
+    sectionName: string | null;
   };
   summary: {
     totalRecordedSessions: number;

@@ -2,11 +2,9 @@ import type {
   CalculateSubjectResultsInput,
   CalculateTermResultsInput,
 } from "./result-calculation.schema.js";
+import type { TermRankingScope } from "../../generated/prisma/client.js";
 
 export type { CalculateSubjectResultsInput, CalculateTermResultsInput };
-
-export type TermRankingScope = "CLASS" | "SECTION";
-export type SubjectRankingScope = "CLASS" | "SECTION";
 
 export interface VerifiedAcademicScope {
   schoolId: string;
@@ -36,7 +34,9 @@ export interface CalculatedSubjectRow {
   grade: string;
   remark: string;
   position: number | null;
+  /** Academic programme used to keep subject-ranking cohorts separate. */
   programId: string | null;
+  /** Null for schools/classes that do not use class sections. */
   sectionId: string | null;
 }
 
@@ -46,10 +46,9 @@ export interface SubjectCalculationResult {
   class: { id: string; name: string };
   subject: { id: string; name: string; code: string };
   gradingConfiguration: { id: string; name: string };
-  /** Calculation dimension, retained for backwards compatibility. */
   rankingScope: "CLASS_SUBJECT";
-  /** Independent policy used to calculate positions for this subject. */
-  subjectRankingScope: SubjectRankingScope;
+  /** Actual cohort policy applied to the subject ranking. */
+  subjectRankingScope: TermRankingScope;
   rankingMethod: "COMPETITION";
   calculatedCount: number;
   incompleteCount: number;
@@ -71,7 +70,7 @@ export interface CalculatedTermRow {
   remark: string;
   position: number | null;
   programId: string | null;
-  sectionId: string;
+  sectionId: string | null;
 }
 
 export interface TermCalculationResult {

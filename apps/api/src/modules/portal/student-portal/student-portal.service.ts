@@ -192,11 +192,13 @@ function presentCurrentContext(enrollment: StudentEnrollmentRecord) {
       code: enrollment.class.code,
       level: enrollment.class.level.name,
     },
-    section: {
+   section: enrollment.section
+  ? {
       id: enrollment.section.id,
       name: enrollment.section.name,
       code: enrollment.section.code,
-    },
+    }
+  : null,
     program: enrollment.program
       ? {
           id: enrollment.program.id,
@@ -213,7 +215,7 @@ function presentAcademicOption(enrollment: StudentEnrollmentRecord) {
     academicSession: enrollment.academicSession.name,
     term: enrollment.term?.name ?? null,
     class: enrollment.class.name,
-    section: enrollment.section.name,
+    section: enrollment.section?.name ?? null,
     campus: enrollment.academicSession.campus?.name ?? null,
   };
 }
@@ -296,7 +298,7 @@ function buildAttendanceOverview(
       termId: enrollment.termId,
       termName: enrollment.term?.name ?? null,
       className: enrollment.class.name,
-      sectionName: enrollment.section.name,
+      sectionName: enrollment.section?.name ?? null,
     },
     summary: {
       totalRecordedSessions,

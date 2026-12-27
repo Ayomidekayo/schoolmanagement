@@ -1,4 +1,3 @@
-
 import * as timetableRepository from "./student-portal.timetable.repository.js";
 import * as studentRepository from "../../student-portal/student-portal.repository.js";
 import { StudentPortalError } from "../../student-portal/student-portal.service.js";
@@ -58,11 +57,13 @@ function presentCurrentContext(enrollment: EnrollmentRecord) {
       code: enrollment.class.code,
       level: enrollment.class.level.name,
     },
-    section: {
-      id: enrollment.section.id,
-      name: enrollment.section.name,
-      code: enrollment.section.code,
-    },
+    section: enrollment.section
+      ? {
+          id: enrollment.section.id,
+          name: enrollment.section.name,
+          code: enrollment.section.code,
+        }
+      : null,
     program: enrollment.program
       ? {
           id: enrollment.program.id,
@@ -79,7 +80,7 @@ function presentAcademicOption(enrollment: EnrollmentRecord) {
     academicSession: enrollment.academicSession.name,
     term: enrollment.term?.name ?? null,
     class: enrollment.class.name,
-    section: enrollment.section.name,
+    section: enrollment.section?.name ?? null,
     campus: enrollment.academicSession.campus?.name ?? null,
   };
 }
