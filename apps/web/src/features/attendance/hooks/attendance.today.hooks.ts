@@ -34,51 +34,6 @@ export const todayAttendanceKeys = {
     [...todayAttendanceKeys.all, "class", classId] as const,
 };
 
-export function useOpenClassTodayAttendanceSection() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({
-      classId,
-      sectionId,
-    }: {
-      classId: string;
-      sectionId: string;
-    }) =>
-      openClassTodayAttendanceSection(classId, sectionId),
-
-    onSuccess: async (response, variables) => {
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: todayAttendanceKeys.class(
-            variables.classId,
-          ),
-        }),
-
-        queryClient.invalidateQueries({
-          queryKey: todayAttendanceKeys.sections(),
-        }),
-
-        queryClient.invalidateQueries({
-          queryKey: ["attendance", "sessions"],
-        }),
-      ]);
-
-      toast.success(
-        response.message ||
-          "Today's attendance register is ready.",
-      );
-    },
-
-    onError: (error) => {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Unable to open today's attendance register.",
-      );
-    },
-  });
-}
 
 
 export function useTodayAttendanceSections() {
@@ -113,6 +68,51 @@ export function useOpenTodayAttendanceSection() {
         response.message || "Today's attendance register is ready.",
       );
     },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Unable to open today's attendance register.",
+      );
+    },
+  });
+}
+
+type OpenClassTodayAttendanceInput = {
+  classId: string;
+  sectionId?: string | null;
+};
+export function useOpenClassTodayAttendanceSection() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      classId,
+      sectionId,
+    }: OpenClassTodayAttendanceInput) =>
+      openClassTodayAttendanceSection(classId, sectionId),
+
+    onSuccess: async (response, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: todayAttendanceKeys.class(variables.classId),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: todayAttendanceKeys.sections(),
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: ["attendance", "sessions"],
+        }),
+      ]);
+
+      toast.success(
+        response.message ||
+          "Today's attendance register is ready.",
+      );
+    },
+
     onError: (error) => {
       toast.error(
         error instanceof Error

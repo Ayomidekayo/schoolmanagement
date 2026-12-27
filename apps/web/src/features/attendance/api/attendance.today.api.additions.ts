@@ -23,17 +23,6 @@ export function getClassTodayAttendance(classId: string) {
   );
 }
 
-export function openClassTodayAttendanceSection(
-  classId: string,
-  sectionId: string,
-) {
-  return api<ApiResponse<OpenTodayAttendanceResult>>(
-    `/attendance/classes/${encodeURIComponent(classId)}/sections/${encodeURIComponent(sectionId)}/today/open`,
-    {
-      method: "POST",
-    },
-  );
-}
 export function getTodayAttendanceSections() {
   return api<ApiResponse<TodayAttendanceOverview>>(
     "/attendance/today/sections",
@@ -45,5 +34,24 @@ export function openTodayAttendanceSection(sectionId: string) {
   return api<ApiResponse<OpenTodayAttendanceResult>>(
     `/attendance/today/sections/${encodeURIComponent(sectionId)}/open`,
     { method: "POST" },
+  );
+}
+
+
+export function openClassTodayAttendanceSection(
+  classId: string,
+  sectionId?: string | null,
+) {
+  const basePath = `/attendance/classes/${encodeURIComponent(classId)}`;
+
+  const endpoint = sectionId
+    ? `${basePath}/sections/${encodeURIComponent(sectionId)}/today/open`
+    : `${basePath}/today/open`;
+
+  return api<ApiResponse<OpenTodayAttendanceResult>>(
+    endpoint,
+    {
+      method: "POST",
+    },
   );
 }
