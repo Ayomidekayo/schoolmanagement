@@ -41,12 +41,13 @@ export interface CompleteSchoolOnboardingInput {
   sessionStartDate?: Date;
   sessionEndDate?: Date;
   currentTermCode: string;
+
+  // Whether the school uses class sections.
+  sectionEnabled?: boolean;
+
+  // Whether the school uses academic departments/programmes.
   programEnabled?: boolean;
   programLabel?: string;
   programs?: OnboardingProgramInput[];
-  /**
-   * undefined = use the selected template's subject suggestions;
-   * [] = intentionally create no subjects during onboarding.
-   */
   subjects?: OnboardingSubjectInput[];
 }

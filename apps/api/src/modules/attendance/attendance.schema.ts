@@ -71,7 +71,8 @@ export const openAttendanceSessionSchema = z.object({
   academicSessionId: uuidSchema,
   termId: uuidSchema.nullable().optional(),
   classId: uuidSchema,
-  sectionId: uuidSchema,
+  // Required by service validation when sectionEnabled=true; normalized to null otherwise.
+  sectionId: uuidSchema.nullable().optional(),
   attendanceDate: dateOnlySchema,
 }).strict();
 

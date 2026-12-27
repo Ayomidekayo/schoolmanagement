@@ -61,6 +61,7 @@ export const onboardingSubjectInputSchema = z
         /^[A-Za-z0-9_-]+$/,
         "Use letters, numbers, hyphens or underscores for the subject code.",
       ),
+      
     description: z.string().trim().max(500).nullable().optional(),
     isCompulsory: z.boolean().default(true),
     classMappings: z
@@ -92,6 +93,7 @@ export const completeSchoolOnboardingSchema = z
       .trim()
       .min(1, "Current term is required.")
       .max(50),
+      sectionEnabled: z.boolean().default(true),
     programEnabled: z.boolean().optional(),
     programLabel: z.string().trim().min(2).max(40).optional(),
     programs: z.array(onboardingProgramInputSchema).max(50).optional(),

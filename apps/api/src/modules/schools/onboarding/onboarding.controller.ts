@@ -174,3 +174,59 @@ export async function completeSchoolOnboardingController(
     });
   }
 }
+export async function getSchoolOnboardingSummaryController(
+  req: Request,
+  res: Response,
+) {
+  try {
+    if (!req.auth) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication required",
+      });
+    }
+
+    const { schoolId, userId } = req.auth;
+
+    if (!schoolId) {
+      return res.status(401).json({
+        success: false,
+        message: "School authentication context is missing",
+      });
+    }
+
+    console.log("[ONBOARDING] Fetching school summary", {
+      schoolId,
+      userId,
+      timestamp: new Date().toISOString(),
+    });
+
+    const result =
+      await service.getSchoolOnboardingSummary(schoolId);
+
+    console.log("[ONBOARDING] Summary retrieved successfully", {
+      schoolId,
+      onboardingCompleted: result.onboardingCompleted,
+      levels: result.levels.length,
+      programs: result.programs.length,
+      subjects: result.subjects.length,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "School onboarding summary retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error("[ONBOARDING] SUMMARY RETRIEVAL FAILED", {
+      timestamp: new Date().toISOString(),
+      schoolId: req.auth?.schoolId,
+      error,
+    });
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to retrieve school onboarding summary",
+    });
+  }
+}

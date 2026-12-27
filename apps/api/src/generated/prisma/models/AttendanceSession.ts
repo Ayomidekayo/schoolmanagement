@@ -208,7 +208,7 @@ export type AttendanceSessionGroupByOutputType = {
   academicSessionId: string
   termId: string | null
   classId: string
-  sectionId: string
+  sectionId: string | null
   attendanceDate: Date
   status: $Enums.AttendanceSessionStatus
   markedById: string | null
@@ -246,7 +246,7 @@ export type AttendanceSessionWhereInput = {
   academicSessionId?: Prisma.StringFilter<"AttendanceSession"> | string
   termId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   classId?: Prisma.StringFilter<"AttendanceSession"> | string
-  sectionId?: Prisma.StringFilter<"AttendanceSession"> | string
+  sectionId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   attendanceDate?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFilter<"AttendanceSession"> | $Enums.AttendanceSessionStatus
   markedById?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
@@ -259,7 +259,7 @@ export type AttendanceSessionWhereInput = {
   class?: Prisma.XOR<Prisma.AcademicClassScalarRelationFilter, Prisma.AcademicClassWhereInput>
   markedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
-  section?: Prisma.XOR<Prisma.SectionScalarRelationFilter, Prisma.SectionWhereInput>
+  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
 }
 
@@ -270,7 +270,7 @@ export type AttendanceSessionOrderByWithRelationInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrderInput | Prisma.SortOrder
   classId?: Prisma.SortOrder
-  sectionId?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   attendanceDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   markedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -298,7 +298,7 @@ export type AttendanceSessionWhereUniqueInput = Prisma.AtLeast<{
   academicSessionId?: Prisma.StringFilter<"AttendanceSession"> | string
   termId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   classId?: Prisma.StringFilter<"AttendanceSession"> | string
-  sectionId?: Prisma.StringFilter<"AttendanceSession"> | string
+  sectionId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   attendanceDate?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFilter<"AttendanceSession"> | $Enums.AttendanceSessionStatus
   markedById?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
@@ -311,7 +311,7 @@ export type AttendanceSessionWhereUniqueInput = Prisma.AtLeast<{
   class?: Prisma.XOR<Prisma.AcademicClassScalarRelationFilter, Prisma.AcademicClassWhereInput>
   markedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
-  section?: Prisma.XOR<Prisma.SectionScalarRelationFilter, Prisma.SectionWhereInput>
+  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
   term?: Prisma.XOR<Prisma.TermNullableScalarRelationFilter, Prisma.TermWhereInput> | null
 }, "id" | "sectionId_attendanceDate">
 
@@ -322,7 +322,7 @@ export type AttendanceSessionOrderByWithAggregationInput = {
   academicSessionId?: Prisma.SortOrder
   termId?: Prisma.SortOrderInput | Prisma.SortOrder
   classId?: Prisma.SortOrder
-  sectionId?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   attendanceDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   markedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -345,7 +345,7 @@ export type AttendanceSessionScalarWhereWithAggregatesInput = {
   academicSessionId?: Prisma.StringWithAggregatesFilter<"AttendanceSession"> | string
   termId?: Prisma.StringNullableWithAggregatesFilter<"AttendanceSession"> | string | null
   classId?: Prisma.StringWithAggregatesFilter<"AttendanceSession"> | string
-  sectionId?: Prisma.StringWithAggregatesFilter<"AttendanceSession"> | string
+  sectionId?: Prisma.StringNullableWithAggregatesFilter<"AttendanceSession"> | string | null
   attendanceDate?: Prisma.DateTimeWithAggregatesFilter<"AttendanceSession"> | Date | string
   status?: Prisma.EnumAttendanceSessionStatusWithAggregatesFilter<"AttendanceSession"> | $Enums.AttendanceSessionStatus
   markedById?: Prisma.StringNullableWithAggregatesFilter<"AttendanceSession"> | string | null
@@ -369,7 +369,7 @@ export type AttendanceSessionCreateInput = {
   class: Prisma.AcademicClassCreateNestedOneWithoutAttendanceSessionsInput
   markedBy?: Prisma.UserCreateNestedOneWithoutAttendanceSessionsMarkedInput
   school: Prisma.SchoolCreateNestedOneWithoutAttendanceSessionsInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
   term?: Prisma.TermCreateNestedOneWithoutAttendanceSessionsInput
 }
 
@@ -380,7 +380,7 @@ export type AttendanceSessionUncheckedCreateInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -405,7 +405,7 @@ export type AttendanceSessionUpdateInput = {
   class?: Prisma.AcademicClassUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   markedBy?: Prisma.UserUpdateOneWithoutAttendanceSessionsMarkedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceSessionsNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
   term?: Prisma.TermUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
@@ -416,7 +416,7 @@ export type AttendanceSessionUncheckedUpdateInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -434,7 +434,7 @@ export type AttendanceSessionCreateManyInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -462,7 +462,7 @@ export type AttendanceSessionUncheckedUpdateManyInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -826,7 +826,7 @@ export type AttendanceSessionCreateWithoutSchoolInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutAttendanceSessionsInput
   class: Prisma.AcademicClassCreateNestedOneWithoutAttendanceSessionsInput
   markedBy?: Prisma.UserCreateNestedOneWithoutAttendanceSessionsMarkedInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
   term?: Prisma.TermCreateNestedOneWithoutAttendanceSessionsInput
 }
 
@@ -836,7 +836,7 @@ export type AttendanceSessionUncheckedCreateWithoutSchoolInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -883,7 +883,7 @@ export type AttendanceSessionScalarWhereInput = {
   academicSessionId?: Prisma.StringFilter<"AttendanceSession"> | string
   termId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   classId?: Prisma.StringFilter<"AttendanceSession"> | string
-  sectionId?: Prisma.StringFilter<"AttendanceSession"> | string
+  sectionId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   attendanceDate?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFilter<"AttendanceSession"> | $Enums.AttendanceSessionStatus
   markedById?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
@@ -906,7 +906,7 @@ export type AttendanceSessionCreateWithoutMarkedByInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutAttendanceSessionsInput
   class: Prisma.AcademicClassCreateNestedOneWithoutAttendanceSessionsInput
   school: Prisma.SchoolCreateNestedOneWithoutAttendanceSessionsInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
   term?: Prisma.TermCreateNestedOneWithoutAttendanceSessionsInput
 }
 
@@ -917,7 +917,7 @@ export type AttendanceSessionUncheckedCreateWithoutMarkedByInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   openedAt?: Date | string
@@ -966,7 +966,7 @@ export type AttendanceSessionCreateWithoutAcademicSessionInput = {
   class: Prisma.AcademicClassCreateNestedOneWithoutAttendanceSessionsInput
   markedBy?: Prisma.UserCreateNestedOneWithoutAttendanceSessionsMarkedInput
   school: Prisma.SchoolCreateNestedOneWithoutAttendanceSessionsInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
   term?: Prisma.TermCreateNestedOneWithoutAttendanceSessionsInput
 }
 
@@ -976,7 +976,7 @@ export type AttendanceSessionUncheckedCreateWithoutAcademicSessionInput = {
   schoolId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1027,7 +1027,7 @@ export type AttendanceSessionCreateWithoutTermInput = {
   class: Prisma.AcademicClassCreateNestedOneWithoutAttendanceSessionsInput
   markedBy?: Prisma.UserCreateNestedOneWithoutAttendanceSessionsMarkedInput
   school: Prisma.SchoolCreateNestedOneWithoutAttendanceSessionsInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
 }
 
 export type AttendanceSessionUncheckedCreateWithoutTermInput = {
@@ -1036,7 +1036,7 @@ export type AttendanceSessionUncheckedCreateWithoutTermInput = {
   schoolId: string
   academicSessionId: string
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1086,7 +1086,7 @@ export type AttendanceSessionCreateWithoutClassInput = {
   academicSession: Prisma.AcademicSessionCreateNestedOneWithoutAttendanceSessionsInput
   markedBy?: Prisma.UserCreateNestedOneWithoutAttendanceSessionsMarkedInput
   school: Prisma.SchoolCreateNestedOneWithoutAttendanceSessionsInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
   term?: Prisma.TermCreateNestedOneWithoutAttendanceSessionsInput
 }
 
@@ -1096,7 +1096,7 @@ export type AttendanceSessionUncheckedCreateWithoutClassInput = {
   schoolId: string
   academicSessionId: string
   termId?: string | null
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1206,7 +1206,7 @@ export type AttendanceSessionCreateWithoutRecordsInput = {
   class: Prisma.AcademicClassCreateNestedOneWithoutAttendanceSessionsInput
   markedBy?: Prisma.UserCreateNestedOneWithoutAttendanceSessionsMarkedInput
   school: Prisma.SchoolCreateNestedOneWithoutAttendanceSessionsInput
-  section: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceSessionsInput
   term?: Prisma.TermCreateNestedOneWithoutAttendanceSessionsInput
 }
 
@@ -1217,7 +1217,7 @@ export type AttendanceSessionUncheckedCreateWithoutRecordsInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1256,7 +1256,7 @@ export type AttendanceSessionUpdateWithoutRecordsInput = {
   class?: Prisma.AcademicClassUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   markedBy?: Prisma.UserUpdateOneWithoutAttendanceSessionsMarkedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceSessionsNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
   term?: Prisma.TermUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
@@ -1267,7 +1267,7 @@ export type AttendanceSessionUncheckedUpdateWithoutRecordsInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1283,7 +1283,7 @@ export type AttendanceSessionCreateManySchoolInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1306,7 +1306,7 @@ export type AttendanceSessionUpdateWithoutSchoolInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   class?: Prisma.AcademicClassUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   markedBy?: Prisma.UserUpdateOneWithoutAttendanceSessionsMarkedNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
   term?: Prisma.TermUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
@@ -1316,7 +1316,7 @@ export type AttendanceSessionUncheckedUpdateWithoutSchoolInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1333,7 +1333,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutSchoolInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1350,7 +1350,7 @@ export type AttendanceSessionCreateManyMarkedByInput = {
   academicSessionId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   openedAt?: Date | string
@@ -1372,7 +1372,7 @@ export type AttendanceSessionUpdateWithoutMarkedByInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   class?: Prisma.AcademicClassUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceSessionsNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
   term?: Prisma.TermUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
@@ -1383,7 +1383,7 @@ export type AttendanceSessionUncheckedUpdateWithoutMarkedByInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1400,7 +1400,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutMarkedByInput = {
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1415,7 +1415,7 @@ export type AttendanceSessionCreateManyAcademicSessionInput = {
   schoolId: string
   termId?: string | null
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1438,7 +1438,7 @@ export type AttendanceSessionUpdateWithoutAcademicSessionInput = {
   class?: Prisma.AcademicClassUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   markedBy?: Prisma.UserUpdateOneWithoutAttendanceSessionsMarkedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceSessionsNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
   term?: Prisma.TermUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
@@ -1448,7 +1448,7 @@ export type AttendanceSessionUncheckedUpdateWithoutAcademicSessionInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1465,7 +1465,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutAcademicSessionInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1481,7 +1481,7 @@ export type AttendanceSessionCreateManyTermInput = {
   schoolId: string
   academicSessionId: string
   classId: string
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1505,7 +1505,7 @@ export type AttendanceSessionUpdateWithoutTermInput = {
   class?: Prisma.AcademicClassUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   markedBy?: Prisma.UserUpdateOneWithoutAttendanceSessionsMarkedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceSessionsNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
 export type AttendanceSessionUncheckedUpdateWithoutTermInput = {
@@ -1514,7 +1514,7 @@ export type AttendanceSessionUncheckedUpdateWithoutTermInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1531,7 +1531,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutTermInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   classId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1547,7 +1547,7 @@ export type AttendanceSessionCreateManyClassInput = {
   schoolId: string
   academicSessionId: string
   termId?: string | null
-  sectionId: string
+  sectionId?: string | null
   attendanceDate: Date | string
   status?: $Enums.AttendanceSessionStatus
   markedById?: string | null
@@ -1570,7 +1570,7 @@ export type AttendanceSessionUpdateWithoutClassInput = {
   academicSession?: Prisma.AcademicSessionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
   markedBy?: Prisma.UserUpdateOneWithoutAttendanceSessionsMarkedNestedInput
   school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceSessionsNestedInput
-  section?: Prisma.SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceSessionsNestedInput
   term?: Prisma.TermUpdateOneWithoutAttendanceSessionsNestedInput
 }
 
@@ -1580,7 +1580,7 @@ export type AttendanceSessionUncheckedUpdateWithoutClassInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1597,7 +1597,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutClassInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   academicSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   termId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAttendanceSessionStatusFieldUpdateOperationsInput | $Enums.AttendanceSessionStatus
   markedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1724,7 +1724,7 @@ export type AttendanceSessionSelect<ExtArgs extends runtime.Types.Extensions.Int
   class?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   markedBy?: boolean | Prisma.AttendanceSession$markedByArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
-  section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
+  section?: boolean | Prisma.AttendanceSession$sectionArgs<ExtArgs>
   term?: boolean | Prisma.AttendanceSession$termArgs<ExtArgs>
   _count?: boolean | Prisma.AttendanceSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attendanceSession"]>
@@ -1748,7 +1748,7 @@ export type AttendanceSessionSelectCreateManyAndReturn<ExtArgs extends runtime.T
   class?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   markedBy?: boolean | Prisma.AttendanceSession$markedByArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
-  section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
+  section?: boolean | Prisma.AttendanceSession$sectionArgs<ExtArgs>
   term?: boolean | Prisma.AttendanceSession$termArgs<ExtArgs>
 }, ExtArgs["result"]["attendanceSession"]>
 
@@ -1771,7 +1771,7 @@ export type AttendanceSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   class?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   markedBy?: boolean | Prisma.AttendanceSession$markedByArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
-  section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
+  section?: boolean | Prisma.AttendanceSession$sectionArgs<ExtArgs>
   term?: boolean | Prisma.AttendanceSession$termArgs<ExtArgs>
 }, ExtArgs["result"]["attendanceSession"]>
 
@@ -1799,7 +1799,7 @@ export type AttendanceSessionInclude<ExtArgs extends runtime.Types.Extensions.In
   class?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   markedBy?: boolean | Prisma.AttendanceSession$markedByArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
-  section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
+  section?: boolean | Prisma.AttendanceSession$sectionArgs<ExtArgs>
   term?: boolean | Prisma.AttendanceSession$termArgs<ExtArgs>
   _count?: boolean | Prisma.AttendanceSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1808,7 +1808,7 @@ export type AttendanceSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.
   class?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   markedBy?: boolean | Prisma.AttendanceSession$markedByArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
-  section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
+  section?: boolean | Prisma.AttendanceSession$sectionArgs<ExtArgs>
   term?: boolean | Prisma.AttendanceSession$termArgs<ExtArgs>
 }
 export type AttendanceSessionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1816,7 +1816,7 @@ export type AttendanceSessionIncludeUpdateManyAndReturn<ExtArgs extends runtime.
   class?: boolean | Prisma.AcademicClassDefaultArgs<ExtArgs>
   markedBy?: boolean | Prisma.AttendanceSession$markedByArgs<ExtArgs>
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
-  section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
+  section?: boolean | Prisma.AttendanceSession$sectionArgs<ExtArgs>
   term?: boolean | Prisma.AttendanceSession$termArgs<ExtArgs>
 }
 
@@ -1828,7 +1828,7 @@ export type $AttendanceSessionPayload<ExtArgs extends runtime.Types.Extensions.I
     class: Prisma.$AcademicClassPayload<ExtArgs>
     markedBy: Prisma.$UserPayload<ExtArgs> | null
     school: Prisma.$SchoolPayload<ExtArgs>
-    section: Prisma.$SectionPayload<ExtArgs>
+    section: Prisma.$SectionPayload<ExtArgs> | null
     term: Prisma.$TermPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1838,7 +1838,7 @@ export type $AttendanceSessionPayload<ExtArgs extends runtime.Types.Extensions.I
     academicSessionId: string
     termId: string | null
     classId: string
-    sectionId: string
+    sectionId: string | null
     attendanceDate: Date
     status: $Enums.AttendanceSessionStatus
     markedById: string | null
@@ -2245,7 +2245,7 @@ export interface Prisma__AttendanceSessionClient<T, Null = never, ExtArgs extend
   class<T extends Prisma.AcademicClassDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicClassDefaultArgs<ExtArgs>>): Prisma.Prisma__AcademicClassClient<runtime.Types.Result.GetResult<Prisma.$AcademicClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   markedBy<T extends Prisma.AttendanceSession$markedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceSession$markedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  section<T extends Prisma.SectionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SectionDefaultArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  section<T extends Prisma.AttendanceSession$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceSession$sectionArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   term<T extends Prisma.AttendanceSession$termArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceSession$termArgs<ExtArgs>>): Prisma.Prisma__TermClient<runtime.Types.Result.GetResult<Prisma.$TermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2731,6 +2731,25 @@ export type AttendanceSession$markedByArgs<ExtArgs extends runtime.Types.Extensi
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * AttendanceSession.section
+ */
+export type AttendanceSession$sectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Section
+   */
+  select?: Prisma.SectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Section
+   */
+  omit?: Prisma.SectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SectionInclude<ExtArgs> | null
+  where?: Prisma.SectionWhereInput
 }
 
 /**

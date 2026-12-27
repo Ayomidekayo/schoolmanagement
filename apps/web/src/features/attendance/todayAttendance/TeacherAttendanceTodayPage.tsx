@@ -83,10 +83,14 @@ function SectionCard({
           </span>
           <div className="min-w-0">
             <h2 className="truncate text-base font-bold text-[var(--color-text)]">
-              {item.class.name} · {item.section.name}
+              {item.section
+                ? `${item.class.name} · ${item.section.name}`
+                : item.class.name}
             </h2>
             <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-              Class {item.class.code} · Section {item.section.code}
+              {item.section
+                ? `Class ${item.class.code} · Section ${item.section.code}`
+                : `Class ${item.class.code}`}
             </p>
           </div>
         </div>
@@ -161,7 +165,7 @@ export default function TeacherAttendanceTodayPage() {
   const navigate = useNavigate();
   const todayQuery = useTodayAttendanceSections();
   const openMutation = useOpenTodayAttendanceSection();
-  const [openingSectionId, setOpeningSectionId] = useState<string | null>(null);
+  const [openingTargetId, setOpeningTargetId] = useState<string | null>(null);
 
   const sections = todayQuery.data?.sections ?? [];
   const summary = useMemo(() => ({
@@ -177,12 +181,20 @@ export default function TeacherAttendanceTodayPage() {
       return;
     }
 
-    setOpeningSectionId(item.section.id);
+    // Section-based registers use the daily section endpoint. A sectionless
+    // class must use the class attendance workspace; it must never send an
+    // undefined section ID to the section-only mutation.
+    if (!item.section) {
+      navigate(`/classes/${item.class.id}/attendance`);
+      return;
+    }
+
+    setOpeningTargetId(item.section.id);
     openMutation.mutate(item.section.id, {
       onSuccess: (response) => {
         navigate(`/academic/attendance/sessions/${response.data.session.id}`);
       },
-      onSettled: () => setOpeningSectionId(null),
+      onSettled: () => setOpeningTargetId(null),
     });
   }
 
@@ -202,7 +214,7 @@ export default function TeacherAttendanceTodayPage() {
             Today's attendance
           </h1>
           <p className="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
-            Your assigned classes and their attendance progress for today.
+            Your assigned classes and their attendance progress for today. Section details appear only for schools that use class sections.
           </p>
           {todayQuery.data ? (
             <p className="mt-2 text-sm font-medium text-[var(--color-text)]">
@@ -248,7 +260,7 @@ export default function TeacherAttendanceTodayPage() {
         <>
           <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Today's attendance summary">
             {[
-              { label: "Assigned sections", value: summary.total, icon: Users },
+              { label: "Assigned classes / sections", value: summary.total, icon: Users },
               { label: "Not taken", value: summary.notTaken, icon: ClipboardCheck },
               { label: "In progress", value: summary.inProgress, icon: Clock3 },
               { label: "Completed", value: summary.completed, icon: CheckCircle2 },
@@ -270,18 +282,18 @@ export default function TeacherAttendanceTodayPage() {
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
                 <GraduationCap className="h-6 w-6" />
               </span>
-              <h2 className="mt-4 font-semibold text-[var(--color-text)]">No assigned sections found</h2>
+              <h2 className="mt-4 font-semibold text-[var(--color-text)]">No assigned classes found</h2>
               <p className="mx-auto mt-1 max-w-lg text-sm leading-6 text-[var(--color-text-muted)]">
-                Your active teaching assignments have not been linked to any active class sections. Ask a school administrator to review your Class–Subject assignments.
+                No active classes are linked to your teaching assignments. Ask a school administrator to review your Class–Subject assignments.
               </p>
             </div>
           ) : (
             <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
               {sections.map((item) => (
                 <SectionCard
-                  key={item.section.id}
+                  key={item.section?.id ?? item.class.id}
                   item={item}
-                  pending={openMutation.isPending && openingSectionId === item.section.id}
+                  pending={Boolean(item.section) && openMutation.isPending && openingTargetId === item.section?.id}
                   onOpen={() => handleOpen(item)}
                 />
               ))}

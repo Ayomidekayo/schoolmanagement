@@ -1,5 +1,3 @@
-// import * as enrollmentRepository from "./enrollment.repository.js";
-
 // import {
 //   resolveAcademicContext,
 //   requireAcademicTerm,
@@ -526,6 +524,7 @@ import {
 } from "../../academics/academic-context/academic-context.service.js";
 
 import type {
+  BulkEnrollStudentsInput,
   ChangeEnrollmentInput,
   CreateEnrollmentInput,
   EnrollmentListQuery,
@@ -585,6 +584,40 @@ async function validateProgramForClass(
     );
   }
 }
+/** Resolve the section according to the school's configuration. A missing
+ * configuration defaults to enabled to preserve legacy behaviour. */
+async function resolveSectionForPlacement(
+  schoolId: string,
+  classId: string,
+  requestedSectionId: string | null | undefined,
+): Promise<string | null> {
+  const configuration =
+    await enrollmentRepository.findSectionConfiguration(schoolId);
+
+  if (configuration?.sectionEnabled === false) {
+    // Ignore stale section values from older clients; sectionless schools
+    // must persist null and must not be forced to create a placeholder.
+    return null;
+  }
+
+  if (!requestedSectionId) {
+    throw new Error("Please select a section for this class");
+  }
+
+  const section = await enrollmentRepository.findSection(
+    schoolId,
+    classId,
+    requestedSectionId,
+  );
+
+  if (!section) {
+    throw new Error(
+      "Section does not belong to the selected class or is inactive",
+    );
+  }
+
+  return section.id;
+}
 
 // ============================================================
 // CREATE ENROLLMENT
@@ -614,24 +647,20 @@ export async function createEnrollment(
     throw new Error("Cannot enrol an inactive student");
   }
 
-  const [academicClass, section] = await Promise.all([
-    enrollmentRepository.findClass(schoolId, input.classId),
-    enrollmentRepository.findSection(
-      schoolId,
-      input.classId,
-      input.sectionId,
-    ),
-  ]);
+  const academicClass = await enrollmentRepository.findClass(
+    schoolId,
+    input.classId,
+  );
 
   if (!academicClass) {
     throw new Error("Class not found or inactive");
   }
 
-  if (!section) {
-    throw new Error(
-      "Section does not belong to the selected class or is inactive",
-    );
-  }
+  const sectionId = await resolveSectionForPlacement(
+    schoolId,
+    input.classId,
+    input.sectionId,
+  );
 
   await validateProgramForClass(
     schoolId,
@@ -658,6 +687,7 @@ export async function createEnrollment(
   try {
     return await enrollmentRepository.create({
       ...input,
+      sectionId,
       academicSessionId: academicContext.academicSessionId,
       termId: currentTerm.id,
     });
@@ -669,6 +699,159 @@ export async function createEnrollment(
     }
     throw error;
   }
+}
+
+// ============================================================
+// BULK RE-ENROLLMENT FROM THE PREVIOUS ACADEMIC PERIOD
+// ============================================================
+
+export async function bulkEnrollStudents(
+  schoolId: string,
+  input: BulkEnrollStudentsInput,
+) {
+  const academicContext = await resolveAcademicContext({
+    schoolId,
+    requireTerm: true,
+  });
+
+  const targetTerm = requireAcademicTerm(academicContext);
+
+  const sourceTerm = await enrollmentRepository.findTermForBulkReEnrollment(
+    schoolId,
+    academicContext.academicSessionId,
+    input.sourceTermId,
+  );
+
+  if (!sourceTerm) {
+    throw new Error("The selected source period does not belong to the current academic session.");
+  }
+
+  if (sourceTerm.sequence >= targetTerm.sequence) {
+    throw new Error(
+      "Bulk re-enrollment can only carry students forward from an earlier period in the same academic session.",
+    );
+  }
+
+  const academicClass = await enrollmentRepository.findClass(
+    schoolId,
+    input.classId,
+  );
+
+  if (!academicClass) {
+    throw new Error("Class not found or inactive");
+  }
+
+  const sourceQuery = {
+    schoolId,
+    academicSessionId: academicContext.academicSessionId,
+    sourceTermId: sourceTerm.id,
+    classId: input.classId,
+  };
+
+  const sourceEnrollments = input.selectAll
+    ? await enrollmentRepository.findAllSourceEnrollmentsForBulkReEnrollment(sourceQuery)
+    : await enrollmentRepository.findSourceEnrollmentsForBulkReEnrollment({
+        ...sourceQuery,
+        studentIds: input.studentIds ?? [],
+      });
+
+  const selectedStudentIds = input.selectAll
+    ? sourceEnrollments.map((enrollment) => enrollment.studentId)
+    : (input.studentIds ?? []);
+
+  if (selectedStudentIds.length === 0) {
+    throw new Error(`No eligible students were found in ${academicClass.name} for ${sourceTerm.name}.`);
+  }
+
+  const sourceByStudentId = new Map(
+    sourceEnrollments.map((enrollment) => [enrollment.studentId, enrollment]),
+  );
+
+  const missingStudentIds = selectedStudentIds.filter(
+    (studentId) => !sourceByStudentId.has(studentId),
+  );
+
+  if (missingStudentIds.length > 0) {
+    throw new Error(
+      `${missingStudentIds.length} selected student(s) are not actively enrolled in ${academicClass.name} for ${sourceTerm.name}. Refresh the list and select students from that class again.`,
+    );
+  }
+
+  const placements: Array<{
+    studentId: string;
+    classId: string;
+    sectionId: string | null;
+    programId: string | null;
+  }> = [];
+  const sectionResolutionCache = new Map<string, Promise<string | null>>();
+  const validatedProgramIds = new Set<string>();
+
+  const programConfiguration =
+    await enrollmentRepository.findProgramConfiguration(schoolId);
+  const programsEnabled = programConfiguration?.programEnabled === true;
+
+  for (const studentId of selectedStudentIds) {
+    const previousEnrollment = sourceByStudentId.get(studentId);
+    if (!previousEnrollment) continue;
+
+    // Keep each student's own section. Cache validation because many
+    // students commonly share the same small set of class sections.
+    const sectionCacheKey = previousEnrollment.sectionId ?? "__NULL_SECTION__";
+    let sectionPromise = sectionResolutionCache.get(sectionCacheKey);
+    if (!sectionPromise) {
+      sectionPromise = resolveSectionForPlacement(
+        schoolId,
+        input.classId,
+        previousEnrollment.sectionId,
+      );
+      sectionResolutionCache.set(sectionCacheKey, sectionPromise);
+    }
+    const sectionId = await sectionPromise;
+
+    const programId = programsEnabled
+      ? previousEnrollment.programId
+      : null;
+
+    if (programId && !validatedProgramIds.has(programId)) {
+      await validateProgramForClass(schoolId, input.classId, programId);
+      validatedProgramIds.add(programId);
+    }
+
+    placements.push({
+      studentId,
+      classId: input.classId,
+      sectionId,
+      programId,
+    });
+  }
+
+  const result = await enrollmentRepository.createBulkEnrollmentsForPeriod({
+    academicSessionId: academicContext.academicSessionId,
+    termId: targetTerm.id,
+    placements,
+  });
+
+  return {
+    ...result,
+    selectedCount: selectedStudentIds.length,
+    class: {
+      id: academicClass.id,
+      name: academicClass.name,
+      code: academicClass.code,
+    },
+    sourcePeriod: {
+      id: sourceTerm.id,
+      name: sourceTerm.name,
+    },
+    targetPeriod: {
+      id: targetTerm.id,
+      name: targetTerm.name,
+    },
+    academicSession: {
+      id: academicContext.academicSessionId,
+      name: academicContext.academicSessionName,
+    },
+  };
 }
 
 // ============================================================
@@ -744,22 +927,28 @@ export async function updateEnrollment(
   }
 
   const classId = input.classId ?? existing.classId;
-  const sectionId = input.sectionId ?? existing.sectionId;
+  const classChanged = classId !== existing.classId;
+  const requestedSectionId =
+    input.sectionId !== undefined
+      ? input.sectionId
+      : classChanged
+        ? null
+        : existing.sectionId;
 
-  const [academicClass, section] = await Promise.all([
-    enrollmentRepository.findClass(schoolId, classId),
-    enrollmentRepository.findSection(schoolId, classId, sectionId),
-  ]);
+  const academicClass = await enrollmentRepository.findClass(
+    schoolId,
+    classId,
+  );
 
   if (!academicClass) {
     throw new Error("Class not found or inactive");
   }
 
-  if (!section) {
-    throw new Error(
-      "Section does not belong to the selected class or is inactive",
-    );
-  }
+  const sectionId = await resolveSectionForPlacement(
+    schoolId,
+    classId,
+    requestedSectionId,
+  );
 
   const targetProgramId =
     input.programId !== undefined
@@ -786,8 +975,8 @@ export async function updateEnrollment(
     enrollmentId,
     {
       ...input,
-      ...(input.classId !== undefined ? { classId } : {}),
-      ...(input.sectionId !== undefined ? { sectionId } : {}),
+      classId,
+      sectionId,
     },
   );
 }
@@ -866,24 +1055,20 @@ export async function changeEnrollment(
     throw new Error("Cannot move a student into an inactive term");
   }
 
-  const [academicClass, section] = await Promise.all([
-    enrollmentRepository.findClass(schoolId, input.classId),
-    enrollmentRepository.findSection(
-      schoolId,
-      input.classId,
-      input.sectionId,
-    ),
-  ]);
+  const academicClass = await enrollmentRepository.findClass(
+    schoolId,
+    input.classId,
+  );
 
   if (!academicClass) {
     throw new Error("Class not found or inactive");
   }
 
-  if (!section) {
-    throw new Error(
-      "Section does not belong to the selected class or is inactive",
-    );
-  }
+  const sectionId = await resolveSectionForPlacement(
+    schoolId,
+    input.classId,
+    input.sectionId,
+  );
 
   await validateProgramForClass(
     schoolId,
@@ -909,6 +1094,7 @@ export async function changeEnrollment(
     enrollmentId,
     {
       ...input,
+      sectionId,
       academicSessionId: academicContext.academicSessionId,
       termId: targetTerm.id,
     },

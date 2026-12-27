@@ -181,14 +181,16 @@ export async function findSessionById(schoolId: string, id: string) {
   });
 }
 
-export async function findSessionBySectionAndDate(
+export async function findSessionByClassSectionAndDate(
   schoolId: string,
-  sectionId: string,
+  classId: string,
+  sectionId: string | null,
   attendanceDate: string,
 ) {
   return prisma.attendanceSession.findFirst({
     where: {
       schoolId,
+      classId,
       sectionId,
       attendanceDate: toDateOnly(attendanceDate),
     },
@@ -205,19 +207,21 @@ export async function createSessionWithRoster(
   input: OpenAttendanceSessionInput,
 ) {
   const attendanceDate = toDateOnly(input.attendanceDate);
+  const sectionId = input.sectionId ?? null;
 
   return prisma.$transaction(async (tx) => {
     const existing = await tx.attendanceSession.findFirst({
       where: {
         schoolId,
-        sectionId: input.sectionId,
+        classId: input.classId,
+        sectionId,
         attendanceDate,
       },
       select: { id: true },
     });
 
     if (existing) {
-      throw new Error("An attendance session already exists for this section and date");
+      throw new Error("An attendance session already exists for this class/section and date");
     }
 
     const enrollments = await tx.enrollment.findMany({
@@ -226,7 +230,7 @@ export async function createSessionWithRoster(
         status: "ACTIVE",
         academicSessionId: input.academicSessionId,
         classId: input.classId,
-        sectionId: input.sectionId,
+        sectionId,
         ...(input.termId
           ? { OR: [{ termId: input.termId }, { termId: null }] }
           : { termId: null }),
@@ -248,7 +252,7 @@ export async function createSessionWithRoster(
         academicSessionId: input.academicSessionId,
         termId: input.termId ?? null,
         classId: input.classId,
-        sectionId: input.sectionId,
+        sectionId,
         attendanceDate,
         status: "OPEN",
         markedById,
@@ -770,5 +774,15 @@ export async function findAttendanceRecord(schoolId: string, recordId: string) {
       student: { schoolId, isDeleted: false },
     },
     select: attendanceRecordSelect,
+  });
+}
+
+
+/** Read the school's class-section setting. Missing configuration defaults
+ * to enabled so existing schools retain their current section-based flow. */
+export async function findSectionConfiguration(schoolId: string) {
+  return prisma.schoolConfiguration.findFirst({
+    where: { schoolId, isDeleted: false },
+    select: { sectionEnabled: true },
   });
 }

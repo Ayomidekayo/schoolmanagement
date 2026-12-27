@@ -117,3 +117,7 @@ export async function completeSchoolOnboarding(
     normalizedInput,
   );
 }
+
+export function getSchoolOnboardingSummary(schoolId: string) {
+  return repository.getSchoolOnboardingSummary(schoolId);
+}

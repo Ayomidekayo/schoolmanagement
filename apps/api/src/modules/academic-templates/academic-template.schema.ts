@@ -49,7 +49,7 @@ const templateClassSchema = z.object({
 
   sequence: z.number().int().min(1),
 
-  sections: z.array(templateSectionSchema).min(1),
+ sections: z.array(templateSectionSchema).default([]),
 });
 
 const templateLevelSchema = z.object({

@@ -103,10 +103,12 @@ import CreateGradingConfigurationPage from '../features/results/grading-configur
 import GradingConfigurationDetailsPage from '../features/results/grading-configurations/pages/GradingConfigurationDetailsPage'
 import ResultCalculationsPage from '../features/results/result-calculations/page/ResultCalculationsPage'
 import CompleteSchoolProfilePage from '../features/schools/CompleteSchoolProfilePage'
+import SchoolOnboardingGate from '../features/onboarding/routes/SchoolOnboardingGate'
 
 export const schoolPortalRoutes = createRoutesFromElements(
   <Route element={<PortalRoute allowedPortals={['SCHOOL']} />}>
     <Route element={<AppLayout />}>
+      <Route element={<SchoolOnboardingGate />}></Route>
       <Route
         path="/academics/overview"
         element={

@@ -30,7 +30,7 @@ export interface AttendanceSession {
   academicSessionId: string;
   termId: string | null;
   classId: string;
-  sectionId: string;
+  sectionId: string | null;
   attendanceDate: string;
   status: AttendanceSessionStatus;
   markedById: string | null;
@@ -38,11 +38,34 @@ export interface AttendanceSession {
   closedAt: string | null;
   createdAt: string;
   updatedAt: string;
-  academicSession: { id: string; name: string; isCurrent: boolean };
-  term: { id: string; name: string; sequence: number } | null;
-  class: { id: string; name: string; code: string };
-  section: { id: string; name: string; code: string };
-  _count?: { records: number };
+
+  academicSession: {
+    id: string;
+    name: string;
+    isCurrent: boolean;
+  };
+
+  term: {
+    id: string;
+    name: string;
+    sequence: number;
+  } | null;
+
+  class: {
+    id: string;
+    name: string;
+    code: string;
+  };
+
+  section: {
+    id: string;
+    name: string;
+    code: string;
+  } | null;
+
+  _count?: {
+    records: number;
+  };
 }
 
 export interface AttendanceRecord {
@@ -135,7 +158,7 @@ export interface OpenAttendanceSessionInput {
   academicSessionId: string;
   termId?: string | null;
   classId: string;
-  sectionId: string;
+  sectionId?: string | null;
   attendanceDate: string;
 }
 

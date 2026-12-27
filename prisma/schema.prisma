@@ -1049,7 +1049,7 @@ model Enrollment {
   academicSessionId String
   termId            String?
   classId           String
-  sectionId         String
+  sectionId         String?
   status            EnrollmentStatus @default(ACTIVE)
   enrolledAt        DateTime         @default(now())
   completedAt       DateTime?
@@ -1059,7 +1059,7 @@ model Enrollment {
   academicSession AcademicSession @relation(fields: [academicSessionId], references: [id], onDelete: Cascade)
   class           AcademicClass   @relation(fields: [classId], references: [id], onDelete: Cascade)
   program         Program?        @relation(fields: [programId], references: [id], onDelete: SetNull)
-  section         Section         @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  section         Section?        @relation(fields: [sectionId], references: [id], onDelete: SetNull)
   student         Student         @relation(fields: [studentId], references: [id], onDelete: Cascade)
   term            Term?           @relation(fields: [termId], references: [id], onDelete: Cascade)
 
@@ -1328,7 +1328,7 @@ model AttendanceSession {
   academicSessionId String
   termId            String?
   classId           String
-  sectionId         String
+  sectionId         String?
   attendanceDate    DateTime
   status            AttendanceSessionStatus @default(OPEN)
   markedById        String?
@@ -1341,7 +1341,7 @@ model AttendanceSession {
   class             AcademicClass           @relation(fields: [classId], references: [id], onDelete: Cascade)
   markedBy          User?                   @relation(fields: [markedById], references: [id], onDelete: SetNull)
   school            School                  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
-  section           Section                 @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  section           Section?                @relation(fields: [sectionId], references: [id], onDelete: SetNull)
   term              Term?                   @relation(fields: [termId], references: [id], onDelete: Cascade)
 
   @@unique([sectionId, attendanceDate])

@@ -1,47 +1,39 @@
-
-
 import { Router } from "express";
 
 import {
-  createEnrollmentController,
-  getEnrollmentsController,
-  getEnrollmentByIdController,
-  updateEnrollmentController,
-  deactivateEnrollmentController,
+  bulkEnrollStudentsController,
   changeEnrollmentController,
+  createEnrollmentController,
+  deactivateEnrollmentController,
+  getEnrollmentByIdController,
+  getEnrollmentsController,
+  updateEnrollmentController,
 } from "./enrollment.controller.js";
 
 import {
-  createEnrollmentSchema,
-  updateEnrollmentSchema,
-  enrollmentListQuerySchema,
+  bulkEnrollStudentsSchema,
   changeEnrollmentSchema,
+  createEnrollmentSchema,
+  enrollmentListQuerySchema,
+  updateEnrollmentSchema,
 } from "./enrollment.schema.js";
 
 import { authenticate } from "../../../middleware/auth.middleware.js";
-
-
-import {
-  validateBody,
-  validateQuery,
-} from "../../../middleware/validate.js";
-import { getProgramsForClassController } from "../../academics/program/program.controller.js";
+import { validateBody, validateQuery } from "../../../middleware/validate.js";
 import { requirePermission } from "../../../middleware/requirePermission.js";
+import { getProgramsForClassController } from "../../academics/program/program.controller.js";
 
 const router = Router();
 
 router.use(authenticate);
 
+// Existing program lookup route retained for compatibility.
 router.get(
   "/by-class/:classId",
   requirePermission("SCHOOL.ACADEMICS.VIEW"),
   getProgramsForClassController,
 );
 
-/**
- * GET /api/v1/enrollments
- * List academic enrollments.
- */
 router.get(
   "/",
   requirePermission("SCHOOL.ENROLLMENTS.VIEW"),
@@ -49,10 +41,6 @@ router.get(
   getEnrollmentsController,
 );
 
-/**
- * POST /api/v1/enrollments
- * Create an academic enrollment.
- */
 router.post(
   "/",
   requirePermission("SCHOOL.ENROLLMENTS.CREATE"),
@@ -61,19 +49,22 @@ router.post(
 );
 
 /**
- * GET /api/v1/enrollments/:id
- * Get an individual enrollment.
+ * Carries selected students from the preceding period into the current period.
+ * This route must remain above any broad POST parameter route if one is added.
  */
+router.post(
+  "/bulk",
+  requirePermission("SCHOOL.ENROLLMENTS.CREATE"),
+  validateBody(bulkEnrollStudentsSchema),
+  bulkEnrollStudentsController,
+);
+
 router.get(
   "/:id",
   requirePermission("SCHOOL.ENROLLMENTS.VIEW"),
   getEnrollmentByIdController,
 );
 
-/**
- * PATCH /api/v1/enrollments/:id
- * Update enrollment information.
- */
 router.patch(
   "/:id",
   requirePermission("SCHOOL.ENROLLMENTS.UPDATE"),
@@ -81,20 +72,12 @@ router.patch(
   updateEnrollmentController,
 );
 
-/**
- * PATCH /api/v1/enrollments/:id/deactivate
- * Withdraw or deactivate an enrollment.
- */
 router.patch(
   "/:id/deactivate",
   requirePermission("SCHOOL.ENROLLMENTS.WITHDRAW"),
   deactivateEnrollmentController,
 );
 
-/**
- * PATCH /api/v1/enrollments/:id/change-placement
- * Transfer a student to another class or section.
- */
 router.patch(
   "/:id/change-placement",
   requirePermission("SCHOOL.ENROLLMENTS.TRANSFER"),

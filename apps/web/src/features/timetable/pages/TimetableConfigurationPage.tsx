@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "re
 import { motion } from "framer-motion";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
   ArrowLeft,
   ArrowRight,
@@ -197,20 +198,23 @@ function PeriodForm({ initial, pending, onCancel, onSubmit }: {
   </form>;
 }
 
-function BreakForm({ initial, pending, onCancel, onSubmit }: {
+function BreakForm({ initial, pending, activePeriods, onCancel, onSubmit }: {
   initial?: TimetableBreak;
   pending: boolean;
+  activePeriods: TimetablePeriod[];
   onCancel: () => void;
   onSubmit: (input: CreateTimetableBreakInput | UpdateTimetableBreakInput) => void;
 }) {
   const [name, setName] = useState(initial?.name ?? "Morning Break");
-  const [afterPeriod, setAfterPeriod] = useState(String(initial?.afterPeriod ?? 2));
+  const [afterPeriod, setAfterPeriod] = useState(
+    String(initial?.afterPeriod ?? activePeriods[0]?.sequence ?? 0),
+  );
   const [durationMinutes, setDurationMinutes] = useState(String(initial?.durationMinutes ?? 20));
   const [type, setType] = useState<TimetableBreakType>(initial?.type ?? "BREAK");
   return <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); onSubmit({ name, afterPeriod: Number(afterPeriod), durationMinutes: Number(durationMinutes), type }); }}>
     <div><label className={labelClass}>Break name</label><input className={inputClass} value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={60} /></div>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div><label className={labelClass}>After period</label><input type="number" min={0} max={20} className={inputClass} value={afterPeriod} onChange={(event) => setAfterPeriod(event.target.value)} required /><p className="mt-1 text-xs text-[var(--color-text-muted)]">Use 0 for a break before Period 1.</p></div>
+      <div><label className={labelClass}>Break position</label><select className={inputClass} value={afterPeriod} onChange={(event) => setAfterPeriod(event.target.value)} required><option value="0">Before Period 1</option>{activePeriods.map((period) => <option key={period.id} value={period.sequence}>After {period.name}</option>)}</select><p className="mt-1 text-xs text-[var(--color-text-muted)]">Only active teaching periods are available as break positions.</p></div>
       <div><label className={labelClass}>Duration (minutes)</label><input type="number" min={1} max={240} className={inputClass} value={durationMinutes} onChange={(event) => setDurationMinutes(event.target.value)} required /></div>
     </div>
     <div><label className={labelClass}>Break type</label><select className={inputClass} value={type} onChange={(event) => setType(event.target.value as TimetableBreakType)}><option value="BREAK">Break</option><option value="LUNCH">Lunch</option><option value="ASSEMBLY">Assembly</option><option value="OTHER">Other</option></select></div>
@@ -317,7 +321,34 @@ export default function TimetableConfigurationPage() {
     setPeriodModal(false);
   }
 
+  function openCreateBreak() {
+    if (activePeriodCount === 0) {
+      setActiveTab("periods");
+      toast.error("Create or generate at least one active teaching period before adding a break.", {
+        description: "A break must be placed before the first period or after an existing active period.",
+      });
+      return;
+    }
+    setEditingBreak(undefined);
+    setBreakModal(true);
+  }
+
   async function handleBreakSubmit(input: CreateTimetableBreakInput | UpdateTimetableBreakInput) {
+    const hasActivePeriods = (selected?.periods.some((period) => period.isActive) ?? false);
+    if (!hasActivePeriods) {
+      setActiveTab("periods");
+      toast.error("Create or generate at least one active teaching period before adding a break.");
+      return;
+    }
+
+    const isValidPosition = input.afterPeriod === 0 || Boolean(
+      selected?.periods.some((period) => period.isActive && period.sequence === input.afterPeriod),
+    );
+    if (!isValidPosition) {
+      toast.error("Choose a break position that matches an active teaching period.");
+      return;
+    }
+
     if (editingBreak) await updateBreak.mutateAsync({ breakId: editingBreak.id, input: input as UpdateTimetableBreakInput });
     else await createBreak.mutateAsync(input as CreateTimetableBreakInput);
 
@@ -427,7 +458,8 @@ export default function TimetableConfigurationPage() {
                   </div>)}
                 </div>}
               </div> : <div className="p-4 sm:p-5">
-                <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h4 className="text-sm font-semibold text-[var(--color-text)]">Breaks and non-teaching intervals</h4><p className="mt-1 text-xs leading-5 text-[var(--color-text-muted)]">A break is placed after a period and shifts automatically generated periods that follow it.</p></div><button type="button" className={primaryButton} onClick={() => { setEditingBreak(undefined); setBreakModal(true); }}><Plus size={15} /> Add break</button></div>
+                <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h4 className="text-sm font-semibold text-[var(--color-text)]">Breaks and non-teaching intervals</h4><p className="mt-1 text-xs leading-5 text-[var(--color-text-muted)]">A break is placed after a period and shifts automatically generated periods that follow it.</p></div><button type="button" className={primaryButton} onClick={openCreateBreak} disabled={activePeriodCount === 0} title={activePeriodCount === 0 ? "Create or generate a period before adding a break" : undefined}><Plus size={15} /> Add break</button></div>
+                {activePeriodCount === 0 ? <div className="mb-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-[var(--color-text-muted)]">Create a manual period or generate automatic periods in the <strong>Periods</strong> tab before adding a break. Break positions must refer to an existing active period.</div> : null}
                 {selected.mode === "AUTOMATIC" && selected.periods.length > 0 ? <div className="mb-4 flex flex-col gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs leading-5 text-[var(--color-text-muted)]">After adding or changing breaks, regenerate periods so the break durations are reflected in the next period start times.</p><button type="button" className={secondaryButton} onClick={() => void handleGeneratePeriods()} disabled={generatePeriods.isPending}><RefreshCw size={14} /> {generatePeriods.isPending ? "Regenerating…" : "Regenerate periods"}</button></div> : null}
                 {selected.breaks.length === 0 ? <div className="rounded-xl border border-dashed border-[var(--color-border)] px-4 py-9 text-center"><Utensils size={25} className="mx-auto text-[var(--color-text-muted)]" /><p className="mt-2 text-sm font-semibold text-[var(--color-text)]">No breaks configured</p><p className="mt-1 text-xs text-[var(--color-text-muted)]">Add morning break, lunch or assembly intervals.</p></div> : <div className="space-y-2">{selected.breaks.map((item) => <div key={item.id} className="flex flex-col gap-3 rounded-xl border border-[var(--color-border)] p-3 sm:flex-row sm:items-center sm:justify-between"><div className="flex min-w-0 items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700"><Utensils size={17} /></div><div className="min-w-0"><p className="truncate text-sm font-semibold text-[var(--color-text)]">{item.name}</p><p className="mt-0.5 text-xs text-[var(--color-text-muted)]">After Period {item.afterPeriod} · {item.durationMinutes} minutes · {item.type.toLowerCase()}</p></div></div><div className="flex justify-end gap-1"><button type="button" onClick={() => { setEditingBreak(item); setBreakModal(true); }} className="rounded-lg p-2 text-[var(--color-text-muted)] hover:bg-[var(--color-primary-soft)]" aria-label={`Edit ${item.name}`}><Edit3 size={15} /></button><button type="button" onClick={() => confirmDeleteBreak(item)} className="rounded-lg p-2 text-[var(--color-text-muted)] hover:bg-red-500/10 hover:text-red-600" aria-label={`Remove ${item.name}`}><Trash2 size={15} /></button></div></div>)}</div>}
               </div>}
@@ -495,7 +527,7 @@ export default function TimetableConfigurationPage() {
 
       {configurationModal ? <Modal title={editingConfiguration ? "Edit timetable configuration" : "Create timetable configuration"} description="Define the standard school day. You can add or edit periods and breaks after saving." onClose={() => setConfigurationModal(false)}><ConfigurationForm initial={editingConfiguration} pending={createConfiguration.isPending || updateConfiguration.isPending} onCancel={() => setConfigurationModal(false)} onSubmit={handleConfigurationSubmit} /></Modal> : null}
       {periodModal && selected ? <Modal title={editingPeriod ? "Edit teaching period" : "Add teaching period"} description="Set a unique period sequence and a time range that does not overlap another active period." onClose={() => setPeriodModal(false)}><PeriodForm initial={editingPeriod} pending={createPeriod.isPending || updatePeriod.isPending} onCancel={() => setPeriodModal(false)} onSubmit={handlePeriodSubmit} /></Modal> : null}
-      {breakModal && selected ? <Modal title={editingBreak ? "Edit break" : "Add break"} description="Choose where the break appears in the school day and how long it lasts." onClose={() => setBreakModal(false)}><BreakForm initial={editingBreak} pending={createBreak.isPending || updateBreak.isPending} onCancel={() => setBreakModal(false)} onSubmit={handleBreakSubmit} /></Modal> : null}
+      {breakModal && selected ? <Modal title={editingBreak ? "Edit break" : "Add break"} description="Choose where the break appears in the school day and how long it lasts." onClose={() => setBreakModal(false)}><BreakForm initial={editingBreak} pending={createBreak.isPending || updateBreak.isPending} activePeriods={selected.periods.filter((period) => period.isActive)} onCancel={() => setBreakModal(false)} onSubmit={handleBreakSubmit} /></Modal> : null}
     </div>
   );
 }

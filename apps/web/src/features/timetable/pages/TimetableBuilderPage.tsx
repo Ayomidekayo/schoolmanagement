@@ -157,6 +157,10 @@ function TimetableBuilderPage() {
     >;
     programEnabled?: boolean;
     programLabel?: string;
+    // Supplied by the school configuration in the builder-options response.
+    // Fall back to returned section rows for backward compatibility until the
+    // API exposes the setting on every deployment.
+    sectionEnabled?: boolean;
     academicContext?: {
       campusId: string | null;
       academicSessionId: string;
@@ -175,6 +179,13 @@ function TimetableBuilderPage() {
   const [scheduleId, setScheduleId] = useState("");
   const [slot, setSlot] = useState<{ day: TimetableDay; periodId: string; entry?: TimetableEntry } | null>(null);
 
+  const classes = options?.classes ?? [];
+  // Respect the school's actual feature setting. The data fallback keeps this
+  // UI compatible with older builder-options responses until sectionEnabled is
+  // included by the API.
+  const sectionEnabled = options?.sectionEnabled ??
+    classes.some((item) => (item.sections ?? []).length > 0);
+
   useEffect(() => {
     const nextScope = getScopeFromSearchParams(searchParams);
     const nextClassId = searchParams.get("classId") ?? "";
@@ -187,6 +198,16 @@ function TimetableBuilderPage() {
     setSlot(null);
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!options) return;
+    if (!sectionEnabled && scope === "SECTION") {
+      setScope("CLASS");
+      setSectionId("");
+      setScheduleId("");
+      setSlot(null);
+    }
+  }, [options, sectionEnabled, scope]);
+
   const scheduleQuery = useTimetable(scheduleId);
   const schedule = scheduleQuery.data;
   const openMutation = useOpenTimetable();
@@ -196,7 +217,6 @@ function TimetableBuilderPage() {
   const updateEntryMutation = useUpdateTimetableEntry(scheduleId);
   const deleteEntryMutation = useDeleteTimetableEntry(scheduleId);
 
-  const classes = options?.classes ?? [];
   const teachers = options?.teachers ?? [];
   const configuration = options?.configuration ?? null;
   const academicContext = options?.academicContext ?? null;
@@ -211,7 +231,7 @@ function TimetableBuilderPage() {
 
   const hasCompleteTarget =
     (scope === "SCHOOL" || Boolean(classId)) &&
-    (scope !== "SECTION" || Boolean(sectionId));
+    (scope !== "SECTION" || (sectionEnabled && Boolean(sectionId)));
 
   const currentTimetableQuery = useCurrentTimetable(
     currentTarget,
@@ -405,7 +425,9 @@ function TimetableBuilderPage() {
     ? "School-wide activities"
     : schedule?.scope === "SECTION"
       ? `${selectedClass?.name ?? "Class"} · ${(selectedClass?.sections ?? []).find((section) => section.id === schedule.sectionId)?.name ?? "Section"}`
-      : `${selectedClass?.name ?? "Class"} · All sections`;
+      : sectionEnabled
+        ? `${selectedClass?.name ?? "Class"} · All sections`
+        : `${selectedClass?.name ?? "Class"}`;
 
   if (optionsQuery.isLoading) {
     return <div className="flex min-h-[50vh] items-center justify-center text-sm text-[var(--color-text-muted)]"><Loader2 className="mr-2 animate-spin" size={18} /> Loading timetable setup…</div>;
@@ -517,7 +539,7 @@ function TimetableBuilderPage() {
           <div><p className="text-[10px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">Current term</p><p className="mt-1 text-sm font-semibold text-[var(--color-text)]">{academicContext?.termName ?? "Not configured"}</p></div>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <label><span className={labelClass}>Timetable type</span><select className={inputClass} value={scope} onChange={(event) => changeTarget(() => { setScope(event.target.value as TimetableScope); setClassId(""); setSectionId(""); })}><option value="CLASS">Class timetable · all sections</option><option value="SECTION">Individual section timetable</option><option value="SCHOOL">School-wide timetable</option></select></label>
+          <label><span className={labelClass}>Timetable type</span><select className={inputClass} value={scope} onChange={(event) => changeTarget(() => { setScope(event.target.value as TimetableScope); setClassId(""); setSectionId(""); })}><option value="CLASS">{sectionEnabled ? "Class timetable · all sections" : "Class timetable"}</option>{sectionEnabled ? <option value="SECTION">Individual section timetable</option> : null}<option value="SCHOOL">School-wide timetable</option></select></label>
           {scope !== "SCHOOL" ? <label><span className={labelClass}>Class</span><select className={inputClass} value={classId} onChange={(event) => changeTarget(() => { setClassId(event.target.value); setSectionId(""); })}><option value="">Select class</option>{classes.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.code})</option>)}</select></label> : <div className="flex items-end"><div className="w-full rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-primary-soft)]/40 px-3 py-3 text-xs leading-5 text-[var(--color-text-muted)]">School-wide timetables are for common activities such as assembly, sports, clubs and shared events.</div></div>}
           {scope === "SECTION" ? <label><span className={labelClass}>Section</span><select className={inputClass} value={sectionId} onChange={(event) => changeTarget(() => setSectionId(event.target.value))} disabled={!selectedClass}><option value="">Select section</option>{(selectedClass?.sections ?? []).map((section) => <option key={section.id} value={section.id}>{section.name} ({section.code})</option>)}</select></label> : null}
         </div>
@@ -525,7 +547,9 @@ function TimetableBuilderPage() {
           <p className="text-xs leading-5 text-[var(--color-text-muted)]">
             {scope === "SCHOOL"
               ? "School-wide activities such as assembly, sports, clubs and shared events."
-              : "Existing published schedules open in read-only mode. Changes are made in a separate draft version."}
+              : scope === "CLASS" && !sectionEnabled
+                ? "This timetable applies to the whole class. No section selection is required for this school."
+                : "Existing published schedules open in read-only mode. Changes are made in a separate draft version."}
           </p>
           {!publishedSchedule && !draftSchedule ? (
             <button

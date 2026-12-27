@@ -38,7 +38,12 @@ import type {
   OnboardingProgramInput,
   OnboardingSubjectInput,
 } from "../types/onboarding.types";
-import { useAcademicTemplates, useCompleteSchoolOnboarding } from "../hook/useOnboarding";
+import {
+  useAcademicTemplates,
+  useCompleteSchoolOnboarding,
+  useSchoolOnboardingSummary,
+} from "../hook/useOnboarding";
+import CompletedOnboardingSummary from "../components/CompletedOnboardingSummary";
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
@@ -107,6 +112,10 @@ export default function OnboardingPage() {
   const [currentTermCode, setCurrentTermCode] =
     useState("");
 
+  // Existing onboarding always created the template's suggested sections.
+  // Keep that behaviour by default; schools without sections can opt out.
+  const [sectionEnabled, setSectionEnabled] = useState(true);
+
   const [programEnabled, setProgramEnabled] =
     useState(false);
 
@@ -131,6 +140,10 @@ export default function OnboardingPage() {
 
   const onboardingMutation =
     useCompleteSchoolOnboarding();
+
+  // Always check the authenticated school's persisted setup before showing
+  // the editable wizard. Completed schools receive a read-only snapshot.
+  const onboardingSummaryQuery = useSchoolOnboardingSummary();
 
   const selectedTemplate = useMemo(
     () =>
@@ -573,6 +586,7 @@ export default function OnboardingPage() {
       sessionStartDate: sessionStartDate || undefined,
       sessionEndDate: sessionEndDate || undefined,
       currentTermCode,
+      sectionEnabled,
       programEnabled,
       programLabel: programLabel.trim() || "Department",
       programs: programEnabled
@@ -625,6 +639,27 @@ export default function OnboardingPage() {
     }
   }
 
+
+  if (onboardingSummaryQuery.isLoading) {
+    return <OnboardingLoading />;
+  }
+
+  if (onboardingSummaryQuery.isError) {
+    return (
+      <OnboardingSummaryError
+        onRetry={() => void onboardingSummaryQuery.refetch()}
+      />
+    );
+  }
+
+  if (onboardingSummaryQuery.data?.onboardingCompleted === true) {
+    return (
+      <CompletedOnboardingSummary
+        data={onboardingSummaryQuery.data}
+        onGoToDashboard={() => navigate("/dashboard", { replace: true })}
+      />
+    );
+  }
 
   if (step >= 2 && templatesLoading) {
     return (
@@ -896,6 +931,8 @@ export default function OnboardingPage() {
                                     classCount={classCount}
                                     sectionCount={sectionCount}
                                     termCount={termCount}
+                                    sectionEnabled={sectionEnabled}
+                                    onSectionEnabledChange={setSectionEnabled}
                                   />
                                 )}
 
@@ -951,8 +988,9 @@ export default function OnboardingPage() {
                                     currentTermCode={currentTermCode}
                                     levelCount={levelCount}
                                     classCount={classCount}
-                                    sectionCount={sectionCount}
+                                    sectionCount={sectionEnabled ? sectionCount : 0}
                                     termCount={termCount}
+                                    sectionEnabled={sectionEnabled}
                                     programEnabled={programEnabled}
                                     programLabel={programLabel}
                                     programs={programs}
@@ -1357,6 +1395,8 @@ interface ReviewStepProps {
   classCount: number;
   sectionCount: number;
   termCount: number;
+  sectionEnabled: boolean;
+  onSectionEnabledChange: (enabled: boolean) => void;
 }
 
 function ReviewStep({
@@ -1365,6 +1405,8 @@ function ReviewStep({
   classCount,
   sectionCount,
   termCount,
+  sectionEnabled,
+  onSectionEnabledChange,
 }: ReviewStepProps) {
   return (
     <section className="p-4 sm:p-7 lg:p-9">
@@ -1396,8 +1438,8 @@ function ReviewStep({
           icon={
             <Users className="h-4 w-4" />
           }
-          value={sectionCount}
-          label="Sections"
+          value={sectionEnabled ? sectionCount : 0}
+          label={sectionEnabled ? "Sections to create" : "Sections disabled"}
         />
 
         <SummaryMetric
@@ -1407,6 +1449,113 @@ function ReviewStep({
           value={termCount}
           label="Terms"
         />
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-900/40">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--onboarding-primary)]">
+            Class organisation
+          </p>
+          <h3 className="mt-2 text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+            Does your school divide classes into sections?
+          </h3>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+            This is a school-specific setting. It does not change the selected
+            curriculum or academic template.
+          </p>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2" role="group" aria-label="Class section configuration">
+          <button
+            type="button"
+            aria-pressed={sectionEnabled}
+            onClick={() => onSectionEnabledChange(true)}
+            className={[
+              "rounded-xl border p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D5AD63]/25",
+              sectionEnabled
+                ? "border-[#D5AD63] bg-[#F8F5EF] shadow-sm dark:bg-[#D5AD63]/10"
+                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900",
+            ].join(" ")}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">
+                  Yes, we use sections
+                </span>
+                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                  Classes are divided into groups, such as JSS 1A, JSS 1B and
+                  JSS 1C.
+                </p>
+              </div>
+              <span
+                className={[
+                  "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px]",
+                  sectionEnabled
+                    ? "border-[#173653] bg-[#173653] text-white"
+                    : "border-slate-300 text-transparent dark:border-slate-600",
+                ].join(" ")}
+                aria-hidden="true"
+              >
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+            </div>
+            <span className="mt-3 inline-flex rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Example: JSS 1A
+            </span>
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={!sectionEnabled}
+            onClick={() => onSectionEnabledChange(false)}
+            className={[
+              "rounded-xl border p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D5AD63]/25",
+              !sectionEnabled
+                ? "border-[#D5AD63] bg-[#F8F5EF] shadow-sm dark:bg-[#D5AD63]/10"
+                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900",
+            ].join(" ")}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">
+                  No, we do not use sections
+                </span>
+                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                  Students belong directly to the class, such as JSS 1, JSS 2
+                  and JSS 3.
+                </p>
+              </div>
+              <span
+                className={[
+                  "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px]",
+                  !sectionEnabled
+                    ? "border-[#173653] bg-[#173653] text-white"
+                    : "border-slate-300 text-transparent dark:border-slate-600",
+                ].join(" ")}
+                aria-hidden="true"
+              >
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+            </div>
+            <span className="mt-3 inline-flex rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Example: JSS 1
+            </span>
+          </button>
+        </div>
+
+        {!sectionEnabled && (
+          <p className="mt-4 rounded-xl border border-[#D5AD63]/30 bg-[#F8F5EF] px-3.5 py-3 text-xs leading-5 text-[#536575] dark:bg-[#D5AD63]/10 dark:text-slate-300">
+            The suggested sections shown in this template will not be created.
+            Your school will use whole-class enrolment and attendance instead.
+          </p>
+        )}
+
+        {sectionEnabled && sectionCount === 0 && (
+          <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-5 text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+            This template has no preset section suggestions. You can create
+            sections for your classes later from your school settings.
+          </p>
+        )}
       </div>
 
       <div className="mt-8 space-y-4">
@@ -1459,28 +1608,27 @@ function ReviewStep({
                         </span>
                       </div>
 
-                      {academicClass
-                        .sections
-                        .length >
-                        0 && (
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {academicClass.sections.map(
-                            (
-                              section,
-                            ) => (
+                      {sectionEnabled ? (
+                        academicClass.sections.length > 0 ? (
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {academicClass.sections.map((section) => (
                               <span
-                                key={
-                                  section.id
-                                }
+                                key={section.id}
                                 className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
                               >
-                                {
-                                  section.name
-                                }
+                                {section.name}
                               </span>
-                            ),
-                          )}
-                        </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="mt-2 text-[10px] text-slate-400">
+                            No preset sections
+                          </p>
+                        )
+                      ) : (
+                        <p className="mt-2 inline-flex rounded-md bg-[#F5F0E7] px-2 py-1 text-[10px] font-semibold text-[#806238] dark:bg-[#D5AD63]/10 dark:text-[#D5AD63]">
+                          Whole class · no sections
+                        </p>
                       )}
                     </div>
                   ),
@@ -2527,6 +2675,7 @@ interface ConfirmStepProps {
   classCount: number;
   sectionCount: number;
   termCount: number;
+  sectionEnabled: boolean;
   programEnabled: boolean;
   programLabel: string;
   programs: OnboardingProgramInput[];
@@ -2545,6 +2694,7 @@ function ConfirmStep({
   classCount,
   sectionCount,
   termCount,
+  sectionEnabled,
   programEnabled,
   programLabel,
   programs,
@@ -2623,7 +2773,24 @@ function ConfirmStep({
           }
           label="Academic structure"
           value={`${levelCount} levels`}
-          description={`${classCount} classes • ${sectionCount} sections • ${termCount} terms`}
+          description={
+            sectionEnabled
+              ? `${classCount} classes • ${sectionCount > 0 ? `${sectionCount} sections` : "sections enabled"} • ${termCount} terms`
+              : `${classCount} classes • whole-class structure • ${termCount} terms`
+          }
+        />
+
+        <ReviewCard
+          icon={<Users className="h-4 w-4" />}
+          label="Class sections"
+          value={sectionEnabled ? "Enabled" : "Not used"}
+          description={
+            sectionEnabled
+              ? sectionCount > 0
+                ? `${sectionCount} template section suggestions will be created`
+                : "No preset sections; you can add them later"
+              : "Students will be enrolled and marked present by class"
+          }
         />
 
         <ReviewCard
@@ -2745,8 +2912,13 @@ function ConfirmStep({
 
             <p className="mt-1 text-xs leading-5 text-emerald-700/80 dark:text-emerald-400/80">
               SchoolOS will create your academic
-              session, terms, levels, classes and
-              sections{programEnabled ? `, ${programLabel.toLowerCase()}s` : ""}, and {subjects.length} subjects with their class allocations from this setup.
+              session, terms, levels and classes
+              {sectionEnabled
+                ? sectionCount > 0
+                  ? ` with ${sectionCount} suggested sections`
+                  : " with sections enabled; you can add sections later"
+                : " without separate sections"}
+              {programEnabled ? `, ${programLabel.toLowerCase()}s` : ""}, and {subjects.length} subjects with their class allocations from this setup.
             </p>
           </div>
         </div>
@@ -2907,9 +3079,9 @@ function FormField({
 
 function OnboardingLoading() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--onboarding-background)] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#F4F3EF] px-4 py-8">
       <div className="text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--onboarding-primary)] text-white shadow-lg shadow-[var(--onboarding-primary)]/20">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#173653] text-white shadow-lg shadow-[#173653]/20">
           <Loader2 className="h-5 w-5 animate-spin" />
         </div>
 
@@ -2920,6 +3092,35 @@ function OnboardingLoading() {
         <p className="mt-1 text-sm text-slate-500">
           Preparing your academic options...
         </p>
+      </div>
+    </div>
+  );
+}
+
+function OnboardingSummaryError({
+  onRetry,
+}: {
+  onRetry: () => void;
+}) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#F4F3EF] px-4 py-8">
+      <div className="w-full max-w-md rounded-3xl border border-[#E6E0D5] bg-white p-6 text-center shadow-sm sm:p-8">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5F0E7] text-[#173653]">
+          <School className="h-5 w-5" />
+        </div>
+        <h2 className="mt-5 text-lg font-bold text-[#173653]">
+          Unable to check your school setup
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-slate-500">
+          SchoolOS could not retrieve your saved school configuration. Please retry before continuing.
+        </p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#173653] px-5 text-sm font-semibold text-white transition hover:bg-[#21496B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5AD63] focus-visible:ring-offset-2 sm:w-auto"
+        >
+          Retry
+        </button>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 /**
  * Attendance domain types.
- * Keep these types close to the attendance feature, following the
- * explicit interface style used by the Academic Class module.
+ * Keep these types close to the attendance feature.
  */
 
 export type AttendanceSessionStatusValue = "OPEN" | "CLOSED";
@@ -13,10 +12,7 @@ export type AttendanceStatusValue =
   | "LATE"
   | "EXCUSED";
 
-export type MarkableAttendanceStatus = Exclude<
-  AttendanceStatusValue,
-  "UNMARKED"
->;
+export type MarkableAttendanceStatus = Exclude<AttendanceStatusValue, "UNMARKED">;
 
 export type AttendanceMethodValue =
   | "MANUAL"
@@ -25,10 +21,7 @@ export type AttendanceMethodValue =
   | "BIOMETRIC"
   | "IMPORT";
 
-export type AttendanceCorrectionStatusValue =
-  | "PENDING"
-  | "APPROVED"
-  | "REJECTED";
+export type AttendanceCorrectionStatusValue = "PENDING" | "APPROVED" | "REJECTED";
 
 export interface AttendanceStudentSummary {
   id: string;
@@ -40,6 +33,7 @@ export interface AttendanceStudentSummary {
 
 export interface AttendanceSessionListQuery {
   classId?: string;
+  /** Filter for one section; omitted means all sections and sectionless sessions. */
   sectionId?: string;
   academicSessionId?: string;
   termId?: string;
@@ -68,7 +62,8 @@ export interface OpenAttendanceSessionInput {
   academicSessionId: string;
   termId?: string | null;
   classId: string;
-  sectionId: string;
+  /** Required when sectionEnabled=true; omitted/null for sectionless schools. */
+  sectionId?: string | null;
   attendanceDate: string;
 }
 

@@ -438,28 +438,38 @@ export async function completeOnboarding(
       );
 
       // Flatten every class's sections into one bulk insert.
-      const sectionCreateData = template.levels.flatMap((templateLevel) =>
-        templateLevel.classes.flatMap((templateClass) => {
-          const classId = createdClassIdsByTemplateCode.get(
-            normalizeCode(templateClass.code),
+    const sectionEnabled = input.sectionEnabled ?? true;
+
+const sectionCreateData = sectionEnabled
+  ? template.levels.flatMap((templateLevel) =>
+      templateLevel.classes.flatMap((templateClass) => {
+        const classId = createdClassIdsByTemplateCode.get(
+          normalizeCode(templateClass.code),
+        );
+
+        if (!classId) {
+          throw new Error(
+            `Unable to resolve school class "${templateClass.code}"`,
           );
-          if (!classId) {
-            throw new Error(`Unable to resolve school class "${templateClass.code}"`);
-          }
+        }
 
-          return templateClass.sections.map((section) => ({
-            classId,
-            name: section.name,
-            code: section.code,
-            sequence: section.sequence,
-            isActive: true,
-          }));
-        }),
-      );
+        return templateClass.sections.map((section) => ({
+          classId,
+          name: section.name,
+          code: section.code,
+          sequence: section.sequence,
+          isActive: true,
+        }));
+      }),
+    )
+  : [];
 
-      if (sectionCreateData.length) {
-        await tx.section.createMany({ data: sectionCreateData });
-      }
+if (sectionCreateData.length > 0) {
+  await tx.section.createMany({
+    data: sectionCreateData,
+  });
+}
+
 
       // Create programmes in bulk and then create all programme/class links in bulk.
       const programCreateData = programsToCreate.map((programInput) => ({
@@ -568,26 +578,30 @@ export async function completeOnboarding(
         await tx.classSubject.createMany({ data: classSubjectCreateData });
       }
 
-      await tx.schoolConfiguration.upsert({
-        where: { schoolId },
-        update: {
-          academicTemplateId: template.id,
-          schoolType: input.schoolType,
-          educationSystem: input.educationSystem,
-          programEnabled: programsEnabled,
-          programLabel,
-          onboardingCompleted: true,
-        },
-        create: {
-          schoolId,
-          academicTemplateId: template.id,
-          schoolType: input.schoolType,
-          educationSystem: input.educationSystem,
-          programEnabled: programsEnabled,
-          programLabel,
-          onboardingCompleted: true,
-        },
-      });
+  await tx.schoolConfiguration.upsert({
+  where: { schoolId },
+
+  update: {
+    academicTemplateId: template.id,
+    schoolType: input.schoolType,
+    educationSystem: input.educationSystem,
+    programEnabled: programsEnabled,
+    programLabel,
+    sectionEnabled,
+    onboardingCompleted: true,
+  },
+
+  create: {
+    schoolId,
+    academicTemplateId: template.id,
+    schoolType: input.schoolType,
+    educationSystem: input.educationSystem,
+    programEnabled: programsEnabled,
+    programLabel,
+    sectionEnabled,
+    onboardingCompleted: true,
+  },
+});
 
       const currentTerm = createdTerms.find(
         (term) => term.templateTermCode === currentTemplateTerm.code,
@@ -616,4 +630,230 @@ export async function completeOnboarding(
       timeout: 60_000,
     },
   );
+}
+
+
+export async function getSchoolOnboardingSummary(schoolId: string) {
+  const configuration = await prisma.schoolConfiguration.findFirst({
+    where: {
+      schoolId,
+      isDeleted: false,
+    },
+    select: {
+      onboardingCompleted: true,
+      schoolType: true,
+      educationSystem: true,
+      sectionEnabled: true,
+      programEnabled: true,
+      programLabel: true,
+      academicPeriodLabel: true,
+      levelLabel: true,
+      academicTemplate: {
+        select: {
+          id: true,
+          name: true,
+          code: true,
+          description: true,
+        },
+      },
+    },
+  });
+
+  if (!configuration) {
+    return {
+      onboardingCompleted: false,
+      configuration: null,
+      levels: [],
+      programs: [],
+      subjects: [],
+      academicSession: null,
+    };
+  }
+
+  if (!configuration.onboardingCompleted) {
+    return {
+      onboardingCompleted: false,
+      configuration,
+      levels: [],
+      programs: [],
+      subjects: [],
+      academicSession: null,
+    };
+  }
+
+  const [levels, programs, subjects, academicSession] = await Promise.all([
+    prisma.level.findMany({
+      where: {
+        schoolId,
+        isDeleted: false,
+        isActive: true,
+      },
+      orderBy: { sequence: "asc" },
+      select: {
+        id: true,
+        name: true,
+        code: true,
+        sequence: true,
+        classes: {
+          where: {
+            schoolId,
+            isDeleted: false,
+            isActive: true,
+          },
+          orderBy: [{ sequence: "asc" }, { name: "asc" }],
+          select: {
+            id: true,
+            name: true,
+            code: true,
+            sequence: true,
+            sections: {
+              where: {
+                isDeleted: false,
+                isActive: true,
+              },
+              orderBy: [{ sequence: "asc" }, { name: "asc" }],
+              select: {
+                id: true,
+                name: true,
+                code: true,
+                sequence: true,
+              },
+            },
+          },
+        },
+      },
+    }),
+
+    prisma.program.findMany({
+      where: {
+        schoolId,
+        isDeleted: false,
+        isActive: true,
+      },
+      orderBy: { name: "asc" },
+      select: {
+        id: true,
+        name: true,
+        code: true,
+        description: true,
+        programClasses: {
+          where: {
+            schoolId,
+            isActive: true,
+            academicClass: {
+              schoolId,
+              isDeleted: false,
+              isActive: true,
+            },
+          },
+          select: {
+            academicClass: {
+              select: {
+                id: true,
+                name: true,
+                code: true,
+              },
+            },
+          },
+        },
+      },
+    }),
+
+    prisma.subject.findMany({
+      where: {
+        schoolId,
+        isDeleted: false,
+        isActive: true,
+      },
+      orderBy: { name: "asc" },
+      select: {
+        id: true,
+        name: true,
+        code: true,
+        description: true,
+        isCompulsory: true,
+        classSubjects: {
+          where: {
+            schoolId,
+            isDeleted: false,
+            isActive: true,
+          },
+          select: {
+            isCompulsory: true,
+            class: {
+              select: {
+                id: true,
+                name: true,
+                code: true,
+              },
+            },
+            program: {
+              select: {
+                id: true,
+                name: true,
+                code: true,
+              },
+            },
+          },
+        },
+      },
+    }),
+
+    prisma.academicSession.findFirst({
+      where: {
+        schoolId,
+        isCurrent: true,
+        isDeleted: false,
+      },
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        name: true,
+        startDate: true,
+        endDate: true,
+        terms: {
+          where: { isDeleted: false },
+          orderBy: { sequence: "asc" },
+          select: {
+            id: true,
+            name: true,
+            sequence: true,
+            isCurrent: true,
+            startDate: true,
+            endDate: true,
+          },
+        },
+      },
+    }),
+  ]);
+
+  return {
+    onboardingCompleted: true,
+    configuration,
+    levels,
+    programs: programs.map((program) => ({
+      id: program.id,
+      name: program.name,
+      code: program.code,
+      description: program.description,
+      classes: program.programClasses.map((mapping) => mapping.academicClass),
+    })),
+    subjects: subjects.map((subject) => ({
+      id: subject.id,
+      name: subject.name,
+      code: subject.code,
+      description: subject.description,
+      isCompulsory: subject.isCompulsory,
+      classMappings: subject.classSubjects.map((mapping) => ({
+        classId: mapping.class.id,
+        className: mapping.class.name,
+        classCode: mapping.class.code,
+        programId: mapping.program?.id ?? null,
+        programName: mapping.program?.name ?? null,
+        programCode: mapping.program?.code ?? null,
+        isCompulsory: mapping.isCompulsory,
+      })),
+    })),
+    academicSession,
+  };
 }

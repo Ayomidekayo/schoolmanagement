@@ -1,6 +1,6 @@
 import { Router } from 'express'
 
-import { completeSchoolOnboardingController } from './onboarding.controller.js'
+import { completeSchoolOnboardingController, getSchoolOnboardingSummaryController } from './onboarding.controller.js'
 
 import { authenticate } from '../../../middleware/auth.middleware.js'
 
@@ -17,7 +17,14 @@ const router = Router()
  * School onboarding requires authentication.
  */
 router.use(authenticate)
-
+/*
+ * Retrieve the current school's onboarding summary.
+ */
+router.get(
+  "/summary",
+  requirePermission("SCHOOL.ACADEMICS.VIEW"),
+  getSchoolOnboardingSummaryController,
+);
 /*
  * Completing academic setup changes the school's
  * academic structure, so it requires academic

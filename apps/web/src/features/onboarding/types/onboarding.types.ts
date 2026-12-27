@@ -143,7 +143,7 @@ export interface CompleteSchoolOnboardingInput {
   sessionStartDate?: string;
   sessionEndDate?: string;
   currentTermCode: string;
-
+sectionEnabled?: boolean;
   /** Whether the school wants to use departments/programmes. */
   programEnabled?: boolean;
 
@@ -170,10 +170,10 @@ export interface CompleteSchoolOnboardingResponse {
   programsCreated: number;
   programClassMappingsCreated: number;
 
-  /** Subject creation counts returned by the backend. */
   subjectsCreated?: number;
   classSubjectMappingsCreated?: number;
 
+  sectionEnabled: boolean;
   programEnabled: boolean;
   programLabel: string;
 }

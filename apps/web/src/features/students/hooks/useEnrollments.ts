@@ -1,255 +1,3 @@
-// import {
-//   useMutation,
-//   useQuery,
-//   useQueryClient,
-// } from "@tanstack/react-query";
-
-// import { toast } from "sonner";
-
-// import {
-//   createEnrollment,
-//   deactivateEnrollment,
-//   getEnrollment,
-//   getEnrollments,
-//   updateEnrollment,
-//   type CreateEnrollmentInput,
-//   type EnrollmentListQuery,
-//   type UpdateEnrollmentInput,
-// } from "../api/enrollment.api";
-
-// export const enrollmentKeys = {
-//   all: ["enrollments"] as const,
-
-//   lists: () =>
-//     [...enrollmentKeys.all, "list"] as const,
-
-//   list: (query: EnrollmentListQuery) =>
-//     [...enrollmentKeys.lists(), query] as const,
-
-//   details: () =>
-//     [...enrollmentKeys.all, "detail"] as const,
-
-//   detail: (id: string) =>
-//     [...enrollmentKeys.details(), id] as const,
-
-//   student: (studentId: string) =>
-//     [...enrollmentKeys.all, "student", studentId] as const,
-// };
-
-// export function useEnrollments(
-//   query: EnrollmentListQuery = {},
-// ) {
-//   return useQuery({
-//     queryKey: enrollmentKeys.list(query),
-//     queryFn: () => getEnrollments(query),
-//   });
-// }
-
-// export function useStudentEnrollments(
-//   studentId?: string,
-// ) {
-//   return useQuery({
-//     queryKey: enrollmentKeys.student(
-//       studentId ?? "",
-//     ),
-//     queryFn: () =>
-//       getEnrollments({
-//         studentId: studentId!,
-//         page: 1,
-//         limit: 100,
-//       }),
-//     enabled: Boolean(studentId),
-//   });
-// }
-
-// export function useEnrollment(
-//   enrollmentId?: string,
-// ) {
-//   return useQuery({
-//     queryKey: enrollmentKeys.detail(
-//       enrollmentId ?? "",
-//     ),
-//     queryFn: () => getEnrollment(enrollmentId!),
-//     enabled: Boolean(enrollmentId),
-//   });
-// }
-
-// /* -------------------------------------------------------------------------- */
-// /* CREATE ENROLLMENT                                                           */
-// /* -------------------------------------------------------------------------- */
-
-// export function useCreateEnrollment() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: (
-//       input: CreateEnrollmentInput,
-//     ) => createEnrollment(input),
-
-//     onSuccess: (_, variables) => {
-//       queryClient.invalidateQueries({
-//         queryKey: enrollmentKeys.all,
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: enrollmentKeys.student(
-//           variables.studentId,
-//         ),
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: ["students"],
-//       });
-
-//       toast.success(
-//         "Student enrolled successfully",
-//         {
-//           description:
-//             "The student's enrollment has been created.",
-//         },
-//       );
-//     },
-
-//     onError: (error) => {
-//       console.error(
-//         "Create enrollment error:",
-//         error,
-//       );
-
-//       toast.error(
-//         "Unable to create enrollment",
-//         {
-//           description:
-//             error instanceof Error
-//               ? error.message
-//               : "Something went wrong while creating the enrollment.",
-//         },
-//       );
-//     },
-//   });
-// }
-
-// /* -------------------------------------------------------------------------- */
-// /* UPDATE ENROLLMENT                                                           */
-// /* -------------------------------------------------------------------------- */
-
-// export function useUpdateEnrollment() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: ({
-//       enrollmentId,
-//       input,
-//     }: {
-//       enrollmentId: string;
-//       input: UpdateEnrollmentInput;
-//     }) =>
-//       updateEnrollment(
-//         enrollmentId,
-//         input,
-//       ),
-
-//     onSuccess: (enrollment) => {
-//       queryClient.invalidateQueries({
-//         queryKey: enrollmentKeys.all,
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: enrollmentKeys.student(
-//           enrollment.studentId,
-//         ),
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: ["students"],
-//       });
-
-//       toast.success(
-//         "Enrollment updated successfully",
-//         {
-//           description:
-//             "The student's enrollment has been updated.",
-//         },
-//       );
-//     },
-
-//     onError: (error) => {
-//       console.error(
-//         "Update enrollment error:",
-//         error,
-//       );
-
-//       toast.error(
-//         "Unable to update enrollment",
-//         {
-//           description:
-//             error instanceof Error
-//               ? error.message
-//               : "Something went wrong while updating the enrollment.",
-//         },
-//       );
-//     },
-//   });
-// }
-
-// /* -------------------------------------------------------------------------- */
-// /* DEACTIVATE ENROLLMENT                                                       */
-// /* -------------------------------------------------------------------------- */
-
-// export function useDeactivateEnrollment() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: (
-//       enrollmentId: string,
-//     ) =>
-//       deactivateEnrollment(
-//         enrollmentId,
-//       ),
-
-//     onSuccess: (enrollment) => {
-//       queryClient.invalidateQueries({
-//         queryKey: enrollmentKeys.all,
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: enrollmentKeys.student(
-//           enrollment.studentId,
-//         ),
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: ["students"],
-//       });
-
-//       toast.success(
-//         "Enrollment deactivated",
-//         {
-//           description:
-//             "The student's enrollment has been deactivated.",
-//         },
-//       );
-//     },
-
-//     onError: (error) => {
-//       console.error(
-//         "Deactivate enrollment error:",
-//         error,
-//       );
-
-//       toast.error(
-//         "Unable to deactivate enrollment",
-//         {
-//           description:
-//             error instanceof Error
-//               ? error.message
-//               : "Something went wrong while deactivating the enrollment.",
-//         },
-//       );
-//     },
-//   });
-// }
-
 import {
   useMutation,
   useQuery,
@@ -259,12 +7,14 @@ import {
 import { toast } from "sonner";
 
 import {
+  bulkEnrollStudents,
   changeEnrollment,
   createEnrollment,
   deactivateEnrollment,
   getEnrollment,
   getEnrollments,
   updateEnrollment,
+  type BulkEnrollStudentsInput,
   type ChangeEnrollmentInput,
   type CreateEnrollmentInput,
   type EnrollmentListQuery,
@@ -282,10 +32,14 @@ export const enrollmentKeys = {
     [...enrollmentKeys.all, "student", studentId] as const,
 };
 
-export function useEnrollments(query: EnrollmentListQuery = {}) {
+export function useEnrollments(
+  query: EnrollmentListQuery = {},
+  enabled = true,
+) {
   return useQuery({
     queryKey: enrollmentKeys.list(query),
     queryFn: () => getEnrollments(query),
+    enabled,
   });
 }
 
@@ -448,6 +202,28 @@ export function useDeactivateEnrollment() {
           error instanceof Error
             ? error.message
             : "Something went wrong while deactivating the enrollment.",
+      });
+    },
+  });
+}
+
+
+export function useBulkEnrollStudents() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: BulkEnrollStudentsInput) => bulkEnrollStudents(input),
+    onSuccess: (result) => {
+      void queryClient.invalidateQueries({ queryKey: enrollmentKeys.all });
+      void queryClient.invalidateQueries({ queryKey: ["students"] });
+      toast.success("Bulk re-enrollment completed", {
+        description: `${result.createdCount} enrolled; ${result.skippedCount} already had a record in this period.`,
+      });
+    },
+    onError: (error) => {
+      console.error("Bulk enrollment error:", error);
+      toast.error("Unable to complete bulk re-enrollment", {
+        description: error instanceof Error ? error.message : "Something went wrong. Please try again.",
       });
     },
   });

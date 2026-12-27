@@ -29,6 +29,7 @@ import {
 
 import {
   useCreateEnrollment,
+  useEnrollments,
   useStudentEnrollments,
   useUpdateEnrollment,
 } from "../hooks/useEnrollments";
@@ -36,11 +37,9 @@ import {
 import { useStudent } from "../hooks/student.hooks";
 import { useSchoolConfiguration } from "../hooks/useSchoolConfiguration";
 
-import type {
-  Enrollment,
-} from "../api/enrollment.api";
-import { useAcademicClasses, useAcademicPrograms, useAcademicSections } from "../hooks/useAcademicPlacement";
+import { useAcademicClasses, useAcademicPrograms, useAcademicSections, useAcademicTerms } from "../hooks/useAcademicPlacement";
 import type { AcademicClass, AcademicProgram, AcademicSection } from "../api/academic-placement.api";
+import type { Enrollment } from "../api/enrollment.api";
 
 type SelectOption = {
   id: string;
@@ -219,6 +218,45 @@ export default function StudentEnrollmentPage() {
 
   const currentContext = studentEnrollmentData?.academicContext;
 
+  // Keep the current-period record separate from the preceding period.
+  // The previous placement is only a suggestion for a new period enrollment.
+  const { data: academicTerms = [], isLoading: academicTermsLoading } =
+    useAcademicTerms(currentContext?.academicSessionId);
+
+  const currentAcademicTerm = academicTerms.find(
+    (term) => term.id === currentContext?.termId,
+  );
+
+  const previousAcademicTerm = currentAcademicTerm
+    ? academicTerms
+        .filter((term) => term.sequence < currentAcademicTerm.sequence)
+        .sort((a, b) => b.sequence - a.sequence)[0]
+    : undefined;
+
+  const {
+    data: previousPeriodEnrollmentData,
+    isLoading: previousPeriodEnrollmentLoading,
+  } = useEnrollments(
+    {
+      studentId,
+      academicSessionId: currentContext?.academicSessionId,
+      termId: previousAcademicTerm?.id,
+      page: 1,
+      limit: 1,
+    },
+    Boolean(studentId && currentContext?.academicSessionId && previousAcademicTerm?.id),
+  );
+
+  const previousPeriodCandidate =
+    previousPeriodEnrollmentData?.enrollments?.[0] ?? null;
+
+  const previousPeriodEnrollment =
+    previousPeriodCandidate &&
+    (previousPeriodCandidate.status === "ACTIVE" ||
+      previousPeriodCandidate.status === "COMPLETED")
+      ? previousPeriodCandidate
+      : null;
+
   const [classId, setClassId] = useState("");
   const [programId, setProgramId] = useState("");
   const [sectionId, setSectionId] = useState("");
@@ -226,6 +264,7 @@ export default function StudentEnrollmentPage() {
   const hydratedEnrollmentId = useRef<string | null>(null);
 
   const programsEnabled = configuration?.programEnabled === true;
+  const sectionsEnabled = (configuration as (typeof configuration & { sectionEnabled?: boolean }) | undefined)?.sectionEnabled ?? true;
 
   const {
     data: programs = [],
@@ -235,7 +274,7 @@ export default function StudentEnrollmentPage() {
   const {
     data: sections = [],
     isLoading: sectionsLoading,
-  } = useAcademicSections(classId);
+  } = useAcademicSections(sectionsEnabled ? classId : undefined);
 
   const createMutation = useCreateEnrollment();
   const updateMutation = useUpdateEnrollment();
@@ -245,20 +284,36 @@ export default function StudentEnrollmentPage() {
     Boolean(existingEnrollment) && existingEnrollment?.status !== "ACTIVE";
 
   useEffect(() => {
-    if (!existingEnrollment) {
-      hydratedEnrollmentId.current = null;
+    const placementToPrefill = existingEnrollment ?? previousPeriodEnrollment;
+
+    if (!placementToPrefill) {
+      if (!previousPeriodEnrollmentLoading && !enrollmentLoading) {
+        hydratedEnrollmentId.current = null;
+        setClassId("");
+        setProgramId("");
+        setSectionId("");
+      }
       return;
     }
 
-    if (hydratedEnrollmentId.current === existingEnrollment.id) {
-      return;
-    }
+    const hydrationKey = `${currentContext?.academicSessionId ?? ""}:${currentContext?.termId ?? ""}:${placementToPrefill.id}`;
+    if (hydratedEnrollmentId.current === hydrationKey) return;
 
-    setClassId(existingEnrollment.classId);
-    setProgramId(existingEnrollment.programId ?? "");
-    setSectionId(existingEnrollment.sectionId);
-    hydratedEnrollmentId.current = existingEnrollment.id;
-  }, [existingEnrollment]);
+    setClassId(placementToPrefill.classId);
+    setProgramId(placementToPrefill.programId ?? "");
+    setSectionId(
+      sectionsEnabled ? (placementToPrefill.sectionId ?? "") : "",
+    );
+    hydratedEnrollmentId.current = hydrationKey;
+  }, [
+    existingEnrollment,
+    previousPeriodEnrollment,
+    previousPeriodEnrollmentLoading,
+    enrollmentLoading,
+    currentContext?.academicSessionId,
+    currentContext?.termId,
+    sectionsEnabled,
+  ]);
 
   const classOptions = useMemo< SelectOption[]>(
     () => (classes as AcademicClass[]).map((item) => ({
@@ -305,10 +360,12 @@ export default function StudentEnrollmentPage() {
   const canSubmit =
     Boolean(studentId) &&
     Boolean(classId) &&
-    Boolean(sectionId) &&
+    (!sectionsEnabled || Boolean(sectionId)) &&
     Boolean(currentContext?.academicSessionId) &&
     Boolean(currentContext?.termId) &&
     !enrollmentLoading &&
+    !classesLoading &&
+    !(sectionsEnabled && Boolean(classId) && sectionsLoading) &&
     !enrollmentError &&
     !(programsEnabled && Boolean(classId) && programsLoading) &&
     !isBlockedByExistingRecord &&
@@ -333,7 +390,7 @@ export default function StudentEnrollmentPage() {
           enrollmentId: existingEnrollment.id,
           input: {
             classId,
-            sectionId,
+            sectionId: sectionsEnabled ? sectionId : null,
             ...(programsEnabled
               ? { programId: programId || null }
               : classId !== existingEnrollment.classId
@@ -350,15 +407,21 @@ export default function StudentEnrollmentPage() {
       await createMutation.mutateAsync({
         studentId,
         classId,
-        sectionId,
+        sectionId: sectionsEnabled ? sectionId : null,
         ...(programsEnabled
           ? { programId: programId || null }
           : {}),
       });
 
-      navigate(`/students/${studentId}/parents/link`, {
-        state: { source: "enrollment" },
-      });
+      if (previousPeriodEnrollment) {
+        // This student already completed the initial setup; this is a new
+        // period enrollment, not a new student-registration journey.
+        navigate(`/students/${studentId}`);
+      } else {
+        navigate(`/students/${studentId}/parents/link`, {
+          state: { source: "enrollment" },
+        });
+      }
     } catch {
       // Mutation hooks own toast feedback; keep the form mounted on error.
     }
@@ -370,7 +433,7 @@ export default function StudentEnrollmentPage() {
         .join(" ")
     : "Student";
 
-  if (studentLoading || configurationLoading || enrollmentLoading) {
+  if (studentLoading || configurationLoading || enrollmentLoading || academicTermsLoading || (previousAcademicTerm && previousPeriodEnrollmentLoading)) {
     return <LoadingState />;
   }
 
@@ -424,11 +487,19 @@ export default function StudentEnrollmentPage() {
               )}
             </div>
             <h1 className="break-words text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">
-              {isEditing ? "Update academic placement" : "Assign academic placement"}
+              {isEditing ? "Update academic placement" : previousPeriodEnrollment ? `Re-enroll for this ${configuration?.academicPeriodLabel?.toLowerCase() || "academic period"}` : "Assign academic placement"}
             </h1>
             <p className="mt-1 max-w-2xl text-sm leading-5 text-slate-500 dark:text-slate-400">
-              Manage the current class, {programLabel.toLowerCase()} and section for this student.
+              Manage this student's placement for the current {configuration?.academicPeriodLabel?.toLowerCase() || "academic period"}.
             </p>
+            <button
+              type="button"
+              onClick={() => navigate("/enrollments/bulk")}
+              className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
+            >
+              <Layers3 className="h-3.5 w-3.5" />
+              Bulk re-enrol a class
+            </button>
           </div>
         </header>
 
@@ -525,7 +596,7 @@ export default function StudentEnrollmentPage() {
                   <p className="mt-1 text-sm leading-5 text-slate-500 dark:text-slate-400">
                     {isEditing
                       ? "Review or update the student's existing placement."
-                      : "Choose the class and section for this student's current academic period."}
+                      : "Confirm the student's class and placement for the current academic period."}
                   </p>
                 </div>
               </div>
@@ -543,7 +614,7 @@ export default function StudentEnrollmentPage() {
                   loading={classesLoading}
                   required
                   disabled={isBlockedByExistingRecord}
-                  hint="Select the student's class for this academic period."
+                  hint={previousPeriodEnrollment && !existingEnrollment ? "Carried forward from the immediately preceding academic period. You can adjust it before saving." : "Select the student's class for this academic period."}
                 />
 
                 {hasProgramOptions && (
@@ -560,18 +631,29 @@ export default function StudentEnrollmentPage() {
                   />
                 )}
 
-                <SelectField
-                  id="placement-section"
-                  label="Section"
-                  value={sectionId}
-                  onChange={setSectionId}
-                  placeholder={classId ? "Choose a section" : "Choose a class first"}
-                  options={sectionOptions}
-                  loading={sectionsLoading}
-                  required
-                  disabled={!classId || isBlockedByExistingRecord}
-                  hint="Sections are filtered by the selected class."
-                />
+                {sectionsEnabled ? (
+                  <SelectField
+                    id="placement-section"
+                    label="Section"
+                    value={sectionId}
+                    onChange={setSectionId}
+                    placeholder={classId ? "Choose a section" : "Choose a class first"}
+                    options={sectionOptions}
+                    loading={sectionsLoading}
+                    required
+                    disabled={!classId || isBlockedByExistingRecord}
+                    hint="Sections are filtered by the selected class."
+                  />
+                ) : (
+                  <div className="flex min-w-0 flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950">
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      Class-based placement
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                      This school does not use class sections. The student will be enrolled directly in the selected class.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {programsEnabled && classId && !programsLoading && programOptions.length === 0 && !existingEnrollment?.programId && (
@@ -610,9 +692,11 @@ export default function StudentEnrollmentPage() {
                       </div>
                     )}
                     <div className="min-w-0">
-                      <p className="text-[11px] uppercase tracking-wide text-slate-400">Section</p>
+                      <p className="text-[11px] uppercase tracking-wide text-slate-400">
+                        {sectionsEnabled ? "Section" : "Organisation"}
+                      </p>
                       <p className="mt-1 break-words text-sm font-semibold text-slate-800 dark:text-slate-200">
-                        {selectedSection?.name || "Not selected"}
+                        {sectionsEnabled ? (selectedSection?.name || "Not selected") : "Whole class"}
                       </p>
                     </div>
                   </div>
@@ -651,7 +735,7 @@ export default function StudentEnrollmentPage() {
                   ) : (
                     <CheckCircle2 className="h-4 w-4" />
                   )}
-                  {isPending ? "Saving…" : isEditing ? "Save placement changes" : "Assign placement"}
+                  {isPending ? "Saving…" : isEditing ? "Save placement changes" : previousPeriodEnrollment ? "Create new period enrollment" : "Assign placement"}
                 </button>
               </div>
             </div>
@@ -666,7 +750,7 @@ export default function StudentEnrollmentPage() {
                 About placement
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                Placement determines the class and section where this student appears for attendance, teaching, assessments and other academic activities.
+                Placement determines the class and, where enabled, section where this student appears for attendance, teaching, assessments and other academic activities.
               </p>
             </section>
 
@@ -676,7 +760,7 @@ export default function StudentEnrollmentPage() {
                   <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                   <div>
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">School-scoped records</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">The backend validates every selected class, section and department against this school.</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">The backend validates the selected class and, where enabled, section and department against this school.</p>
                   </div>
                 </div>
                 <div className="flex gap-3">

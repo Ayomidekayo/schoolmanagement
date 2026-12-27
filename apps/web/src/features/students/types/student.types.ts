@@ -5,10 +5,7 @@ export type StudentStatus =
   | "TRANSFERRED"
   | "WITHDRAWN";
 
-export type Gender =
-  | "MALE"
-  | "FEMALE"
-  | "OTHER";
+export type Gender = "MALE" | "FEMALE" | "OTHER";
 
 export interface AcademicSession {
   id: string;
@@ -34,11 +31,12 @@ export interface Enrollment {
   id: string;
   status: string;
   enrolledAt: string;
+  sectionId: string | null;
 
   academicSession: AcademicSession;
   term: Term | null;
   class: AcademicClass;
-  section: Section;
+  section: Section | null;
 }
 
 export interface Parent {
@@ -59,23 +57,17 @@ export interface StudentParent {
 export interface Student {
   id: string;
   admissionNumber: string;
-
   firstName: string;
   middleName?: string | null;
   lastName: string;
-
   dateOfBirth?: string | null;
   gender?: Gender | null;
-
   email?: string | null;
   phone?: string | null;
   address?: string | null;
-
   status: StudentStatus;
-
   createdAt: string;
   updatedAt: string;
-
   enrollments: Enrollment[];
   parents?: StudentParent[];
 }

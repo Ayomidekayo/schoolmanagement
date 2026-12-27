@@ -545,11 +545,6 @@ export type SectionSumOrderByAggregateInput = {
   capacity?: Prisma.SortOrder
 }
 
-export type SectionScalarRelationFilter = {
-  is?: Prisma.SectionWhereInput
-  isNot?: Prisma.SectionWhereInput
-}
-
 export type SectionNullableScalarRelationFilter = {
   is?: Prisma.SectionWhereInput | null
   isNot?: Prisma.SectionWhereInput | null
@@ -603,10 +598,12 @@ export type SectionCreateNestedOneWithoutEnrollmentsInput = {
   connect?: Prisma.SectionWhereUniqueInput
 }
 
-export type SectionUpdateOneRequiredWithoutEnrollmentsNestedInput = {
+export type SectionUpdateOneWithoutEnrollmentsNestedInput = {
   create?: Prisma.XOR<Prisma.SectionCreateWithoutEnrollmentsInput, Prisma.SectionUncheckedCreateWithoutEnrollmentsInput>
   connectOrCreate?: Prisma.SectionCreateOrConnectWithoutEnrollmentsInput
   upsert?: Prisma.SectionUpsertWithoutEnrollmentsInput
+  disconnect?: Prisma.SectionWhereInput | boolean
+  delete?: Prisma.SectionWhereInput | boolean
   connect?: Prisma.SectionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.SectionUpdateWithoutEnrollmentsInput>, Prisma.SectionUncheckedUpdateWithoutEnrollmentsInput>
 }
@@ -617,10 +614,12 @@ export type SectionCreateNestedOneWithoutAttendanceSessionsInput = {
   connect?: Prisma.SectionWhereUniqueInput
 }
 
-export type SectionUpdateOneRequiredWithoutAttendanceSessionsNestedInput = {
+export type SectionUpdateOneWithoutAttendanceSessionsNestedInput = {
   create?: Prisma.XOR<Prisma.SectionCreateWithoutAttendanceSessionsInput, Prisma.SectionUncheckedCreateWithoutAttendanceSessionsInput>
   connectOrCreate?: Prisma.SectionCreateOrConnectWithoutAttendanceSessionsInput
   upsert?: Prisma.SectionUpsertWithoutAttendanceSessionsInput
+  disconnect?: Prisma.SectionWhereInput | boolean
+  delete?: Prisma.SectionWhereInput | boolean
   connect?: Prisma.SectionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutAttendanceSessionsInput, Prisma.SectionUpdateWithoutAttendanceSessionsInput>, Prisma.SectionUncheckedUpdateWithoutAttendanceSessionsInput>
 }

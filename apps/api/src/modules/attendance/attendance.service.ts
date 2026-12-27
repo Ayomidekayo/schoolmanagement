@@ -36,9 +36,7 @@ function assertDateWithinPeriod(
   }
 }
 
-/** ============================================================
- * LIST / DETAIL
- * ============================================================ */
+/** LIST / DETAIL */
 export async function listAttendanceSessions(
   schoolId: string,
   filters: AttendanceSessionListQuery,
@@ -52,9 +50,7 @@ export async function getAttendanceSessionById(schoolId: string, sessionId: stri
   return session;
 }
 
-/** ============================================================
- * OPEN SESSION AND INITIALIZE ROSTER
- * ============================================================ */
+/** OPEN SESSION AND INITIALIZE ROSTER */
 export async function openAttendanceSession(
   schoolId: string,
   userId: string,
@@ -85,25 +81,42 @@ export async function openAttendanceSession(
   if (!academicClass) throw new Error("Class not found or does not belong to this school");
   if (!academicClass.isActive) throw new Error("Cannot open attendance for an inactive class");
 
-  const section = await repository.findSection(input.classId, input.sectionId);
-  if (!section) throw new Error("Section not found or does not belong to the selected class");
-  if (!section.isActive) throw new Error("Cannot open attendance for an inactive section");
+  // Preserve legacy behaviour when a school has no configuration row.
+  const configuration = await repository.findSectionConfiguration(schoolId);
+  const sectionEnabled = configuration?.sectionEnabled ?? true;
 
-  const existing = await repository.findSessionBySectionAndDate(
+  let sectionId: string | null = null;
+  if (sectionEnabled) {
+    if (!input.sectionId) {
+      throw new Error("Please select a section for this class");
+    }
+
+    const section = await repository.findSection(input.classId, input.sectionId);
+    if (!section) {
+      throw new Error("Section not found or does not belong to the selected class");
+    }
+    if (!section.isActive) throw new Error("Cannot open attendance for an inactive section");
+    sectionId = section.id;
+  }
+  // For sectionless schools, ignore any stale client section value and always store null.
+
+  const existing = await repository.findSessionByClassSectionAndDate(
     schoolId,
-    input.sectionId,
+    input.classId,
+    sectionId,
     input.attendanceDate,
   );
   if (existing) {
-    throw new Error("An attendance session already exists for this section and date");
+    throw new Error("An attendance session already exists for this class/section and date");
   }
 
-  return repository.createSessionWithRoster(schoolId, userId, input);
+  return repository.createSessionWithRoster(schoolId, userId, {
+    ...input,
+    sectionId,
+  });
 }
 
-/** ============================================================
- * ROSTER / SUMMARY
- * ============================================================ */
+/** ROSTER / SUMMARY */
 export async function listAttendanceRecords(
   schoolId: string,
   sessionId: string,
@@ -121,9 +134,7 @@ export async function getAttendanceSummary(schoolId: string, sessionId: string) 
   return { sessionId, attendanceDate: session.attendanceDate, status: session.status, ...summary };
 }
 
-/** ============================================================
- * INDIVIDUAL / BULK MARKING
- * ============================================================ */
+/** INDIVIDUAL / BULK MARKING */
 export async function markAttendanceRecord(
   schoolId: string,
   sessionId: string,
@@ -143,16 +154,12 @@ export async function bulkMarkAttendance(
   return repository.bulkMarkRecords(schoolId, sessionId, userId, input);
 }
 
-/** ============================================================
- * CLOSE SESSION
- * ============================================================ */
+/** CLOSE SESSION */
 export async function closeAttendanceSession(schoolId: string, sessionId: string) {
   return repository.closeSession(schoolId, sessionId);
 }
 
-/** ============================================================
- * CORRECTIONS
- * ============================================================ */
+/** CORRECTIONS */
 export async function requestAttendanceCorrection(
   schoolId: string,
   recordId: string,

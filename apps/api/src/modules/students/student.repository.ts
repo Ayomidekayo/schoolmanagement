@@ -143,19 +143,20 @@ export async function findMany(
       },
     },
 
-    // Ensure the section is valid and, when a class
-    // filter exists, belongs to that class.
-    section: {
-      is: {
-        isDeleted: false,
-
-        ...(classId
-          ? {
-              classId,
-            }
-          : {}),
-      },
-    },
+    // Only require a section when the caller explicitly filters by one.
+    // Without this conditional relation, sectionless enrollments are excluded.
+    ...(sectionId
+      ? {
+          section: {
+            is: {
+              id: sectionId,
+              isDeleted: false,
+              isActive: true,
+              ...(classId ? { classId } : {}),
+            },
+          },
+        }
+      : {}),
 
     // Ensure the term belongs to the resolved session.
     term: {
@@ -591,15 +592,18 @@ export async function findStudentsForLookup(
       },
     },
 
-    section: {
-      is: {
-        isDeleted: false,
-        isActive: true,
-
-        ...(classId ? { classId } : {}),
-        ...(sectionId ? { id: sectionId } : {}),
-      },
-    },
+    ...(sectionId
+      ? {
+          section: {
+            is: {
+              id: sectionId,
+              isDeleted: false,
+              isActive: true,
+              ...(classId ? { classId } : {}),
+            },
+          },
+        }
+      : {}),
 
     ...(programId
       ? {

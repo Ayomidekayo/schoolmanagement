@@ -288,3 +288,7 @@ export async function removeStudentProfilePhoto(
 
   return response.data;
 }
+
+
+
+

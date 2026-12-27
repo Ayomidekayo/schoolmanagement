@@ -20,17 +20,37 @@ export interface TodayAttendanceCounts {
   completionPercentage: number;
 }
 
+// export interface TodayAttendanceSection {
+//   class: { id: string; name: string; code: string };
+//   section: { id: string; name: string; code: string };
+//   subjects: string[];
+//   attendance: {
+//     status: TodayAttendanceStatus;
+//     sessionId: string | null;
+//     counts: TodayAttendanceCounts;
+//   };
+// }
 export interface TodayAttendanceSection {
-  class: { id: string; name: string; code: string };
-  section: { id: string; name: string; code: string };
+  class: {
+    id: string;
+    name: string;
+    code: string;
+  };
+
+  section: {
+    id: string;
+    name: string;
+    code: string;
+  } | null;
+
   subjects: string[];
+
   attendance: {
     status: TodayAttendanceStatus;
     sessionId: string | null;
     counts: TodayAttendanceCounts;
   };
 }
-
 export interface TodayAttendanceOverview {
   attendanceDate: string;
   timezone: string;
@@ -49,18 +69,55 @@ export interface TodayAttendanceOverview {
   sections: TodayAttendanceSection[];
 }
 
+// export interface OpenTodayAttendanceResult {
+//   created: boolean;
+//   attendanceDate: string;
+//   timezone: string;
+//   session: {
+//     id: string;
+//     status: "OPEN" | "CLOSED";
+//     class: { id: string; name: string; code: string };
+//     section: { id: string; name: string; code: string };
+//     academicSession: { id: string; name: string };
+//     term: { id: string; name: string } | null;
+//     _count: { records: number };
+//   };
+// }
+
 export interface OpenTodayAttendanceResult {
   created: boolean;
   attendanceDate: string;
   timezone: string;
+
   session: {
     id: string;
     status: "OPEN" | "CLOSED";
-    class: { id: string; name: string; code: string };
-    section: { id: string; name: string; code: string };
-    academicSession: { id: string; name: string };
-    term: { id: string; name: string } | null;
-    _count: { records: number };
+
+    class: {
+      id: string;
+      name: string;
+      code: string;
+    };
+
+    section: {
+      id: string;
+      name: string;
+      code: string;
+    } | null;
+
+    academicSession: {
+      id: string;
+      name: string;
+    };
+
+    term: {
+      id: string;
+      name: string;
+    } | null;
+
+    _count: {
+      records: number;
+    };
   };
 }
 

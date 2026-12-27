@@ -9,6 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 import {
   useAcademicClasses,
@@ -26,6 +27,7 @@ import type {
   AcademicClassListQuery,
 } from "../../types/academic-class.types";
 import AcademicClassLoadingState from "../../components/class/AcademicClassLoadingState";
+import { useSchoolConfiguration } from "../../../students/hooks/useSchoolConfiguration";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -57,6 +59,7 @@ type StatusFilter = "all" | "active" | "inactive";
 export default function AcademicClassesPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const configurationQuery = useSchoolConfiguration();
 
   const initialSearch = searchParams.get("search") ?? "";
   const initialLevelId = searchParams.get("levelId") ?? "";
@@ -205,14 +208,40 @@ export default function AcademicClassesPage() {
     return "Unable to load academic classes. Please try again.";
   };
 
-  const handleViewSections = (academicClass: AcademicClass) => {
-  const params = new URLSearchParams({
-    levelId: academicClass.level.id,
-    classId: academicClass.id,
-  });
+  /**
+   * Schools that use sections keep the existing class -> sections workflow.
+   * Schools that do not use sections go straight to the class detail page.
+   * Resolve the setting before navigating so a quick click during initial
+   * configuration loading cannot send a non-section school to the wrong page.
+   */
+  const handleViewSections = async (academicClass: AcademicClass) => {
+    let sectionEnabled = configurationQuery.data?.sectionEnabled;
 
-  navigate(`/classes/sections?${params.toString()}`);
-};
+    if (typeof sectionEnabled !== "boolean") {
+      const configurationResult = await configurationQuery.refetch();
+      sectionEnabled = configurationResult.data?.sectionEnabled;
+    }
+
+    if (typeof sectionEnabled !== "boolean") {
+      toast.error("Unable to confirm your school's class structure", {
+        description:
+          "Please try again. We could not determine whether this school uses class sections.",
+      });
+      return;
+    }
+
+    if (sectionEnabled === false) {
+      navigate(`/classes/${academicClass.id}`);
+      return;
+    }
+
+    const params = new URLSearchParams({
+      levelId: academicClass.level.id,
+      classId: academicClass.id,
+    });
+
+    navigate(`/classes/sections?${params.toString()}`);
+  };
 
   return (
     <motion.div

@@ -6,11 +6,20 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../apps/api/src/generated/prisma/client.js";
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) throw new Error("DATABASE_URL is not defined");
+import dotenv from "dotenv";
+import { resolve } from "node:path";
+import { prisma } from "../apps/api/src/database/prisma.js";
 
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
+// Load the API environment file when running from project root.
+const envPath = resolve(process.cwd(), "apps/api/.env");
+
+const envResult = dotenv.config({ path: envPath });
+
+if (envResult.error) {
+  throw new Error(
+    `Unable to load environment file: ${envPath}. ${envResult.error.message}`,
+  );
+}
 
 type Scope =
   | "SCHOOL"
