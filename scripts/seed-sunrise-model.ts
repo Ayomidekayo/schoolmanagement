@@ -21,9 +21,9 @@ import type { Prisma } from "../apps/api/src/generated/prisma/client.js";
 
 const DEFAULTS = {
   // Sunrise Model school and its active SCHOOL_OWNER membership.
-  schoolId: "498cf617-2215-4c04-a311-e6a8353f6359",
-  actorMembershipId: "39fc74a9-b569-4522-a760-d679c1d89bf1",
-  createdByUserId: "53b8ddcc-0756-4869-8478-633fda141f84",
+  schoolId: "3044ff0a-2123-45e6-9def-d4a83a7fecac",
+  actorMembershipId: "9e2a3a62-b10a-4380-b691-4ae9a1c3de96",
+  createdByUserId: "b1e08f0b-75b1-46db-9c86-737aeb6b688c",
   studentCount: 3_000,
   parentCount: 500,
   teacherCount: 200,
@@ -1622,9 +1622,20 @@ async function main(): Promise<void> {
   });
   const existingBySection = new Map<string, typeof existingAttendanceSessions>();
   for (const existing of existingAttendanceSessions) {
-    const bucket = existingBySection.get(existing.sectionId) ?? [];
+    // AttendanceSession.sectionId is nullable in the Prisma schema even though
+    // this query only returns sessions belonging to the selected sections.
+    // Narrow it explicitly before using it as a Map<string, ...> key.
+    const sectionId = existing.sectionId;
+    if (!sectionId) {
+      throw new Error(
+        `[SEED] Attendance session ${existing.id} has no section assigned, ` +
+          'but the Sunrise Model attendance seed expects section-based sessions.',
+      );
+    }
+
+    const bucket = existingBySection.get(sectionId) ?? [];
     bucket.push(existing);
-    existingBySection.set(existing.sectionId, bucket);
+    existingBySection.set(sectionId, bucket);
   }
 
   const attendanceSessionRows: Array<{
@@ -2644,7 +2655,24 @@ async function main(): Promise<void> {
       selectedEnrollmentByStudent.set(enrollment.studentId, enrollment);
     }
   }
-  const activeTermEnrollments = [...selectedEnrollmentByStudent.values()];
+  // This Sunrise Model demo configuration requires sections. Validate the
+  // persisted enrollment rows once and narrow sectionId for every downstream
+  // operation (attendance, term results and report-card details).
+  const activeTermEnrollments = [...selectedEnrollmentByStudent.values()].map(
+    (enrollment) => {
+      const sectionId = enrollment.sectionId;
+      if (!sectionId) {
+        throw new Error(
+          `[SEED] Student ${enrollment.studentId} has no section assigned in class ${enrollment.classId}. ` +
+            "Sunrise Model requires every active term enrollment to belong to a section. " +
+            "Reconcile the enrollment before continuing the demo seed.",
+        );
+      }
+
+      return { ...enrollment, sectionId };
+    },
+  );
+
   if (activeTermEnrollments.length === 0) {
     throw new Error("No active Sunrise Model student enrollments were found for the selected term.");
   }

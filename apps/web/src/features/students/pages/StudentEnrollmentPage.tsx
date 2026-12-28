@@ -37,9 +37,11 @@ import {
 import { useStudent } from "../hooks/student.hooks";
 import { useSchoolConfiguration } from "../hooks/useSchoolConfiguration";
 
+import type {
+  Enrollment,
+} from "../api/enrollment.api";
 import { useAcademicClasses, useAcademicPrograms, useAcademicSections, useAcademicTerms } from "../hooks/useAcademicPlacement";
 import type { AcademicClass, AcademicProgram, AcademicSection } from "../api/academic-placement.api";
-import type { Enrollment } from "../api/enrollment.api";
 
 type SelectOption = {
   id: string;

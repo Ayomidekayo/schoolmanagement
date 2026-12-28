@@ -272,8 +272,16 @@ app.use(
 // STUDENTS AND PEOPLE
 // ─────────────────────────────────────────────
 
+// app.use(
+//   "/api/v1/students/enrollments",
+//   enrollmentRoutes,
+// );
+// ─────────────────────────────────────────────
+// STUDENTS AND PEOPLE
+// ─────────────────────────────────────────────
+
 app.use(
-  "/api/v1/students/enrollments",
+  "/api/v1/enrollments",
   enrollmentRoutes,
 );
 

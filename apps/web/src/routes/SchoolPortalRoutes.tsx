@@ -104,6 +104,7 @@ import GradingConfigurationDetailsPage from '../features/results/grading-configu
 import ResultCalculationsPage from '../features/results/result-calculations/page/ResultCalculationsPage'
 import CompleteSchoolProfilePage from '../features/schools/CompleteSchoolProfilePage'
 import SchoolOnboardingGate from '../features/onboarding/routes/SchoolOnboardingGate'
+import BulkEnrollmentPage from '../features/students/pages/BulkEnrollmentPage'
 
 export const schoolPortalRoutes = createRoutesFromElements(
   <Route element={<PortalRoute allowedPortals={['SCHOOL']} />}>
@@ -230,6 +231,15 @@ export const schoolPortalRoutes = createRoutesFromElements(
         element={
           <PermissionRoute permission="SCHOOL.ENROLLMENTS.CREATE">
             <StudentEnrollmentPage />
+          </PermissionRoute>
+        }
+      />
+
+       <Route
+        path="/enrollments/bulk"
+        element={
+          <PermissionRoute permission="SCHOOL.ENROLLMENTS.CREATE">
+            <BulkEnrollmentPage />
           </PermissionRoute>
         }
       />
