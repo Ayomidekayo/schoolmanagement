@@ -1,6 +1,5 @@
 export type TodayAttendanceStatus = "NOT_TAKEN" | "OPEN" | "CLOSED";
 
-
 export interface ClassTodayAttendanceOverview
   extends TodayAttendanceOverview {
   class: {
@@ -9,6 +8,7 @@ export interface ClassTodayAttendanceOverview
     code: string;
   };
 }
+
 export interface TodayAcademicPeriod {
   id: string;
   name: string;
@@ -72,7 +72,7 @@ export interface OpenTodayAttendanceResult {
     academicSessionId: string;
     termId: string | null;
     classId: string;
-    sectionId: string;
+    sectionId: string | null;
     attendanceDate: Date;
     status: "OPEN" | "CLOSED";
     openedAt: Date;
@@ -80,7 +80,7 @@ export interface OpenTodayAttendanceResult {
     academicSession: { id: string; name: string };
     term: { id: string; name: string } | null;
     class: { id: string; name: string; code: string };
-    section: { id: string; name: string; code: string };
+    section: { id: string; name: string; code: string } | null;
     _count: { records: number };
   };
 }
